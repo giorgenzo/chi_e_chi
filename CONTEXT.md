@@ -1,68 +1,129 @@
 # Glossario — Chi è Chi
 
-Glossario del dominio della demo. Solo termini e significati: niente scelte tecniche.
+Glossario del dominio. Solo termini e significati: niente scelte tecniche.
+Aggiornato al 01/12/2026 (requisiti v2). I termini della demo 1 non più validi sono in fondo.
 
-## Termini
+## Utenti
 
 **Procuratore**
-L'unico utente dell'app: agente sportivo che vuole sapere chi ricopre ogni Ruolo nei Club, accorgersi dei cambi e, quando c'è un recapito, contattare la persona.
+Il committente: agente sportivo che usa l'app con il suo team. È anche Admin.
 
-**Club**
-Società calcistica professionistica di Serie A, Serie B o Serie C.
-_Da non confondere con_: squadra (un Club ha più squadre: prima squadra e settore giovanile).
+**Utente**
+Chi accede all'app con un account personale, su invito. Può essere **Admin** o **Collaboratore**.
 
-**Categoria**
-Il campionato del Club: Serie A, Serie B o Serie C.
+**Admin**
+Utente che approva i Cambi proposti e gestisce gli altri utenti.
+
+**Collaboratore**
+Utente del team che consulta, segue e segnala. Non modifica i dati direttamente.
+
+## Geografia e competizioni
+
+**Paese**
+Nazione del calcio (Italia, Svizzera…).
+
+**Competizione**
+Campionato di un Paese (Serie A, Serie D, Super League…).
+_Alias da evitare_: "categoria" (usato nella demo 1, vale solo per l'Italia).
+
+**Stagione**
+Annata sportiva (es. 2026-27). Ogni Incarico e ogni appartenenza di un Club a una Competizione si riferiscono a una Stagione.
 
 **Girone**
-Suddivisione della Serie C (A, B, C). Non esiste per Serie A e B.
+Suddivisione di una Competizione (Serie C: A-C; Serie D: A-I). Non esiste in tutte.
 
-**Prima squadra**
-La squadra maggiore del Club e il suo staff.
+**Club**
+Società calcistica. Appartiene a una Competizione per ogni Stagione.
 
-**Settore giovanile**
-Le squadre giovanili del Club (Primavera, U18, U17, U16, U15) e il loro staff.
+**Classifica**
+Posizione e punti di un Club nel suo Girone o nella sua Competizione.
 
-**Ruolo**
-La funzione di una persona nel Club. Nell'app compaiono solo i ruoli utili a un Procuratore:
-- Prima squadra: Direttore sportivo, Direttore generale / area tecnica, Responsabile scouting, Allenatore, Team manager, Segreteria sportiva.
-- Settore giovanile: Responsabile settore giovanile, Coordinatore tecnico, Responsabile scouting giovanile, Allenatore (per ciascuna squadra giovanile), Segreteria settore giovanile.
+**Zona di classifica**
+Fascia della Classifica: promozione, playoff, salvezza, retrocessione.
+
+## Persone e ruoli
 
 **Persona**
-Chi ricopre un Ruolo in un Club (nome e cognome). È l'informazione principale dell'app.
-_Alias da evitare_: "contatto" (fa pensare che ci sia sempre un numero, ma non è così).
+Chi ricopre o ha ricoperto un Ruolo, o ha giocato in un Club. Identificata in modo univoco anche se il nome è scritto in modi diversi.
+_Da non confondere con_: un nome uguale (due "Marco Rossi" sono due Persone).
 
-**Recapito del club**
-Telefono ed email pubblici della segreteria del Settore giovanile (provini, invio di schede e video, documenti). È l'unico recapito che l'app fornisce. Per la Prima squadra non ci sono recapiti del club.
+**Ruolo**
+Funzione di una Persona in un Club. Fa parte dell'Organigramma standard o degli "Altri dirigenti".
 
-**Numero aggiunto**
-Numero che il Procuratore inserisce lui stesso, visibile solo a lui. Può essere di due tipi:
-- **Numero personale** (predefinito): appartiene alla Persona e la segue se cambia Ruolo o Club.
-- **Numero di ruolo**: appartiene al Ruolo in quel Club (es. cellulare aziendale del DS) e resta lì quando la Persona se ne va.
-L'app non fornisce mai numeri delle Persone.
+**Organigramma standard**
+I ruoli uguali per tutti i Club:
+- Prima squadra: Presidente / CEO, Direttore sportivo, Scouting, Allenatore prima squadra.
+- Settore giovanile: Responsabile settore giovanile, Scouting, Allenatore squadra giovanile principale.
+
+**Scouting**
+Ruolo che può avere da 0 a più Persone, sia in Prima squadra sia nel Settore giovanile.
+
+**Squadra giovanile principale**
+La squadra giovanile più alta del Club. Il nome dipende dalla Competizione: Primavera (Serie A, B), Juniores Nazionale U19 (Serie D), U21 (Svizzera).
+
+**Altri dirigenti**
+Ruoli fuori dall'Organigramma standard (DG, DT, coordinatori). _Termine provvisorio: da decidere dopo lo studio delle fonti._
+
+**Ruolo vacante**
+Ruolo dell'Organigramma standard senza nessuna Persona confermata.
+
+## Incarichi e carriere
+
+**Incarico**
+Persona + Ruolo + Club per una o più Stagioni, con date esatte solo se note. Ha sempre una Fonte, una Data di verifica e un'Attendibilità.
+
+**Incarico attuale**
+L'Incarico della Stagione in corso. Se manca, si mostra l'**Ultimo incarico**.
+
+**Storico**
+Tutti gli Incarichi passati di una Persona.
+
+**Carriera da calciatore**
+I Club e le Stagioni in cui una Persona ha giocato.
+
+**Fonte**
+Da dove arriva un dato (link a sito ufficiale, comunicato, articolo).
+
+**Data di verifica**
+Ultimo giorno in cui un dato è stato confermato su una Fonte.
+
+**Attendibilità**
+Quanto è sicuro un dato:
+- **Alta**: fonte ufficiale o comunicato ripreso integralmente.
+- **Media**: fonte secondaria identificabile.
+- **Non verificato**: conferma insufficiente.
+- **Fonti discordanti**: fonti in contrasto, nominativo in sospeso.
+
+## Rete
+
+**Collegamento**
+Legame tra due Persone che sono state nello stesso Club nella stessa Stagione, in qualunque Ruolo (dirigente, allenatore, calciatore). Dice anche come (es. "compagni di squadra", "DS e allenatore").
+
+**Rete**
+Tutti i Collegamenti di una Persona.
+
+**Conoscenza in comune**
+Persona collegata a entrambe le Persone di un confronto.
+
+## Aggiornamento
 
 **Cambio**
-Variazione di chi ricopre un Ruolo in un Club: arrivo di una nuova Persona, Persona che cambia Ruolo o Club, Ruolo rimasto vacante.
+Variazione di un Incarico: nuovo incarico, uscita, ruolo vacante, cambio di ruolo nello stesso Club.
+
+**Proposta di cambio**
+Cambio trovato dall'AI o segnalato da un Collaboratore, non ancora approvato. Sta nella coda **Da approvare**.
+
+**Segnalazione**
+Proposta di cambio inviata da un Collaboratore, con una Fonte.
 
 **Novità**
-Elenco dei Cambi più recenti, dal più nuovo al più vecchio.
+Elenco dei Cambi approvati, dal più recente.
 
-**Cambio non visto**
-Cambio comparso nelle Novità dopo l'ultima volta che il Procuratore ha aperto quella sezione.
+**Seguito**
+Persona o Club che un Utente segue: i loro Cambi sono evidenziati nelle Novità. Una Persona seguita resta seguita anche se cambia Club.
+_Alias da evitare_: "Preferito" (demo 1).
 
-**Nuovo**
-Etichetta su una Persona arrivata da poco nel suo Ruolo.
+---
 
-**Preferito**
-Club o Persona che il Procuratore ha salvato con la stellina per ritrovarlo subito.
-
-**Recente**
-Persona (tramite un Numero aggiunto) o Recapito del club su cui il Procuratore ha toccato **Chiama** o **WhatsApp** dentro l'app. Nell'app compare con l'etichetta "Contattato".
-Non indica che la chiamata sia avvenuta né quanto sia durata; i contatti fatti fuori dall'app (rubrica del telefono) non compaiono.
-_Da non confondere con_: scheda aperta o consultata (non diventa Recente).
-
-**Ultimo aggiornamento**
-Data in cui i dati di un Club sono stati verificati l'ultima volta.
-
-**Aggiornamento**
-Azione del Procuratore che chiede di riverificare i dati: di un solo Club (dalla sua scheda) o di tutti i Club (dalla Home). Rinnova l'Ultimo aggiornamento.
+## Termini della demo 1 non più validi (ADR 0002)
+Recente, Numero aggiunto, Numero personale, Numero di ruolo, Recapito del club, Preferito, Categoria (come sinonimo di Competizione), Procuratore come unico utente.

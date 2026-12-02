@@ -1,6 +1,6 @@
 # 0001 — L'app fornisce nomi e ruoli, i numeri delle persone li aggiunge il Procuratore
 
-- **Stato:** accettata (fase demo)
+- **Stato:** sostituita dalla 0002 (01/12/2026)
 - **Data:** 2026-11-24
 
 ## Contesto
