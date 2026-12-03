@@ -128,18 +128,19 @@ Ogni versione viene **mostrata e accettata dal procuratore** prima di passare al
 
 | Versione | Quando | Contenuto | Dati |
 |---|---|---|---|
-| **Demo 2** | Meeting **19/12/2026** | Organigramma nuovo, profilo persona (storico + carriera), rete di una persona, confronto tra due, Esplora/Cerca/Novità/Seguiti, zone di classifica, ruoli vacanti, elenco per ruolo, **Svizzera** come esempio estero, **login simulato**, coda "Da approvare" e Segnala **simulati**. Nessun recapito. | **Persone finte** ma realistiche e intrecciate (vedi §10). Club veri. GitHub Pages. |
+| **Demo 2** | Meeting **19/12/2026**, rilasciata **a passi** (piano: `docs/PIANO-DEMO-2.md`; spec: `docs/DEMO-SPEC.md`) | **V1** (~9/12): Esplora (paesi, competizioni, gironi, club in ordine di classifica con le zone) e scheda club con l'organigramma nuovo, ruoli vacanti, attendibilità e fonte. **V2** (~14-15/12): profilo persona (storico + carriera), rete di una persona, confronto tra due. **Svizzera** come esempio estero. Il resto (Cerca, Novità, Seguiti, Segnala, Da approvare, utenti, login simulato) **si decide dopo il riscontro** del procuratore. Nessun recapito. | **Persone, fonti e link finti**, club veri, **classifica reale** da istantanea (vedi §10). GitHub Pages. |
 | **Studio fonti** | Dicembre–gennaio, in parallelo | Catalogo fonti per paese/competizione/ruolo, prova su **un girone di Serie D**, costi, limiti legali, frequenza. Chiude 3.3, 3.5, A5 e la scelta dello stack. | — |
 | **v0.3 – Dati reali** | Dopo il 19/12 | Backend scelto, **login vero**, hosting **privato**, import dell'Excel Serie D 2026-27 e dello storico 2022-23. | Reali (Serie D + campione A-C) |
 | **v0.4 – AI pilota** | Dopo lo studio fonti | Aggiornamento AI su un girone, coda "Da approvare" reale, segnalazioni reali, riconoscimento della stessa persona. | Reali |
 | **v1.0 – Team** | — | Serie A-D complete e aggiornate, ricerca su carriera, notifiche sui seguiti. | Reali |
 | **v2 – Prodotto** | — | "Come arrivo a X", mappa della rete (PC), estero reale, più clienti, abbonamenti, adeguamento privacy completo. | Reali |
 
-## 10. Dati della demo del 19/12
-- **Club veri**, stemmi segnaposto: alcuni club per Serie A, B, C, D (con gironi) e **Svizzera** (Super League + Challenge League). Numero esatto da definire in sviluppo.
-- **Persone finte** con carriere costruite apposta per far emergere la rete: stesse stagioni nello stesso club, ex compagni di squadra oggi DS e allenatore, un DS seguito che cambia club, ruoli vacanti, incarichi con tutte le attendibilità.
-- Classifica finta coerente, con zone colorate.
-- Novità finte che coprono tutti i tipi di cambio e un riepilogo della settimana.
+## 10. Dati della Demo 2
+- **Club veri** della stagione 2026-27, stemmi segnaposto, competizioni e gironi **completi** (servono per la classifica). V1: Serie A, un girone di Serie D, Super League. Altre competizioni dopo il riscontro del procuratore.
+- **Classifica reale**: uno script salva un'**istantanea** nei dati dell'app, con data e fonte; si rilancia prima di ogni versione. Il telefono non chiama mai la fonte. Fonte e condizioni d'uso si verificano e si approvano prima (F0 del piano).
+- **Persone, fonti e link finti**, non apribili. Per la V2, carriere costruite apposta per far emergere la rete: ex compagni di squadra oggi DS e allenatore, catena di conoscenze, omonimi, collegamenti con la Svizzera.
+- Incarichi con tutte le attendibilità e alcuni ruoli vacanti.
+- Nessuna etichetta "DEMO".
 
 ## 11. Decisioni aperte
 | # | Tema | Quando si decide |
