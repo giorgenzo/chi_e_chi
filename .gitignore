@@ -2,3 +2,6 @@ node_modules
 dist
 .DS_Store
 *.local
+
+# Note locali non versionate (percorsi privati)
+CLAUDE.local.md

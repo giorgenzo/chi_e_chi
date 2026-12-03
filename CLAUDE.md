@@ -25,7 +25,8 @@ Se un termine viene chiarito, aggiorna `CONTEXT.md`.
 ## Repository pubblico: cosa può entrarci
 - Il repository `chi_e_chi` è **pubblico**. Ci vanno **solo codice, dati finti e specifiche**.
 - **Nessun altro materiale del procuratore nel repository, oltre al file già presente `docs/fonti/feedback-2026-11-30.md`**: quel file resta dov'è e la storia git non si tocca (deciso il 02/12/2026). Nient'altro: messaggi, vocali, Excel, nomi di persone reali, nemmeno in commenti, test, nomi di file o messaggi di commit.
-- Il materiale privato sta **fuori dal repository**, nella cartella `chi_-_chi_privato` accanto alla cartella principale del progetto (non dentro, né dentro un worktree): si può leggere per le analisi, ma nel repository entrano solo risultati anonimi (es. conteggi dei ruoli, mai i nominativi).
+- Il materiale privato (Excel e messaggi del procuratore) sta **fuori da questo repository**, nel repository privato `chi_e_chi_privato` (Excel nella sottocartella `excel/`). Si può leggere per le analisi, ma qui entrano solo risultati anonimi (es. conteggi dei ruoli, mai i nominativi).
+- Il **percorso sul Mac** di quella cartella non si scrive qui (contiene un nome reale): sta in `CLAUDE.local.md`, che non viene versionato. Agli agenti nei worktree il percorso si passa nel prompt.
 - Torna privato quando arrivano i dati reali (v0.3, D7).
 
 ## Tecnologia

@@ -111,8 +111,8 @@ Ex Preferiti: si seguono persone e club; i loro cambi sono evidenziati nelle Nov
 | Aiuto | Quando |
 |---|---|
 | Zone di classifica (promozione, playoff, salvezza, retrocessione) | Demo 19/12 |
-| Filtro ruoli vacanti ("club senza DS / allenatore") | Demo 19/12 |
-| Elenco per ruolo ("tutti i DS della Serie C") | Demo 19/12 |
+| Filtro ruoli vacanti ("club senza DS / allenatore") | Dopo il riscontro |
+| Elenco per ruolo ("tutti i DS della Serie C") | Dopo il riscontro |
 | Ricerca su carriera ("ex calciatori del Torino oggi DS") | Versione successiva (con backend) |
 
 ## 8. Privacy

@@ -52,7 +52,7 @@ Regola comune: un agente tocca solo i file della sua fase. Se serve cambiare un 
 **F0a Club.** Composizione 2026-27 di Serie A, Serie D Girone A, Super League; zone di classifica di ciascuna (posizioni di promozione, playoff, salvezza/playout, retrocessione).
 - Fatto: elenco club e zone con la fonte di ogni dato, da mostrarmi per conferma.
 
-**F0b Ruoli.** Gli Excel si leggono dalla cartella privata fuori dal repository. Nel risultato **solo conteggi, nessun nominativo**.
+**F0b Ruoli.** Gli Excel si leggono dal repository privato `chi_e_chi_privato`, sottocartella `excel/` (percorso sul Mac in `CLAUDE.local.md`, non versionato). Nel risultato **solo conteggi, nessun nominativo**.
 - **Excel di Serie D 2026-27**: ogni club ha 6 righe fisse, quindi la presenza della riga non dice nulla.
   - Per ogni ruolo si contano i club con il ruolo **compilato** (nominativo presente).
   - A parte si riporta quanti di questi sono "Non verificato".
