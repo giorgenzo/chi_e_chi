@@ -40,8 +40,9 @@ Se un termine viene chiarito, aggiorna `CONTEXT.md`.
 
 ## Dati demo
 - **Club veri** (nomi reali della stagione 2026-27), stemmi segnaposto. Prima di usare un club, **verifica con una ricerca web la composizione** della competizione o del girone e **mostrami l'elenco**: lo confermo io.
-- **Classifica reale**: la prende uno **script** che salva un'**istantanea** nei dati dell'app. Il telefono non chiama mai la fonte. Lo script si rilancia prima di ogni versione.
-- **Persone, fonti e link inventati**, non apribili.
+- **Classifica reale**: la prende uno **script** da Wikipedia in italiano e salva un'**istantanea** nei dati dell'app. Il telefono non chiama mai la fonte. Lo script si rilancia prima di ogni versione.
+- I file della classifica sono sotto **CC BY-SA 4.0**, con fonte, versione e licenza, e stanno **separati** dai dati inventati, che non ricadono sotto quella licenza.
+- **Persone, fonti e link inventati**, non apribili. Unica eccezione: il link di attribuzione della classifica, vero e apribile.
 - Organigramma e ruoli: `docs/DEMO-SPEC.md`. Un ruolo nuovo si aggiunge solo se lo hanno quasi tutti i club del campione (vedi piano, F0).
 
 ## Lavoro con più agenti

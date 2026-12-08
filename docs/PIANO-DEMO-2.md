@@ -16,19 +16,19 @@ Le ore degli agenti sono **stime dedotte**, non misurate: vanno riviste dopo F1.
 | V2 | ~1 giorno di calendario | ~45 minuti (prova + ok) |
 | Totale fino al 19/12 | | **~2-2,5 ore**, più l'attesa dei riscontri |
 
-## Calendario
+## Calendario (aggiornato l'08/12/2026)
 | Quando | Cosa | Dipende da |
 |---|---|---|
-| gio 3/12 | F0 ricerche → confermo club, ruoli, fonte classifica | me |
-| gio 3 – ven 4/12 | F1 fondamenta | — |
-| ven 4 – sab 5/12 | F2a, F2b, F2c in parallelo | — |
-| lun 7/12 | F3 integrazione V1 → provo sul telefono → ok | me |
-| **mer 9/12** | **V1 al procuratore** (con le domande sui ruoli rari) | me |
-| 9 – 11/12 | 🔒 R1 riscontro su V1. Nel frattempo F4-F5 su rami non pubblicati (deciso il 03/12) | procuratore |
-| 11 – 14/12 | correzioni da R1, F6 integrazione V2 → provo → ok | me |
-| **lun 14 – mar 15/12** | **V2 al procuratore** | me |
-| 15 – 17/12 | 🔒 R2 riscontro su V2 → correzioni; eventuali funzioni approvate dopo i riscontri | procuratore |
-| ven 18/12 | Istantanea finale della classifica, ultima prova, ok, pubblicazione | me |
+| 3 – 8/12 | F0 ricerche, fatte e confermate (`docs/F0-RISULTATI.md`) | — |
+| mar 8/12 | F1 fondamenta | — |
+| mer 9/12 | F2a, F2b, F2c in parallelo | — |
+| gio 10/12 | F3 integrazione V1 → provo sul telefono → ok al merge su `main` | me |
+| **ven 11/12 mattina** | **V1 al procuratore**, con le 5 domande di `docs/F0-RISULTATI.md` | me |
+| 11 – 14/12 | 🔒 R1 riscontro su V1, **scadenza lun 14/12 ore 12**. Intanto F4-F5 su rami non pubblicati | procuratore |
+| lun 14/12 pomeriggio | correzioni da R1, F6 integrazione V2 → provo → ok | me |
+| **mar 15/12** | **V2 al procuratore** | me |
+| 15 – 17/12 | 🔒 R2 riscontro su V2, **scadenza gio 17/12 sera** | procuratore |
+| **ven 18/12** | correzioni da R2, istantanea finale della classifica, ultimo ok e pubblicazione | me |
 | sab 19/12 | Meeting (racconto guidato o prova libera: **ancora da decidere**) | — |
 
 ## Quali fasi si possono fare in parallelo
@@ -48,7 +48,7 @@ Regola comune: un agente tocca solo i file della sua fase. Se serve cambiare un 
 
 ## V1 — Esplora + scheda club
 
-### F0 — Ricerche (3 agenti in parallelo, nessun codice) · ~2 ore
+### F0 — Ricerche (3 agenti in parallelo, nessun codice) · ✅ fatta, risultati in `docs/F0-RISULTATI.md`
 **F0a Club.** Composizione 2026-27 di Serie A, Serie D Girone A, Super League; zone di classifica di ciascuna (posizioni di promozione, playoff, salvezza/playout, retrocessione).
 - Fatto: elenco club e zone con la fonte di ogni dato, da mostrarmi per conferma.
 
@@ -94,7 +94,12 @@ Regola comune: un agente tocca solo i file della sua fase. Se serve cambiare un 
 - Fatto: test sui tre stati, "+N", fonti discordanti; indietro un passo alla volta; funziona con i 3 club di F1.
 
 **F2c Dati V1** (`demo2/f2c-dati`)
-- Script dell'istantanea della classifica dalla fonte approvata in F0c (eseguito sul Mac, mai dal telefono).
+- Script dell'istantanea della classifica da **Wikipedia in italiano** (API MediaWiki), eseguito sul Mac, mai dal telefono (dettagli in `docs/F0-RISULTATI.md` §3):
+  - User-Agent con l'indirizzo del repository pubblico, nessuna email;
+  - salva posizione, club, punti, partite, revid e data della versione;
+  - tabella di corrispondenza tra i nomi di Wikipedia e i club dell'app;
+  - file della classifica **separati** dai dati inventati, con fonte, URL, revid e licenza CC BY-SA 4.0;
+  - zone: solo i 4 tipi, con le posizioni di `docs/F0-RISULTATI.md` §2.
 - Generatore esteso ai 50 club con **buchi realistici**. Obiettivi di compilazione (club con un nome nel ruolo):
 
   | Ruolo | Serie D (da F0b) | Serie A e Super League (proposta) |
@@ -108,7 +113,8 @@ Regola comune: un agente tocca solo i file della sua fase. Se serve cambiare un 
 
   I ruoli senza nome sono quasi tutti **Non trovato**; pochi **Vacante** (2-4 in tutto, per esempio un esonero recente). Tra i nomi ci sono Alta e Media, più 1-2 casi di Fonti discordanti.
 - Fatto:
-  - lo script scrive un JSON con data e fonte e si ferma con un messaggio chiaro se la fonte cambia formato;
+  - lo script scrive i JSON della classifica con data, fonte e licenza e si ferma con un messaggio chiaro se la pagina cambia struttura o se i conti non tornano (punti = 3 × vittorie + pareggi, numero di club atteso);
+  - verificati i colori del Chisola (altrimenti resta grigio neutro);
   - i test di coerenza passano su 50 club;
   - le percentuali di compilazione generate stanno entro ±5 punti dagli obiettivi (test automatico);
   - i nomi generati non coincidono con l'elenco di esclusione dei dirigenti e allenatori noti.
@@ -116,7 +122,7 @@ Regola comune: un agente tocca solo i file della sua fase. Se serve cambiare un 
 ### F3 — Integrazione V1 (1 agente, ramo `demo2/v1`) · ~1-2 ore
 - Unione di F2a, F2b, F2c e degli eventuali cambi ai file condivisi; test e build verdi; push del ramo.
 - ➡ **Io**: provo sul telefono in rete locale (~20 minuti), poi ok al merge su `main`, che pubblica.
-- ➡ **Io**: mando il link al procuratore, con le domande sui ruoli rari di F0b.
+- ➡ **Io**: mando il link al procuratore, con le 5 domande di `docs/F0-RISULTATI.md` §5.
 
 ### 🔒 R1 — Riscontro del procuratore su V1
 

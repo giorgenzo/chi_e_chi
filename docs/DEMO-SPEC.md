@@ -22,8 +22,9 @@ Ancora aperto (non decidere): se il 19/12 la demo sarà un **racconto guidato** 
 
 ## Dati
 - **Club veri** della stagione 2026-27, composizione verificata sul web e confermata prima dell'uso. Stemmi segnaposto (iniziali nei colori sociali), mai loghi ufficiali.
-- **Classifica reale** (posizione, punti, partite giocate): **istantanea** salvata nei dati da uno script, rilanciato prima di ogni versione. Il telefono non chiama mai la fonte. Fonte e condizioni d'uso: verificate in F0 e approvate.
-- **Persone inventate**. **Fonti e link inventati**, non apribili: si vedono come testo, non come link.
+- **Classifica reale** (posizione, punti, partite giocate): **istantanea** presa da **Wikipedia in italiano** da uno script, rilanciato prima di ogni versione. Il telefono non chiama mai la fonte. Dettagli e piano B: `docs/F0-RISULTATI.md`.
+- I file della classifica sono sotto **CC BY-SA 4.0** e stanno **separati** dai dati inventati (persone, incarichi, fonti finte), che non ricadono sotto quella licenza.
+- **Persone inventate**. **Fonti e link inventati**, non apribili: si vedono come testo, non come link. Unica eccezione: il link di attribuzione della classifica, vero e apribile (lo chiede la licenza).
 - Ogni Incarico ha stagioni, **fonte**, **data di verifica** e **attendibilità**, visibili a tutti.
 - **Buchi realistici**: in Serie D molti ruoli restano senza nome, con percentuali vicine all'Excel del procuratore (vedi piano, F2c); in Serie A e Super League i buchi sono meno.
 - Date degli incarichi espresse "giorni fa" rispetto all'apertura, così la demo appare sempre aggiornata. La classifica invece mostra la sua data vera ("Classifica al 07/12").
@@ -32,10 +33,11 @@ Ancora aperto (non decidere): se il 19/12 la demo sarà un **racconto guidato** 
 ### Club per versione
 | | Competizioni | Club |
 |---|---|---|
-| V1 | Serie A (girone unico), Serie D **Girone A** (scelta libera, cambia solo se la fonte della classifica non lo copre bene), Super League | 20 + 18 + 12 = **50** |
+| V1 | Serie A (girone unico), Serie D **Girone A**, Super League (elenco in `docs/F0-RISULTATI.md`) | 20 + 18 + 12 = **50** |
 | Dopo | Serie B, un girone di Serie C (completo), Challenge League, altri gironi | Da decidere dopo il riscontro |
 
 I gironi non inclusi si vedono come "Girone non incluso".
+Nomi svizzeri in italiano dove la stampa italiana li usa (Basilea, Zurigo, Losanna, Lucerna, San Gallo). Il Vaduz è un club del Liechtenstein: compare sotto Svizzera ▸ Super League. Colori non verificati: grigio neutro.
 
 ## Organigramma
 Uguale per tutti i club, ruoli vuoti compresi.
@@ -60,8 +62,8 @@ Uguale per tutti i club, ruoli vuoti compresi.
 
 ### Esplora
 - Selettori fissi in alto: **Paese ▸ Competizione ▸ Girone** (il girone solo dove esiste). Ricordano l'ultima scelta.
-- Club come card compatte **in ordine di classifica**: posizione, stemma, nome, città, punti, striscia colorata della **zona** (promozione, playoff, salvezza, retrocessione; le zone di ogni competizione stanno nei dati e si verificano in F0).
-- Sotto i selettori, la data della classifica ("Classifica al 07/12") e, se la fonte lo chiede, la sua attribuzione.
+- Club come card compatte **in ordine di classifica**: posizione, stemma, nome, città, punti, striscia colorata della **zona**: **solo i 4 tipi** promozione, playoff, salvezza, retrocessione (posizioni per competizione in `docs/F0-RISULTATI.md`, salvate nei dati). Niente zone europee, niente divisione in gruppi, niente regola del distacco.
+- Sotto i selettori, la data della classifica ("Classifica al 07/12"). Sotto la classifica, l'**attribuzione**: "Classifica da Wikipedia, voce … (versione del …), licenza CC BY-SA 4.0. Dati rielaborati.", con link apribile alla versione della voce e alla licenza.
 - Un tocco su una card apre la scheda club.
 
 ### Scheda club
