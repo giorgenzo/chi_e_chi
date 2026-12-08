@@ -1,5 +1,5 @@
 {
-  "_nota": "Ingresso del generatore (scripts/genera-dati.ts). Quote = club con almeno un nome nel ruolo. Serie D da F0b; Serie A e Super League: proposta (piano, F2c).",
+  "_nota": "Ingresso del generatore (scripts/genera-dati.ts). Quote = club con almeno un nome nel ruolo, per competizione (obiettivi del piano, F2c). Serie D da F0b; Serie A e Super League: proposta. Lo Scouting (prima squadra e settore giovanile) ha la quota di 'almeno una persona'. Ruoli senza nome: quasi tutti Non trovato, 'vacanti' in tutto Vacante (2-4); 'discordanti' = ruoli con Fonti discordanti (1-2). Il test controlla che i dati generati stiano entro ±5 punti da queste quote.",
   "seme": 20261219,
   "compilazione": {
     "serie-a": {
@@ -36,8 +36,8 @@
     "super-league": [1, 4]
   },
   "quotaMedia": 0.25,
-  "discordanti": 1,
-  "vacanti": 1,
+  "discordanti": 2,
+  "vacanti": 3,
   "giorniVerifica": {
     "serie-a": [1, 20],
     "serie-d": [3, 75],

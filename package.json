@@ -9,7 +9,8 @@
     "preview": "vite preview --host",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "genera-dati": "node scripts/genera-dati.ts"
+    "genera-dati": "node scripts/genera-dati.ts",
+    "classifica": "node scripts/classifica.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

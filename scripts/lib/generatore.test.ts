@@ -18,19 +18,6 @@ const ingresso = (extra: Partial<IngressoGeneratore> = {}): IngressoGeneratore =
   ...extra,
 });
 
-/** Un club in più per competizione, per provare le quote su numeri più grandi. */
-function conMoltiClub(n: number): FileClub {
-  const base = structuredClone(club) as FileClub;
-  for (const p of [...base.partecipazioni]) {
-    for (let i = 0; i < n; i++) {
-      const id = `${p.clubId}-prova-${i}`;
-      base.club.push({ id, nome: `Club di prova ${i}`, citta: 'Prova', paeseId: 'it' });
-      base.partecipazioni.push({ ...p, clubId: id });
-    }
-  }
-  return base;
-}
-
 const coerenza = (g: FileGenerati, c: FileClub = club as FileClub) =>
   verificaCoerenza(componiDatiDemo({ struttura: struttura as FileStruttura, club: c, classifiche: [] as FileClassifica[], generati: g }));
 
@@ -49,16 +36,15 @@ describe('generatore dei dati finti', () => {
     expect(coerenza(g)).toEqual([]);
   });
 
-  it('i dati generati sono coerenti anche con molti club e semi diversi', () => {
-    const molti = conMoltiClub(19);
-    for (const seme of [1, 2, 3]) expect(coerenza(genera(ingresso({ club: molti, seme })), molti)).toEqual([]);
+  it('i dati generati sono coerenti sui 50 club anche con semi diversi', () => {
+    expect((club as FileClub).partecipazioni).toHaveLength(50);
+    for (const seme of [1, 2, 3]) expect(coerenza(genera(ingresso({ seme })))).toEqual([]);
   });
 
-  it('rispetta le quote di compilazione per competizione e ruolo', () => {
-    const molti = conMoltiClub(19); // 20 club per competizione
-    const g = genera(ingresso({ club: molti }));
+  it('per ogni competizione e ruolo, i club con un nome sono round(quota × club)', () => {
+    const g = genera(ingresso());
     for (const [competizioneId, quote] of Object.entries(obiettivi.compilazione)) {
-      const clubIds = molti.partecipazioni.filter((p) => p.competizioneId === competizioneId).map((p) => p.clubId);
+      const clubIds = club.partecipazioni.filter((p) => p.competizioneId === competizioneId).map((p) => p.clubId);
       for (const [ruoloId, quota] of Object.entries(quote)) {
         const conNome = new Set(g.incarichi.filter((i) => i.ruoloId === ruoloId && clubIds.includes(i.clubId)).map((i) => i.clubId));
         expect(conNome.size, `${competizioneId} / ${ruoloId}`).toBe(Math.round(quota * clubIds.length));
@@ -66,9 +52,32 @@ describe('generatore dei dati finti', () => {
     }
   });
 
+  it('generati.json: compilazione entro ±5 punti dagli obiettivi, per competizione e ruolo', () => {
+    const g = generatiSuDisco as FileGenerati;
+    for (const [competizioneId, quote] of Object.entries(obiettivi.compilazione)) {
+      const clubIds = club.partecipazioni.filter((p) => p.competizioneId === competizioneId).map((p) => p.clubId);
+      expect(clubIds.length).toBeGreaterThan(0);
+      for (const [ruoloId, quota] of Object.entries(quote)) {
+        const conNome = new Set(g.incarichi.filter((i) => i.ruoloId === ruoloId && clubIds.includes(i.clubId)).map((i) => i.clubId));
+        const scarto = Math.abs(conNome.size / clubIds.length - quota) * 100;
+        expect(scarto, `${competizioneId} / ${ruoloId}: ${conNome.size} su ${clubIds.length}`).toBeLessThanOrEqual(5);
+      }
+    }
+  });
+
+  it('generati.json: 2-4 Vacanti in tutto, 1-2 ruoli con Fonti discordanti, nomi Alta e Media', () => {
+    const g = generatiSuDisco as FileGenerati;
+    expect(g.vacanti.length).toBeGreaterThanOrEqual(2);
+    expect(g.vacanti.length).toBeLessThanOrEqual(4);
+    const discordanti = new Set(g.incarichi.filter((i) => i.attendibilita === 'fonti-discordanti').map((i) => `${i.clubId}|${i.ruoloId}`));
+    expect(discordanti.size).toBeGreaterThanOrEqual(1);
+    expect(discordanti.size).toBeLessThanOrEqual(2);
+    expect(g.incarichi.some((i) => i.attendibilita === 'alta')).toBe(true);
+    expect(g.incarichi.some((i) => i.attendibilita === 'media')).toBe(true);
+  });
+
   it('i ruoli senza nome sono quasi tutti Non trovato: i Vacanti sono quanti indicato', () => {
-    const molti = conMoltiClub(19);
-    const g = genera(ingresso({ club: molti, obiettivi: { ...OBIETTIVI, vacanti: 3 } }));
+    const g = genera(ingresso({ obiettivi: { ...OBIETTIVI, vacanti: 3 } }));
     expect(g.vacanti).toHaveLength(3);
     for (const v of g.vacanti) expect(g.incarichi.some((i) => i.clubId === v.clubId && i.ruoloId === v.ruoloId)).toBe(false);
   });
@@ -80,6 +89,12 @@ describe('generatore dei dati finti', () => {
     expect(disc[0].clubId).toBe(disc[1].clubId);
     expect(disc[0].ruoloId).toBe(disc[1].ruoloId);
     expect(disc[0].fonteId).not.toBe(disc[1].fonteId);
+    expect(disc[2].clubId).toBe(disc[3].clubId);
+  });
+
+  it('con un elenco di esclusione finto resta ripetibile (non serve il file privato)', () => {
+    const finti = ['Nome Inventato', 'Altro Nome'];
+    expect(genera(ingresso({ escludiNomi: finti }))).toEqual(genera(ingresso({ escludiNomi: finti })));
   });
 
   it('non genera mai i nomi esclusi', () => {

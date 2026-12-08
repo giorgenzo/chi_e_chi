@@ -1,0 +1,93 @@
+{
+  "_nota": "Ingresso di scripts/classifica.ts. Per ogni classifica: voce di it.wikipedia (titolo esatto), percorso dei titoli di sezione fino alla tabella, numero di club atteso e tabella di corrispondenza tra i nomi usati da Wikipedia e gli id dei club dell'app (src/data/demo/club.json). Le zone NON vengono da qui: stanno in src/data/demo/struttura.json. In 'penalizzazioni' (nome Wikipedia → punti tolti) si scrivono a mano le penalizzazioni segnalate dalla voce, se la tabella non le indica accanto al nome.",
+  "voci": [
+    {
+      "file": "serie-a.json",
+      "competizioneId": "serie-a",
+      "titolo": "Serie A 2026-2027",
+      "sezione": ["Classifica"],
+      "clubAttesi": 20,
+      "corrispondenze": {
+        "Atalanta": "atalanta",
+        "Bologna": "bologna",
+        "Cagliari": "cagliari",
+        "Como": "como",
+        "Fiorentina": "fiorentina",
+        "Frosinone": "frosinone",
+        "Genoa": "genoa",
+        "Inter": "inter",
+        "Juventus": "juventus",
+        "Lazio": "lazio",
+        "Lecce": "lecce",
+        "Milan": "milan",
+        "Monza": "monza",
+        "Napoli": "napoli",
+        "Parma": "parma",
+        "Roma": "roma",
+        "Sassuolo": "sassuolo",
+        "Torino": "torino",
+        "Udinese": "udinese",
+        "Venezia": "venezia"
+      },
+      "penalizzazioni": {}
+    },
+    {
+      "file": "serie-d-a.json",
+      "competizioneId": "serie-d",
+      "gironeId": "A",
+      "titolo": "Serie D 2026-2027 (gironi A-B-C)",
+      "sezione": ["Girone A", "Classifica"],
+      "clubAttesi": 18,
+      "corrispondenze": {
+        "Alessandria": "alessandria",
+        "Asti": "asti",
+        "Biellese": "biellese",
+        "Borgosesia": "borgosesia",
+        "Bra": "bra",
+        "Celle Varazze": "celle-varazze",
+        "Chisola": "chisola",
+        "Derthona": "derthona",
+        "Fezzanese": "fezzanese",
+        "Gozzano": "gozzano",
+        "Imperia": "imperia",
+        "Lascaris": "lascaris",
+        "Ligorna": "ligorna",
+        "Millesimo": "millesimo",
+        "Saluzzo": "saluzzo",
+        "Sanremese": "sanremese",
+        "Sestri Levante": "sestri-levante",
+        "Valenzana": "valenzana-mado",
+        "Valenzana Mado": "valenzana-mado"
+      },
+      "penalizzazioni": {}
+    },
+    {
+      "file": "super-league.json",
+      "competizioneId": "super-league",
+      "titolo": "Super League 2026-2027",
+      "sezione": ["Stagione regolare", "Classifica"],
+      "clubAttesi": 12,
+      "corrispondenze": {
+        "Basilea": "basilea",
+        "Grasshopper": "grasshopper",
+        "Zurigo": "zurigo",
+        "Losanna": "losanna",
+        "Lugano": "lugano",
+        "Lucerna": "lucerna",
+        "Servette": "servette",
+        "Sion": "sion",
+        "San Gallo": "san-gallo",
+        "Thun": "thun",
+        "Vaduz": "vaduz",
+        "Young Boys": "young-boys"
+      },
+      "penalizzazioni": {},
+      "discrepanzeAccettate": {
+        "Sion": {
+          "punti": 29,
+          "motivo": "controllo dell'08/12/2026: la voce dà 29 punti con 9 V e 3 N (= 30) e lo scarto di 1 punto c'è in tutte le versioni recenti; nessuna penalizzazione indicata nella voce né trovata in rete; la voce inglese conta 30. Si tiene il valore della voce italiana (la fonte citata), da ricontrollare a ogni istantanea."
+        }
+      }
+    }
+  ]
+}

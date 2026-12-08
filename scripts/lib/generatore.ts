@@ -60,6 +60,11 @@ const ruoliDi = (ruoli: Ruolo[], competizioneId: string) =>
     .sort((a, b) => (a.area === b.area ? a.ordine - b.ordine : a.area === 'prima-squadra' ? -1 : 1));
 
 export function genera(ingresso: IngressoGeneratore): FileGenerati {
+  return generaConConteggi(ingresso).dati;
+}
+
+/** Come `genera`, più quanti nomi diversi estratti sono stati scartati perché nell'elenco di esclusione. */
+export function generaConConteggi(ingresso: IngressoGeneratore): { dati: FileGenerati; scartatiPerEsclusione: number } {
   const { struttura, obiettivi } = ingresso;
   const seme = ingresso.seme ?? obiettivi.seme;
   const rnd = creaCasuale(seme);
@@ -68,6 +73,7 @@ export function genera(ingresso: IngressoGeneratore): FileGenerati {
   const nomeClub = new Map(ingresso.club.club.map((c) => [c.id, c.nome]));
   const esclusi = new Set((ingresso.escludiNomi ?? []).map(normalizza));
   const usati = new Set<string>();
+  const scartati = new Set<string>();
 
   const persone: Persona[] = [];
   const fonti: Fonte[] = [];
@@ -123,7 +129,9 @@ export function genera(ingresso: IngressoGeneratore): FileGenerati {
       const nome = rnd.scegli(nomi);
       const cognome = rnd.scegli(cognomi);
       const chiave = normalizza(`${nome} ${cognome}`);
-      if (usati.has(chiave) || esclusi.has(chiave)) continue;
+      // L'elenco può avere "Nome Cognome" o "Cognome Nome": si controllano entrambi gli ordini.
+      if (esclusi.has(chiave) || esclusi.has(normalizza(`${cognome} ${nome}`))) { scartati.add(chiave); continue; }
+      if (usati.has(chiave)) continue;
       usati.add(chiave);
       const persona = { id: `p-${String(persone.length + 1).padStart(4, '0')}`, nome, cognome };
       persone.push(persona);
@@ -181,7 +189,7 @@ export function genera(ingresso: IngressoGeneratore): FileGenerati {
     });
   }
 
-  return {
+  const dati: FileGenerati = {
     _nota: 'File generato da scripts/genera-dati.ts: non modificare a mano. Persone, fonti e incarichi sono INVENTATI.',
     seme,
     stagione,
@@ -191,4 +199,5 @@ export function genera(ingresso: IngressoGeneratore): FileGenerati {
     vacanti,
     carriere: [],
   };
+  return { dati, scartatiPerEsclusione: scartati.size };
 }

@@ -5,157 +5,1796 @@
   "persone": [
     {
       "id": "p-0001",
-      "nome": "Tommaso",
-      "cognome": "Sangalli"
+      "nome": "Roberto",
+      "cognome": "Sormani"
     },
     {
       "id": "p-0002",
-      "nome": "Michele",
-      "cognome": "Perego"
+      "nome": "Silvia",
+      "cognome": "Zublena"
     },
     {
       "id": "p-0003",
-      "nome": "Roberto",
+      "nome": "Davide",
       "cognome": "Belingheri"
     },
     {
       "id": "p-0004",
-      "nome": "Alberto",
-      "cognome": "Gremmo"
+      "nome": "Gianluca",
+      "cognome": "Moioli"
     },
     {
       "id": "p-0005",
-      "nome": "Roberto",
-      "cognome": "Ravasio"
-    },
-    {
-      "id": "p-0006",
-      "nome": "Claudio",
-      "cognome": "Brambilla"
-    },
-    {
-      "id": "p-0007",
-      "nome": "Raffaele",
-      "cognome": "Pastorino"
-    },
-    {
-      "id": "p-0008",
-      "nome": "Stefano",
-      "cognome": "Cavagna"
-    },
-    {
-      "id": "p-0009",
-      "nome": "Lorenzo",
-      "cognome": "Gualandris"
-    },
-    {
-      "id": "p-0010",
-      "nome": "Ettore",
-      "cognome": "Viscardi"
-    },
-    {
-      "id": "p-0011",
-      "nome": "Emanuele",
-      "cognome": "Gualandris"
-    },
-    {
-      "id": "p-0012",
-      "nome": "Stefano",
-      "cognome": "Coda"
-    },
-    {
-      "id": "p-0013",
-      "nome": "Enrico",
-      "cognome": "Tagliabue"
-    },
-    {
-      "id": "p-0014",
-      "nome": "Davide",
-      "cognome": "Bassani"
-    },
-    {
-      "id": "p-0015",
       "nome": "Tommaso",
       "cognome": "Tosetti"
     },
     {
+      "id": "p-0006",
+      "nome": "Ivano",
+      "cognome": "Arrigoni"
+    },
+    {
+      "id": "p-0007",
+      "nome": "Emanuele",
+      "cognome": "Cavagna"
+    },
+    {
+      "id": "p-0008",
+      "nome": "Massimo",
+      "cognome": "Valsecchi"
+    },
+    {
+      "id": "p-0009",
+      "nome": "Silvia",
+      "cognome": "Righetti"
+    },
+    {
+      "id": "p-0010",
+      "nome": "Elena",
+      "cognome": "Moioli"
+    },
+    {
+      "id": "p-0011",
+      "nome": "Alessandro",
+      "cognome": "Moioli"
+    },
+    {
+      "id": "p-0012",
+      "nome": "Mauro",
+      "cognome": "Balestrieri"
+    },
+    {
+      "id": "p-0013",
+      "nome": "Valerio",
+      "cognome": "Colnaghi"
+    },
+    {
+      "id": "p-0014",
+      "nome": "Silvia",
+      "cognome": "Ottonello"
+    },
+    {
+      "id": "p-0015",
+      "nome": "Simone",
+      "cognome": "Ramella"
+    },
+    {
       "id": "p-0016",
-      "nome": "Michele",
-      "cognome": "Rosazza"
+      "nome": "Ettore",
+      "cognome": "Zublena"
     },
     {
       "id": "p-0017",
-      "nome": "Valerio",
-      "cognome": "Vergani"
+      "nome": "Chiara",
+      "cognome": "Cavagna"
     },
     {
       "id": "p-0018",
-      "nome": "Alberto",
-      "cognome": "Rigola"
+      "nome": "Stefano",
+      "cognome": "Tagliabue"
     },
     {
       "id": "p-0019",
       "nome": "Federico",
-      "cognome": "Vavassori"
+      "cognome": "Tironi"
     },
     {
       "id": "p-0020",
-      "nome": "Claudio",
-      "cognome": "Pittet"
+      "nome": "Pietro",
+      "cognome": "Corna"
     },
     {
       "id": "p-0021",
-      "nome": "Loris",
-      "cognome": "Meier"
+      "nome": "Daniele",
+      "cognome": "Agostinelli"
     },
     {
       "id": "p-0022",
-      "nome": "Loris",
-      "cognome": "Pedrazzini"
+      "nome": "Nicola",
+      "cognome": "Redaelli"
     },
     {
       "id": "p-0023",
+      "nome": "Fabio",
+      "cognome": "Rota"
+    },
+    {
+      "id": "p-0024",
+      "nome": "Chiara",
+      "cognome": "Vercellone"
+    },
+    {
+      "id": "p-0025",
+      "nome": "Enrico",
+      "cognome": "Bonacina"
+    },
+    {
+      "id": "p-0026",
+      "nome": "Davide",
+      "cognome": "Bonacina"
+    },
+    {
+      "id": "p-0027",
+      "nome": "Andrea",
+      "cognome": "Carminati"
+    },
+    {
+      "id": "p-0028",
+      "nome": "Roberto",
+      "cognome": "Ramella"
+    },
+    {
+      "id": "p-0029",
+      "nome": "Nicola",
+      "cognome": "Sormani"
+    },
+    {
+      "id": "p-0030",
+      "nome": "Luca",
+      "cognome": "Piazzalunga"
+    },
+    {
+      "id": "p-0031",
+      "nome": "Matteo",
+      "cognome": "Pastorino"
+    },
+    {
+      "id": "p-0032",
+      "nome": "Marco",
+      "cognome": "Zublena"
+    },
+    {
+      "id": "p-0033",
+      "nome": "Lorenzo",
+      "cognome": "Cavagna"
+    },
+    {
+      "id": "p-0034",
+      "nome": "Lorenzo",
+      "cognome": "Mapelli"
+    },
+    {
+      "id": "p-0035",
+      "nome": "Fabio",
+      "cognome": "Bertola"
+    },
+    {
+      "id": "p-0036",
+      "nome": "Ivano",
+      "cognome": "Vercellone"
+    },
+    {
+      "id": "p-0037",
+      "nome": "Davide",
+      "cognome": "Bertoli"
+    },
+    {
+      "id": "p-0038",
+      "nome": "Massimo",
+      "cognome": "Brambilla"
+    },
+    {
+      "id": "p-0039",
+      "nome": "Fabio",
+      "cognome": "Sironi"
+    },
+    {
+      "id": "p-0040",
+      "nome": "Raffaele",
+      "cognome": "Colnaghi"
+    },
+    {
+      "id": "p-0041",
+      "nome": "Elena",
+      "cognome": "Belingheri"
+    },
+    {
+      "id": "p-0042",
+      "nome": "Claudio",
+      "cognome": "Pesenti"
+    },
+    {
+      "id": "p-0043",
+      "nome": "Emanuele",
+      "cognome": "Valsecchi"
+    },
+    {
+      "id": "p-0044",
+      "nome": "Claudio",
+      "cognome": "Frigerio"
+    },
+    {
+      "id": "p-0045",
+      "nome": "Valerio",
+      "cognome": "Fumagalli"
+    },
+    {
+      "id": "p-0046",
+      "nome": "Gabriele",
+      "cognome": "Marenco"
+    },
+    {
+      "id": "p-0047",
+      "nome": "Simone",
+      "cognome": "Bonfanti"
+    },
+    {
+      "id": "p-0048",
+      "nome": "Mirko",
+      "cognome": "Valsecchi"
+    },
+    {
+      "id": "p-0049",
+      "nome": "Fabio",
+      "cognome": "Belingheri"
+    },
+    {
+      "id": "p-0050",
+      "nome": "Raffaele",
+      "cognome": "Tironi"
+    },
+    {
+      "id": "p-0051",
+      "nome": "Silvia",
+      "cognome": "Valsecchi"
+    },
+    {
+      "id": "p-0052",
+      "nome": "Silvia",
+      "cognome": "Canepa"
+    },
+    {
+      "id": "p-0053",
+      "nome": "Emanuele",
+      "cognome": "Bassani"
+    },
+    {
+      "id": "p-0054",
+      "nome": "Claudio",
+      "cognome": "Colnaghi"
+    },
+    {
+      "id": "p-0055",
+      "nome": "Pietro",
+      "cognome": "Belingheri"
+    },
+    {
+      "id": "p-0056",
+      "nome": "Gianluca",
+      "cognome": "Cortinovis"
+    },
+    {
+      "id": "p-0057",
+      "nome": "Michele",
+      "cognome": "Bonacina"
+    },
+    {
+      "id": "p-0058",
+      "nome": "Alessandro",
+      "cognome": "Pagani"
+    },
+    {
+      "id": "p-0059",
+      "nome": "Pietro",
+      "cognome": "Pastorino"
+    },
+    {
+      "id": "p-0060",
+      "nome": "Nicola",
+      "cognome": "Coda"
+    },
+    {
+      "id": "p-0061",
+      "nome": "Daniele",
+      "cognome": "Ramella"
+    },
+    {
+      "id": "p-0062",
+      "nome": "Enrico",
+      "cognome": "Pagani"
+    },
+    {
+      "id": "p-0063",
+      "nome": "Raffaele",
+      "cognome": "Piazzalunga"
+    },
+    {
+      "id": "p-0064",
+      "nome": "Ivano",
+      "cognome": "Frigerio"
+    },
+    {
+      "id": "p-0065",
+      "nome": "Chiara",
+      "cognome": "Agostinelli"
+    },
+    {
+      "id": "p-0066",
+      "nome": "Claudio",
+      "cognome": "Vercellone"
+    },
+    {
+      "id": "p-0067",
+      "nome": "Silvia",
+      "cognome": "Mapelli"
+    },
+    {
+      "id": "p-0068",
+      "nome": "Davide",
+      "cognome": "Mosca"
+    },
+    {
+      "id": "p-0069",
+      "nome": "Stefano",
+      "cognome": "Tarello"
+    },
+    {
+      "id": "p-0070",
+      "nome": "Massimo",
+      "cognome": "Fumagalli"
+    },
+    {
+      "id": "p-0071",
+      "nome": "Fabio",
+      "cognome": "Balestrieri"
+    },
+    {
+      "id": "p-0072",
+      "nome": "Raffaele",
+      "cognome": "Spreafico"
+    },
+    {
+      "id": "p-0073",
+      "nome": "Ettore",
+      "cognome": "Sangalli"
+    },
+    {
+      "id": "p-0074",
+      "nome": "Silvia",
+      "cognome": "Airoldi"
+    },
+    {
+      "id": "p-0075",
+      "nome": "Mauro",
+      "cognome": "Spreafico"
+    },
+    {
+      "id": "p-0076",
+      "nome": "Valerio",
+      "cognome": "Gualandris"
+    },
+    {
+      "id": "p-0077",
+      "nome": "Paolo",
+      "cognome": "Castelnuovo"
+    },
+    {
+      "id": "p-0078",
+      "nome": "Emanuele",
+      "cognome": "Moioli"
+    },
+    {
+      "id": "p-0079",
+      "nome": "Simone",
+      "cognome": "Bertoli"
+    },
+    {
+      "id": "p-0080",
+      "nome": "Andrea",
+      "cognome": "Fumagalli"
+    },
+    {
+      "id": "p-0081",
+      "nome": "Chiara",
+      "cognome": "Galbiati"
+    },
+    {
+      "id": "p-0082",
+      "nome": "Ettore",
+      "cognome": "Mosca"
+    },
+    {
+      "id": "p-0083",
+      "nome": "Ettore",
+      "cognome": "Gritti"
+    },
+    {
+      "id": "p-0084",
+      "nome": "Michele",
+      "cognome": "Vavassori"
+    },
+    {
+      "id": "p-0085",
+      "nome": "Elena",
+      "cognome": "Frigerio"
+    },
+    {
+      "id": "p-0086",
+      "nome": "Alessandro",
+      "cognome": "Perino"
+    },
+    {
+      "id": "p-0087",
+      "nome": "Paolo",
+      "cognome": "Bonacina"
+    },
+    {
+      "id": "p-0088",
+      "nome": "Luca",
+      "cognome": "Redaelli"
+    },
+    {
+      "id": "p-0089",
+      "nome": "Gianluca",
+      "cognome": "Previtali"
+    },
+    {
+      "id": "p-0090",
+      "nome": "Simone",
+      "cognome": "Mapelli"
+    },
+    {
+      "id": "p-0091",
+      "nome": "Mirko",
+      "cognome": "Pedretti"
+    },
+    {
+      "id": "p-0092",
+      "nome": "Nicola",
+      "cognome": "Galbiati"
+    },
+    {
+      "id": "p-0093",
+      "nome": "Federico",
+      "cognome": "Gremmo"
+    },
+    {
+      "id": "p-0094",
+      "nome": "Mirko",
+      "cognome": "Viscardi"
+    },
+    {
+      "id": "p-0095",
+      "nome": "Chiara",
+      "cognome": "Tagliabue"
+    },
+    {
+      "id": "p-0096",
+      "nome": "Ivano",
+      "cognome": "Fumagalli"
+    },
+    {
+      "id": "p-0097",
+      "nome": "Simone",
+      "cognome": "Previtali"
+    },
+    {
+      "id": "p-0098",
+      "nome": "Paolo",
+      "cognome": "Pesenti"
+    },
+    {
+      "id": "p-0099",
+      "nome": "Roberto",
+      "cognome": "Gritti"
+    },
+    {
+      "id": "p-0100",
+      "nome": "Lorenzo",
+      "cognome": "Agostinelli"
+    },
+    {
+      "id": "p-0101",
+      "nome": "Cristian",
+      "cognome": "Tironi"
+    },
+    {
+      "id": "p-0102",
+      "nome": "Fabio",
+      "cognome": "Valsecchi"
+    },
+    {
+      "id": "p-0103",
+      "nome": "Marco",
+      "cognome": "Bonacina"
+    },
+    {
+      "id": "p-0104",
+      "nome": "Sergio",
+      "cognome": "Zublena"
+    },
+    {
+      "id": "p-0105",
+      "nome": "Silvia",
+      "cognome": "Galbiati"
+    },
+    {
+      "id": "p-0106",
+      "nome": "Claudio",
+      "cognome": "Airoldi"
+    },
+    {
+      "id": "p-0107",
+      "nome": "Mauro",
+      "cognome": "Lazzaroni"
+    },
+    {
+      "id": "p-0108",
+      "nome": "Massimo",
+      "cognome": "Viscardi"
+    },
+    {
+      "id": "p-0109",
+      "nome": "Enrico",
+      "cognome": "Bassani"
+    },
+    {
+      "id": "p-0110",
+      "nome": "Gabriele",
+      "cognome": "Gualandris"
+    },
+    {
+      "id": "p-0111",
+      "nome": "Federico",
+      "cognome": "Cortinovis"
+    },
+    {
+      "id": "p-0112",
+      "nome": "Elia",
+      "cognome": "Bertoli"
+    },
+    {
+      "id": "p-0113",
+      "nome": "Ettore",
+      "cognome": "Gilardi"
+    },
+    {
+      "id": "p-0114",
+      "nome": "Raffaele",
+      "cognome": "Corna"
+    },
+    {
+      "id": "p-0115",
+      "nome": "Mirko",
+      "cognome": "Coda"
+    },
+    {
+      "id": "p-0116",
+      "nome": "Chiara",
+      "cognome": "Corna"
+    },
+    {
+      "id": "p-0117",
+      "nome": "Fabio",
+      "cognome": "Tarello"
+    },
+    {
+      "id": "p-0118",
+      "nome": "Paolo",
+      "cognome": "Corna"
+    },
+    {
+      "id": "p-0119",
+      "nome": "Matteo",
+      "cognome": "Arrigoni"
+    },
+    {
+      "id": "p-0120",
+      "nome": "Ettore",
+      "cognome": "Galbiati"
+    },
+    {
+      "id": "p-0121",
+      "nome": "Nicola",
+      "cognome": "Spreafico"
+    },
+    {
+      "id": "p-0122",
+      "nome": "Elia",
+      "cognome": "Sangalli"
+    },
+    {
+      "id": "p-0123",
+      "nome": "Marco",
+      "cognome": "Canepa"
+    },
+    {
+      "id": "p-0124",
+      "nome": "Gianluca",
+      "cognome": "Rota"
+    },
+    {
+      "id": "p-0125",
+      "nome": "Marco",
+      "cognome": "Airoldi"
+    },
+    {
+      "id": "p-0126",
+      "nome": "Alessandro",
+      "cognome": "Begnini"
+    },
+    {
+      "id": "p-0127",
+      "nome": "Paolo",
+      "cognome": "Rigola"
+    },
+    {
+      "id": "p-0128",
+      "nome": "Luca",
+      "cognome": "Gremmo"
+    },
+    {
+      "id": "p-0129",
+      "nome": "Lorenzo",
+      "cognome": "Castelnuovo"
+    },
+    {
+      "id": "p-0130",
+      "nome": "Roberto",
+      "cognome": "Coda"
+    },
+    {
+      "id": "p-0131",
+      "nome": "Mauro",
+      "cognome": "Pagani"
+    },
+    {
+      "id": "p-0132",
+      "nome": "Paolo",
+      "cognome": "Tagliabue"
+    },
+    {
+      "id": "p-0133",
+      "nome": "Enrico",
+      "cognome": "Bertola"
+    },
+    {
+      "id": "p-0134",
+      "nome": "Elena",
+      "cognome": "Rosazza"
+    },
+    {
+      "id": "p-0135",
+      "nome": "Davide",
+      "cognome": "Tarello"
+    },
+    {
+      "id": "p-0136",
+      "nome": "Claudio",
+      "cognome": "Balestrieri"
+    },
+    {
+      "id": "p-0137",
+      "nome": "Matteo",
+      "cognome": "Sormani"
+    },
+    {
+      "id": "p-0138",
+      "nome": "Daniele",
+      "cognome": "Ghislandi"
+    },
+    {
+      "id": "p-0139",
+      "nome": "Fabio",
+      "cognome": "Rosazza"
+    },
+    {
+      "id": "p-0140",
+      "nome": "Valerio",
+      "cognome": "Canepa"
+    },
+    {
+      "id": "p-0141",
+      "nome": "Mirko",
+      "cognome": "Tarello"
+    },
+    {
+      "id": "p-0142",
+      "nome": "Claudio",
+      "cognome": "Coda"
+    },
+    {
+      "id": "p-0143",
+      "nome": "Mirko",
+      "cognome": "Moioli"
+    },
+    {
+      "id": "p-0144",
+      "nome": "Matteo",
+      "cognome": "Carminati"
+    },
+    {
+      "id": "p-0145",
+      "nome": "Valerio",
+      "cognome": "Sironi"
+    },
+    {
+      "id": "p-0146",
+      "nome": "Federico",
+      "cognome": "Pastorino"
+    },
+    {
+      "id": "p-0147",
+      "nome": "Sergio",
+      "cognome": "Tagliabue"
+    },
+    {
+      "id": "p-0148",
+      "nome": "Nicola",
+      "cognome": "Frigerio"
+    },
+    {
+      "id": "p-0149",
+      "nome": "Gabriele",
+      "cognome": "Mapelli"
+    },
+    {
+      "id": "p-0150",
+      "nome": "Alberto",
+      "cognome": "Gremmo"
+    },
+    {
+      "id": "p-0151",
+      "nome": "Mirko",
+      "cognome": "Ceresoli"
+    },
+    {
+      "id": "p-0152",
+      "nome": "Tommaso",
+      "cognome": "Corna"
+    },
+    {
+      "id": "p-0153",
+      "nome": "Raffaele",
+      "cognome": "Lazzaroni"
+    },
+    {
+      "id": "p-0154",
+      "nome": "Riccardo",
+      "cognome": "Rota"
+    },
+    {
+      "id": "p-0155",
+      "nome": "Daniele",
+      "cognome": "Canepa"
+    },
+    {
+      "id": "p-0156",
+      "nome": "Marco",
+      "cognome": "Pedretti"
+    },
+    {
+      "id": "p-0157",
+      "nome": "Chiara",
+      "cognome": "Previtali"
+    },
+    {
+      "id": "p-0158",
+      "nome": "Elena",
+      "cognome": "Mosca"
+    },
+    {
+      "id": "p-0159",
+      "nome": "Riccardo",
+      "cognome": "Valsecchi"
+    },
+    {
+      "id": "p-0160",
+      "nome": "Mirko",
+      "cognome": "Spreafico"
+    },
+    {
+      "id": "p-0161",
+      "nome": "Elena",
+      "cognome": "Corna"
+    },
+    {
+      "id": "p-0162",
+      "nome": "Massimo",
+      "cognome": "Balestrieri"
+    },
+    {
+      "id": "p-0163",
+      "nome": "Elena",
+      "cognome": "Agostinelli"
+    },
+    {
+      "id": "p-0164",
+      "nome": "Ettore",
+      "cognome": "Vavassori"
+    },
+    {
+      "id": "p-0165",
+      "nome": "Sergio",
+      "cognome": "Fumagalli"
+    },
+    {
+      "id": "p-0166",
+      "nome": "Ivano",
+      "cognome": "Castelnuovo"
+    },
+    {
+      "id": "p-0167",
+      "nome": "Elia",
+      "cognome": "Agostinelli"
+    },
+    {
+      "id": "p-0168",
+      "nome": "Pietro",
+      "cognome": "Rigola"
+    },
+    {
+      "id": "p-0169",
+      "nome": "Mirko",
+      "cognome": "Gualandris"
+    },
+    {
+      "id": "p-0170",
+      "nome": "Raffaele",
+      "cognome": "Bertola"
+    },
+    {
+      "id": "p-0171",
+      "nome": "Valerio",
+      "cognome": "Castelnuovo"
+    },
+    {
+      "id": "p-0172",
+      "nome": "Enrico",
+      "cognome": "Sormani"
+    },
+    {
+      "id": "p-0173",
+      "nome": "Emanuele",
+      "cognome": "Righetti"
+    },
+    {
+      "id": "p-0174",
+      "nome": "Pietro",
+      "cognome": "Ghislandi"
+    },
+    {
+      "id": "p-0175",
+      "nome": "Sergio",
+      "cognome": "Tarello"
+    },
+    {
+      "id": "p-0176",
+      "nome": "Marco",
+      "cognome": "Perino"
+    },
+    {
+      "id": "p-0177",
+      "nome": "Elia",
+      "cognome": "Vavassori"
+    },
+    {
+      "id": "p-0178",
+      "nome": "Sergio",
+      "cognome": "Marenco"
+    },
+    {
+      "id": "p-0179",
+      "nome": "Claudio",
+      "cognome": "Perego"
+    },
+    {
+      "id": "p-0180",
+      "nome": "Ivano",
+      "cognome": "Viscardi"
+    },
+    {
+      "id": "p-0181",
+      "nome": "Ettore",
+      "cognome": "Moioli"
+    },
+    {
+      "id": "p-0182",
+      "nome": "Luca",
+      "cognome": "Ramella"
+    },
+    {
+      "id": "p-0183",
+      "nome": "Gabriele",
+      "cognome": "Redaelli"
+    },
+    {
+      "id": "p-0184",
+      "nome": "Matteo",
+      "cognome": "Tagliabue"
+    },
+    {
+      "id": "p-0185",
+      "nome": "Marco",
+      "cognome": "Valsecchi"
+    },
+    {
+      "id": "p-0186",
+      "nome": "Gianluca",
+      "cognome": "Gualandris"
+    },
+    {
+      "id": "p-0187",
+      "nome": "Elena",
+      "cognome": "Galbiati"
+    },
+    {
+      "id": "p-0188",
+      "nome": "Pietro",
+      "cognome": "Zublena"
+    },
+    {
+      "id": "p-0189",
+      "nome": "Elia",
+      "cognome": "Rigola"
+    },
+    {
+      "id": "p-0190",
+      "nome": "Roberto",
+      "cognome": "Corna"
+    },
+    {
+      "id": "p-0191",
+      "nome": "Cristian",
+      "cognome": "Perego"
+    },
+    {
+      "id": "p-0192",
+      "nome": "Pietro",
+      "cognome": "Garbarino"
+    },
+    {
+      "id": "p-0193",
+      "nome": "Pietro",
+      "cognome": "Gualandris"
+    },
+    {
+      "id": "p-0194",
+      "nome": "Michele",
+      "cognome": "Galbiati"
+    },
+    {
+      "id": "p-0195",
+      "nome": "Alberto",
+      "cognome": "Rigola"
+    },
+    {
+      "id": "p-0196",
+      "nome": "Daniele",
+      "cognome": "Ceresoli"
+    },
+    {
+      "id": "p-0197",
+      "nome": "Raffaele",
+      "cognome": "Canepa"
+    },
+    {
+      "id": "p-0198",
+      "nome": "Davide",
+      "cognome": "Balestrieri"
+    },
+    {
+      "id": "p-0199",
+      "nome": "Fabio",
+      "cognome": "Colnaghi"
+    },
+    {
+      "id": "p-0200",
+      "nome": "Sergio",
+      "cognome": "Gilardi"
+    },
+    {
+      "id": "p-0201",
+      "nome": "Luca",
+      "cognome": "Ghislandi"
+    },
+    {
+      "id": "p-0202",
+      "nome": "Matteo",
+      "cognome": "Rota"
+    },
+    {
+      "id": "p-0203",
+      "nome": "Emanuele",
+      "cognome": "Sormani"
+    },
+    {
+      "id": "p-0204",
+      "nome": "Mauro",
+      "cognome": "Pesenti"
+    },
+    {
+      "id": "p-0205",
+      "nome": "Michele",
+      "cognome": "Righetti"
+    },
+    {
+      "id": "p-0206",
+      "nome": "Nicola",
+      "cognome": "Bertola"
+    },
+    {
+      "id": "p-0207",
+      "nome": "Riccardo",
+      "cognome": "Righetti"
+    },
+    {
+      "id": "p-0208",
+      "nome": "Davide",
+      "cognome": "Perego"
+    },
+    {
+      "id": "p-0209",
+      "nome": "Elia",
+      "cognome": "Brambilla"
+    },
+    {
+      "id": "p-0210",
+      "nome": "Emanuele",
+      "cognome": "Rosazza"
+    },
+    {
+      "id": "p-0211",
+      "nome": "Massimo",
+      "cognome": "Pedretti"
+    },
+    {
+      "id": "p-0212",
+      "nome": "Ivano",
+      "cognome": "Marenco"
+    },
+    {
+      "id": "p-0213",
+      "nome": "Davide",
+      "cognome": "Gritti"
+    },
+    {
+      "id": "p-0214",
+      "nome": "Lorenzo",
+      "cognome": "Frigerio"
+    },
+    {
+      "id": "p-0215",
+      "nome": "Marco",
+      "cognome": "Tagliabue"
+    },
+    {
+      "id": "p-0216",
+      "nome": "Michele",
+      "cognome": "Ceresoli"
+    },
+    {
+      "id": "p-0217",
+      "nome": "Andrea",
+      "cognome": "Vavassori"
+    },
+    {
+      "id": "p-0218",
+      "nome": "Ivano",
+      "cognome": "Piazzalunga"
+    },
+    {
+      "id": "p-0219",
+      "nome": "Lorenzo",
+      "cognome": "Corna"
+    },
+    {
+      "id": "p-0220",
+      "nome": "Chiara",
+      "cognome": "Ceresoli"
+    },
+    {
+      "id": "p-0221",
+      "nome": "Luca",
+      "cognome": "Vercellone"
+    },
+    {
+      "id": "p-0222",
+      "nome": "Daniele",
+      "cognome": "Fumagalli"
+    },
+    {
+      "id": "p-0223",
+      "nome": "Sergio",
+      "cognome": "Galbiati"
+    },
+    {
+      "id": "p-0224",
+      "nome": "Gabriele",
+      "cognome": "Gilardi"
+    },
+    {
+      "id": "p-0225",
+      "nome": "Roberto",
+      "cognome": "Ghislandi"
+    },
+    {
+      "id": "p-0226",
+      "nome": "Paolo",
+      "cognome": "Bonfanti"
+    },
+    {
+      "id": "p-0227",
+      "nome": "Valerio",
+      "cognome": "Ceresoli"
+    },
+    {
+      "id": "p-0228",
+      "nome": "Massimo",
+      "cognome": "Mosca"
+    },
+    {
+      "id": "p-0229",
+      "nome": "Silvia",
+      "cognome": "Ghislandi"
+    },
+    {
+      "id": "p-0230",
+      "nome": "Tommaso",
+      "cognome": "Sironi"
+    },
+    {
+      "id": "p-0231",
+      "nome": "Elena",
+      "cognome": "Carminati"
+    },
+    {
+      "id": "p-0232",
+      "nome": "Tommaso",
+      "cognome": "Belingheri"
+    },
+    {
+      "id": "p-0233",
+      "nome": "Michele",
+      "cognome": "Spreafico"
+    },
+    {
+      "id": "p-0234",
+      "nome": "Daniele",
+      "cognome": "Sormani"
+    },
+    {
+      "id": "p-0235",
+      "nome": "Emanuele",
+      "cognome": "Tironi"
+    },
+    {
+      "id": "p-0236",
+      "nome": "Claudio",
+      "cognome": "Ghislandi"
+    },
+    {
+      "id": "p-0237",
+      "nome": "Silvia",
+      "cognome": "Brambilla"
+    },
+    {
+      "id": "p-0238",
+      "nome": "Emanuele",
+      "cognome": "Perego"
+    },
+    {
+      "id": "p-0239",
+      "nome": "Mirko",
+      "cognome": "Ravasio"
+    },
+    {
+      "id": "p-0240",
+      "nome": "Mauro",
+      "cognome": "Canepa"
+    },
+    {
+      "id": "p-0241",
+      "nome": "Roberto",
+      "cognome": "Redaelli"
+    },
+    {
+      "id": "p-0242",
+      "nome": "Valerio",
+      "cognome": "Marenco"
+    },
+    {
+      "id": "p-0243",
+      "nome": "Michele",
+      "cognome": "Pedretti"
+    },
+    {
+      "id": "p-0244",
+      "nome": "Riccardo",
+      "cognome": "Brambilla"
+    },
+    {
+      "id": "p-0245",
+      "nome": "Alberto",
+      "cognome": "Ravasio"
+    },
+    {
+      "id": "p-0246",
+      "nome": "Riccardo",
+      "cognome": "Arrigoni"
+    },
+    {
+      "id": "p-0247",
+      "nome": "Mauro",
+      "cognome": "Carminati"
+    },
+    {
+      "id": "p-0248",
+      "nome": "Elena",
+      "cognome": "Bonfanti"
+    },
+    {
+      "id": "p-0249",
+      "nome": "Michele",
+      "cognome": "Perego"
+    },
+    {
+      "id": "p-0250",
+      "nome": "Mauro",
+      "cognome": "Bonacina"
+    },
+    {
+      "id": "p-0251",
+      "nome": "Alessandro",
+      "cognome": "Sormani"
+    },
+    {
+      "id": "p-0252",
+      "nome": "Matteo",
+      "cognome": "Mapelli"
+    },
+    {
+      "id": "p-0253",
+      "nome": "Michele",
+      "cognome": "Viscardi"
+    },
+    {
+      "id": "p-0254",
+      "nome": "Matteo",
+      "cognome": "Gualandris"
+    },
+    {
+      "id": "p-0255",
+      "nome": "Nicola",
+      "cognome": "Righetti"
+    },
+    {
+      "id": "p-0256",
+      "nome": "Emanuele",
+      "cognome": "Airoldi"
+    },
+    {
+      "id": "p-0257",
+      "nome": "Roberto",
+      "cognome": "Sironi"
+    },
+    {
+      "id": "p-0258",
+      "nome": "Andrea",
+      "cognome": "Bertoli"
+    },
+    {
+      "id": "p-0259",
+      "nome": "Federico",
+      "cognome": "Marenco"
+    },
+    {
+      "id": "p-0260",
+      "nome": "Michele",
+      "cognome": "Ottonello"
+    },
+    {
+      "id": "p-0261",
+      "nome": "Andrea",
+      "cognome": "Balestrieri"
+    },
+    {
+      "id": "p-0262",
+      "nome": "Sandro",
+      "cognome": "Respini"
+    },
+    {
+      "id": "p-0263",
+      "nome": "Claudio",
+      "cognome": "Zbinden"
+    },
+    {
+      "id": "p-0264",
+      "nome": "Julien",
+      "cognome": "Gianella"
+    },
+    {
+      "id": "p-0265",
+      "nome": "Lukas",
+      "cognome": "Gerber"
+    },
+    {
+      "id": "p-0266",
+      "nome": "Mattia",
+      "cognome": "Bühler"
+    },
+    {
+      "id": "p-0267",
+      "nome": "Sandro",
+      "cognome": "Widmer"
+    },
+    {
+      "id": "p-0268",
+      "nome": "Stefan",
+      "cognome": "Rossier"
+    },
+    {
+      "id": "p-0269",
+      "nome": "Marco",
+      "cognome": "Baumann"
+    },
+    {
+      "id": "p-0270",
+      "nome": "Nicolas",
+      "cognome": "Respini"
+    },
+    {
+      "id": "p-0271",
+      "nome": "Loris",
+      "cognome": "Soldati"
+    },
+    {
+      "id": "p-0272",
+      "nome": "Martin",
+      "cognome": "Soldati"
+    },
+    {
+      "id": "p-0273",
+      "nome": "Loris",
+      "cognome": "Lüthi"
+    },
+    {
+      "id": "p-0274",
+      "nome": "Corinne",
+      "cognome": "Albertoni"
+    },
+    {
+      "id": "p-0275",
+      "nome": "Lukas",
+      "cognome": "Monnier"
+    },
+    {
+      "id": "p-0276",
+      "nome": "Nicolas",
+      "cognome": "Baumann"
+    },
+    {
+      "id": "p-0277",
+      "nome": "Beat",
+      "cognome": "Hofstetter"
+    },
+    {
+      "id": "p-0278",
+      "nome": "Yannick",
+      "cognome": "Gerber"
+    },
+    {
+      "id": "p-0279",
+      "nome": "Mattia",
+      "cognome": "Widmer"
+    },
+    {
+      "id": "p-0280",
+      "nome": "Julien",
+      "cognome": "Pedrazzini"
+    },
+    {
+      "id": "p-0281",
+      "nome": "Nadia",
+      "cognome": "Aeschlimann"
+    },
+    {
+      "id": "p-0282",
+      "nome": "Simon",
+      "cognome": "Albertoni"
+    },
+    {
+      "id": "p-0283",
+      "nome": "Thomas",
+      "cognome": "Jaquet"
+    },
+    {
+      "id": "p-0284",
+      "nome": "Sandro",
+      "cognome": "Rossier"
+    },
+    {
+      "id": "p-0285",
+      "nome": "Beat",
+      "cognome": "Rossier"
+    },
+    {
+      "id": "p-0286",
+      "nome": "Sandro",
+      "cognome": "Bernasconi"
+    },
+    {
+      "id": "p-0287",
+      "nome": "Olivier",
+      "cognome": "Lüthi"
+    },
+    {
+      "id": "p-0288",
+      "nome": "Claudio",
+      "cognome": "Chappuis"
+    },
+    {
+      "id": "p-0289",
+      "nome": "Mathieu",
+      "cognome": "Pedrazzini"
+    },
+    {
+      "id": "p-0290",
+      "nome": "Julien",
+      "cognome": "Rossier"
+    },
+    {
+      "id": "p-0291",
+      "nome": "Mattia",
+      "cognome": "Baumann"
+    },
+    {
+      "id": "p-0292",
+      "nome": "Fabian",
+      "cognome": "Baumann"
+    },
+    {
+      "id": "p-0293",
+      "nome": "Luca",
+      "cognome": "Keller"
+    },
+    {
+      "id": "p-0294",
+      "nome": "Cédric",
+      "cognome": "Meier"
+    },
+    {
+      "id": "p-0295",
+      "nome": "Patrick",
+      "cognome": "Ghirlanda"
+    },
+    {
+      "id": "p-0296",
+      "nome": "Reto",
+      "cognome": "Respini"
+    },
+    {
+      "id": "p-0297",
+      "nome": "Corinne",
+      "cognome": "Zbinden"
+    },
+    {
+      "id": "p-0298",
+      "nome": "Simon",
+      "cognome": "Gerber"
+    },
+    {
+      "id": "p-0299",
+      "nome": "Lukas",
+      "cognome": "Lepori"
+    },
+    {
+      "id": "p-0300",
+      "nome": "Loris",
+      "cognome": "Bernasconi"
+    },
+    {
+      "id": "p-0301",
+      "nome": "Luca",
+      "cognome": "Baumann"
+    },
+    {
+      "id": "p-0302",
+      "nome": "Nadia",
+      "cognome": "Pittet"
+    },
+    {
+      "id": "p-0303",
+      "nome": "Thomas",
+      "cognome": "Aeschlimann"
+    },
+    {
+      "id": "p-0304",
+      "nome": "Luca",
+      "cognome": "Pedrazzini"
+    },
+    {
+      "id": "p-0305",
+      "nome": "Nicolas",
+      "cognome": "Chappuis"
+    },
+    {
+      "id": "p-0306",
+      "nome": "Lukas",
+      "cognome": "Steiner"
+    },
+    {
+      "id": "p-0307",
+      "nome": "Sandro",
+      "cognome": "Aeschlimann"
+    },
+    {
+      "id": "p-0308",
+      "nome": "Simon",
+      "cognome": "Bernasconi"
+    },
+    {
+      "id": "p-0309",
+      "nome": "Thomas",
+      "cognome": "Zbinden"
+    },
+    {
+      "id": "p-0310",
+      "nome": "Simon",
+      "cognome": "Bonvin"
+    },
+    {
+      "id": "p-0311",
+      "nome": "Luca",
+      "cognome": "Lepori"
+    },
+    {
+      "id": "p-0312",
+      "nome": "Mattia",
+      "cognome": "Lepori"
+    },
+    {
+      "id": "p-0313",
+      "nome": "Beat",
+      "cognome": "Bernasconi"
+    },
+    {
+      "id": "p-0314",
+      "nome": "Mattia",
+      "cognome": "Rochat"
+    },
+    {
+      "id": "p-0315",
+      "nome": "Julien",
+      "cognome": "Aeschlimann"
+    },
+    {
+      "id": "p-0316",
+      "nome": "Julien",
+      "cognome": "Pittet"
+    },
+    {
+      "id": "p-0317",
+      "nome": "Lukas",
+      "cognome": "Pittet"
+    },
+    {
+      "id": "p-0318",
+      "nome": "Daniel",
+      "cognome": "Vassalli"
+    },
+    {
+      "id": "p-0319",
+      "nome": "Sandro",
+      "cognome": "Monnier"
+    },
+    {
+      "id": "p-0320",
+      "nome": "Marco",
+      "cognome": "Meier"
+    },
+    {
+      "id": "p-0321",
+      "nome": "Nadia",
+      "cognome": "Gianella"
+    },
+    {
+      "id": "p-0322",
+      "nome": "Marco",
+      "cognome": "Gerber"
+    },
+    {
+      "id": "p-0323",
+      "nome": "Stefan",
+      "cognome": "Lüthi"
+    },
+    {
+      "id": "p-0324",
+      "nome": "Fabian",
+      "cognome": "Keller"
+    },
+    {
+      "id": "p-0325",
+      "nome": "Yannick",
+      "cognome": "Albertoni"
+    },
+    {
+      "id": "p-0326",
       "nome": "Thomas",
       "cognome": "Wüthrich"
     },
     {
-      "id": "p-0024",
-      "nome": "Nicolas",
-      "cognome": "Monnier"
+      "id": "p-0327",
+      "nome": "Sandro",
+      "cognome": "Pittet"
     },
     {
-      "id": "p-0025",
+      "id": "p-0328",
+      "nome": "Thomas",
+      "cognome": "Bühler"
+    },
+    {
+      "id": "p-0329",
+      "nome": "Mathieu",
+      "cognome": "Steiner"
+    },
+    {
+      "id": "p-0330",
+      "nome": "Marco",
+      "cognome": "Chappuis"
+    },
+    {
+      "id": "p-0331",
+      "nome": "Beat",
+      "cognome": "Albertoni"
+    },
+    {
+      "id": "p-0332",
+      "nome": "Nadia",
+      "cognome": "Gerber"
+    },
+    {
+      "id": "p-0333",
+      "nome": "Olivier",
+      "cognome": "Gianella"
+    },
+    {
+      "id": "p-0334",
+      "nome": "Marco",
+      "cognome": "Bonvin"
+    },
+    {
+      "id": "p-0335",
       "nome": "Claudio",
-      "cognome": "Soldati"
+      "cognome": "Jaquet"
     },
     {
-      "id": "p-0026",
-      "nome": "Simon",
+      "id": "p-0336",
+      "nome": "Daniel",
+      "cognome": "Chappuis"
+    },
+    {
+      "id": "p-0337",
+      "nome": "Patrick",
+      "cognome": "Wüthrich"
+    },
+    {
+      "id": "p-0338",
+      "nome": "Mathieu",
       "cognome": "Bachmann"
     },
     {
-      "id": "p-0027",
-      "nome": "Luca",
+      "id": "p-0339",
+      "nome": "Marco",
+      "cognome": "Albertoni"
+    },
+    {
+      "id": "p-0340",
+      "nome": "Cédric",
+      "cognome": "Respini"
+    },
+    {
+      "id": "p-0341",
+      "nome": "Claudio",
+      "cognome": "Widmer"
+    },
+    {
+      "id": "p-0342",
+      "nome": "Daniel",
       "cognome": "Brunner"
     },
     {
-      "id": "p-0028",
-      "nome": "Patrick",
+      "id": "p-0343",
+      "nome": "Yannick",
       "cognome": "Keller"
     },
     {
-      "id": "p-0029",
+      "id": "p-0344",
+      "nome": "Olivier",
+      "cognome": "Steiner"
+    },
+    {
+      "id": "p-0345",
+      "nome": "Lukas",
+      "cognome": "Widmer"
+    },
+    {
+      "id": "p-0346",
+      "nome": "Cédric",
+      "cognome": "Zbinden"
+    },
+    {
+      "id": "p-0347",
+      "nome": "Nadia",
+      "cognome": "Widmer"
+    },
+    {
+      "id": "p-0348",
+      "nome": "Urs",
+      "cognome": "Steiner"
+    },
+    {
+      "id": "p-0349",
+      "nome": "Sandro",
+      "cognome": "Soldati"
+    },
+    {
+      "id": "p-0350",
+      "nome": "Yannick",
+      "cognome": "Hofstetter"
+    },
+    {
+      "id": "p-0351",
       "nome": "Stefan",
+      "cognome": "Keller"
+    },
+    {
+      "id": "p-0352",
+      "nome": "Stefan",
+      "cognome": "Pellandini"
+    },
+    {
+      "id": "p-0353",
+      "nome": "Martin",
+      "cognome": "Widmer"
+    },
+    {
+      "id": "p-0354",
+      "nome": "Nicolas",
+      "cognome": "Widmer"
+    },
+    {
+      "id": "p-0355",
+      "nome": "Marco",
       "cognome": "Gianella"
+    },
+    {
+      "id": "p-0356",
+      "nome": "Mattia",
+      "cognome": "Vassalli"
+    },
+    {
+      "id": "p-0357",
+      "nome": "Martin",
+      "cognome": "Jaquet"
+    },
+    {
+      "id": "p-0358",
+      "nome": "Nicolas",
+      "cognome": "Hofstetter"
     }
   ],
   "fonti": [
-    {
-      "id": "f-art-0001",
-      "nome": "Il Taccuino Sportivo",
-      "tipo": "articolo",
-      "indirizzo": "il-taccuino-sportivo.example/atalanta/presidente-ceo-1"
-    },
     {
       "id": "f-sito-atalanta",
       "nome": "Sito ufficiale Atalanta",
@@ -163,16 +1802,430 @@
       "indirizzo": "atalanta.example/societa/organigramma"
     },
     {
-      "id": "f-art-0002",
-      "nome": "Il Bordocampo",
+      "id": "f-sito-bologna",
+      "nome": "Sito ufficiale Bologna",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "bologna.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-cagliari",
+      "nome": "Sito ufficiale Cagliari",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "cagliari.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-como",
+      "nome": "Sito ufficiale Como",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "como.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0001",
+      "nome": "Rete Calcio Locale",
       "tipo": "articolo",
-      "indirizzo": "il-bordocampo.example/atalanta/responsabile-settore-giovanile-2"
+      "indirizzo": "rete-calcio-locale.example/fiorentina/presidente-ceo-1"
+    },
+    {
+      "id": "f-art-0002",
+      "nome": "Voci dal Vivaio",
+      "tipo": "articolo",
+      "indirizzo": "voci-dal-vivaio.example/frosinone/presidente-ceo-2"
     },
     {
       "id": "f-art-0003",
+      "nome": "Voci dal Vivaio",
+      "tipo": "articolo",
+      "indirizzo": "voci-dal-vivaio.example/genoa/presidente-ceo-3"
+    },
+    {
+      "id": "f-sito-inter",
+      "nome": "Sito ufficiale Inter",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "inter.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-juventus",
+      "nome": "Sito ufficiale Juventus",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "juventus.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-lazio",
+      "nome": "Sito ufficiale Lazio",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "lazio.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0004",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/lecce/presidente-ceo-4"
+    },
+    {
+      "id": "f-art-0005",
+      "nome": "Voci dal Vivaio",
+      "tipo": "articolo",
+      "indirizzo": "voci-dal-vivaio.example/lecce/presidente-ceo-5"
+    },
+    {
+      "id": "f-art-0006",
+      "nome": "Rete Calcio Locale",
+      "tipo": "articolo",
+      "indirizzo": "rete-calcio-locale.example/milan/presidente-ceo-6"
+    },
+    {
+      "id": "f-sito-monza",
+      "nome": "Sito ufficiale Monza",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "monza.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-napoli",
+      "nome": "Sito ufficiale Napoli",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "napoli.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-parma",
+      "nome": "Sito ufficiale Parma",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "parma.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0007",
+      "nome": "Cronache di Campo",
+      "tipo": "articolo",
+      "indirizzo": "cronache-di-campo.example/roma/presidente-ceo-7"
+    },
+    {
+      "id": "f-sito-sassuolo",
+      "nome": "Sito ufficiale Sassuolo",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "sassuolo.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0008",
+      "nome": "Cronache di Campo",
+      "tipo": "articolo",
+      "indirizzo": "cronache-di-campo.example/torino/presidente-ceo-8"
+    },
+    {
+      "id": "f-sito-udinese",
+      "nome": "Sito ufficiale Udinese",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "udinese.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0009",
+      "nome": "Cronache di Campo",
+      "tipo": "articolo",
+      "indirizzo": "cronache-di-campo.example/venezia/presidente-ceo-9"
+    },
+    {
+      "id": "f-art-0010",
+      "nome": "Cronache di Campo",
+      "tipo": "articolo",
+      "indirizzo": "cronache-di-campo.example/cagliari/direttore-sportivo-10"
+    },
+    {
+      "id": "f-sito-fiorentina",
+      "nome": "Sito ufficiale Fiorentina",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "fiorentina.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-frosinone",
+      "nome": "Sito ufficiale Frosinone",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "frosinone.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-genoa",
+      "nome": "Sito ufficiale Genoa",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "genoa.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0011",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/inter/direttore-sportivo-11"
+    },
+    {
+      "id": "f-sito-lecce",
+      "nome": "Sito ufficiale Lecce",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "lecce.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-milan",
+      "nome": "Sito ufficiale Milan",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "milan.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0012",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/roma/direttore-sportivo-12"
+    },
+    {
+      "id": "f-sito-torino",
+      "nome": "Sito ufficiale Torino",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "torino.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-venezia",
+      "nome": "Sito ufficiale Venezia",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "venezia.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0013",
+      "nome": "Cronache di Campo",
+      "tipo": "articolo",
+      "indirizzo": "cronache-di-campo.example/atalanta/scouting-13"
+    },
+    {
+      "id": "f-art-0014",
       "nome": "Il Taccuino Sportivo",
       "tipo": "articolo",
-      "indirizzo": "il-taccuino-sportivo.example/atalanta/allenatore-giovanili-3"
+      "indirizzo": "il-taccuino-sportivo.example/bologna/scouting-14"
+    },
+    {
+      "id": "f-art-0015",
+      "nome": "Il Taccuino Sportivo",
+      "tipo": "articolo",
+      "indirizzo": "il-taccuino-sportivo.example/como/scouting-15"
+    },
+    {
+      "id": "f-art-0016",
+      "nome": "Cronache di Campo",
+      "tipo": "articolo",
+      "indirizzo": "cronache-di-campo.example/frosinone/scouting-16"
+    },
+    {
+      "id": "f-art-0017",
+      "nome": "Voci dal Vivaio",
+      "tipo": "articolo",
+      "indirizzo": "voci-dal-vivaio.example/juventus/scouting-17"
+    },
+    {
+      "id": "f-art-0018",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/monza/scouting-18"
+    },
+    {
+      "id": "f-art-0019",
+      "nome": "Il Taccuino Sportivo",
+      "tipo": "articolo",
+      "indirizzo": "il-taccuino-sportivo.example/monza/scouting-19"
+    },
+    {
+      "id": "f-art-0020",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/napoli/scouting-20"
+    },
+    {
+      "id": "f-art-0021",
+      "nome": "Cronache di Campo",
+      "tipo": "articolo",
+      "indirizzo": "cronache-di-campo.example/napoli/scouting-21"
+    },
+    {
+      "id": "f-sito-roma",
+      "nome": "Sito ufficiale Roma",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "roma.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0022",
+      "nome": "Voci dal Vivaio",
+      "tipo": "articolo",
+      "indirizzo": "voci-dal-vivaio.example/roma/scouting-22"
+    },
+    {
+      "id": "f-art-0023",
+      "nome": "Rete Calcio Locale",
+      "tipo": "articolo",
+      "indirizzo": "rete-calcio-locale.example/sassuolo/scouting-23"
+    },
+    {
+      "id": "f-art-0024",
+      "nome": "Voci dal Vivaio",
+      "tipo": "articolo",
+      "indirizzo": "voci-dal-vivaio.example/sassuolo/scouting-24"
+    },
+    {
+      "id": "f-art-0025",
+      "nome": "Cronache di Campo",
+      "tipo": "articolo",
+      "indirizzo": "cronache-di-campo.example/sassuolo/scouting-25"
+    },
+    {
+      "id": "f-art-0026",
+      "nome": "Il Taccuino Sportivo",
+      "tipo": "articolo",
+      "indirizzo": "il-taccuino-sportivo.example/torino/scouting-26"
+    },
+    {
+      "id": "f-art-0027",
+      "nome": "Il Taccuino Sportivo",
+      "tipo": "articolo",
+      "indirizzo": "il-taccuino-sportivo.example/venezia/scouting-27"
+    },
+    {
+      "id": "f-art-0028",
+      "nome": "Rete Calcio Locale",
+      "tipo": "articolo",
+      "indirizzo": "rete-calcio-locale.example/como/allenatore-prima-squadra-28"
+    },
+    {
+      "id": "f-art-0029",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/lazio/allenatore-prima-squadra-29"
+    },
+    {
+      "id": "f-art-0030",
+      "nome": "Cronache di Campo",
+      "tipo": "articolo",
+      "indirizzo": "cronache-di-campo.example/napoli/allenatore-prima-squadra-30"
+    },
+    {
+      "id": "f-art-0031",
+      "nome": "Cronache di Campo",
+      "tipo": "articolo",
+      "indirizzo": "cronache-di-campo.example/atalanta/responsabile-settore-giovanile-31"
+    },
+    {
+      "id": "f-art-0032",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/frosinone/responsabile-settore-giovanile-32"
+    },
+    {
+      "id": "f-art-0033",
+      "nome": "Voci dal Vivaio",
+      "tipo": "articolo",
+      "indirizzo": "voci-dal-vivaio.example/parma/responsabile-settore-giovanile-33"
+    },
+    {
+      "id": "f-art-0034",
+      "nome": "Il Taccuino Sportivo",
+      "tipo": "articolo",
+      "indirizzo": "il-taccuino-sportivo.example/sassuolo/responsabile-settore-giovanile-34"
+    },
+    {
+      "id": "f-art-0035",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/bologna/scouting-35"
+    },
+    {
+      "id": "f-art-0036",
+      "nome": "Voci dal Vivaio",
+      "tipo": "articolo",
+      "indirizzo": "voci-dal-vivaio.example/como/scouting-36"
+    },
+    {
+      "id": "f-art-0037",
+      "nome": "Il Taccuino Sportivo",
+      "tipo": "articolo",
+      "indirizzo": "il-taccuino-sportivo.example/como/scouting-37"
+    },
+    {
+      "id": "f-art-0038",
+      "nome": "Cronache di Campo",
+      "tipo": "articolo",
+      "indirizzo": "cronache-di-campo.example/juventus/scouting-38"
+    },
+    {
+      "id": "f-art-0039",
+      "nome": "Rete Calcio Locale",
+      "tipo": "articolo",
+      "indirizzo": "rete-calcio-locale.example/lecce/scouting-39"
+    },
+    {
+      "id": "f-art-0040",
+      "nome": "Voci dal Vivaio",
+      "tipo": "articolo",
+      "indirizzo": "voci-dal-vivaio.example/parma/scouting-40"
+    },
+    {
+      "id": "f-art-0041",
+      "nome": "Rete Calcio Locale",
+      "tipo": "articolo",
+      "indirizzo": "rete-calcio-locale.example/roma/scouting-41"
+    },
+    {
+      "id": "f-art-0042",
+      "nome": "Il Taccuino Sportivo",
+      "tipo": "articolo",
+      "indirizzo": "il-taccuino-sportivo.example/sassuolo/scouting-42"
+    },
+    {
+      "id": "f-art-0043",
+      "nome": "Voci dal Vivaio",
+      "tipo": "articolo",
+      "indirizzo": "voci-dal-vivaio.example/torino/scouting-43"
+    },
+    {
+      "id": "f-art-0044",
+      "nome": "Rete Calcio Locale",
+      "tipo": "articolo",
+      "indirizzo": "rete-calcio-locale.example/torino/scouting-44"
+    },
+    {
+      "id": "f-art-0045",
+      "nome": "Cronache di Campo",
+      "tipo": "articolo",
+      "indirizzo": "cronache-di-campo.example/cagliari/allenatore-giovanili-45"
+    },
+    {
+      "id": "f-art-0046",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/genoa/allenatore-giovanili-46"
+    },
+    {
+      "id": "f-art-0047",
+      "nome": "Rete Calcio Locale",
+      "tipo": "articolo",
+      "indirizzo": "rete-calcio-locale.example/milan/allenatore-giovanili-47"
+    },
+    {
+      "id": "f-art-0048",
+      "nome": "Il Taccuino Sportivo",
+      "tipo": "articolo",
+      "indirizzo": "il-taccuino-sportivo.example/parma/allenatore-giovanili-48"
+    },
+    {
+      "id": "f-art-0049",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/torino/allenatore-giovanili-49"
+    },
+    {
+      "id": "f-art-0050",
+      "nome": "Il Taccuino Sportivo",
+      "tipo": "articolo",
+      "indirizzo": "il-taccuino-sportivo.example/venezia/allenatore-giovanili-50"
+    },
+    {
+      "id": "f-art-0051",
+      "nome": "Rete Calcio Locale",
+      "tipo": "articolo",
+      "indirizzo": "rete-calcio-locale.example/alessandria/presidente-ceo-51"
+    },
+    {
+      "id": "f-sito-asti",
+      "nome": "Sito ufficiale Asti",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "asti.example/societa/organigramma"
     },
     {
       "id": "f-sito-biellese",
@@ -181,22 +2234,220 @@
       "indirizzo": "biellese.example/societa/organigramma"
     },
     {
-      "id": "f-art-0004",
-      "nome": "Rete Calcio Locale",
-      "tipo": "articolo",
-      "indirizzo": "rete-calcio-locale.example/biellese/direttore-sportivo-4"
-    },
-    {
-      "id": "f-art-0005",
+      "id": "f-art-0052",
       "nome": "Il Bordocampo",
       "tipo": "articolo",
-      "indirizzo": "il-bordocampo.example/biellese/allenatore-prima-squadra-5"
+      "indirizzo": "il-bordocampo.example/bra/presidente-ceo-52"
     },
     {
-      "id": "f-art-0006",
+      "id": "f-sito-celle-varazze",
+      "nome": "Sito ufficiale Celle Varazze",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "celle-varazze.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-chisola",
+      "nome": "Sito ufficiale Chisola",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "chisola.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0053",
+      "nome": "Il Taccuino Sportivo",
+      "tipo": "articolo",
+      "indirizzo": "il-taccuino-sportivo.example/fezzanese/presidente-ceo-53"
+    },
+    {
+      "id": "f-sito-gozzano",
+      "nome": "Sito ufficiale Gozzano",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "gozzano.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-imperia",
+      "nome": "Sito ufficiale Imperia",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "imperia.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0054",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/lascaris/presidente-ceo-54"
+    },
+    {
+      "id": "f-art-0055",
+      "nome": "Il Taccuino Sportivo",
+      "tipo": "articolo",
+      "indirizzo": "il-taccuino-sportivo.example/ligorna/presidente-ceo-55"
+    },
+    {
+      "id": "f-art-0056",
+      "nome": "Rete Calcio Locale",
+      "tipo": "articolo",
+      "indirizzo": "rete-calcio-locale.example/millesimo/presidente-ceo-56"
+    },
+    {
+      "id": "f-sito-saluzzo",
+      "nome": "Sito ufficiale Saluzzo",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "saluzzo.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-sanremese",
+      "nome": "Sito ufficiale Sanremese",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "sanremese.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-sestri-levante",
+      "nome": "Sito ufficiale Sestri Levante",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "sestri-levante.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-valenzana-mado",
+      "nome": "Sito ufficiale Valenzana Mado",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "valenzana-mado.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-alessandria",
+      "nome": "Sito ufficiale Alessandria",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "alessandria.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0057",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/chisola/direttore-sportivo-57"
+    },
+    {
+      "id": "f-sito-derthona",
+      "nome": "Sito ufficiale Derthona",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "derthona.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-fezzanese",
+      "nome": "Sito ufficiale Fezzanese",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "fezzanese.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-lascaris",
+      "nome": "Sito ufficiale Lascaris",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "lascaris.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-ligorna",
+      "nome": "Sito ufficiale Ligorna",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "ligorna.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0058",
       "nome": "Voci dal Vivaio",
       "tipo": "articolo",
-      "indirizzo": "voci-dal-vivaio.example/biellese/allenatore-prima-squadra-6"
+      "indirizzo": "voci-dal-vivaio.example/gozzano/scouting-58"
+    },
+    {
+      "id": "f-sito-borgosesia",
+      "nome": "Sito ufficiale Borgosesia",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "borgosesia.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-bra",
+      "nome": "Sito ufficiale Bra",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "bra.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0059",
+      "nome": "Voci dal Vivaio",
+      "tipo": "articolo",
+      "indirizzo": "voci-dal-vivaio.example/celle-varazze/allenatore-prima-squadra-59"
+    },
+    {
+      "id": "f-art-0060",
+      "nome": "Voci dal Vivaio",
+      "tipo": "articolo",
+      "indirizzo": "voci-dal-vivaio.example/fezzanese/allenatore-prima-squadra-60"
+    },
+    {
+      "id": "f-art-0061",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/lascaris/allenatore-prima-squadra-61"
+    },
+    {
+      "id": "f-art-0062",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/millesimo/allenatore-prima-squadra-62"
+    },
+    {
+      "id": "f-art-0063",
+      "nome": "Cronache di Campo",
+      "tipo": "articolo",
+      "indirizzo": "cronache-di-campo.example/sanremese/allenatore-prima-squadra-63"
+    },
+    {
+      "id": "f-art-0064",
+      "nome": "Rete Calcio Locale",
+      "tipo": "articolo",
+      "indirizzo": "rete-calcio-locale.example/gozzano/responsabile-settore-giovanile-64"
+    },
+    {
+      "id": "f-art-0065",
+      "nome": "Voci dal Vivaio",
+      "tipo": "articolo",
+      "indirizzo": "voci-dal-vivaio.example/valenzana-mado/responsabile-settore-giovanile-65"
+    },
+    {
+      "id": "f-art-0066",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/biellese/allenatore-giovanili-66"
+    },
+    {
+      "id": "f-art-0067",
+      "nome": "Voci dal Vivaio",
+      "tipo": "articolo",
+      "indirizzo": "voci-dal-vivaio.example/borgosesia/allenatore-giovanili-67"
+    },
+    {
+      "id": "f-art-0068",
+      "nome": "Cronache di Campo",
+      "tipo": "articolo",
+      "indirizzo": "cronache-di-campo.example/valenzana-mado/allenatore-giovanili-68"
+    },
+    {
+      "id": "f-art-0069",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/basilea/presidente-ceo-69"
+    },
+    {
+      "id": "f-sito-grasshopper",
+      "nome": "Sito ufficiale Grasshopper",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "grasshopper.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-losanna",
+      "nome": "Sito ufficiale Losanna",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "losanna.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-lucerna",
+      "nome": "Sito ufficiale Lucerna",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "lucerna.example/societa/organigramma"
     },
     {
       "id": "f-sito-lugano",
@@ -205,28 +2456,244 @@
       "indirizzo": "lugano.example/societa/organigramma"
     },
     {
-      "id": "f-art-0007",
-      "nome": "Tribune du Ballon",
-      "tipo": "articolo",
-      "indirizzo": "tribune-du-ballon.example/lugano/scouting-7"
+      "id": "f-sito-san-gallo",
+      "nome": "Sito ufficiale San Gallo",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "san-gallo.example/societa/organigramma"
     },
     {
-      "id": "f-art-0008",
+      "id": "f-art-0070",
+      "nome": "Tribune du Ballon",
+      "tipo": "articolo",
+      "indirizzo": "tribune-du-ballon.example/servette/presidente-ceo-70"
+    },
+    {
+      "id": "f-sito-sion",
+      "nome": "Sito ufficiale Sion",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "sion.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-thun",
+      "nome": "Sito ufficiale Thun",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "thun.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-vaduz",
+      "nome": "Sito ufficiale Vaduz",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "vaduz.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0071",
+      "nome": "Tribune du Ballon",
+      "tipo": "articolo",
+      "indirizzo": "tribune-du-ballon.example/young-boys/presidente-ceo-71"
+    },
+    {
+      "id": "f-sito-zurigo",
+      "nome": "Sito ufficiale Zurigo",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "zurigo.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0072",
       "nome": "Fussball Notizen",
       "tipo": "articolo",
-      "indirizzo": "fussball-notizen.example/lugano/scouting-8"
+      "indirizzo": "fussball-notizen.example/basilea/direttore-sportivo-72"
     },
     {
-      "id": "f-art-0009",
+      "id": "f-art-0073",
+      "nome": "Cronaca Rossocrociata",
+      "tipo": "articolo",
+      "indirizzo": "cronaca-rossocrociata.example/lugano/direttore-sportivo-73"
+    },
+    {
+      "id": "f-sito-servette",
+      "nome": "Sito ufficiale Servette",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "servette.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-young-boys",
+      "nome": "Sito ufficiale Young Boys",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "young-boys.example/societa/organigramma"
+    },
+    {
+      "id": "f-sito-basilea",
+      "nome": "Sito ufficiale Basilea",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "basilea.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0074",
+      "nome": "Cronaca Rossocrociata",
+      "tipo": "articolo",
+      "indirizzo": "cronaca-rossocrociata.example/losanna/scouting-74"
+    },
+    {
+      "id": "f-art-0075",
       "nome": "Tribune du Ballon",
       "tipo": "articolo",
-      "indirizzo": "tribune-du-ballon.example/lugano/allenatore-prima-squadra-9"
+      "indirizzo": "tribune-du-ballon.example/losanna/scouting-75"
+    },
+    {
+      "id": "f-art-0076",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/losanna/scouting-76"
+    },
+    {
+      "id": "f-art-0077",
+      "nome": "Fussball Notizen",
+      "tipo": "articolo",
+      "indirizzo": "fussball-notizen.example/lucerna/scouting-77"
+    },
+    {
+      "id": "f-art-0078",
+      "nome": "Fussball Notizen",
+      "tipo": "articolo",
+      "indirizzo": "fussball-notizen.example/san-gallo/scouting-78"
+    },
+    {
+      "id": "f-art-0079",
+      "nome": "Tribune du Ballon",
+      "tipo": "articolo",
+      "indirizzo": "tribune-du-ballon.example/san-gallo/scouting-79"
+    },
+    {
+      "id": "f-art-0080",
+      "nome": "Tribune du Ballon",
+      "tipo": "articolo",
+      "indirizzo": "tribune-du-ballon.example/sion/scouting-80"
+    },
+    {
+      "id": "f-art-0081",
+      "nome": "Cronaca Rossocrociata",
+      "tipo": "articolo",
+      "indirizzo": "cronaca-rossocrociata.example/sion/scouting-81"
+    },
+    {
+      "id": "f-art-0082",
+      "nome": "Fussball Notizen",
+      "tipo": "articolo",
+      "indirizzo": "fussball-notizen.example/sion/scouting-82"
+    },
+    {
+      "id": "f-art-0083",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/sion/scouting-83"
+    },
+    {
+      "id": "f-art-0084",
+      "nome": "Cronaca Rossocrociata",
+      "tipo": "articolo",
+      "indirizzo": "cronaca-rossocrociata.example/losanna/allenatore-prima-squadra-84"
+    },
+    {
+      "id": "f-art-0085",
+      "nome": "Tribune du Ballon",
+      "tipo": "articolo",
+      "indirizzo": "tribune-du-ballon.example/lucerna/allenatore-prima-squadra-85"
+    },
+    {
+      "id": "f-art-0086",
+      "nome": "Cronaca Rossocrociata",
+      "tipo": "articolo",
+      "indirizzo": "cronaca-rossocrociata.example/young-boys/allenatore-prima-squadra-86"
+    },
+    {
+      "id": "f-art-0087",
+      "nome": "Tribune du Ballon",
+      "tipo": "articolo",
+      "indirizzo": "tribune-du-ballon.example/basilea/responsabile-settore-giovanile-87"
+    },
+    {
+      "id": "f-art-0088",
+      "nome": "Cronaca Rossocrociata",
+      "tipo": "articolo",
+      "indirizzo": "cronaca-rossocrociata.example/vaduz/responsabile-settore-giovanile-88"
+    },
+    {
+      "id": "f-art-0089",
+      "nome": "Fussball Notizen",
+      "tipo": "articolo",
+      "indirizzo": "fussball-notizen.example/sion/scouting-89"
+    },
+    {
+      "id": "f-art-0090",
+      "nome": "Cronaca Rossocrociata",
+      "tipo": "articolo",
+      "indirizzo": "cronaca-rossocrociata.example/thun/scouting-90"
+    },
+    {
+      "id": "f-art-0091",
+      "nome": "Cronaca Rossocrociata",
+      "tipo": "articolo",
+      "indirizzo": "cronaca-rossocrociata.example/vaduz/scouting-91"
+    },
+    {
+      "id": "f-art-0092",
+      "nome": "Fussball Notizen",
+      "tipo": "articolo",
+      "indirizzo": "fussball-notizen.example/vaduz/scouting-92"
+    },
+    {
+      "id": "f-art-0093",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/basilea/allenatore-giovanili-93"
+    },
+    {
+      "id": "f-art-0094",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/grasshopper/allenatore-giovanili-94"
+    },
+    {
+      "id": "f-art-0095",
+      "nome": "Fussball Notizen",
+      "tipo": "articolo",
+      "indirizzo": "fussball-notizen.example/grasshopper/allenatore-giovanili-95"
+    },
+    {
+      "id": "f-art-0096",
+      "nome": "Cronaca Rossocrociata",
+      "tipo": "articolo",
+      "indirizzo": "cronaca-rossocrociata.example/lucerna/allenatore-giovanili-96"
+    },
+    {
+      "id": "f-art-0097",
+      "nome": "Cronaca Rossocrociata",
+      "tipo": "articolo",
+      "indirizzo": "cronaca-rossocrociata.example/servette/allenatore-giovanili-97"
+    },
+    {
+      "id": "f-art-0098",
+      "nome": "Tribune du Ballon",
+      "tipo": "articolo",
+      "indirizzo": "tribune-du-ballon.example/sion/allenatore-giovanili-98"
     },
     {
       "id": "f-com-001",
-      "nome": "Comunicato ufficiale Biellese",
+      "nome": "Comunicato ufficiale Alessandria",
       "tipo": "comunicato",
-      "indirizzo": "biellese.example/news/comunicato-1"
+      "indirizzo": "alessandria.example/news/comunicato-1"
+    },
+    {
+      "id": "f-com-002",
+      "nome": "Comunicato ufficiale Millesimo",
+      "tipo": "comunicato",
+      "indirizzo": "millesimo.example/news/comunicato-2"
+    },
+    {
+      "id": "f-com-003",
+      "nome": "Comunicato ufficiale Chisola",
+      "tipo": "comunicato",
+      "indirizzo": "chisola.example/news/comunicato-3"
     }
   ],
   "incarichi": [
@@ -235,301 +2702,3609 @@
       "personaId": "p-0001",
       "clubId": "atalanta",
       "ruoloId": "presidente",
-      "dalla": "2025-26",
-      "fonteId": "f-art-0001",
-      "verificatoGiorniFa": 6,
-      "attendibilita": "media"
+      "dalla": "2022-23",
+      "fonteId": "f-sito-atalanta",
+      "verificatoGiorniFa": 18,
+      "attendibilita": "alta"
     },
     {
       "id": "inc-0002",
       "personaId": "p-0002",
-      "clubId": "atalanta",
-      "ruoloId": "direttore-sportivo",
-      "dalla": "2024-25",
-      "fonteId": "f-sito-atalanta",
-      "verificatoGiorniFa": 18,
+      "clubId": "bologna",
+      "ruoloId": "presidente",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-bologna",
+      "verificatoGiorniFa": 11,
       "attendibilita": "alta"
     },
     {
       "id": "inc-0003",
       "personaId": "p-0003",
-      "clubId": "atalanta",
-      "ruoloId": "scouting-prima-squadra",
-      "dalla": "2022-23",
-      "fonteId": "f-sito-atalanta",
-      "verificatoGiorniFa": 13,
+      "clubId": "cagliari",
+      "ruoloId": "presidente",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-cagliari",
+      "verificatoGiorniFa": 8,
       "attendibilita": "alta"
     },
     {
       "id": "inc-0004",
       "personaId": "p-0004",
-      "clubId": "atalanta",
-      "ruoloId": "scouting-prima-squadra",
-      "dalla": "2024-25",
-      "fonteId": "f-sito-atalanta",
-      "verificatoGiorniFa": 3,
+      "clubId": "como",
+      "ruoloId": "presidente",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-como",
+      "verificatoGiorniFa": 11,
       "attendibilita": "alta"
     },
     {
       "id": "inc-0005",
       "personaId": "p-0005",
-      "clubId": "atalanta",
-      "ruoloId": "scouting-prima-squadra",
-      "dalla": "2026-27",
-      "fonteId": "f-sito-atalanta",
+      "clubId": "fiorentina",
+      "ruoloId": "presidente",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0001",
       "verificatoGiorniFa": 16,
-      "attendibilita": "alta"
+      "attendibilita": "media"
     },
     {
       "id": "inc-0006",
       "personaId": "p-0006",
-      "clubId": "atalanta",
-      "ruoloId": "scouting-prima-squadra",
-      "dalla": "2026-27",
-      "fonteId": "f-sito-atalanta",
-      "verificatoGiorniFa": 15,
-      "attendibilita": "alta"
+      "clubId": "frosinone",
+      "ruoloId": "presidente",
+      "dalla": "2023-24",
+      "fonteId": "f-art-0002",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "media"
     },
     {
       "id": "inc-0007",
       "personaId": "p-0007",
-      "clubId": "atalanta",
-      "ruoloId": "scouting-prima-squadra",
-      "dalla": "2024-25",
-      "fonteId": "f-sito-atalanta",
-      "verificatoGiorniFa": 6,
-      "attendibilita": "alta"
+      "clubId": "genoa",
+      "ruoloId": "presidente",
+      "dalla": "2026-27",
+      "fonteId": "f-art-0003",
+      "verificatoGiorniFa": 9,
+      "attendibilita": "media"
     },
     {
       "id": "inc-0008",
       "personaId": "p-0008",
-      "clubId": "atalanta",
-      "ruoloId": "allenatore",
+      "clubId": "inter",
+      "ruoloId": "presidente",
       "dalla": "2023-24",
-      "fonteId": "f-sito-atalanta",
-      "verificatoGiorniFa": 19,
+      "fonteId": "f-sito-inter",
+      "verificatoGiorniFa": 14,
       "attendibilita": "alta"
     },
     {
       "id": "inc-0009",
       "personaId": "p-0009",
-      "clubId": "atalanta",
-      "ruoloId": "responsabile-settore-giovanile",
-      "dalla": "2026-27",
-      "fonteId": "f-art-0002",
-      "verificatoGiorniFa": 18,
-      "attendibilita": "media"
+      "clubId": "juventus",
+      "ruoloId": "presidente",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-juventus",
+      "verificatoGiorniFa": 15,
+      "attendibilita": "alta"
     },
     {
       "id": "inc-0010",
       "personaId": "p-0010",
-      "clubId": "atalanta",
-      "ruoloId": "scouting-settore-giovanile",
-      "dalla": "2024-25",
-      "fonteId": "f-sito-atalanta",
-      "verificatoGiorniFa": 1,
+      "clubId": "lazio",
+      "ruoloId": "presidente",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-lazio",
+      "verificatoGiorniFa": 4,
       "attendibilita": "alta"
     },
     {
       "id": "inc-0011",
       "personaId": "p-0011",
-      "clubId": "atalanta",
-      "ruoloId": "scouting-settore-giovanile",
+      "clubId": "lecce",
+      "ruoloId": "presidente",
       "dalla": "2026-27",
-      "fonteId": "f-sito-atalanta",
-      "verificatoGiorniFa": 16,
-      "attendibilita": "alta"
+      "fonteId": "f-art-0004",
+      "verificatoGiorniFa": 11,
+      "attendibilita": "fonti-discordanti"
     },
     {
       "id": "inc-0012",
       "personaId": "p-0012",
+      "clubId": "lecce",
+      "ruoloId": "presidente",
+      "dalla": "2026-27",
+      "fonteId": "f-art-0005",
+      "verificatoGiorniFa": 11,
+      "attendibilita": "fonti-discordanti"
+    },
+    {
+      "id": "inc-0013",
+      "personaId": "p-0013",
+      "clubId": "milan",
+      "ruoloId": "presidente",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0006",
+      "verificatoGiorniFa": 8,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0014",
+      "personaId": "p-0014",
+      "clubId": "monza",
+      "ruoloId": "presidente",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-monza",
+      "verificatoGiorniFa": 16,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0015",
+      "personaId": "p-0015",
+      "clubId": "napoli",
+      "ruoloId": "presidente",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-napoli",
+      "verificatoGiorniFa": 7,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0016",
+      "personaId": "p-0016",
+      "clubId": "parma",
+      "ruoloId": "presidente",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-parma",
+      "verificatoGiorniFa": 10,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0017",
+      "personaId": "p-0017",
+      "clubId": "roma",
+      "ruoloId": "presidente",
+      "dalla": "2023-24",
+      "fonteId": "f-art-0007",
+      "verificatoGiorniFa": 10,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0018",
+      "personaId": "p-0018",
+      "clubId": "sassuolo",
+      "ruoloId": "presidente",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-sassuolo",
+      "verificatoGiorniFa": 4,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0019",
+      "personaId": "p-0019",
+      "clubId": "torino",
+      "ruoloId": "presidente",
+      "dalla": "2026-27",
+      "fonteId": "f-art-0008",
+      "verificatoGiorniFa": 1,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0020",
+      "personaId": "p-0020",
+      "clubId": "udinese",
+      "ruoloId": "presidente",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-udinese",
+      "verificatoGiorniFa": 17,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0021",
+      "personaId": "p-0021",
+      "clubId": "venezia",
+      "ruoloId": "presidente",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0009",
+      "verificatoGiorniFa": 2,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0022",
+      "personaId": "p-0022",
       "clubId": "atalanta",
-      "ruoloId": "scouting-settore-giovanile",
+      "ruoloId": "direttore-sportivo",
       "dalla": "2023-24",
       "fonteId": "f-sito-atalanta",
       "verificatoGiorniFa": 1,
       "attendibilita": "alta"
     },
     {
-      "id": "inc-0013",
-      "personaId": "p-0013",
-      "clubId": "atalanta",
-      "ruoloId": "scouting-settore-giovanile",
-      "dalla": "2024-25",
-      "fonteId": "f-sito-atalanta",
-      "verificatoGiorniFa": 19,
-      "attendibilita": "alta"
-    },
-    {
-      "id": "inc-0014",
-      "personaId": "p-0014",
-      "clubId": "atalanta",
-      "ruoloId": "scouting-settore-giovanile",
-      "dalla": "2026-27",
-      "fonteId": "f-sito-atalanta",
-      "verificatoGiorniFa": 17,
-      "attendibilita": "alta"
-    },
-    {
-      "id": "inc-0015",
-      "personaId": "p-0015",
-      "clubId": "atalanta",
-      "ruoloId": "allenatore-giovanile",
-      "dalla": "2022-23",
-      "fonteId": "f-art-0003",
-      "verificatoGiorniFa": 10,
-      "attendibilita": "media"
-    },
-    {
-      "id": "inc-0016",
-      "personaId": "p-0016",
-      "clubId": "biellese",
-      "ruoloId": "presidente",
-      "dalla": "2024-25",
-      "fonteId": "f-sito-biellese",
-      "verificatoGiorniFa": 29,
-      "attendibilita": "alta"
-    },
-    {
-      "id": "inc-0017",
-      "personaId": "p-0017",
-      "clubId": "biellese",
-      "ruoloId": "direttore-sportivo",
-      "dalla": "2024-25",
-      "fonteId": "f-art-0004",
-      "verificatoGiorniFa": 23,
-      "attendibilita": "media"
-    },
-    {
-      "id": "inc-0018",
-      "personaId": "p-0018",
-      "clubId": "biellese",
-      "ruoloId": "allenatore",
-      "dalla": "2026-27",
-      "fonteId": "f-art-0005",
-      "verificatoGiorniFa": 50,
-      "attendibilita": "fonti-discordanti"
-    },
-    {
-      "id": "inc-0019",
-      "personaId": "p-0019",
-      "clubId": "biellese",
-      "ruoloId": "allenatore",
-      "dalla": "2026-27",
-      "fonteId": "f-art-0006",
-      "verificatoGiorniFa": 60,
-      "attendibilita": "fonti-discordanti"
-    },
-    {
-      "id": "inc-0020",
-      "personaId": "p-0020",
-      "clubId": "lugano",
-      "ruoloId": "presidente",
-      "dalla": "2025-26",
-      "fonteId": "f-sito-lugano",
-      "verificatoGiorniFa": 7,
-      "attendibilita": "alta"
-    },
-    {
-      "id": "inc-0021",
-      "personaId": "p-0021",
-      "clubId": "lugano",
-      "ruoloId": "direttore-sportivo",
-      "dalla": "2023-24",
-      "fonteId": "f-sito-lugano",
-      "verificatoGiorniFa": 9,
-      "attendibilita": "alta"
-    },
-    {
-      "id": "inc-0022",
-      "personaId": "p-0022",
-      "clubId": "lugano",
-      "ruoloId": "scouting-prima-squadra",
-      "dalla": "2023-24",
-      "fonteId": "f-art-0007",
-      "verificatoGiorniFa": 17,
-      "attendibilita": "media"
-    },
-    {
       "id": "inc-0023",
       "personaId": "p-0023",
-      "clubId": "lugano",
-      "ruoloId": "scouting-prima-squadra",
-      "dalla": "2025-26",
-      "fonteId": "f-art-0008",
-      "verificatoGiorniFa": 11,
+      "clubId": "cagliari",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2023-24",
+      "fonteId": "f-art-0010",
+      "verificatoGiorniFa": 8,
       "attendibilita": "media"
     },
     {
       "id": "inc-0024",
       "personaId": "p-0024",
-      "clubId": "lugano",
-      "ruoloId": "scouting-prima-squadra",
-      "dalla": "2022-23",
-      "fonteId": "f-sito-lugano",
-      "verificatoGiorniFa": 29,
+      "clubId": "como",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-como",
+      "verificatoGiorniFa": 2,
       "attendibilita": "alta"
     },
     {
       "id": "inc-0025",
       "personaId": "p-0025",
-      "clubId": "lugano",
-      "ruoloId": "allenatore",
-      "dalla": "2022-23",
-      "fonteId": "f-art-0009",
-      "verificatoGiorniFa": 21,
-      "attendibilita": "media"
+      "clubId": "fiorentina",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-fiorentina",
+      "verificatoGiorniFa": 6,
+      "attendibilita": "alta"
     },
     {
       "id": "inc-0026",
       "personaId": "p-0026",
-      "clubId": "lugano",
-      "ruoloId": "responsabile-settore-giovanile",
-      "dalla": "2023-24",
-      "fonteId": "f-sito-lugano",
-      "verificatoGiorniFa": 26,
+      "clubId": "frosinone",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-frosinone",
+      "verificatoGiorniFa": 19,
       "attendibilita": "alta"
     },
     {
       "id": "inc-0027",
       "personaId": "p-0027",
-      "clubId": "lugano",
-      "ruoloId": "scouting-settore-giovanile",
+      "clubId": "genoa",
+      "ruoloId": "direttore-sportivo",
       "dalla": "2026-27",
-      "fonteId": "f-sito-lugano",
-      "verificatoGiorniFa": 27,
+      "fonteId": "f-sito-genoa",
+      "verificatoGiorniFa": 6,
       "attendibilita": "alta"
     },
     {
       "id": "inc-0028",
       "personaId": "p-0028",
-      "clubId": "lugano",
-      "ruoloId": "scouting-settore-giovanile",
-      "dalla": "2024-25",
-      "fonteId": "f-sito-lugano",
-      "verificatoGiorniFa": 7,
-      "attendibilita": "alta"
+      "clubId": "inter",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2023-24",
+      "fonteId": "f-art-0011",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "media"
     },
     {
       "id": "inc-0029",
       "personaId": "p-0029",
-      "clubId": "lugano",
+      "clubId": "juventus",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-juventus",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0030",
+      "personaId": "p-0030",
+      "clubId": "lazio",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-lazio",
+      "verificatoGiorniFa": 19,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0031",
+      "personaId": "p-0031",
+      "clubId": "lecce",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-lecce",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0032",
+      "personaId": "p-0032",
+      "clubId": "milan",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-milan",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0033",
+      "personaId": "p-0033",
+      "clubId": "monza",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-monza",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0034",
+      "personaId": "p-0034",
+      "clubId": "napoli",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-napoli",
+      "verificatoGiorniFa": 15,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0035",
+      "personaId": "p-0035",
+      "clubId": "parma",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-parma",
+      "verificatoGiorniFa": 6,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0036",
+      "personaId": "p-0036",
+      "clubId": "roma",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2023-24",
+      "fonteId": "f-art-0012",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0037",
+      "personaId": "p-0037",
+      "clubId": "sassuolo",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-sassuolo",
+      "verificatoGiorniFa": 14,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0038",
+      "personaId": "p-0038",
+      "clubId": "torino",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-torino",
+      "verificatoGiorniFa": 7,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0039",
+      "personaId": "p-0039",
+      "clubId": "udinese",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-udinese",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0040",
+      "personaId": "p-0040",
+      "clubId": "venezia",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-venezia",
+      "verificatoGiorniFa": 14,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0041",
+      "personaId": "p-0041",
+      "clubId": "atalanta",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-atalanta",
+      "verificatoGiorniFa": 1,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0042",
+      "personaId": "p-0042",
+      "clubId": "atalanta",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-atalanta",
+      "verificatoGiorniFa": 11,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0043",
+      "personaId": "p-0043",
+      "clubId": "atalanta",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-atalanta",
+      "verificatoGiorniFa": 9,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0044",
+      "personaId": "p-0044",
+      "clubId": "atalanta",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0013",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0045",
+      "personaId": "p-0045",
+      "clubId": "bologna",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-bologna",
+      "verificatoGiorniFa": 7,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0046",
+      "personaId": "p-0046",
+      "clubId": "bologna",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-bologna",
+      "verificatoGiorniFa": 8,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0047",
+      "personaId": "p-0047",
+      "clubId": "bologna",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-bologna",
+      "verificatoGiorniFa": 3,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0048",
+      "personaId": "p-0048",
+      "clubId": "bologna",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2023-24",
+      "fonteId": "f-art-0014",
+      "verificatoGiorniFa": 14,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0049",
+      "personaId": "p-0049",
+      "clubId": "cagliari",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-cagliari",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0050",
+      "personaId": "p-0050",
+      "clubId": "cagliari",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-cagliari",
+      "verificatoGiorniFa": 2,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0051",
+      "personaId": "p-0051",
+      "clubId": "cagliari",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-cagliari",
+      "verificatoGiorniFa": 18,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0052",
+      "personaId": "p-0052",
+      "clubId": "cagliari",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-cagliari",
+      "verificatoGiorniFa": 1,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0053",
+      "personaId": "p-0053",
+      "clubId": "cagliari",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-cagliari",
+      "verificatoGiorniFa": 19,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0054",
+      "personaId": "p-0054",
+      "clubId": "como",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-como",
+      "verificatoGiorniFa": 6,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0055",
+      "personaId": "p-0055",
+      "clubId": "como",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2023-24",
+      "fonteId": "f-art-0015",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0056",
+      "personaId": "p-0056",
+      "clubId": "como",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-como",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0057",
+      "personaId": "p-0057",
+      "clubId": "frosinone",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-frosinone",
+      "verificatoGiorniFa": 1,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0058",
+      "personaId": "p-0058",
+      "clubId": "frosinone",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-frosinone",
+      "verificatoGiorniFa": 4,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0059",
+      "personaId": "p-0059",
+      "clubId": "frosinone",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0016",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0060",
+      "personaId": "p-0060",
+      "clubId": "juventus",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2026-27",
+      "fonteId": "f-art-0017",
+      "verificatoGiorniFa": 11,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0061",
+      "personaId": "p-0061",
+      "clubId": "juventus",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-juventus",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0062",
+      "personaId": "p-0062",
+      "clubId": "lazio",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-lazio",
+      "verificatoGiorniFa": 11,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0063",
+      "personaId": "p-0063",
+      "clubId": "lazio",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-lazio",
+      "verificatoGiorniFa": 3,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0064",
+      "personaId": "p-0064",
+      "clubId": "lazio",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-lazio",
+      "verificatoGiorniFa": 8,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0065",
+      "personaId": "p-0065",
+      "clubId": "lazio",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-lazio",
+      "verificatoGiorniFa": 11,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0066",
+      "personaId": "p-0066",
+      "clubId": "lazio",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-lazio",
+      "verificatoGiorniFa": 1,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0067",
+      "personaId": "p-0067",
+      "clubId": "monza",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-monza",
+      "verificatoGiorniFa": 16,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0068",
+      "personaId": "p-0068",
+      "clubId": "monza",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0018",
+      "verificatoGiorniFa": 4,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0069",
+      "personaId": "p-0069",
+      "clubId": "monza",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0019",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0070",
+      "personaId": "p-0070",
+      "clubId": "napoli",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-napoli",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0071",
+      "personaId": "p-0071",
+      "clubId": "napoli",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-napoli",
+      "verificatoGiorniFa": 9,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0072",
+      "personaId": "p-0072",
+      "clubId": "napoli",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-art-0020",
+      "verificatoGiorniFa": 10,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0073",
+      "personaId": "p-0073",
+      "clubId": "napoli",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2023-24",
+      "fonteId": "f-art-0021",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0074",
+      "personaId": "p-0074",
+      "clubId": "roma",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-roma",
+      "verificatoGiorniFa": 18,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0075",
+      "personaId": "p-0075",
+      "clubId": "roma",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-roma",
+      "verificatoGiorniFa": 10,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0076",
+      "personaId": "p-0076",
+      "clubId": "roma",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0022",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0077",
+      "personaId": "p-0077",
+      "clubId": "roma",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-roma",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0078",
+      "personaId": "p-0078",
+      "clubId": "roma",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-roma",
+      "verificatoGiorniFa": 14,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0079",
+      "personaId": "p-0079",
+      "clubId": "sassuolo",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-sassuolo",
+      "verificatoGiorniFa": 14,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0080",
+      "personaId": "p-0080",
+      "clubId": "sassuolo",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0023",
+      "verificatoGiorniFa": 16,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0081",
+      "personaId": "p-0081",
+      "clubId": "sassuolo",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-art-0024",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0082",
+      "personaId": "p-0082",
+      "clubId": "sassuolo",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-art-0025",
+      "verificatoGiorniFa": 19,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0083",
+      "personaId": "p-0083",
+      "clubId": "torino",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-torino",
+      "verificatoGiorniFa": 2,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0084",
+      "personaId": "p-0084",
+      "clubId": "torino",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-torino",
+      "verificatoGiorniFa": 10,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0085",
+      "personaId": "p-0085",
+      "clubId": "torino",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-torino",
+      "verificatoGiorniFa": 7,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0086",
+      "personaId": "p-0086",
+      "clubId": "torino",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2026-27",
+      "fonteId": "f-art-0026",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0087",
+      "personaId": "p-0087",
+      "clubId": "torino",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-torino",
+      "verificatoGiorniFa": 18,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0088",
+      "personaId": "p-0088",
+      "clubId": "venezia",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-venezia",
+      "verificatoGiorniFa": 2,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0089",
+      "personaId": "p-0089",
+      "clubId": "venezia",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-venezia",
+      "verificatoGiorniFa": 4,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0090",
+      "personaId": "p-0090",
+      "clubId": "venezia",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-venezia",
+      "verificatoGiorniFa": 16,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0091",
+      "personaId": "p-0091",
+      "clubId": "venezia",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0027",
+      "verificatoGiorniFa": 10,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0092",
+      "personaId": "p-0092",
+      "clubId": "venezia",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-venezia",
+      "verificatoGiorniFa": 10,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0093",
+      "personaId": "p-0093",
+      "clubId": "atalanta",
+      "ruoloId": "allenatore",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-atalanta",
+      "verificatoGiorniFa": 13,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0094",
+      "personaId": "p-0094",
+      "clubId": "bologna",
+      "ruoloId": "allenatore",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-bologna",
+      "verificatoGiorniFa": 16,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0095",
+      "personaId": "p-0095",
+      "clubId": "cagliari",
+      "ruoloId": "allenatore",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-cagliari",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0096",
+      "personaId": "p-0096",
+      "clubId": "como",
+      "ruoloId": "allenatore",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0028",
+      "verificatoGiorniFa": 4,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0097",
+      "personaId": "p-0097",
+      "clubId": "fiorentina",
+      "ruoloId": "allenatore",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-fiorentina",
+      "verificatoGiorniFa": 3,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0098",
+      "personaId": "p-0098",
+      "clubId": "frosinone",
+      "ruoloId": "allenatore",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-frosinone",
+      "verificatoGiorniFa": 4,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0099",
+      "personaId": "p-0099",
+      "clubId": "genoa",
+      "ruoloId": "allenatore",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-genoa",
+      "verificatoGiorniFa": 9,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0100",
+      "personaId": "p-0100",
+      "clubId": "inter",
+      "ruoloId": "allenatore",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-inter",
+      "verificatoGiorniFa": 2,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0101",
+      "personaId": "p-0101",
+      "clubId": "juventus",
+      "ruoloId": "allenatore",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-juventus",
+      "verificatoGiorniFa": 3,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0102",
+      "personaId": "p-0102",
+      "clubId": "lazio",
+      "ruoloId": "allenatore",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0029",
+      "verificatoGiorniFa": 18,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0103",
+      "personaId": "p-0103",
+      "clubId": "lecce",
+      "ruoloId": "allenatore",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-lecce",
+      "verificatoGiorniFa": 4,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0104",
+      "personaId": "p-0104",
+      "clubId": "milan",
+      "ruoloId": "allenatore",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-milan",
+      "verificatoGiorniFa": 19,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0105",
+      "personaId": "p-0105",
+      "clubId": "monza",
+      "ruoloId": "allenatore",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-monza",
+      "verificatoGiorniFa": 17,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0106",
+      "personaId": "p-0106",
+      "clubId": "napoli",
+      "ruoloId": "allenatore",
+      "dalla": "2023-24",
+      "fonteId": "f-art-0030",
+      "verificatoGiorniFa": 3,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0107",
+      "personaId": "p-0107",
+      "clubId": "parma",
+      "ruoloId": "allenatore",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-parma",
+      "verificatoGiorniFa": 7,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0108",
+      "personaId": "p-0108",
+      "clubId": "roma",
+      "ruoloId": "allenatore",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-roma",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0109",
+      "personaId": "p-0109",
+      "clubId": "sassuolo",
+      "ruoloId": "allenatore",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-sassuolo",
+      "verificatoGiorniFa": 8,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0110",
+      "personaId": "p-0110",
+      "clubId": "torino",
+      "ruoloId": "allenatore",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-torino",
+      "verificatoGiorniFa": 4,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0111",
+      "personaId": "p-0111",
+      "clubId": "udinese",
+      "ruoloId": "allenatore",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-udinese",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0112",
+      "personaId": "p-0112",
+      "clubId": "venezia",
+      "ruoloId": "allenatore",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-venezia",
+      "verificatoGiorniFa": 13,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0113",
+      "personaId": "p-0113",
+      "clubId": "atalanta",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0031",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0114",
+      "personaId": "p-0114",
+      "clubId": "bologna",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-bologna",
+      "verificatoGiorniFa": 14,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0115",
+      "personaId": "p-0115",
+      "clubId": "fiorentina",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-fiorentina",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0116",
+      "personaId": "p-0116",
+      "clubId": "frosinone",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0032",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0117",
+      "personaId": "p-0117",
+      "clubId": "genoa",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-genoa",
+      "verificatoGiorniFa": 15,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0118",
+      "personaId": "p-0118",
+      "clubId": "inter",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-inter",
+      "verificatoGiorniFa": 14,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0119",
+      "personaId": "p-0119",
+      "clubId": "juventus",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-juventus",
+      "verificatoGiorniFa": 15,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0120",
+      "personaId": "p-0120",
+      "clubId": "lazio",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-lazio",
+      "verificatoGiorniFa": 16,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0121",
+      "personaId": "p-0121",
+      "clubId": "lecce",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-lecce",
+      "verificatoGiorniFa": 8,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0122",
+      "personaId": "p-0122",
+      "clubId": "milan",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-milan",
+      "verificatoGiorniFa": 4,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0123",
+      "personaId": "p-0123",
+      "clubId": "monza",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-monza",
+      "verificatoGiorniFa": 10,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0124",
+      "personaId": "p-0124",
+      "clubId": "napoli",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-napoli",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0125",
+      "personaId": "p-0125",
+      "clubId": "parma",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-art-0033",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0126",
+      "personaId": "p-0126",
+      "clubId": "roma",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-roma",
+      "verificatoGiorniFa": 13,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0127",
+      "personaId": "p-0127",
+      "clubId": "sassuolo",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0034",
+      "verificatoGiorniFa": 1,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0128",
+      "personaId": "p-0128",
+      "clubId": "torino",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-torino",
+      "verificatoGiorniFa": 9,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0129",
+      "personaId": "p-0129",
+      "clubId": "udinese",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-udinese",
+      "verificatoGiorniFa": 2,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0130",
+      "personaId": "p-0130",
+      "clubId": "venezia",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-venezia",
+      "verificatoGiorniFa": 16,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0131",
+      "personaId": "p-0131",
+      "clubId": "bologna",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-bologna",
+      "verificatoGiorniFa": 16,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0132",
+      "personaId": "p-0132",
+      "clubId": "bologna",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-art-0035",
+      "verificatoGiorniFa": 18,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0133",
+      "personaId": "p-0133",
+      "clubId": "bologna",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-bologna",
+      "verificatoGiorniFa": 14,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0134",
+      "personaId": "p-0134",
+      "clubId": "cagliari",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-cagliari",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0135",
+      "personaId": "p-0135",
+      "clubId": "cagliari",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-cagliari",
+      "verificatoGiorniFa": 13,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0136",
+      "personaId": "p-0136",
+      "clubId": "cagliari",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-cagliari",
+      "verificatoGiorniFa": 1,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0137",
+      "personaId": "p-0137",
+      "clubId": "como",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-art-0036",
+      "verificatoGiorniFa": 19,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0138",
+      "personaId": "p-0138",
+      "clubId": "como",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-art-0037",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0139",
+      "personaId": "p-0139",
+      "clubId": "como",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-como",
+      "verificatoGiorniFa": 11,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0140",
+      "personaId": "p-0140",
+      "clubId": "fiorentina",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-fiorentina",
+      "verificatoGiorniFa": 14,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0141",
+      "personaId": "p-0141",
+      "clubId": "fiorentina",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-fiorentina",
+      "verificatoGiorniFa": 14,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0142",
+      "personaId": "p-0142",
+      "clubId": "fiorentina",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-fiorentina",
+      "verificatoGiorniFa": 16,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0143",
+      "personaId": "p-0143",
+      "clubId": "frosinone",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-frosinone",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0144",
+      "personaId": "p-0144",
+      "clubId": "frosinone",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-frosinone",
+      "verificatoGiorniFa": 14,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0145",
+      "personaId": "p-0145",
+      "clubId": "frosinone",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-frosinone",
+      "verificatoGiorniFa": 16,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0146",
+      "personaId": "p-0146",
+      "clubId": "juventus",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-art-0038",
+      "verificatoGiorniFa": 8,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0147",
+      "personaId": "p-0147",
+      "clubId": "juventus",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-juventus",
+      "verificatoGiorniFa": 19,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0148",
+      "personaId": "p-0148",
+      "clubId": "juventus",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-juventus",
+      "verificatoGiorniFa": 6,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0149",
+      "personaId": "p-0149",
+      "clubId": "juventus",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-juventus",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0150",
+      "personaId": "p-0150",
+      "clubId": "lecce",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-art-0039",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0151",
+      "personaId": "p-0151",
+      "clubId": "lecce",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-lecce",
+      "verificatoGiorniFa": 3,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0152",
+      "personaId": "p-0152",
+      "clubId": "monza",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-monza",
+      "verificatoGiorniFa": 7,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0153",
+      "personaId": "p-0153",
+      "clubId": "monza",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-monza",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0154",
+      "personaId": "p-0154",
+      "clubId": "napoli",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-napoli",
+      "verificatoGiorniFa": 9,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0155",
+      "personaId": "p-0155",
+      "clubId": "napoli",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-napoli",
+      "verificatoGiorniFa": 7,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0156",
+      "personaId": "p-0156",
+      "clubId": "parma",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-parma",
+      "verificatoGiorniFa": 2,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0157",
+      "personaId": "p-0157",
+      "clubId": "parma",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-parma",
+      "verificatoGiorniFa": 9,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0158",
+      "personaId": "p-0158",
+      "clubId": "parma",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-parma",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0159",
+      "personaId": "p-0159",
+      "clubId": "parma",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-parma",
+      "verificatoGiorniFa": 4,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0160",
+      "personaId": "p-0160",
+      "clubId": "parma",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0040",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0161",
+      "personaId": "p-0161",
+      "clubId": "roma",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-roma",
+      "verificatoGiorniFa": 11,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0162",
+      "personaId": "p-0162",
+      "clubId": "roma",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-roma",
+      "verificatoGiorniFa": 1,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0163",
+      "personaId": "p-0163",
+      "clubId": "roma",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0041",
+      "verificatoGiorniFa": 8,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0164",
+      "personaId": "p-0164",
+      "clubId": "sassuolo",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-art-0042",
+      "verificatoGiorniFa": 4,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0165",
+      "personaId": "p-0165",
+      "clubId": "sassuolo",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-sassuolo",
+      "verificatoGiorniFa": 14,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0166",
+      "personaId": "p-0166",
+      "clubId": "torino",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-torino",
+      "verificatoGiorniFa": 17,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0167",
+      "personaId": "p-0167",
+      "clubId": "torino",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-torino",
+      "verificatoGiorniFa": 14,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0168",
+      "personaId": "p-0168",
+      "clubId": "torino",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0043",
+      "verificatoGiorniFa": 9,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0169",
+      "personaId": "p-0169",
+      "clubId": "torino",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0044",
+      "verificatoGiorniFa": 16,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0170",
+      "personaId": "p-0170",
+      "clubId": "torino",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-torino",
+      "verificatoGiorniFa": 8,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0171",
+      "personaId": "p-0171",
+      "clubId": "atalanta",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-atalanta",
+      "verificatoGiorniFa": 9,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0172",
+      "personaId": "p-0172",
+      "clubId": "bologna",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-bologna",
+      "verificatoGiorniFa": 15,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0173",
+      "personaId": "p-0173",
+      "clubId": "cagliari",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-art-0045",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0174",
+      "personaId": "p-0174",
+      "clubId": "fiorentina",
       "ruoloId": "allenatore-giovanile",
       "dalla": "2024-25",
+      "fonteId": "f-sito-fiorentina",
+      "verificatoGiorniFa": 13,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0175",
+      "personaId": "p-0175",
+      "clubId": "frosinone",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-frosinone",
+      "verificatoGiorniFa": 15,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0176",
+      "personaId": "p-0176",
+      "clubId": "genoa",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0046",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0177",
+      "personaId": "p-0177",
+      "clubId": "inter",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-inter",
+      "verificatoGiorniFa": 8,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0178",
+      "personaId": "p-0178",
+      "clubId": "lazio",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-lazio",
+      "verificatoGiorniFa": 10,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0179",
+      "personaId": "p-0179",
+      "clubId": "lecce",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-lecce",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0180",
+      "personaId": "p-0180",
+      "clubId": "milan",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-art-0047",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0181",
+      "personaId": "p-0181",
+      "clubId": "monza",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-monza",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0182",
+      "personaId": "p-0182",
+      "clubId": "napoli",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-napoli",
+      "verificatoGiorniFa": 18,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0183",
+      "personaId": "p-0183",
+      "clubId": "parma",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0048",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0184",
+      "personaId": "p-0184",
+      "clubId": "roma",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-roma",
+      "verificatoGiorniFa": 18,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0185",
+      "personaId": "p-0185",
+      "clubId": "sassuolo",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-sassuolo",
+      "verificatoGiorniFa": 9,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0186",
+      "personaId": "p-0186",
+      "clubId": "torino",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-art-0049",
+      "verificatoGiorniFa": 3,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0187",
+      "personaId": "p-0187",
+      "clubId": "udinese",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-udinese",
+      "verificatoGiorniFa": 15,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0188",
+      "personaId": "p-0188",
+      "clubId": "venezia",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0050",
+      "verificatoGiorniFa": 11,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0189",
+      "personaId": "p-0189",
+      "clubId": "alessandria",
+      "ruoloId": "presidente",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0051",
+      "verificatoGiorniFa": 50,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0190",
+      "personaId": "p-0190",
+      "clubId": "asti",
+      "ruoloId": "presidente",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-asti",
+      "verificatoGiorniFa": 45,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0191",
+      "personaId": "p-0191",
+      "clubId": "biellese",
+      "ruoloId": "presidente",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-biellese",
+      "verificatoGiorniFa": 38,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0192",
+      "personaId": "p-0192",
+      "clubId": "bra",
+      "ruoloId": "presidente",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0052",
+      "verificatoGiorniFa": 61,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0193",
+      "personaId": "p-0193",
+      "clubId": "celle-varazze",
+      "ruoloId": "presidente",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-celle-varazze",
+      "verificatoGiorniFa": 48,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0194",
+      "personaId": "p-0194",
+      "clubId": "chisola",
+      "ruoloId": "presidente",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-chisola",
+      "verificatoGiorniFa": 17,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0195",
+      "personaId": "p-0195",
+      "clubId": "fezzanese",
+      "ruoloId": "presidente",
+      "dalla": "2023-24",
+      "fonteId": "f-art-0053",
+      "verificatoGiorniFa": 58,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0196",
+      "personaId": "p-0196",
+      "clubId": "gozzano",
+      "ruoloId": "presidente",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-gozzano",
+      "verificatoGiorniFa": 31,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0197",
+      "personaId": "p-0197",
+      "clubId": "imperia",
+      "ruoloId": "presidente",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-imperia",
+      "verificatoGiorniFa": 14,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0198",
+      "personaId": "p-0198",
+      "clubId": "lascaris",
+      "ruoloId": "presidente",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0054",
+      "verificatoGiorniFa": 15,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0199",
+      "personaId": "p-0199",
+      "clubId": "ligorna",
+      "ruoloId": "presidente",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0055",
+      "verificatoGiorniFa": 62,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0200",
+      "personaId": "p-0200",
+      "clubId": "millesimo",
+      "ruoloId": "presidente",
+      "dalla": "2026-27",
+      "fonteId": "f-art-0056",
+      "verificatoGiorniFa": 7,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0201",
+      "personaId": "p-0201",
+      "clubId": "saluzzo",
+      "ruoloId": "presidente",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-saluzzo",
+      "verificatoGiorniFa": 45,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0202",
+      "personaId": "p-0202",
+      "clubId": "sanremese",
+      "ruoloId": "presidente",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-sanremese",
+      "verificatoGiorniFa": 39,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0203",
+      "personaId": "p-0203",
+      "clubId": "sestri-levante",
+      "ruoloId": "presidente",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-sestri-levante",
+      "verificatoGiorniFa": 63,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0204",
+      "personaId": "p-0204",
+      "clubId": "valenzana-mado",
+      "ruoloId": "presidente",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-valenzana-mado",
+      "verificatoGiorniFa": 64,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0205",
+      "personaId": "p-0205",
+      "clubId": "alessandria",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-alessandria",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0206",
+      "personaId": "p-0206",
+      "clubId": "asti",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-asti",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0207",
+      "personaId": "p-0207",
+      "clubId": "biellese",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-biellese",
+      "verificatoGiorniFa": 49,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0208",
+      "personaId": "p-0208",
+      "clubId": "chisola",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2023-24",
+      "fonteId": "f-art-0057",
+      "verificatoGiorniFa": 43,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0209",
+      "personaId": "p-0209",
+      "clubId": "derthona",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-derthona",
+      "verificatoGiorniFa": 43,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0210",
+      "personaId": "p-0210",
+      "clubId": "fezzanese",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-fezzanese",
+      "verificatoGiorniFa": 14,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0211",
+      "personaId": "p-0211",
+      "clubId": "lascaris",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-lascaris",
+      "verificatoGiorniFa": 11,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0212",
+      "personaId": "p-0212",
+      "clubId": "ligorna",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-ligorna",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0213",
+      "personaId": "p-0213",
+      "clubId": "saluzzo",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-saluzzo",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0214",
+      "personaId": "p-0214",
+      "clubId": "sanremese",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-sanremese",
+      "verificatoGiorniFa": 75,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0215",
+      "personaId": "p-0215",
+      "clubId": "sestri-levante",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-sestri-levante",
+      "verificatoGiorniFa": 21,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0216",
+      "personaId": "p-0216",
+      "clubId": "valenzana-mado",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-valenzana-mado",
+      "verificatoGiorniFa": 73,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0217",
+      "personaId": "p-0217",
+      "clubId": "alessandria",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-alessandria",
+      "verificatoGiorniFa": 33,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0218",
+      "personaId": "p-0218",
+      "clubId": "biellese",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-biellese",
+      "verificatoGiorniFa": 8,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0219",
+      "personaId": "p-0219",
+      "clubId": "biellese",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-biellese",
+      "verificatoGiorniFa": 40,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0220",
+      "personaId": "p-0220",
+      "clubId": "gozzano",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-gozzano",
+      "verificatoGiorniFa": 41,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0221",
+      "personaId": "p-0221",
+      "clubId": "gozzano",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0058",
+      "verificatoGiorniFa": 31,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0222",
+      "personaId": "p-0222",
+      "clubId": "alessandria",
+      "ruoloId": "allenatore",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-alessandria",
+      "verificatoGiorniFa": 17,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0223",
+      "personaId": "p-0223",
+      "clubId": "asti",
+      "ruoloId": "allenatore",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-asti",
+      "verificatoGiorniFa": 42,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0224",
+      "personaId": "p-0224",
+      "clubId": "biellese",
+      "ruoloId": "allenatore",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-biellese",
+      "verificatoGiorniFa": 13,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0225",
+      "personaId": "p-0225",
+      "clubId": "borgosesia",
+      "ruoloId": "allenatore",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-borgosesia",
+      "verificatoGiorniFa": 70,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0226",
+      "personaId": "p-0226",
+      "clubId": "bra",
+      "ruoloId": "allenatore",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-bra",
+      "verificatoGiorniFa": 61,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0227",
+      "personaId": "p-0227",
+      "clubId": "celle-varazze",
+      "ruoloId": "allenatore",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0059",
+      "verificatoGiorniFa": 40,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0228",
+      "personaId": "p-0228",
+      "clubId": "chisola",
+      "ruoloId": "allenatore",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-chisola",
+      "verificatoGiorniFa": 30,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0229",
+      "personaId": "p-0229",
+      "clubId": "derthona",
+      "ruoloId": "allenatore",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-derthona",
+      "verificatoGiorniFa": 32,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0230",
+      "personaId": "p-0230",
+      "clubId": "fezzanese",
+      "ruoloId": "allenatore",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0060",
+      "verificatoGiorniFa": 18,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0231",
+      "personaId": "p-0231",
+      "clubId": "gozzano",
+      "ruoloId": "allenatore",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-gozzano",
+      "verificatoGiorniFa": 39,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0232",
+      "personaId": "p-0232",
+      "clubId": "imperia",
+      "ruoloId": "allenatore",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-imperia",
+      "verificatoGiorniFa": 67,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0233",
+      "personaId": "p-0233",
+      "clubId": "lascaris",
+      "ruoloId": "allenatore",
+      "dalla": "2024-25",
+      "fonteId": "f-art-0061",
+      "verificatoGiorniFa": 53,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0234",
+      "personaId": "p-0234",
+      "clubId": "ligorna",
+      "ruoloId": "allenatore",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-ligorna",
+      "verificatoGiorniFa": 14,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0235",
+      "personaId": "p-0235",
+      "clubId": "millesimo",
+      "ruoloId": "allenatore",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0062",
+      "verificatoGiorniFa": 42,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0236",
+      "personaId": "p-0236",
+      "clubId": "saluzzo",
+      "ruoloId": "allenatore",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-saluzzo",
+      "verificatoGiorniFa": 41,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0237",
+      "personaId": "p-0237",
+      "clubId": "sanremese",
+      "ruoloId": "allenatore",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0063",
+      "verificatoGiorniFa": 71,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0238",
+      "personaId": "p-0238",
+      "clubId": "sestri-levante",
+      "ruoloId": "allenatore",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-sestri-levante",
+      "verificatoGiorniFa": 30,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0239",
+      "personaId": "p-0239",
+      "clubId": "valenzana-mado",
+      "ruoloId": "allenatore",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-valenzana-mado",
+      "verificatoGiorniFa": 55,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0240",
+      "personaId": "p-0240",
+      "clubId": "borgosesia",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-borgosesia",
+      "verificatoGiorniFa": 50,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0241",
+      "personaId": "p-0241",
+      "clubId": "celle-varazze",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-celle-varazze",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0242",
+      "personaId": "p-0242",
+      "clubId": "derthona",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-derthona",
+      "verificatoGiorniFa": 66,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0243",
+      "personaId": "p-0243",
+      "clubId": "fezzanese",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-fezzanese",
+      "verificatoGiorniFa": 55,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0244",
+      "personaId": "p-0244",
+      "clubId": "gozzano",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0064",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0245",
+      "personaId": "p-0245",
+      "clubId": "imperia",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-imperia",
+      "verificatoGiorniFa": 53,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0246",
+      "personaId": "p-0246",
+      "clubId": "lascaris",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-lascaris",
+      "verificatoGiorniFa": 50,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0247",
+      "personaId": "p-0247",
+      "clubId": "valenzana-mado",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-art-0065",
+      "verificatoGiorniFa": 7,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0248",
+      "personaId": "p-0248",
+      "clubId": "derthona",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-derthona",
+      "verificatoGiorniFa": 9,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0249",
+      "personaId": "p-0249",
+      "clubId": "derthona",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-derthona",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0250",
+      "personaId": "p-0250",
+      "clubId": "fezzanese",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-fezzanese",
+      "verificatoGiorniFa": 61,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0251",
+      "personaId": "p-0251",
+      "clubId": "fezzanese",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-fezzanese",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0252",
+      "personaId": "p-0252",
+      "clubId": "gozzano",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-gozzano",
+      "verificatoGiorniFa": 61,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0253",
+      "personaId": "p-0253",
+      "clubId": "gozzano",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-gozzano",
+      "verificatoGiorniFa": 8,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0254",
+      "personaId": "p-0254",
+      "clubId": "biellese",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0066",
+      "verificatoGiorniFa": 28,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0255",
+      "personaId": "p-0255",
+      "clubId": "borgosesia",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0067",
+      "verificatoGiorniFa": 27,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0256",
+      "personaId": "p-0256",
+      "clubId": "bra",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-bra",
+      "verificatoGiorniFa": 4,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0257",
+      "personaId": "p-0257",
+      "clubId": "celle-varazze",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-celle-varazze",
+      "verificatoGiorniFa": 23,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0258",
+      "personaId": "p-0258",
+      "clubId": "chisola",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-chisola",
+      "verificatoGiorniFa": 36,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0259",
+      "personaId": "p-0259",
+      "clubId": "fezzanese",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-fezzanese",
+      "verificatoGiorniFa": 19,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0260",
+      "personaId": "p-0260",
+      "clubId": "sanremese",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-sanremese",
+      "verificatoGiorniFa": 38,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0261",
+      "personaId": "p-0261",
+      "clubId": "valenzana-mado",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-art-0068",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0262",
+      "personaId": "p-0262",
+      "clubId": "basilea",
+      "ruoloId": "presidente",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0069",
+      "verificatoGiorniFa": 28,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0263",
+      "personaId": "p-0263",
+      "clubId": "grasshopper",
+      "ruoloId": "presidente",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-grasshopper",
+      "verificatoGiorniFa": 14,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0264",
+      "personaId": "p-0264",
+      "clubId": "losanna",
+      "ruoloId": "presidente",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-losanna",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0265",
+      "personaId": "p-0265",
+      "clubId": "lucerna",
+      "ruoloId": "presidente",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-lucerna",
+      "verificatoGiorniFa": 28,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0266",
+      "personaId": "p-0266",
+      "clubId": "lugano",
+      "ruoloId": "presidente",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-lugano",
+      "verificatoGiorniFa": 27,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0267",
+      "personaId": "p-0267",
+      "clubId": "san-gallo",
+      "ruoloId": "presidente",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-san-gallo",
+      "verificatoGiorniFa": 19,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0268",
+      "personaId": "p-0268",
+      "clubId": "servette",
+      "ruoloId": "presidente",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0070",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0269",
+      "personaId": "p-0269",
+      "clubId": "sion",
+      "ruoloId": "presidente",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-sion",
+      "verificatoGiorniFa": 15,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0270",
+      "personaId": "p-0270",
+      "clubId": "thun",
+      "ruoloId": "presidente",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-thun",
+      "verificatoGiorniFa": 4,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0271",
+      "personaId": "p-0271",
+      "clubId": "vaduz",
+      "ruoloId": "presidente",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-vaduz",
+      "verificatoGiorniFa": 26,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0272",
+      "personaId": "p-0272",
+      "clubId": "young-boys",
+      "ruoloId": "presidente",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0071",
+      "verificatoGiorniFa": 13,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0273",
+      "personaId": "p-0273",
+      "clubId": "zurigo",
+      "ruoloId": "presidente",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-zurigo",
+      "verificatoGiorniFa": 14,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0274",
+      "personaId": "p-0274",
+      "clubId": "basilea",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2024-25",
+      "fonteId": "f-art-0072",
+      "verificatoGiorniFa": 21,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0275",
+      "personaId": "p-0275",
+      "clubId": "grasshopper",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-grasshopper",
+      "verificatoGiorniFa": 1,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0276",
+      "personaId": "p-0276",
+      "clubId": "lucerna",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-lucerna",
+      "verificatoGiorniFa": 4,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0277",
+      "personaId": "p-0277",
+      "clubId": "lugano",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0073",
+      "verificatoGiorniFa": 27,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0278",
+      "personaId": "p-0278",
+      "clubId": "san-gallo",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-san-gallo",
+      "verificatoGiorniFa": 17,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0279",
+      "personaId": "p-0279",
+      "clubId": "servette",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-servette",
+      "verificatoGiorniFa": 24,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0280",
+      "personaId": "p-0280",
+      "clubId": "sion",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-sion",
+      "verificatoGiorniFa": 24,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0281",
+      "personaId": "p-0281",
+      "clubId": "thun",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-thun",
+      "verificatoGiorniFa": 1,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0282",
+      "personaId": "p-0282",
+      "clubId": "vaduz",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-vaduz",
+      "verificatoGiorniFa": 7,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0283",
+      "personaId": "p-0283",
+      "clubId": "young-boys",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-young-boys",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0284",
+      "personaId": "p-0284",
+      "clubId": "zurigo",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-zurigo",
+      "verificatoGiorniFa": 15,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0285",
+      "personaId": "p-0285",
+      "clubId": "basilea",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-basilea",
+      "verificatoGiorniFa": 1,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0286",
+      "personaId": "p-0286",
+      "clubId": "basilea",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-basilea",
+      "verificatoGiorniFa": 7,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0287",
+      "personaId": "p-0287",
+      "clubId": "losanna",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2026-27",
+      "fonteId": "f-art-0074",
+      "verificatoGiorniFa": 8,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0288",
+      "personaId": "p-0288",
+      "clubId": "losanna",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0075",
+      "verificatoGiorniFa": 19,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0289",
+      "personaId": "p-0289",
+      "clubId": "losanna",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-losanna",
+      "verificatoGiorniFa": 22,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0290",
+      "personaId": "p-0290",
+      "clubId": "losanna",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-art-0076",
+      "verificatoGiorniFa": 18,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0291",
+      "personaId": "p-0291",
+      "clubId": "lucerna",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2026-27",
+      "fonteId": "f-art-0077",
+      "verificatoGiorniFa": 3,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0292",
+      "personaId": "p-0292",
+      "clubId": "lucerna",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-lucerna",
+      "verificatoGiorniFa": 3,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0293",
+      "personaId": "p-0293",
+      "clubId": "lucerna",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-lucerna",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0294",
+      "personaId": "p-0294",
+      "clubId": "san-gallo",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0078",
+      "verificatoGiorniFa": 10,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0295",
+      "personaId": "p-0295",
+      "clubId": "san-gallo",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0079",
+      "verificatoGiorniFa": 26,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0296",
+      "personaId": "p-0296",
+      "clubId": "san-gallo",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-san-gallo",
+      "verificatoGiorniFa": 29,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0297",
+      "personaId": "p-0297",
+      "clubId": "servette",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-servette",
+      "verificatoGiorniFa": 30,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0298",
+      "personaId": "p-0298",
+      "clubId": "servette",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-servette",
+      "verificatoGiorniFa": 28,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0299",
+      "personaId": "p-0299",
+      "clubId": "servette",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-servette",
+      "verificatoGiorniFa": 25,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0300",
+      "personaId": "p-0300",
+      "clubId": "sion",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0080",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0301",
+      "personaId": "p-0301",
+      "clubId": "sion",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-art-0081",
+      "verificatoGiorniFa": 29,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0302",
+      "personaId": "p-0302",
+      "clubId": "sion",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0082",
+      "verificatoGiorniFa": 16,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0303",
+      "personaId": "p-0303",
+      "clubId": "sion",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2026-27",
+      "fonteId": "f-art-0083",
+      "verificatoGiorniFa": 22,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0304",
+      "personaId": "p-0304",
+      "clubId": "thun",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-thun",
+      "verificatoGiorniFa": 16,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0305",
+      "personaId": "p-0305",
+      "clubId": "thun",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-thun",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0306",
+      "personaId": "p-0306",
+      "clubId": "vaduz",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-vaduz",
+      "verificatoGiorniFa": 18,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0307",
+      "personaId": "p-0307",
+      "clubId": "vaduz",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-vaduz",
+      "verificatoGiorniFa": 13,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0308",
+      "personaId": "p-0308",
+      "clubId": "basilea",
+      "ruoloId": "allenatore",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-basilea",
+      "verificatoGiorniFa": 16,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0309",
+      "personaId": "p-0309",
+      "clubId": "grasshopper",
+      "ruoloId": "allenatore",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-grasshopper",
+      "verificatoGiorniFa": 6,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0310",
+      "personaId": "p-0310",
+      "clubId": "losanna",
+      "ruoloId": "allenatore",
+      "dalla": "2024-25",
+      "fonteId": "f-art-0084",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0311",
+      "personaId": "p-0311",
+      "clubId": "lucerna",
+      "ruoloId": "allenatore",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0085",
+      "verificatoGiorniFa": 22,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0312",
+      "personaId": "p-0312",
+      "clubId": "lugano",
+      "ruoloId": "allenatore",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-lugano",
+      "verificatoGiorniFa": 19,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0313",
+      "personaId": "p-0313",
+      "clubId": "san-gallo",
+      "ruoloId": "allenatore",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-san-gallo",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0314",
+      "personaId": "p-0314",
+      "clubId": "servette",
+      "ruoloId": "allenatore",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-servette",
+      "verificatoGiorniFa": 27,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0315",
+      "personaId": "p-0315",
+      "clubId": "sion",
+      "ruoloId": "allenatore",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-sion",
+      "verificatoGiorniFa": 13,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0316",
+      "personaId": "p-0316",
+      "clubId": "thun",
+      "ruoloId": "allenatore",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-thun",
+      "verificatoGiorniFa": 22,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0317",
+      "personaId": "p-0317",
+      "clubId": "vaduz",
+      "ruoloId": "allenatore",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-vaduz",
+      "verificatoGiorniFa": 6,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0318",
+      "personaId": "p-0318",
+      "clubId": "young-boys",
+      "ruoloId": "allenatore",
+      "dalla": "2024-25",
+      "fonteId": "f-art-0086",
+      "verificatoGiorniFa": 24,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0319",
+      "personaId": "p-0319",
+      "clubId": "zurigo",
+      "ruoloId": "allenatore",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-zurigo",
+      "verificatoGiorniFa": 22,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0320",
+      "personaId": "p-0320",
+      "clubId": "basilea",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-art-0087",
+      "verificatoGiorniFa": 15,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0321",
+      "personaId": "p-0321",
+      "clubId": "grasshopper",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-grasshopper",
+      "verificatoGiorniFa": 14,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0322",
+      "personaId": "p-0322",
+      "clubId": "losanna",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-losanna",
+      "verificatoGiorniFa": 26,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0323",
+      "personaId": "p-0323",
+      "clubId": "lucerna",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-lucerna",
+      "verificatoGiorniFa": 10,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0324",
+      "personaId": "p-0324",
+      "clubId": "lugano",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-lugano",
+      "verificatoGiorniFa": 29,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0325",
+      "personaId": "p-0325",
+      "clubId": "san-gallo",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-san-gallo",
+      "verificatoGiorniFa": 4,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0326",
+      "personaId": "p-0326",
+      "clubId": "sion",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-sion",
+      "verificatoGiorniFa": 18,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0327",
+      "personaId": "p-0327",
+      "clubId": "thun",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-thun",
+      "verificatoGiorniFa": 13,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0328",
+      "personaId": "p-0328",
+      "clubId": "vaduz",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0088",
+      "verificatoGiorniFa": 29,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0329",
+      "personaId": "p-0329",
+      "clubId": "young-boys",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-young-boys",
+      "verificatoGiorniFa": 17,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0330",
+      "personaId": "p-0330",
+      "clubId": "zurigo",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-zurigo",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0331",
+      "personaId": "p-0331",
+      "clubId": "lucerna",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-lucerna",
+      "verificatoGiorniFa": 20,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0332",
+      "personaId": "p-0332",
+      "clubId": "lugano",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2025-26",
       "fonteId": "f-sito-lugano",
       "verificatoGiorniFa": 24,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0333",
+      "personaId": "p-0333",
+      "clubId": "lugano",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-lugano",
+      "verificatoGiorniFa": 9,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0334",
+      "personaId": "p-0334",
+      "clubId": "san-gallo",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-san-gallo",
+      "verificatoGiorniFa": 3,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0335",
+      "personaId": "p-0335",
+      "clubId": "sion",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-art-0089",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0336",
+      "personaId": "p-0336",
+      "clubId": "sion",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-sion",
+      "verificatoGiorniFa": 8,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0337",
+      "personaId": "p-0337",
+      "clubId": "sion",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-sion",
+      "verificatoGiorniFa": 5,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0338",
+      "personaId": "p-0338",
+      "clubId": "thun",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0090",
+      "verificatoGiorniFa": 13,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0339",
+      "personaId": "p-0339",
+      "clubId": "thun",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-thun",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0340",
+      "personaId": "p-0340",
+      "clubId": "vaduz",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-vaduz",
+      "verificatoGiorniFa": 30,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0341",
+      "personaId": "p-0341",
+      "clubId": "vaduz",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-vaduz",
+      "verificatoGiorniFa": 26,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0342",
+      "personaId": "p-0342",
+      "clubId": "vaduz",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-art-0091",
+      "verificatoGiorniFa": 26,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0343",
+      "personaId": "p-0343",
+      "clubId": "vaduz",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0092",
+      "verificatoGiorniFa": 19,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0344",
+      "personaId": "p-0344",
+      "clubId": "young-boys",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-young-boys",
+      "verificatoGiorniFa": 23,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0345",
+      "personaId": "p-0345",
+      "clubId": "zurigo",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-zurigo",
+      "verificatoGiorniFa": 21,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0346",
+      "personaId": "p-0346",
+      "clubId": "zurigo",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-zurigo",
+      "verificatoGiorniFa": 8,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0347",
+      "personaId": "p-0347",
+      "clubId": "basilea",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-art-0093",
+      "verificatoGiorniFa": 9,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0348",
+      "personaId": "p-0348",
+      "clubId": "grasshopper",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-art-0094",
+      "verificatoGiorniFa": 19,
+      "attendibilita": "fonti-discordanti"
+    },
+    {
+      "id": "inc-0349",
+      "personaId": "p-0349",
+      "clubId": "grasshopper",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-art-0095",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "fonti-discordanti"
+    },
+    {
+      "id": "inc-0350",
+      "personaId": "p-0350",
+      "clubId": "losanna",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-losanna",
+      "verificatoGiorniFa": 7,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0351",
+      "personaId": "p-0351",
+      "clubId": "lucerna",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-art-0096",
+      "verificatoGiorniFa": 6,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0352",
+      "personaId": "p-0352",
+      "clubId": "lugano",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-lugano",
+      "verificatoGiorniFa": 30,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0353",
+      "personaId": "p-0353",
+      "clubId": "san-gallo",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-san-gallo",
+      "verificatoGiorniFa": 19,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0354",
+      "personaId": "p-0354",
+      "clubId": "servette",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-art-0097",
+      "verificatoGiorniFa": 25,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0355",
+      "personaId": "p-0355",
+      "clubId": "sion",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0098",
+      "verificatoGiorniFa": 13,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0356",
+      "personaId": "p-0356",
+      "clubId": "vaduz",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-vaduz",
+      "verificatoGiorniFa": 18,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0357",
+      "personaId": "p-0357",
+      "clubId": "young-boys",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-young-boys",
+      "verificatoGiorniFa": 12,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0358",
+      "personaId": "p-0358",
+      "clubId": "zurigo",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-zurigo",
+      "verificatoGiorniFa": 7,
       "attendibilita": "alta"
     }
   ],
   "vacanti": [
     {
       "id": "vac-01",
-      "clubId": "biellese",
+      "clubId": "alessandria",
       "ruoloId": "allenatore-giovanile",
       "stagione": "2026-27",
       "fonteId": "f-com-001",
-      "verificatoGiorniFa": 4,
+      "verificatoGiorniFa": 1,
       "nota": "Esonero, sostituto non ancora annunciato"
+    },
+    {
+      "id": "vac-02",
+      "clubId": "millesimo",
+      "ruoloId": "direttore-sportivo",
+      "stagione": "2026-27",
+      "fonteId": "f-com-002",
+      "verificatoGiorniFa": 10,
+      "nota": "Dimissioni, nessun sostituto annunciato"
+    },
+    {
+      "id": "vac-03",
+      "clubId": "chisola",
+      "ruoloId": "responsabile-settore-giovanile",
+      "stagione": "2026-27",
+      "fonteId": "f-com-003",
+      "verificatoGiorniFa": 7,
+      "nota": "Dimissioni, nessun sostituto annunciato"
     }
   ],
   "carriere": []
