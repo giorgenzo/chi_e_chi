@@ -28,14 +28,6 @@ export interface VoceClassifica {
   clubAttesi: number;
   /** Nome usato da Wikipedia → id del club dell'app. */
   corrispondenze: Record<string, string>;
-  /** Nome usato da Wikipedia → punti di penalizzazione (se la tabella non li segna accanto al nome). */
-  penalizzazioni?: Record<string, number>;
-  /**
-   * Nome usato da Wikipedia → punti in tabella che non tornano con 3 × V + N, ACCETTATI dopo un controllo
-   * a mano (con il motivo). Vale solo finché la tabella riporta esattamente quei punti: se la voce cambia,
-   * il controllo torna normale. Lo script lo segnala sempre tra le cose da controllare.
-   */
-  discrepanzeAccettate?: Record<string, { punti: number; motivo: string }>;
 }
 
 export class ErroreClassifica extends Error {
@@ -234,9 +226,10 @@ export interface EsitoControlli {
 /**
  * Controlla la tabella e abbina i nomi ai club dell'app.
  * Si ferma se: numero di club diverso dall'atteso, nome senza corrispondenza o ripetuto, club fuori
- * dalla competizione, posizioni non in ordine, punti ≠ 3 × V + N (meno l'eventuale penalizzazione), salvo
- * discrepanze accettate a mano in scripts/classifica-voci.json (riportate negli avvisi).
- * Posizione nell'app = ordine della tabella (1…N): a pari punti Wikipedia può ripetere la posizione.
+ * dalla competizione, posizioni non in ordine, punti ≠ 3 × V + N (meno la penalizzazione indicata nella
+ * tabella accanto al nome). Nessuna correzione a mano: se i punti non tornano, lo script si ferma.
+ * Posizione nell'app = posizione scritta nella fonte (a pari punti Wikipedia può ripeterla);
+ * l'ordine delle righe è quello della tabella.
  */
 export function controllaEAbbina(voce: VoceClassifica, righe: RigaWiki[], clubDellaCompetizione: string[]): EsitoControlli {
   const v = `Voce «${voce.titolo}»`;
@@ -249,7 +242,6 @@ export function controllaEAbbina(voce: VoceClassifica, righe: RigaWiki[], clubDe
 
   const partecipanti = new Set(clubDellaCompetizione);
   const visti = new Set<string>();
-  const usate = new Set<string>();
   const uscita: RigaClassifica[] = righe.map((r, i) => {
     const clubId = voce.corrispondenze[r.nome];
     if (!clubId) {
@@ -271,16 +263,12 @@ export function controllaEAbbina(voce: VoceClassifica, righe: RigaWiki[], clubDe
 
     // Punti = 3 × vittorie + pareggi − penalizzazione.
     if (r.vinte !== undefined && r.pareggiate !== undefined) {
-      const penalita = voce.penalizzazioni?.[r.nome] ?? r.penalita ?? 0;
+      const penalita = r.penalita ?? 0;
       const attesi = 3 * r.vinte + r.pareggiate - penalita;
-      const accettata = voce.discrepanzeAccettate?.[r.nome];
-      if (r.punti !== attesi && accettata?.punti === r.punti) {
-        usate.add(r.nome);
-        avvisi.push(`«${r.nome}»: punti ${r.punti}, ma 3 × ${r.vinte} + ${r.pareggiate} = ${attesi}. Discrepanza accettata: ${accettata.motivo}`);
-      } else if (r.punti !== attesi) {
+      if (r.punti !== attesi) {
         throw new ErroreClassifica(
           `${v}: i punti di «${r.nome}» non tornano: in tabella ${r.punti}, ma 3 × ${r.vinte} + ${r.pareggiate}` +
-          `${penalita ? ` − ${penalita}` : ''} = ${attesi}. Se la voce segnala una penalizzazione, scrivila in "penalizzazioni" di scripts/classifica-voci.json.`,
+          `${penalita ? ` − ${penalita}` : ''} = ${attesi}. Nessuna correzione a mano: va corretta la fonte, poi si rilancia lo script.`,
         );
       }
       if (penalita) penalizzazioni.push(`«${r.nome}»: ${penalita} punti di penalizzazione`);
@@ -288,12 +276,9 @@ export function controllaEAbbina(voce: VoceClassifica, righe: RigaWiki[], clubDe
         avvisi.push(`«${r.nome}»: giocate ${r.giocate}, ma V + N + P = ${r.vinte + r.pareggiate + r.perse} (controlla la voce)`);
       }
     }
-    return { clubId, posizione: i + 1, punti: r.punti, giocate: r.giocate };
+    return { clubId, posizione: r.posizione, punti: r.punti, giocate: r.giocate };
   });
 
-  for (const nome of Object.keys(voce.discrepanzeAccettate ?? {})) {
-    if (!usate.has(nome)) avvisi.push(`«${nome}»: la discrepanza accettata in scripts/classifica-voci.json non serve più, toglila`);
-  }
   for (const id of partecipanti) {
     if (!visti.has(id)) throw new ErroreClassifica(`${v}: il club "${id}" dell'app non compare nella classifica.`);
   }
@@ -322,7 +307,7 @@ export function fileClassifica(voce: VoceClassifica, stagione: string, righe: Ri
     _nota:
       `Istantanea della classifica dalla voce «${voce.titolo}» di Wikipedia in italiano (versione ${rev.revid}). ` +
       `Questo file è distribuito con licenza ${LICENZA} (${LICENZA_URL}), come la fonte; i dati inventati della demo stanno in altri file. ` +
-      `Dati rielaborati: a pari punti Wikipedia può ripetere la posizione, qui vale l'ordine della tabella. ` +
+      `Dati rielaborati: posizioni come nella fonte (a pari punti possono ripetersi), righe nell'ordine della tabella. ` +
       `Scritto da scripts/classifica.ts (npm run classifica): non modificare a mano.`,
     competizioneId: voce.competizioneId,
     stagione,

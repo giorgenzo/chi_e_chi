@@ -84,10 +84,12 @@ describe('sezioni della voce', () => {
 describe('controlli e corrispondenza dei nomi', () => {
   const righe = () => leggiTabella(serieA, 'Serie A 2026-2027');
 
-  it('abbina i nomi e numera 1…N nell\'ordine della tabella (pari merito compresi)', () => {
-    const { righe: r, avvisi } = controllaEAbbina(voceA, righe(), clubA);
+  it('abbina i nomi, tiene l\'ordine della tabella e la posizione scritta nella fonte (pari merito compresi)', () => {
+    const fonte = righe();
+    const { righe: r, avvisi } = controllaEAbbina(voceA, fonte, clubA);
+    expect(r.map((x) => x.posizione)).toEqual(fonte.map((x) => x.posizione));
     expect(r.map((x) => [x.clubId, x.posizione, x.punti, x.giocate])).toEqual([
-      ['lazio', 1, 36, 14], ['roma', 2, 33, 14], ['inter', 3, 33, 14], ['milan', 4, 33, 14], ['como', 5, 29, 14],
+      ['lazio', 1, 36, 14], ['roma', 2, 33, 14], ['inter', 2, 33, 14], ['milan', 2, 33, 14], ['como', 5, 29, 14],
     ]);
     expect(avvisi).toEqual([]);
   });
@@ -112,23 +114,16 @@ describe('controlli e corrispondenza dei nomi', () => {
     fallisceCon(() => controllaEAbbina(voceA, r, clubA), /punti di «Como» non tornano.*28.*3 × 9 \+ 2 = 29/);
   });
 
-  it('penalizzazione: dalla tabella o scritta a mano, poi i conti tornano e viene segnalata', () => {
+  it('penalizzazione solo se indicata nella tabella della fonte: poi i conti tornano e viene segnalata', () => {
     const r = righe();
     r[4] = { ...r[4], punti: 27, penalita: 2 };
     expect(controllaEAbbina(voceA, r, clubA).penalizzazioni).toEqual(['«Como»: 2 punti di penalizzazione']);
-    const s = righe();
-    s[4] = { ...s[4], punti: 27 };
-    expect(controllaEAbbina({ ...voceA, penalizzazioni: { Como: 2 } }, s, clubA).righe[4].punti).toBe(27);
   });
 
-  it('discrepanza accettata a mano: passa solo con quei punti esatti, e viene segnalata', () => {
+  it('nessuna correzione a mano: punti che non tornano fermano sempre lo script', () => {
     const r = righe();
     r[4] = { ...r[4], punti: 28 };
-    const accettata = { ...voceA, discrepanzeAccettate: { Como: { punti: 28, motivo: 'prova' } } };
-    expect(controllaEAbbina(accettata, r, clubA).avvisi[0]).toMatch(/Como.*accettata: prova/);
-    r[4] = { ...r[4], punti: 27 };
-    fallisceCon(() => controllaEAbbina(accettata, r, clubA), /non tornano/);
-    expect(controllaEAbbina(accettata, righe(), clubA).avvisi[0]).toMatch(/non serve più/);
+    fallisceCon(() => controllaEAbbina(voceA, r, clubA), /Nessuna correzione a mano/);
   });
 
   it('si ferma se le posizioni hanno buchi o parità a punti diversi', () => {
@@ -209,12 +204,16 @@ describe('istantanee salvate nel repository', () => {
     }
   });
 
-  it('numero di club atteso, posizioni 1…N, tutti i club della competizione', () => {
+  it('numero di club atteso, posizioni della fonte (parità solo a pari punti), tutti i club della competizione', () => {
     for (const voce of VOCI) {
       const k = file[`../../src/data/demo/classifiche/${voce.file}`];
       expect(k.attribuzione.titolo).toBe(voce.titolo);
       expect(k.righe).toHaveLength(voce.clubAttesi);
-      expect(k.righe.map((r) => r.posizione)).toEqual(k.righe.map((_, i) => i + 1));
+      k.righe.forEach((r, i) => {
+        const prima = k.righe[i - 1];
+        const ok = i === 0 ? r.posizione === 1 : r.posizione === i + 1 || (r.posizione === prima.posizione && r.punti === prima.punti);
+        expect(ok, `${voce.file}: riga ${i + 1}`).toBe(true);
+      });
       const attesi = CLUB.partecipazioni.filter((p) => p.competizioneId === voce.competizioneId && p.gironeId === voce.gironeId).map((p) => p.clubId);
       expect(new Set(k.righe.map((r) => r.clubId))).toEqual(new Set(attesi));
     }

@@ -41,7 +41,7 @@ function Contenuto({ c }: { c: ContenutoRiga }) {
     case 'nome':
       return (
         <span className="nome">
-          {nomeCompleto(c.voce.persona)}
+          {nomeCompleto(c.voce.persona)}{' '}
           <EtichettaAttendibilita attendibilita={c.voce.incarico.attendibilita} />
         </span>
       );
@@ -53,7 +53,7 @@ function Contenuto({ c }: { c: ContenutoRiga }) {
               {i > 0 && <span className="oppure"> o </span>}
               {nomeCompleto(v.persona)}
             </Fragment>
-          ))}
+          ))}{' '}
           <EtichettaAttendibilita attendibilita="fonti-discordanti" />
         </span>
       );

@@ -110,10 +110,10 @@ Simbolo astratto originale (niente testo, niente elementi di club reali): monogr
 
 ### Selettori di Esplora
 Fissi in alto: **Paese ▸ Competizione ▸ Girone** (il girone solo dove esiste), controlli a segmenti. Ricordano l'ultima scelta. Un girone che esiste ma non è nella demo si vede come "Girone non incluso".
-Sotto i selettori, la **riga di attribuzione** della classifica.
+Sotto i selettori, la **data della classifica** ("Classifica al 07/12"). Con molte voci (es. 9 gironi) la riga scorre di lato e l'ultima voce visibile resta tagliata a metà, per far capire che ce ne sono altre.
 
 ### Riga di attribuzione della classifica
-"Classifica al 07/12 · Wikipedia in italiano, CC BY-SA 4.0" (13/500, `text-2`). Fonte e licenza sono **link veri e apribili** (sottolineati, `text-1`): sono gli **unici link apribili dell'app**, perché li chiede la licenza. Finché la classifica è quella di prova compare "(valori di prova)" in `warning`.
+**Sotto la classifica**, in Esplora: "Classifica da Wikipedia, voce «Serie A 2026-2027» (versione del 08/12/2026), licenza CC BY-SA 4.0. Dati rielaborati." (13/500, `text-2`). La voce (link alla versione precisa) e la licenza sono **link veri e apribili** (sottolineati, `text-1`): sono gli **unici link apribili dell'app**, perché li chiede la licenza. La data della classifica non si ripete qui: sta sotto i selettori.
 
 ### Card club (lista)
 Riga su `surface-1`, altezza ~72px: striscia della zona a sinistra · posizione (cifre fisse) · stemma segnaposto 40px · nome club (17/600) + città (13, `text-2`) · punti. Un tocco apre la scheda. Nessuna stellina, nessuna anteprima di recapiti.

@@ -103,7 +103,7 @@ describe('scheda club: i tre stati dei ruoli', () => {
   it('nome con attendibilità: etichetta solo se non è Alta', () => {
     expect(testo(prima)).toContain('Presidente / CEO Aldo Esempio');
     expect(prima).not.toMatch(/attendibilita alta/);
-    expect(prima).toMatch(/Bruno Fittizio<span class="attendibilita media">Media<\/span>/);
+    expect(prima).toMatch(/Bruno Fittizio <span class="attendibilita media">Media<\/span>/);
   });
 
   it('Fonti discordanti: i due nomi in sospeso, con l\'etichetta', () => {
@@ -309,9 +309,9 @@ describe('con i dati della demo (Atalanta, Biellese, Lugano)', () => {
     }
   });
 
-  it('nei tre club compaiono tutti gli stati: nome, Media, Fonti discordanti, Non trovato, Vacante, "+N"', async () => {
+  it('nei 50 club della demo compaiono tutti gli stati: nome, Media, Fonti discordanti, Non trovato, Vacante, "+N"', async () => {
     const pagine: string[] = [];
-    for (const id of ['atalanta', 'biellese', 'lugano']) {
+    for (const id of caricaDatiDemo(ORA).club.map((c) => c.id)) {
       const scheda = (await servizio.schedaClub(id))!;
       for (const { area } of scheda.organigramma) pagine.push(corpo(area, { indice: 0, totale: 1, etichetta: '' }, scheda));
     }
