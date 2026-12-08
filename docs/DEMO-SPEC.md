@@ -8,7 +8,7 @@ Le scelte segnate **IPOTESI** dipendono da decisioni ancora aperte nei requisiti
 
 | Versione | Contenuto | Stato |
 |---|---|---|
-| **V1** | Esplora + scheda club (organigramma, Vacante, attendibilità, fonte) | Decisa |
+| **V1** | Esplora + scheda club (organigramma, nomi con attendibilità, Non trovato, Vacante, fonte) | Decisa |
 | **V2** | Profilo persona, Rete, Confronto | Decisa; si prepara durante l'attesa del riscontro su V1, si pubblica solo dopo |
 | Dopo | Vedi "Da decidere dopo il riscontro" | Da decidere |
 
@@ -24,7 +24,8 @@ Ancora aperto (non decidere): se il 19/12 la demo sarà un **racconto guidato** 
 - **Club veri** della stagione 2026-27, composizione verificata sul web e confermata prima dell'uso. Stemmi segnaposto (iniziali nei colori sociali), mai loghi ufficiali.
 - **Classifica reale** (posizione, punti, partite giocate): **istantanea** salvata nei dati da uno script, rilanciato prima di ogni versione. Il telefono non chiama mai la fonte. Fonte e condizioni d'uso: verificate in F0 e approvate.
 - **Persone inventate**. **Fonti e link inventati**, non apribili: si vedono come testo, non come link.
-- Ogni Incarico ha stagioni, **fonte**, **data di verifica** e **attendibilità** (Alta, Media, Non verificato, Fonti discordanti), visibili a tutti.
+- Ogni Incarico ha stagioni, **fonte**, **data di verifica** e **attendibilità**, visibili a tutti.
+- **Buchi realistici**: in Serie D molti ruoli restano senza nome, con percentuali vicine all'Excel del procuratore (vedi piano, F2c); in Serie A e Super League i buchi sono meno.
 - Date degli incarichi espresse "giorni fa" rispetto all'apertura, così la demo appare sempre aggiornata. La classifica invece mostra la sua data vera ("Classifica al 07/12").
 - **Nessun recapito**.
 
@@ -66,9 +67,12 @@ Uguale per tutti i club, ruoli vuoti compresi.
 ### Scheda club
 - Intestazione: frecce ‹ ›, stemma, nome, competizione e girone, **posizione e punti**, "Aggiornato N giorni fa" (la verifica più recente tra i suoi incarichi).
 - Tab **Prima squadra | Settore giovanile**, cambiabili solo toccandole.
-- **Tutti i ruoli dell'organigramma sempre visibili**: se nessuno è confermato, "Vacante".
+- **Tutti i ruoli dell'organigramma sempre visibili**, in uno di tre stati — *IPOTESI* su D2 (decisione aperta, da confermare con il procuratore):
+  1. **Nome con attendibilità**: Alta o Media. Caso particolare: **Fonti discordanti**, con i due nominativi in sospeso.
+  2. **Non trovato** (in grigio): le fonti non dicono chi ricopre il ruolo; non sappiamo se è scoperto. È ciò che nell'Excel del procuratore è "Non verificato" senza nome.
+  3. **Vacante**: il ruolo è certamente scoperto (es. esonero o dimissioni senza sostituto), con la sua fonte.
 - **Scouting**: prime 2 persone, poi "+N" che apre l'elenco completo in un pannello dal basso.
-- **Attendibilità** — *IPOTESI* (D2): etichetta accanto al nome solo se non è Alta (Media, Non verificato, Fonti discordanti). Con Fonti discordanti si vedono i due nominativi in sospeso.
+- **Attendibilità** — *IPOTESI* (D2): etichetta accanto al nome solo se non è Alta (Media, Fonti discordanti). "Non verificato" non compare accanto a un nome: senza nome il ruolo è "Non trovato".
 - Toccando l'etichetta (o la riga, in V1) si apre il pannello **Fonte**: nome della fonte, indirizzo (testo, non apribile), data di verifica, attendibilità.
 - Swipe orizzontale o frecce ‹ › per il club successivo o precedente **nell'ordine di classifica** del girone di provenienza.
 - Niente "Altri dirigenti" (D1 aperta).

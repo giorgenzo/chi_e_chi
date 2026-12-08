@@ -57,16 +57,13 @@ Regola comune: un agente tocca solo i file della sua fase. Se serve cambiare un 
   - Per ogni ruolo si contano i club con il ruolo **compilato** (nominativo presente).
   - A parte si riporta quanti di questi sono "Non verificato".
   - Questo Excel non può far emergere ruoli nuovi.
-- **Ruoli nuovi**: si cercano in due fonti.
-  - Il campione web: 3 club per ciascun campionato tra Serie A, B, C e Svizzera.
-  - `prova_database.xlsx` (2022-23): ruoli come Coordinatore giovanili e DG, anche quando sono scritti nella stessa cella di un altro ruolo.
+- **Ruoli nuovi**: si cercano solo nel campione web (3 club per ciascun campionato tra Serie A, B, C e Svizzera). I ruoli della rubrica 2022-23 (DG, Coordinatore giovanili) si verificano sul campione, senza aprire la rubrica.
 - **Regola per aggiungere un ruolo**: deve valere **tutto** questo:
   - compilato in almeno l'**80%** dei club di Serie D (se il ruolo esiste nell'Excel);
   - presente in almeno **2 club su 3** in **ciascun** campionato del campione web.
 - Fatto:
   - tabella "ruolo → club con il ruolo compilato, di cui Non verificato" per la Serie D;
   - tabella "ruolo → presenza per campionato" per il campione web;
-  - conteggi per ruolo da `prova_database.xlsx`;
   - ruoli che superano la regola;
   - elenco dei casi rari (patron, co-presidenti, direttore operativo, seconde squadre…) scritti come domande per il procuratore.
 
@@ -82,10 +79,10 @@ Regola comune: un agente tocca solo i file della sua fase. Se serve cambiare un 
   - Club, Ruolo (come dato), Persona, Incarico (stagioni, fonte, data di verifica, attendibilità), Carriera da calciatore.
   - Niente tipi per Novità, Proposte o Utenti.
 - **Interfaccia del servizio dati V1**: paesi e competizioni, classifica di un girone, scheda club con l'organigramma, fonte di un incarico. Implementazione demo che legge i JSON.
-- **Generatore** dei dati finti (ripetibile, seme fisso) e **3 club d'esempio**, uno per competizione.
+- **Generatore** dei dati finti (ripetibile, seme fisso) e **3 club d'esempio**, uno per competizione. Le **percentuali di compilazione** per competizione e ruolo sono un dato di ingresso del generatore (obiettivi in F2c), e i ruoli senza nome si dividono tra **Non trovato** e **Vacante**.
 - **Componenti condivisi**: riga persona, etichetta di attendibilità, pannello Fonte (anche vuoto). Rotte di Esplora e Scheda club con schermate segnaposto. Passaggio "lista → scheda" con l'ordine di classifica.
 - `DESIGN.md` aggiornato (via Chiama, Recenti, Aggiungi numero; regola "3 tocchi" riscritta).
-- Fatto: `npm test` e `npm run build` verdi; test di coerenza sui 3 club (ogni ruolo dell'organigramma presente o vacante, nessuna persona con due incarichi attuali, ogni incarico con fonte e attendibilità); nel codice nessuna traccia di telefono o email (controllo automatico nei test).
+- Fatto: `npm test` e `npm run build` verdi; test di coerenza sui 3 club (ogni ruolo dell'organigramma con un nome, Non trovato o Vacante, nessuna persona con due incarichi attuali, ogni incarico con fonte e attendibilità); nel codice nessuna traccia di telefono o email (controllo automatico nei test).
 
 ### F2 — In parallelo (3 agenti, 3 worktree) · ~mezza giornata ciascuno
 **F2a Esplora** (`demo2/f2a-esplora`)
@@ -93,15 +90,27 @@ Regola comune: un agente tocca solo i file della sua fase. Se serve cambiare un 
 - Fatto: test su ordinamento e zone; su 360px di larghezza nessun testo tagliato; funziona con i 3 club di F1.
 
 **F2b Scheda club** (`demo2/f2b-scheda-club`)
-- Tab, tutti i ruoli con "Vacante", Scouting "+N", attendibilità, pannello Fonte, swipe e frecce nell'ordine di classifica, indicatore "3 di 18".
-- Fatto: test su vacanti, "+N", fonti discordanti; indietro un passo alla volta; funziona con i 3 club di F1.
+- Tab, tutti i ruoli nei tre stati (nome con attendibilità, Non trovato in grigio, Vacante), Scouting "+N", attendibilità, pannello Fonte, swipe e frecce nell'ordine di classifica, indicatore "3 di 18".
+- Fatto: test sui tre stati, "+N", fonti discordanti; indietro un passo alla volta; funziona con i 3 club di F1.
 
 **F2c Dati V1** (`demo2/f2c-dati`)
 - Script dell'istantanea della classifica dalla fonte approvata in F0c (eseguito sul Mac, mai dal telefono).
-- Generatore esteso ai 50 club, con tutte le attendibilità e qualche ruolo vacante.
+- Generatore esteso ai 50 club con **buchi realistici**. Obiettivi di compilazione (club con un nome nel ruolo):
+
+  | Ruolo | Serie D (da F0b) | Serie A e Super League (proposta) |
+  |---|---|---|
+  | Allenatore prima squadra | ~98% | 100% |
+  | Presidente / CEO | ~91% | 100% |
+  | Direttore sportivo | ~68% | ~95% |
+  | Allenatore squadra giovanile principale | ~46% | ~90% |
+  | Responsabile settore giovanile | ~44% | ~90% |
+  | Scouting (almeno una persona) | ~14% | ~65% |
+
+  I ruoli senza nome sono quasi tutti **Non trovato**; pochi **Vacante** (2-4 in tutto, per esempio un esonero recente). Tra i nomi ci sono Alta e Media, più 1-2 casi di Fonti discordanti.
 - Fatto:
   - lo script scrive un JSON con data e fonte e si ferma con un messaggio chiaro se la fonte cambia formato;
   - i test di coerenza passano su 50 club;
+  - le percentuali di compilazione generate stanno entro ±5 punti dagli obiettivi (test automatico);
   - i nomi generati non coincidono con l'elenco di esclusione dei dirigenti e allenatori noti.
 
 ### F3 — Integrazione V1 (1 agente, ramo `demo2/v1`) · ~1-2 ore

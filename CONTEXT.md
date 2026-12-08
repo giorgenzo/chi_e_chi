@@ -65,7 +65,11 @@ La squadra giovanile più alta del Club. Il nome dipende dalla Competizione: Pri
 Ruoli fuori dall'Organigramma standard (DG, DT, coordinatori). _Termine provvisorio: da decidere dopo lo studio delle fonti._
 
 **Ruolo vacante**
-Ruolo dell'Organigramma standard senza nessuna Persona confermata.
+Ruolo dell'Organigramma standard **certamente scoperto**: una Fonte dice che non c'è nessuno (es. esonero o dimissioni senza sostituto). Mostrato come "Vacante". _IPOTESI su D2, in prova nella Demo 2._
+_Da non confondere con_: Non trovato.
+
+**Non trovato**
+Ruolo dell'Organigramma standard di cui le Fonti non dicono chi lo ricopre: non sappiamo se è occupato o scoperto. Mostrato come "Non trovato", in grigio. Nell'Excel del procuratore corrisponde a "Non verificato" senza nominativo. _IPOTESI su D2, in prova nella Demo 2._
 
 ## Incarichi e carriere
 
@@ -91,7 +95,7 @@ Ultimo giorno in cui un dato è stato confermato su una Fonte.
 Quanto è sicuro un dato:
 - **Alta**: fonte ufficiale o comunicato ripreso integralmente.
 - **Media**: fonte secondaria identificabile.
-- **Non verificato**: conferma insufficiente.
+- **Non verificato**: conferma insufficiente. Nel lavoro del procuratore si usa per il ruolo senza nome trovato: nella Demo 2 quel caso si mostra come **Non trovato** (_IPOTESI su D2_).
 - **Fonti discordanti**: fonti in contrasto, nominativo in sospeso.
 
 ## Rete
