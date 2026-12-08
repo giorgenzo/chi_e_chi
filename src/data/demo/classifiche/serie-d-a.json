@@ -1,0 +1,18 @@
+{
+  "_nota": "SEGNAPOSTO: valori di prova, non reali. Da sostituire con l'istantanea vera (fase F2c).",
+  "competizioneId": "serie-d",
+  "stagione": "2026-27",
+  "gironeId": "A",
+  "righe": [
+    { "clubId": "biellese", "posizione": 3, "punti": 26, "giocate": 14 }
+  ],
+  "attribuzione": {
+    "fonte": "Wikipedia in italiano",
+    "titolo": "Serie D 2026-2027",
+    "url": "https://it.wikipedia.org/wiki/Serie_D_2026-2027",
+    "dataVersione": "2026-12-07",
+    "licenza": "CC BY-SA 4.0",
+    "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+    "segnaposto": true
+  }
+}

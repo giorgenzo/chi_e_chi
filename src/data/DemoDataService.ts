@@ -1,121 +1,112 @@
-import type { Area, Cambio, Club, Incarico, Persona, SchedaClub, SquadraGiovanile } from '../domain/types';
-import type { CambioDettaglio, DataService, PersonaInRuolo } from './DataService';
-import demo from './demo.json';
+import { zonaPer, zoneDi } from '../domain/classifica';
+import { etichettaCompetizione, nomeRuolo } from '../domain/etichette';
+import { costruisciOrganigramma, ultimaVerifica } from '../domain/organigramma';
+import type { Club, Competizione, Persona } from '../domain/types';
+import { caricaDatiDemo } from './caricaDemo';
+import type { ClassificaGirone, DataService, DettaglioFonte, RiferimentoFonte, SchedaClub } from './DataService';
+import type { DatiDemo } from './formatoFile';
 
 /**
- * Forma del file demo.json. Le date sono scritte come "giorni fa", così la demo
- * appare sempre aggiornata: vengono trasformate in date vere all'avvio.
+ * Servizio dati della demo: legge i file JSON e calcola in memoria.
+ * Restituisce sempre copie nuove: le schermate non possono modificare i dati per sbaglio.
  */
-interface DemoFile {
-  club: (Omit<Club, 'ultimoAggiornamento'> & { aggiornatoGiorniFa: number })[];
-  persone: Persona[];
-  incarichi: (Omit<Incarico, 'dal'> & { dalGiorniFa?: number })[];
-  cambi: (Omit<Cambio, 'data'> & { giorniFa: number })[];
-}
-
-export function giorniFa(n: number, ora = new Date()): string {
-  const d = new Date(ora);
-  d.setDate(d.getDate() - n);
-  if (n > 0) d.setHours(10, 30, 0, 0);
-  return d.toISOString();
-}
-
-/** Simula il tempo di risposta di una verifica dei dati. */
-const attesa = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
 export class DemoDataService implements DataService {
-  private readonly club: Club[];
+  private readonly d: DatiDemo;
+  private readonly club: Map<string, Club>;
   private readonly persone: Map<string, Persona>;
-  private readonly incarichi: Incarico[];
-  private readonly cambi: Cambio[];
 
-  constructor(file: DemoFile = demo as DemoFile) {
-    this.club = file.club
-      .map(({ aggiornatoGiorniFa, ...c }) => ({ ...c, ultimoAggiornamento: giorniFa(aggiornatoGiorniFa) }))
-      .sort((a, b) => a.nome.localeCompare(b.nome, 'it'));
-    this.persone = new Map(file.persone.map((p) => [p.id, p]));
-    this.incarichi = file.incarichi.map(({ dalGiorniFa, ...i }) =>
-      dalGiorniFa === undefined ? i : { ...i, dal: giorniFa(dalGiorniFa) },
-    );
-    this.cambi = file.cambi
-      .map(({ giorniFa: g, ...c }) => ({ ...c, data: giorniFa(g) }))
-      .sort((a, b) => b.data.localeCompare(a.data));
+  constructor(dati: DatiDemo = caricaDatiDemo()) {
+    this.d = dati;
+    this.club = new Map(dati.club.map((c) => [c.id, c]));
+    this.persone = new Map(dati.persone.map((p) => [p.id, p]));
   }
 
-  async elencoClub(): Promise<Club[]> {
-    return this.club.map((c) => ({ ...c }));
+  async paesi() {
+    const conCompetizioni = new Set(this.d.competizioni.map((c) => c.paeseId));
+    return copia(this.d.paesi.filter((p) => conCompetizioni.has(p.id)).sort((a, b) => a.ordine - b.ordine));
+  }
+
+  async competizioni(paeseId: string) {
+    return copia(this.d.competizioni.filter((c) => c.paeseId === paeseId).sort((a, b) => a.livello - b.livello));
+  }
+
+  async classifica(competizioneId: string, gironeId?: string): Promise<ClassificaGirone | undefined> {
+    return copia(this.classificaInterna(competizioneId, gironeId));
   }
 
   async schedaClub(clubId: string): Promise<SchedaClub | undefined> {
-    const club = this.club.find((c) => c.id === clubId);
-    if (!club) return undefined;
-    const incarichi = this.incarichi.filter((i) => i.clubId === clubId);
-    const persone: Record<string, Persona> = {};
-    for (const i of incarichi) {
-      const p = i.personaId ? this.persone.get(i.personaId) : undefined;
-      if (p) persone[p.id] = p;
-    }
-    return { club: { ...club }, incarichi: ordinaIncarichi(incarichi, club.squadreGiovanili), persone };
-  }
-
-  async personeInRuolo(): Promise<PersonaInRuolo[]> {
-    const clubById = new Map(this.club.map((c) => [c.id, c]));
-    const out: PersonaInRuolo[] = [];
-    for (const incarico of this.incarichi) {
-      const persona = incarico.personaId ? this.persone.get(incarico.personaId) : undefined;
-      const club = clubById.get(incarico.clubId);
-      if (persona && club) out.push({ persona, incarico, club });
-    }
-    return out;
-  }
-
-  async persona(personaId: string): Promise<Persona | undefined> {
-    return this.persone.get(personaId);
-  }
-
-  async novita(): Promise<CambioDettaglio[]> {
-    const clubById = new Map(this.club.map((c) => [c.id, c]));
-    return this.cambi.flatMap((cambio) => {
-      const club = clubById.get(cambio.clubId);
-      if (!club) return [];
-      return [{
-        cambio,
-        club,
-        persona: cambio.personaId ? this.persone.get(cambio.personaId) : undefined,
-        precedente: cambio.precedentePersonaId ? this.persone.get(cambio.precedentePersonaId) : undefined,
-      }];
+    const club = this.club.get(clubId);
+    const p = this.d.partecipazioni.find((x) => x.clubId === clubId && x.stagione === this.d.stagione);
+    const competizione = p && this.d.competizioni.find((c) => c.id === p.competizioneId);
+    const paese = club && this.d.paesi.find((x) => x.id === club.paeseId);
+    if (!club || !p || !competizione || !paese) return undefined;
+    const girone = competizione.gironi.find((g) => g.id === p.gironeId);
+    const organigramma = costruisciOrganigramma({
+      ruoli: this.d.ruoli,
+      competizione,
+      stagione: this.d.stagione,
+      incarichi: this.d.incarichi.filter((i) => i.clubId === clubId),
+      vacanti: this.d.vacanti.filter((v) => v.clubId === clubId),
+      persona: (id) => this.persone.get(id),
+    });
+    return copia({
+      club,
+      paese,
+      competizione,
+      girone,
+      stagione: this.d.stagione,
+      etichetta: etichettaCompetizione(competizione, girone),
+      classifica: this.classificaInterna(competizione.id, girone?.id)?.righe.find((r) => r.club.id === clubId),
+      organigramma,
+      ultimaVerifica: ultimaVerifica(organigramma),
     });
   }
 
-  async aggiornaClub(clubId: string): Promise<string> {
-    await attesa(900);
-    const ora = new Date().toISOString();
-    const club = this.club.find((c) => c.id === clubId);
-    if (club) club.ultimoAggiornamento = ora;
-    return ora;
+  async fonte(rif: RiferimentoFonte): Promise<DettaglioFonte | undefined> {
+    const dato = rif.tipo === 'incarico'
+      ? this.d.incarichi.find((i) => i.id === rif.id)
+      : this.d.vacanti.find((v) => v.id === rif.id);
+    if (!dato) return undefined;
+    const fonte = this.d.fonti.find((f) => f.id === dato.fonteId);
+    const club = this.club.get(dato.clubId);
+    const ruolo = this.d.ruoli.find((r) => r.id === dato.ruoloId);
+    if (!fonte || !club || !ruolo) return undefined;
+    const base = { rif, fonte, club, verificatoIl: dato.verificatoIl, ruolo: nomeRuolo(ruolo, this.competizioneDi(club.id)) };
+    if ('personaId' in dato) {
+      return copia({ ...base, attendibilita: dato.attendibilita, persona: this.persone.get(dato.personaId) });
+    }
+    return copia({ ...base, nota: dato.nota });
   }
 
-  async aggiornaTutto(): Promise<string> {
-    await attesa(1400);
-    const ora = new Date().toISOString();
-    for (const c of this.club) c.ultimoAggiornamento = ora;
-    return ora;
+  private competizioneDi(clubId: string): Competizione | undefined {
+    const p = this.d.partecipazioni.find((x) => x.clubId === clubId && x.stagione === this.d.stagione);
+    return p && this.d.competizioni.find((c) => c.id === p.competizioneId);
+  }
+
+  private classificaInterna(competizioneId: string, gironeId?: string): ClassificaGirone | undefined {
+    const competizione = this.d.competizioni.find((c) => c.id === competizioneId);
+    if (!competizione) return undefined;
+    const girone = competizione.gironi.find((g) => g.id === gironeId);
+    if (competizione.gironi.length > 0 && (!girone || !girone.incluso)) return undefined;
+    const k = this.d.classifiche.find((x) =>
+      x.competizioneId === competizioneId && x.stagione === this.d.stagione && x.gironeId === girone?.id);
+    const paese = this.d.paesi.find((x) => x.id === competizione.paeseId);
+    if (!k || !paese) return undefined;
+    const zone = zoneDi(competizione, girone);
+    const righe = [...k.righe]
+      .sort((a, b) => a.posizione - b.posizione)
+      .flatMap((r) => {
+        const club = this.club.get(r.clubId);
+        return club ? [{ ...r, club, zona: zonaPer(r.posizione, zone) }] : [];
+      });
+    return {
+      paese, competizione, girone, stagione: k.stagione,
+      etichetta: etichettaCompetizione(competizione, girone),
+      righe, attribuzione: k.attribuzione,
+    };
   }
 }
 
-const ORDINE_AREA: Area[] = ['prima-squadra', 'settore-giovanile'];
-const ORDINE_RUOLI = [
-  'Direttore sportivo', 'Direttore area tecnica', 'Responsabile scouting', 'Allenatore', 'Team manager', 'Segreteria sportiva',
-  'Responsabile settore giovanile', 'Coordinatore tecnico', 'Responsabile scouting giovanile',
-];
-
-/** Ordine di lettura: Prima squadra, poi responsabili del vivaio, poi squadre giovanili, poi segreteria. */
-function ordinaIncarichi(incarichi: Incarico[], squadre: SquadraGiovanile[]): Incarico[] {
-  const peso = (i: Incarico) => {
-    const area = ORDINE_AREA.indexOf(i.area) * 1000;
-    if (i.ruolo === 'Segreteria settore giovanile') return area + 900;
-    if (i.squadra) return area + 100 + squadre.indexOf(i.squadra);
-    return area + ORDINE_RUOLI.indexOf(i.ruolo);
-  };
-  return [...incarichi].sort((a, b) => peso(a) - peso(b));
+function copia<T>(x: T): T {
+  return x === undefined ? x : structuredClone(x);
 }

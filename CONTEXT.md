@@ -33,13 +33,16 @@ Annata sportiva (es. 2026-27). Ogni Incarico e ogni appartenenza di un Club a un
 Suddivisione di una Competizione (Serie C: A-C; Serie D: A-I). Non esiste in tutte.
 
 **Club**
-Società calcistica. Appartiene a una Competizione per ogni Stagione.
+Società calcistica. Appartiene a una Competizione per ogni Stagione. Ha un suo Paese, che può essere diverso da quello della Competizione (es. Vaduz: Liechtenstein, gioca in Super League).
+
+**Partecipazione**
+Un Club in una Competizione (e nel suo Girone) per una Stagione.
 
 **Classifica**
-Posizione e punti di un Club nel suo Girone o nella sua Competizione.
+Posizione, punti e partite giocate di un Club nel suo Girone o nella sua Competizione. È un dato reale, con la sua fonte e licenza.
 
 **Zona di classifica**
-Fascia della Classifica: promozione, playoff, salvezza, retrocessione.
+Fascia della Classifica: solo promozione, playoff, salvezza, retrocessione. Il nome a schermo può cambiare (salvezza = "Playout" in Serie D, "Spareggio" in Super League).
 
 ## Persone e ruoli
 

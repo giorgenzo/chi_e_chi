@@ -1,0 +1,10 @@
+/* Stili della Scheda club: file di F2b (gli stili condivisi stanno in styles/global.css). */
+.scheda-testa { display: flex; align-items: center; gap: 12px; margin: 4px 0 12px; }
+.scheda-testa .info { flex: 1; min-width: 0; }
+
+.sfoglia {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface-1); border-radius: 12px; margin-bottom: 12px;
+}
+.sfoglia .tasto-icona:disabled { color: var(--border); }
+.sfoglia .posizione { font-size: var(--fs-13); font-weight: 500; color: var(--text-2); text-align: center; }

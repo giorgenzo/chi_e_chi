@@ -1,118 +1,212 @@
-// Modello del dominio. I nomi seguono il glossario in CONTEXT.md.
+// Modello del dominio (V1 e V2). I nomi seguono il glossario in CONTEXT.md.
+// Solo tipi: nessuna dipendenza da dove arrivano i dati (JSON della demo o backend).
 
-export type Categoria = 'A' | 'B' | 'C';
-export type Girone = 'A' | 'B' | 'C';
+/** Annata sportiva, sempre nella forma "2026-27". Si confronta come stringa. */
+export type Stagione = string;
 
-/** Le due aree di un Club. */
-export type Area = 'prima-squadra' | 'settore-giovanile';
+/** Data in formato ISO 8601 ("2026-12-07" o "2026-12-07T10:30:00.000Z"). */
+export type DataIso = string;
 
-/** Squadre del Settore giovanile (quali esistono dipende dal Club). */
-export type SquadraGiovanile = 'Primavera' | 'U18' | 'U17' | 'U16' | 'U15';
+// ---------------------------------------------------------------------------
+// Geografia e competizioni
+// ---------------------------------------------------------------------------
 
-export type RuoloPrimaSquadra =
-  | 'Direttore sportivo'
-  | 'Direttore area tecnica'
-  | 'Responsabile scouting'
-  | 'Allenatore'
-  | 'Team manager'
-  | 'Segreteria sportiva';
-
-export type RuoloSettoreGiovanile =
-  | 'Responsabile settore giovanile'
-  | 'Coordinatore tecnico'
-  | 'Responsabile scouting giovanile'
-  | 'Allenatore'
-  | 'Segreteria settore giovanile';
-
-export type Ruolo = RuoloPrimaSquadra | RuoloSettoreGiovanile;
-
-/** Recapito del club: solo la segreteria del Settore giovanile (ADR 0001). */
-export interface RecapitoClub {
-  telefono: string;
-  email: string;
+export interface Paese {
+  id: string; // "it", "ch", "li"
+  nome: string; // "Italia"
+  /** Ordine nei selettori. */
+  ordine: number;
 }
+
+/** Le sole 4 fasce di classifica previste (decisione dell'08/12). */
+export type TipoZona = 'promozione' | 'playoff' | 'salvezza' | 'retrocessione';
+
+export interface Zona {
+  tipo: TipoZona;
+  /** Prima e ultima posizione della fascia, comprese. */
+  da: number;
+  a: number;
+  /** Nome a schermo se diverso da quello standard (es. "Playout", "Spareggio"). */
+  etichetta?: string;
+}
+
+export interface Girone {
+  id: string; // "A"
+  nome: string; // "Girone A"
+  /** Falso: il girone esiste ma non è nella demo ("Girone non incluso"). */
+  incluso: boolean;
+  /** Zone proprie del girone, se diverse da quelle della Competizione. */
+  zone?: Zona[];
+}
+
+export interface Competizione {
+  id: string; // "serie-a"
+  paeseId: string;
+  nome: string; // "Serie A"
+  /** Ordine nel Paese (1 = massima serie). */
+  livello: number;
+  /** Nome della Squadra giovanile principale: "Primavera", "Juniores Nazionale U19", "U21". */
+  squadraGiovanilePrincipale: string;
+  /** Vuoto = girone unico. */
+  gironi: Girone[];
+  /** Zone di classifica (valgono per tutti i gironi che non hanno le proprie). */
+  zone: Zona[];
+}
+
+/** Un Club in una Competizione (e nel suo Girone) per una Stagione. */
+export interface Partecipazione {
+  clubId: string;
+  competizioneId: string;
+  stagione: Stagione;
+  gironeId?: string;
+}
+
+// ---------------------------------------------------------------------------
+// Classifica: dati reali, in file separati con la loro licenza
+// ---------------------------------------------------------------------------
+
+export interface RigaClassifica {
+  clubId: string;
+  posizione: number;
+  punti: number;
+  /** Partite giocate. */
+  giocate: number;
+}
+
+/** Da dove viene la classifica. È l'unico link vero e apribile dell'app (lo chiede la licenza). */
+export interface Attribuzione {
+  fonte: string; // "Wikipedia in italiano"
+  /** Titolo della pagina della fonte. */
+  titolo: string;
+  url: string;
+  /** Numero della versione della pagina (revid), se la fonte lo ha. */
+  revid?: number;
+  /** Data della versione della pagina usata per l'istantanea. */
+  dataVersione: DataIso;
+  licenza: string; // "CC BY-SA 4.0"
+  licenzaUrl: string;
+  /** Vero se i valori sono di prova e vanno sostituiti dall'istantanea vera (F2c). */
+  segnaposto?: boolean;
+}
+
+export interface Classifica {
+  competizioneId: string;
+  stagione: Stagione;
+  gironeId?: string;
+  righe: RigaClassifica[];
+  attribuzione: Attribuzione;
+}
+
+// ---------------------------------------------------------------------------
+// Club, Ruoli, Persone
+// ---------------------------------------------------------------------------
 
 export interface Club {
   id: string;
   nome: string;
   citta: string;
-  categoria: Categoria;
-  /** Solo per la Serie C. */
-  girone?: Girone;
-  /** Colori sociali per lo stemma segnaposto: [sfondo, iniziali]. */
-  colori: [string, string];
-  /** Iniziali mostrate nello stemma segnaposto. */
-  sigla: string;
-  squadreGiovanili: SquadraGiovanile[];
-  recapito: RecapitoClub;
-  /** ISO 8601. */
-  ultimoAggiornamento: string;
+  /** Paese del Club: può essere diverso da quello della Competizione (es. Vaduz, Liechtenstein, in Super League). */
+  paeseId: string;
+  /** Colori dello stemma segnaposto: [sfondo, iniziali]. Assenti = grigio neutro. */
+  colori?: [string, string];
+  /** Iniziali dello stemma segnaposto. Assenti = ricavate dal nome. */
+  sigla?: string;
+}
+
+/** Le due aree dell'Organigramma. */
+export type Area = 'prima-squadra' | 'settore-giovanile';
+
+/**
+ * Ruolo dell'Organigramma standard, come dato: aggiungerne uno non richiede di cambiare le schermate.
+ * Nel nome, "{squadraGiovanile}" si sostituisce con la Squadra giovanile principale della Competizione.
+ */
+export interface Ruolo {
+  id: string; // "direttore-sportivo"
+  nome: string; // "Direttore sportivo", "Allenatore {squadraGiovanile}"
+  area: Area;
+  /** Vero se il ruolo può avere più Persone (Scouting: 0…N). */
+  multiplo: boolean;
+  /** Ordine dentro l'area. */
+  ordine: number;
+  /** Solo per queste Competizioni. Assente = tutte. */
+  competizioni?: string[];
+}
+
+/** Link a un profilo professionale. Nella demo è inventato e si mostra come testo, non apribile. */
+export interface ProfiloProfessionale {
+  tipo: string; // "LinkedIn", "Pagina ufficiale"
+  indirizzo: string;
 }
 
 export interface Persona {
   id: string;
   nome: string;
   cognome: string;
-  email?: string;
+  /** Nessun recapito (ADR 0002): solo profili professionali. */
+  profili?: ProfiloProfessionale[];
 }
 
-/** Un Ruolo ricoperto (o vacante) in un Club. */
-export interface Incarico {
-  /** Identifica il posto (Club + Ruolo + squadra): serve al Numero di ruolo. */
+// ---------------------------------------------------------------------------
+// Fonti, Incarichi, Carriere
+// ---------------------------------------------------------------------------
+
+/**
+ * Quanto è sicuro un dato con un nome. "Non verificato" senza nome non è un'attendibilità:
+ * nella Demo 2 diventa lo stato "Non trovato" del ruolo (IPOTESI su D2).
+ */
+export type Attendibilita = 'alta' | 'media' | 'fonti-discordanti';
+
+export type TipoFonte = 'sito-ufficiale' | 'comunicato' | 'articolo';
+
+/** Da dove arriva un dato. Nella demo è inventata e l'indirizzo non si apre. */
+export interface Fonte {
+  id: string;
+  nome: string;
+  tipo: TipoFonte;
+  /** Indirizzo mostrato come testo. */
+  indirizzo: string;
+}
+
+/** Ciò che ogni dato su una Persona porta con sé. */
+export interface DatoVerificato {
+  fonteId: string;
+  /** Data di verifica. */
+  verificatoIl: DataIso;
+  attendibilita: Attendibilita;
+}
+
+/** Persona + Ruolo + Club per una o più Stagioni. */
+export interface Incarico extends DatoVerificato {
+  id: string;
+  personaId: string;
+  clubId: string;
+  ruoloId: string;
+  /** Prima stagione. */
+  dalla: Stagione;
+  /** Ultima stagione. Assente = ancora in corso. */
+  alla?: Stagione;
+  /** Date esatte, solo se la fonte le riporta. */
+  inizio?: DataIso;
+  fine?: DataIso;
+}
+
+/** Ruolo certamente scoperto in un Club, con la Fonte che lo dice (IPOTESI su D2). */
+export interface RuoloVacante {
   id: string;
   clubId: string;
-  area: Area;
-  ruolo: Ruolo;
-  /** Solo per gli allenatori del Settore giovanile. */
-  squadra?: SquadraGiovanile;
-  /** Assente se il Ruolo è vacante. */
-  personaId?: string;
-  /** Da quando la Persona ricopre il Ruolo (ISO 8601). */
-  dal?: string;
+  ruoloId: string;
+  stagione: Stagione;
+  fonteId: string;
+  verificatoIl: DataIso;
+  /** Es. "Esonero, sostituto non ancora annunciato". */
+  nota?: string;
 }
 
-export type TipoCambio = 'nuovo-arrivo' | 'cambio' | 'ruolo-vacante';
-
-export interface Cambio {
+/** Un periodo della Carriera da calciatore (V2). */
+export interface PeriodoDaCalciatore extends DatoVerificato {
   id: string;
-  tipo: TipoCambio;
+  personaId: string;
   clubId: string;
-  ruolo: Ruolo;
-  area: Area;
-  squadra?: SquadraGiovanile;
-  /** Chi ricopre ora il Ruolo (assente se vacante). */
-  personaId?: string;
-  /** Chi lo ricopriva prima. */
-  precedentePersonaId?: string;
-  /** Per un "cambio": il Club o il Ruolo da cui arriva la Persona. */
-  provenienza?: string;
-  /** ISO 8601. */
-  data: string;
-}
-
-/** Club con tutto ciò che serve alla scheda. */
-export interface SchedaClub {
-  club: Club;
-  incarichi: Incarico[];
-  persone: Record<string, Persona>;
-}
-
-export const NOMI_CATEGORIA: Record<Categoria, string> = {
-  A: 'Serie A',
-  B: 'Serie B',
-  C: 'Serie C',
-};
-
-export function etichettaCategoria(club: Pick<Club, 'categoria' | 'girone'>): string {
-  const base = NOMI_CATEGORIA[club.categoria];
-  return club.girone ? `${base} Girone ${club.girone}` : base;
-}
-
-export function nomeCompleto(p: Pick<Persona, 'nome' | 'cognome'>): string {
-  return `${p.nome} ${p.cognome}`;
-}
-
-/** "Direttore sportivo", oppure "Allenatore U17" per le squadre giovanili. */
-export function etichettaRuolo(i: Pick<Incarico, 'ruolo' | 'squadra'>): string {
-  return i.squadra ? `${i.ruolo} ${i.squadra}` : i.ruolo;
+  dalla: Stagione;
+  alla: Stagione;
 }

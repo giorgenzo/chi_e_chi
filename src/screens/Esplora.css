@@ -1,0 +1,5 @@
+/* Stili della schermata Esplora: file di F2a (gli stili condivisi stanno in styles/global.css). */
+.esplora-classifica { margin-bottom: 16px; }
+.esplora-classifica h3 { margin: 0 0 4px; }
+.esplora .card-club { width: 100%; text-align: left; }
+.esplora .card-club .posizione { width: 24px; text-align: right; color: var(--text-2); font-weight: 600; }

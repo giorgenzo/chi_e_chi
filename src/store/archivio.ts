@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
 /**
- * Archivio sul telefono (localStorage) per i dati del Procuratore.
+ * Archivio sul telefono (localStorage) per i dati del singolo utente (scelte dei selettori, suggerimenti già visti…).
  * Ogni lettura e scrittura è protetta: se il browser blocca lo spazio
  * (navigazione privata, spazio pieno) l'app continua a funzionare in memoria.
  */

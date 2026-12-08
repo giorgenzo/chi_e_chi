@@ -65,9 +65,3 @@ export function punteggio(ricerca: string, testo: string): number | null {
   }
   return totale;
 }
-
-/** Le cifre di una ricerca, se è una ricerca per numero (almeno 4 cifre e nient'altro). */
-export function cifreRicerca(ricerca: string): string | null {
-  const s = ricerca.replace(/[\s+\-./()]/g, '');
-  return /^\d{4,}$/.test(s) ? s : null;
-}

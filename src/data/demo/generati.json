@@ -1,0 +1,536 @@
+{
+  "_nota": "File generato da scripts/genera-dati.ts: non modificare a mano. Persone, fonti e incarichi sono INVENTATI.",
+  "seme": 20261219,
+  "stagione": "2026-27",
+  "persone": [
+    {
+      "id": "p-0001",
+      "nome": "Tommaso",
+      "cognome": "Sangalli"
+    },
+    {
+      "id": "p-0002",
+      "nome": "Michele",
+      "cognome": "Perego"
+    },
+    {
+      "id": "p-0003",
+      "nome": "Roberto",
+      "cognome": "Belingheri"
+    },
+    {
+      "id": "p-0004",
+      "nome": "Alberto",
+      "cognome": "Gremmo"
+    },
+    {
+      "id": "p-0005",
+      "nome": "Roberto",
+      "cognome": "Ravasio"
+    },
+    {
+      "id": "p-0006",
+      "nome": "Claudio",
+      "cognome": "Brambilla"
+    },
+    {
+      "id": "p-0007",
+      "nome": "Raffaele",
+      "cognome": "Pastorino"
+    },
+    {
+      "id": "p-0008",
+      "nome": "Stefano",
+      "cognome": "Cavagna"
+    },
+    {
+      "id": "p-0009",
+      "nome": "Lorenzo",
+      "cognome": "Gualandris"
+    },
+    {
+      "id": "p-0010",
+      "nome": "Ettore",
+      "cognome": "Viscardi"
+    },
+    {
+      "id": "p-0011",
+      "nome": "Emanuele",
+      "cognome": "Gualandris"
+    },
+    {
+      "id": "p-0012",
+      "nome": "Stefano",
+      "cognome": "Coda"
+    },
+    {
+      "id": "p-0013",
+      "nome": "Enrico",
+      "cognome": "Tagliabue"
+    },
+    {
+      "id": "p-0014",
+      "nome": "Davide",
+      "cognome": "Bassani"
+    },
+    {
+      "id": "p-0015",
+      "nome": "Tommaso",
+      "cognome": "Tosetti"
+    },
+    {
+      "id": "p-0016",
+      "nome": "Michele",
+      "cognome": "Rosazza"
+    },
+    {
+      "id": "p-0017",
+      "nome": "Valerio",
+      "cognome": "Vergani"
+    },
+    {
+      "id": "p-0018",
+      "nome": "Alberto",
+      "cognome": "Rigola"
+    },
+    {
+      "id": "p-0019",
+      "nome": "Federico",
+      "cognome": "Vavassori"
+    },
+    {
+      "id": "p-0020",
+      "nome": "Claudio",
+      "cognome": "Pittet"
+    },
+    {
+      "id": "p-0021",
+      "nome": "Loris",
+      "cognome": "Meier"
+    },
+    {
+      "id": "p-0022",
+      "nome": "Loris",
+      "cognome": "Pedrazzini"
+    },
+    {
+      "id": "p-0023",
+      "nome": "Thomas",
+      "cognome": "Wüthrich"
+    },
+    {
+      "id": "p-0024",
+      "nome": "Nicolas",
+      "cognome": "Monnier"
+    },
+    {
+      "id": "p-0025",
+      "nome": "Claudio",
+      "cognome": "Soldati"
+    },
+    {
+      "id": "p-0026",
+      "nome": "Simon",
+      "cognome": "Bachmann"
+    },
+    {
+      "id": "p-0027",
+      "nome": "Luca",
+      "cognome": "Brunner"
+    },
+    {
+      "id": "p-0028",
+      "nome": "Patrick",
+      "cognome": "Keller"
+    },
+    {
+      "id": "p-0029",
+      "nome": "Stefan",
+      "cognome": "Gianella"
+    }
+  ],
+  "fonti": [
+    {
+      "id": "f-art-0001",
+      "nome": "Il Taccuino Sportivo",
+      "tipo": "articolo",
+      "indirizzo": "il-taccuino-sportivo.example/atalanta/presidente-ceo-1"
+    },
+    {
+      "id": "f-sito-atalanta",
+      "nome": "Sito ufficiale Atalanta",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "atalanta.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0002",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/atalanta/responsabile-settore-giovanile-2"
+    },
+    {
+      "id": "f-art-0003",
+      "nome": "Il Taccuino Sportivo",
+      "tipo": "articolo",
+      "indirizzo": "il-taccuino-sportivo.example/atalanta/allenatore-giovanili-3"
+    },
+    {
+      "id": "f-sito-biellese",
+      "nome": "Sito ufficiale Biellese",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "biellese.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0004",
+      "nome": "Rete Calcio Locale",
+      "tipo": "articolo",
+      "indirizzo": "rete-calcio-locale.example/biellese/direttore-sportivo-4"
+    },
+    {
+      "id": "f-art-0005",
+      "nome": "Il Bordocampo",
+      "tipo": "articolo",
+      "indirizzo": "il-bordocampo.example/biellese/allenatore-prima-squadra-5"
+    },
+    {
+      "id": "f-art-0006",
+      "nome": "Voci dal Vivaio",
+      "tipo": "articolo",
+      "indirizzo": "voci-dal-vivaio.example/biellese/allenatore-prima-squadra-6"
+    },
+    {
+      "id": "f-sito-lugano",
+      "nome": "Sito ufficiale Lugano",
+      "tipo": "sito-ufficiale",
+      "indirizzo": "lugano.example/societa/organigramma"
+    },
+    {
+      "id": "f-art-0007",
+      "nome": "Tribune du Ballon",
+      "tipo": "articolo",
+      "indirizzo": "tribune-du-ballon.example/lugano/scouting-7"
+    },
+    {
+      "id": "f-art-0008",
+      "nome": "Fussball Notizen",
+      "tipo": "articolo",
+      "indirizzo": "fussball-notizen.example/lugano/scouting-8"
+    },
+    {
+      "id": "f-art-0009",
+      "nome": "Tribune du Ballon",
+      "tipo": "articolo",
+      "indirizzo": "tribune-du-ballon.example/lugano/allenatore-prima-squadra-9"
+    },
+    {
+      "id": "f-com-001",
+      "nome": "Comunicato ufficiale Biellese",
+      "tipo": "comunicato",
+      "indirizzo": "biellese.example/news/comunicato-1"
+    }
+  ],
+  "incarichi": [
+    {
+      "id": "inc-0001",
+      "personaId": "p-0001",
+      "clubId": "atalanta",
+      "ruoloId": "presidente",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0001",
+      "verificatoGiorniFa": 6,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0002",
+      "personaId": "p-0002",
+      "clubId": "atalanta",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-atalanta",
+      "verificatoGiorniFa": 18,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0003",
+      "personaId": "p-0003",
+      "clubId": "atalanta",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-atalanta",
+      "verificatoGiorniFa": 13,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0004",
+      "personaId": "p-0004",
+      "clubId": "atalanta",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-atalanta",
+      "verificatoGiorniFa": 3,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0005",
+      "personaId": "p-0005",
+      "clubId": "atalanta",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-atalanta",
+      "verificatoGiorniFa": 16,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0006",
+      "personaId": "p-0006",
+      "clubId": "atalanta",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-atalanta",
+      "verificatoGiorniFa": 15,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0007",
+      "personaId": "p-0007",
+      "clubId": "atalanta",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-atalanta",
+      "verificatoGiorniFa": 6,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0008",
+      "personaId": "p-0008",
+      "clubId": "atalanta",
+      "ruoloId": "allenatore",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-atalanta",
+      "verificatoGiorniFa": 19,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0009",
+      "personaId": "p-0009",
+      "clubId": "atalanta",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-art-0002",
+      "verificatoGiorniFa": 18,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0010",
+      "personaId": "p-0010",
+      "clubId": "atalanta",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-atalanta",
+      "verificatoGiorniFa": 1,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0011",
+      "personaId": "p-0011",
+      "clubId": "atalanta",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-atalanta",
+      "verificatoGiorniFa": 16,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0012",
+      "personaId": "p-0012",
+      "clubId": "atalanta",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-atalanta",
+      "verificatoGiorniFa": 1,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0013",
+      "personaId": "p-0013",
+      "clubId": "atalanta",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-atalanta",
+      "verificatoGiorniFa": 19,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0014",
+      "personaId": "p-0014",
+      "clubId": "atalanta",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-atalanta",
+      "verificatoGiorniFa": 17,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0015",
+      "personaId": "p-0015",
+      "clubId": "atalanta",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0003",
+      "verificatoGiorniFa": 10,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0016",
+      "personaId": "p-0016",
+      "clubId": "biellese",
+      "ruoloId": "presidente",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-biellese",
+      "verificatoGiorniFa": 29,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0017",
+      "personaId": "p-0017",
+      "clubId": "biellese",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2024-25",
+      "fonteId": "f-art-0004",
+      "verificatoGiorniFa": 23,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0018",
+      "personaId": "p-0018",
+      "clubId": "biellese",
+      "ruoloId": "allenatore",
+      "dalla": "2026-27",
+      "fonteId": "f-art-0005",
+      "verificatoGiorniFa": 50,
+      "attendibilita": "fonti-discordanti"
+    },
+    {
+      "id": "inc-0019",
+      "personaId": "p-0019",
+      "clubId": "biellese",
+      "ruoloId": "allenatore",
+      "dalla": "2026-27",
+      "fonteId": "f-art-0006",
+      "verificatoGiorniFa": 60,
+      "attendibilita": "fonti-discordanti"
+    },
+    {
+      "id": "inc-0020",
+      "personaId": "p-0020",
+      "clubId": "lugano",
+      "ruoloId": "presidente",
+      "dalla": "2025-26",
+      "fonteId": "f-sito-lugano",
+      "verificatoGiorniFa": 7,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0021",
+      "personaId": "p-0021",
+      "clubId": "lugano",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-lugano",
+      "verificatoGiorniFa": 9,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0022",
+      "personaId": "p-0022",
+      "clubId": "lugano",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2023-24",
+      "fonteId": "f-art-0007",
+      "verificatoGiorniFa": 17,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0023",
+      "personaId": "p-0023",
+      "clubId": "lugano",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2025-26",
+      "fonteId": "f-art-0008",
+      "verificatoGiorniFa": 11,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0024",
+      "personaId": "p-0024",
+      "clubId": "lugano",
+      "ruoloId": "scouting-prima-squadra",
+      "dalla": "2022-23",
+      "fonteId": "f-sito-lugano",
+      "verificatoGiorniFa": 29,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0025",
+      "personaId": "p-0025",
+      "clubId": "lugano",
+      "ruoloId": "allenatore",
+      "dalla": "2022-23",
+      "fonteId": "f-art-0009",
+      "verificatoGiorniFa": 21,
+      "attendibilita": "media"
+    },
+    {
+      "id": "inc-0026",
+      "personaId": "p-0026",
+      "clubId": "lugano",
+      "ruoloId": "responsabile-settore-giovanile",
+      "dalla": "2023-24",
+      "fonteId": "f-sito-lugano",
+      "verificatoGiorniFa": 26,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0027",
+      "personaId": "p-0027",
+      "clubId": "lugano",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2026-27",
+      "fonteId": "f-sito-lugano",
+      "verificatoGiorniFa": 27,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0028",
+      "personaId": "p-0028",
+      "clubId": "lugano",
+      "ruoloId": "scouting-settore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-lugano",
+      "verificatoGiorniFa": 7,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0029",
+      "personaId": "p-0029",
+      "clubId": "lugano",
+      "ruoloId": "allenatore-giovanile",
+      "dalla": "2024-25",
+      "fonteId": "f-sito-lugano",
+      "verificatoGiorniFa": 24,
+      "attendibilita": "alta"
+    }
+  ],
+  "vacanti": [
+    {
+      "id": "vac-01",
+      "clubId": "biellese",
+      "ruoloId": "allenatore-giovanile",
+      "stagione": "2026-27",
+      "fonteId": "f-com-001",
+      "verificatoGiorniFa": 4,
+      "nota": "Esonero, sostituto non ancora annunciato"
+    }
+  ],
+  "carriere": []
+}

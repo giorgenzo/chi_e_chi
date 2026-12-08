@@ -1,5 +1,4 @@
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from 'react';
-import { useLocation } from 'react-router-dom';
 
 interface Messaggio {
   id: number;
@@ -8,7 +7,7 @@ interface Messaggio {
 }
 
 interface ToastApi {
-  /** Messaggio breve (2,5 s): "Dati aggiornati", "Numero salvato". */
+  /** Messaggio breve (2,5 s). */
   mostra(testo: string): void;
   /** Messaggio con ANNULLA (5 s): l'azione è già avvenuta, Annulla la ripristina. */
   conAnnulla(testo: string, annulla: () => void): void;
@@ -42,25 +41,16 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={api}>
       {children}
-      <ToastVista msg={msg} chiudi={() => setMsg(null)} />
+      <div className="toast-wrap fisso" role="status" aria-live="polite">
+        {msg && (
+          <div className="toast" key={msg.id}>
+            <span className="testo">{msg.testo}</span>
+            {msg.annulla && (
+              <button className="annulla" onClick={() => { msg.annulla!(); setMsg(null); }}>ANNULLA</button>
+            )}
+          </div>
+        )}
+      </div>
     </Ctx.Provider>
-  );
-}
-
-function ToastVista({ msg, chiudi }: { msg: Messaggio | null; chiudi: () => void }) {
-  const { pathname } = useLocation();
-  // Sopra il campo di ricerca nella schermata Squadre.
-  const alto = pathname === '/squadre' || pathname === '/';
-  return (
-    <div className={`toast-wrap fisso${alto ? ' alto' : ''}`} role="status" aria-live="polite">
-      {msg && (
-        <div className="toast" key={msg.id}>
-          <span className="testo">{msg.testo}</span>
-          {msg.annulla && (
-            <button className="annulla" onClick={() => { msg.annulla!(); chiudi(); }}>ANNULLA</button>
-          )}
-        </div>
-      )}
-    </div>
   );
 }

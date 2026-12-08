@@ -1,83 +1,79 @@
-import { etichettaRuolo, nomeCompleto, type Club, type Incarico, type Persona } from '../domain/types';
-import { recente } from '../lib/date';
-import { usePannello } from '../lib/navigazione';
-import { alternaPreferito, numeri, numeroPer, preferiti } from '../store/procuratore';
-import { IconaAltro, IconaPiu, IconaStella } from './Icone';
-import { TastiContatto } from './TastiContatto';
-import { useToast } from './Toast';
+import { Fragment } from 'react';
+import { nomeCompleto } from '../domain/etichette';
+import type { ContenutoRiga } from '../lib/righeOrganigramma';
+import { EtichettaAttendibilita } from './EtichettaAttendibilita';
 
 /**
- * Riga persona: Ruolo sopra, nome sotto (è il testo più importante).
- * Con un Numero aggiunto: Chiama + WhatsApp + ⋯. Senza: "+ Aggiungi numero" + ⋯.
+ * Riga persona: ruolo sopra (1 riga, con i puntini), nome sotto (fino a 2 righe, mai tagliato),
+ * etichetta di attendibilità solo se non è Alta. Nessun tasto di contatto.
+ * Stati senza nome: "Non trovato" in grigio (non toccabile), "Vacante" (con la sua fonte).
+ * In V1 il tocco apre il pannello Fonte; da V2 aprirà il Profilo persona.
  */
-export function RigaPersona({ incarico, persona, club, conClub = false, onApri, evidenziata = false }: {
-  incarico: Incarico;
-  persona?: Persona;
-  club: Club;
-  /** Fuori dalla scheda club si mostra anche il club: "Direttore sportivo · Inter". */
-  conClub?: boolean;
-  /** Se presente, toccando nome e ruolo si apre la scheda del club. */
+export function RigaPersona({ ruolo, contenuto, onApri, id }: {
+  /** Nome del ruolo a schermo: "Allenatore Primavera". */
+  ruolo: string;
+  contenuto: ContenutoRiga;
+  /** Tocco sulla riga. Ignorato per "Non trovato". */
   onApri?: () => void;
-  evidenziata?: boolean;
+  /** Id dell'elemento (per portarlo in vista). */
+  id?: string;
 }) {
-  const n = numeri.use();
-  const pref = preferiti.use();
-  const { apri } = usePannello();
-  const toast = useToast();
-  const ruolo = etichettaRuolo(incarico) + (conClub ? ` · ${club.nome}` : '');
-
-  if (!persona) {
-    return (
-      <div className="riga" id={`incarico-${incarico.id}`}>
-        <div className="corpo">
-          <div className="ruolo">{ruolo}</div>
-          <div className="vacante">Ruolo vacante</div>
-        </div>
-      </div>
-    );
-  }
-
-  const numero = numeroPer(n, incarico);
-  const nome = nomeCompleto(persona);
-  const preferito = pref.persone.includes(persona.id);
-
-  const apribile = onApri
-    ? { role: 'link', tabIndex: 0, onClick: onApri, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter') onApri(); }, style: { cursor: 'pointer' } }
-    : {};
-
-  return (
-    <div className={`riga${evidenziata ? ' evidenziata' : ''}`} id={`incarico-${incarico.id}`}>
-      <div className="corpo" {...apribile}>
-        <div className="ruolo">{ruolo}</div>
-        <div className="nome">
-          {nome}
-          {recente(incarico.dal) && <span className="tag-nuovo">NUOVO</span>}
-          <button className="stella stella-inline" aria-pressed={preferito}
-            aria-label={preferito ? `Togli ${nome} dai Preferiti` : `Aggiungi ${nome} ai Preferiti`}
-            onClick={(e) => {
-              e.stopPropagation();
-              const aggiunto = alternaPreferito('persone', persona.id);
-              if (!aggiunto) toast.conAnnulla('Tolto dai Preferiti', () => alternaPreferito('persone', persona.id));
-            }}>
-            <IconaStella size={18} piena={preferito} />
-          </button>
-        </div>
-      </div>
-      <div className="azioni">
-        {numero ? (
-          <TastiContatto numero={numero.numero} chi={nome}
-            soggetto={{ personaId: persona.id, incaricoId: incarico.id }} />
-        ) : (
-          <button className="tasto-contorno tocco" aria-label={`Aggiungi numero di ${nome}`}
-            onClick={() => apri({ tipo: 'numero', incaricoId: incarico.id })}>
-            <IconaPiu size={16} /> <span className="lungo">Aggiungi numero</span><span className="breve">Numero</span>
-          </button>
-        )}
-        <button className="tasto-altro" aria-label={`Altre azioni per ${nome}`}
-          onClick={() => apri({ tipo: 'menu', incaricoId: incarico.id })}>
-          <IconaAltro size={22} />
-        </button>
-      </div>
-    </div>
+  const corpo = (
+    <span className="corpo">
+      <span className="ruolo">{ruolo}</span>
+      <Contenuto c={contenuto} />
+    </span>
   );
+
+  if (contenuto.tipo === 'non-trovato' || !onApri) {
+    return <div className={`riga ${contenuto.tipo}`} id={id}>{corpo}</div>;
+  }
+  return (
+    <button type="button" className={`riga tocco ${contenuto.tipo}`} id={id} onClick={onApri}
+      aria-label={`${ruolo}: ${testoAccessibile(contenuto)}. Apri la fonte`}>
+      {corpo}
+    </button>
+  );
+}
+
+function Contenuto({ c }: { c: ContenutoRiga }) {
+  switch (c.tipo) {
+    case 'nome':
+      return (
+        <span className="nome">
+          {nomeCompleto(c.voce.persona)}
+          <EtichettaAttendibilita attendibilita={c.voce.incarico.attendibilita} />
+        </span>
+      );
+    case 'discordanti':
+      return (
+        <span className="nome">
+          {c.voci.map((v, i) => (
+            <Fragment key={v.incarico.id}>
+              {i > 0 && <span className="oppure"> o </span>}
+              {nomeCompleto(v.persona)}
+            </Fragment>
+          ))}
+          <EtichettaAttendibilita attendibilita="fonti-discordanti" />
+        </span>
+      );
+    case 'vacante':
+      return (
+        <>
+          <span className="nome stato-vacante">Vacante</span>
+          {c.vacante.nota && <span className="dettaglio">{c.vacante.nota}</span>}
+        </>
+      );
+    case 'non-trovato':
+      return <span className="nome stato-non-trovato">Non trovato</span>;
+  }
+}
+
+function testoAccessibile(c: ContenutoRiga): string {
+  switch (c.tipo) {
+    case 'nome': return nomeCompleto(c.voce.persona);
+    case 'discordanti': return `fonti discordanti tra ${c.voci.map((v) => nomeCompleto(v.persona)).join(' e ')}`;
+    case 'vacante': return 'vacante';
+    case 'non-trovato': return 'non trovato';
+  }
 }

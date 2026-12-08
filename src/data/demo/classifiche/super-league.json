@@ -1,0 +1,17 @@
+{
+  "_nota": "SEGNAPOSTO: valori di prova, non reali. Da sostituire con l'istantanea vera (fase F2c).",
+  "competizioneId": "super-league",
+  "stagione": "2026-27",
+  "righe": [
+    { "clubId": "lugano", "posizione": 11, "punti": 15, "giocate": 17 }
+  ],
+  "attribuzione": {
+    "fonte": "Wikipedia in italiano",
+    "titolo": "Super League 2026-2027",
+    "url": "https://it.wikipedia.org/wiki/Super_League_2026-2027",
+    "dataVersione": "2026-12-07",
+    "licenza": "CC BY-SA 4.0",
+    "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+    "segnaposto": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "_nota": "SEGNAPOSTO: valori di prova, non reali. Da sostituire con l'istantanea vera (fase F2c).",
+  "competizioneId": "serie-a",
+  "stagione": "2026-27",
+  "righe": [
+    { "clubId": "atalanta", "posizione": 6, "punti": 25, "giocate": 14 }
+  ],
+  "attribuzione": {
+    "fonte": "Wikipedia in italiano",
+    "titolo": "Serie A 2026-2027",
+    "url": "https://it.wikipedia.org/wiki/Serie_A_2026-2027",
+    "dataVersione": "2026-12-07",
+    "licenza": "CC BY-SA 4.0",
+    "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+    "segnaposto": true
+  }
+}

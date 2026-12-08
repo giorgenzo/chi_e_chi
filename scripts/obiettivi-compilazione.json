@@ -1,0 +1,47 @@
+{
+  "_nota": "Ingresso del generatore (scripts/genera-dati.ts). Quote = club con almeno un nome nel ruolo. Serie D da F0b; Serie A e Super League: proposta (piano, F2c).",
+  "seme": 20261219,
+  "compilazione": {
+    "serie-a": {
+      "presidente": 1,
+      "direttore-sportivo": 0.95,
+      "scouting-prima-squadra": 0.65,
+      "allenatore": 1,
+      "responsabile-settore-giovanile": 0.9,
+      "scouting-settore-giovanile": 0.65,
+      "allenatore-giovanile": 0.9
+    },
+    "serie-d": {
+      "presidente": 0.91,
+      "direttore-sportivo": 0.68,
+      "scouting-prima-squadra": 0.14,
+      "allenatore": 0.98,
+      "responsabile-settore-giovanile": 0.44,
+      "scouting-settore-giovanile": 0.14,
+      "allenatore-giovanile": 0.46
+    },
+    "super-league": {
+      "presidente": 1,
+      "direttore-sportivo": 0.95,
+      "scouting-prima-squadra": 0.65,
+      "allenatore": 1,
+      "responsabile-settore-giovanile": 0.9,
+      "scouting-settore-giovanile": 0.65,
+      "allenatore-giovanile": 0.9
+    }
+  },
+  "personePerRuoloMultiplo": {
+    "serie-a": [2, 5],
+    "serie-d": [1, 2],
+    "super-league": [1, 4]
+  },
+  "quotaMedia": 0.25,
+  "discordanti": 1,
+  "vacanti": 1,
+  "giorniVerifica": {
+    "serie-a": [1, 20],
+    "serie-d": [3, 75],
+    "super-league": [1, 30]
+  },
+  "stagioniMassime": 4
+}

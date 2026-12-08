@@ -1,0 +1,12 @@
+{
+  "club": [
+    { "id": "atalanta", "nome": "Atalanta", "citta": "Bergamo", "paeseId": "it", "colori": ["#2E7BD6", "#000000"], "sigla": "AT" },
+    { "id": "biellese", "nome": "Biellese", "citta": "Biella", "paeseId": "it", "colori": ["#FFFFFF", "#000000"], "sigla": "BI" },
+    { "id": "lugano", "nome": "Lugano", "citta": "Lugano", "paeseId": "ch", "colori": ["#000000", "#FFFFFF"], "sigla": "LU" }
+  ],
+  "partecipazioni": [
+    { "clubId": "atalanta", "competizioneId": "serie-a", "stagione": "2026-27" },
+    { "clubId": "biellese", "competizioneId": "serie-d", "stagione": "2026-27", "gironeId": "A" },
+    { "clubId": "lugano", "competizioneId": "super-league", "stagione": "2026-27" }
+  ]
+}
