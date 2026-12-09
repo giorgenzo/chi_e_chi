@@ -1,10 +1,11 @@
 import { TIPI_ZONA } from '../domain/etichette';
 import { costruisciOrganigramma } from '../domain/organigramma';
-import { inStagione, stagioneValida } from '../domain/stagioni';
+import { inStagione, stagioneDellaData, stagioneValida } from '../domain/stagioni';
 import type { Attendibilita, Zona } from '../domain/types';
 import type { DatiDemo } from './formatoFile';
 
 const ATTENDIBILITA: Attendibilita[] = ['alta', 'media', 'fonti-discordanti'];
+const SOLO_DATA = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
  * Controlla che i dati della demo stiano in piedi. Restituisce l'elenco dei problemi (vuoto = tutto ok).
@@ -84,6 +85,21 @@ export function verificaCoerenza(d: DatiDemo): string[] {
     if (!a.fonte || !a.titolo || !a.url.startsWith('https://') || !a.licenza || !a.dataVersione) err(`${dove}: attribuzione incompleta`);
   }
 
+  // Date esatte degli incarichi (`inizio`, `fine`): formato, ordine, stagione e rapporto con la classifica.
+  const primaClassifica = d.classifiche.map((k) => k.attribuzione.dataVersione.slice(0, 10)).sort()[0];
+  const controllaDate = (i: DatiDemo['incarichi'][number]) => {
+    const dove = `incarico ${i.id}`;
+    for (const [nome, data] of [['inizio', i.inizio], ['fine', i.fine]] as const) {
+      if (data === undefined) continue;
+      if (!SOLO_DATA.test(data) || stagioneDellaData(data) === undefined) { err(`${dove}: ${nome} non è una data valida ("${data}")`); continue; }
+      if (primaClassifica && data >= primaClassifica) err(`${dove}: ${nome} (${data}) non è prima della data della classifica (${primaClassifica})`);
+      if (i.verificatoIl.slice(0, 10) < data) err(`${dove}: verificato (${i.verificatoIl.slice(0, 10)}) prima di ${nome} (${data})`);
+    }
+    if (i.inizio && i.fine && i.fine < i.inizio) err(`${dove}: fine prima di inizio`);
+    if (i.inizio && stagioneDellaData(i.inizio) !== i.dalla) err(`${dove}: inizio ${i.inizio} fuori dalla prima stagione ${i.dalla}`);
+    if (i.fine && (i.alla === undefined || stagioneDellaData(i.fine) !== i.alla)) err(`${dove}: fine ${i.fine} fuori dall'ultima stagione ${i.alla ?? '(assente)'}`);
+  };
+
   // Incarichi: ogni incarico ha persona, club, ruolo, fonte e attendibilità.
   const attuali = new Map<string, string[]>();
   for (const i of d.incarichi) {
@@ -95,18 +111,30 @@ export function verificaCoerenza(d: DatiDemo): string[] {
     if (!ATTENDIBILITA.includes(i.attendibilita)) err(`${dove}: senza attendibilità valida`);
     if (!i.verificatoIl) err(`${dove}: senza data di verifica`);
     if (!stagioneValida(i.dalla) || (i.alla !== undefined && (!stagioneValida(i.alla) || i.alla < i.dalla))) err(`${dove}: stagioni non valide`);
-    if (inStagione(d.stagione, i.dalla, i.alla)) attuali.set(i.personaId, [...(attuali.get(i.personaId) ?? []), i.id]);
+    controllaDate(i);
+    // Chi ha lasciato nella stagione (con `fine`) non è più in carica: può essere già altrove.
+    if (!i.fine && inStagione(d.stagione, i.dalla, i.alla)) attuali.set(i.personaId, [...(attuali.get(i.personaId) ?? []), i.id]);
   }
   for (const [personaId, elenco] of attuali) {
     if (elenco.length > 1) err(`persona ${personaId}: ${elenco.length} incarichi attuali (${elenco.join(', ')})`);
+  }
+
+  // Nello stesso ruolo e club, chi ha lasciato non può finire dopo l'inizio di chi è subentrato.
+  for (const ex of d.incarichi.filter((i) => i.fine)) {
+    for (const nuovo of d.incarichi) {
+      if (nuovo === ex || nuovo.fine || !nuovo.inizio) continue;
+      if (nuovo.clubId !== ex.clubId || nuovo.ruoloId !== ex.ruoloId) continue;
+      if (ex.fine && ex.fine > nuovo.inizio) err(`club ${ex.clubId} / ${ex.ruoloId}: ${ex.id} finisce (${ex.fine}) dopo l'inizio di ${nuovo.id} (${nuovo.inizio})`);
+    }
   }
 
   for (const v of d.vacanti) {
     if (!club.has(v.clubId)) err(`vacante ${v.id}: club inesistente`);
     if (!ruoli.has(v.ruoloId)) err(`vacante ${v.id}: ruolo inesistente`);
     if (!fonti.has(v.fonteId)) err(`vacante ${v.id}: senza fonte`);
+    // Un incarico concluso (con `fine`) non occupa il ruolo: è proprio chi l'ha lasciato scoperto.
     const occupato = d.incarichi.some((i) =>
-      i.clubId === v.clubId && i.ruoloId === v.ruoloId && inStagione(v.stagione, i.dalla, i.alla));
+      i.clubId === v.clubId && i.ruoloId === v.ruoloId && !i.fine && inStagione(v.stagione, i.dalla, i.alla));
     if (occupato) err(`vacante ${v.id}: il ruolo ${v.ruoloId} di ${v.clubId} ha anche un nome`);
   }
 

@@ -2,10 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { componiDatiDemo } from '../../src/data/caricaDemo';
 import { verificaCoerenza } from '../../src/data/coerenza';
 import type { FileClassifica, FileClub, FileGenerati, FileStruttura } from '../../src/data/formatoFile';
+import classificaA from '../../src/data/demo/classifiche/serie-a.json';
+import classificaD from '../../src/data/demo/classifiche/serie-d-a.json';
+import classificaSL from '../../src/data/demo/classifiche/super-league.json';
 import club from '../../src/data/demo/club.json';
 import generatiSuDisco from '../../src/data/demo/generati.json';
 import struttura from '../../src/data/demo/struttura.json';
 import obiettivi from '../obiettivi-compilazione.json';
+import { stagioneDellaData } from '../../src/domain/stagioni';
 import { creaCasuale } from './casuale';
 import { genera, type IngressoGeneratore, type Obiettivi } from './generatore';
 
@@ -46,7 +50,7 @@ describe('generatore dei dati finti', () => {
     for (const [competizioneId, quote] of Object.entries(obiettivi.compilazione)) {
       const clubIds = club.partecipazioni.filter((p) => p.competizioneId === competizioneId).map((p) => p.clubId);
       for (const [ruoloId, quota] of Object.entries(quote)) {
-        const conNome = new Set(g.incarichi.filter((i) => i.ruoloId === ruoloId && clubIds.includes(i.clubId)).map((i) => i.clubId));
+        const conNome = new Set(g.incarichi.filter((i) => !i.fine && i.ruoloId === ruoloId && clubIds.includes(i.clubId)).map((i) => i.clubId));
         expect(conNome.size, `${competizioneId} / ${ruoloId}`).toBe(Math.round(quota * clubIds.length));
       }
     }
@@ -58,7 +62,7 @@ describe('generatore dei dati finti', () => {
       const clubIds = club.partecipazioni.filter((p) => p.competizioneId === competizioneId).map((p) => p.clubId);
       expect(clubIds.length).toBeGreaterThan(0);
       for (const [ruoloId, quota] of Object.entries(quote)) {
-        const conNome = new Set(g.incarichi.filter((i) => i.ruoloId === ruoloId && clubIds.includes(i.clubId)).map((i) => i.clubId));
+        const conNome = new Set(g.incarichi.filter((i) => !i.fine && i.ruoloId === ruoloId && clubIds.includes(i.clubId)).map((i) => i.clubId));
         const scarto = Math.abs(conNome.size / clubIds.length - quota) * 100;
         expect(scarto, `${competizioneId} / ${ruoloId}: ${conNome.size} su ${clubIds.length}`).toBeLessThanOrEqual(5);
       }
@@ -79,7 +83,8 @@ describe('generatore dei dati finti', () => {
   it('i ruoli senza nome sono quasi tutti Non trovato: i Vacanti sono quanti indicato', () => {
     const g = genera(ingresso({ obiettivi: { ...OBIETTIVI, vacanti: 3 } }));
     expect(g.vacanti).toHaveLength(3);
-    for (const v of g.vacanti) expect(g.incarichi.some((i) => i.clubId === v.clubId && i.ruoloId === v.ruoloId)).toBe(false);
+    // Chi ha lasciato il ruolo (con `fine`) c'è ancora: nessuno è in carica.
+    for (const v of g.vacanti) expect(g.incarichi.some((i) => !i.fine && i.clubId === v.clubId && i.ruoloId === v.ruoloId)).toBe(false);
   });
 
   it('Fonti discordanti: due persone con fonti diverse', () => {
@@ -107,6 +112,70 @@ describe('generatore dei dati finti', () => {
   it('segnala gli obiettivi mancanti', () => {
     const senza = { ...OBIETTIVI, compilazione: { 'serie-a': obiettivi.compilazione['serie-a'] } };
     expect(() => genera(ingresso({ obiettivi: senza }))).toThrow(/serie-d/);
+  });
+});
+
+describe('incarichi conclusi (F3b)', () => {
+  const G = generatiSuDisco as FileGenerati;
+  const conFine = G.incarichi.filter((i) => i.fine);
+  const stessoRuolo = (a: { clubId: string; ruoloId: string }) => (b: { clubId: string; ruoloId: string }) =>
+    a.clubId === b.clubId && a.ruoloId === b.ruoloId;
+  const classifiche = [classificaA, classificaD, classificaSL] as unknown as FileClassifica[];
+  const primaClassifica = classifiche.map((k) => k.attribuzione.dataVersione.slice(0, 10)).sort()[0];
+
+  it('circa 1 club su 8 ha un ex titolare, solo in Direttore sportivo o Allenatore prima squadra', () => {
+    const club = new Set(conFine.map((i) => i.clubId));
+    expect(club.size).toBe(conFine.length); // al massimo un ex per club
+    expect(club.size).toBeGreaterThanOrEqual(5);
+    expect(club.size).toBeLessThanOrEqual(8);
+    for (const i of conFine) expect(['direttore-sportivo', 'allenatore']).toContain(i.ruoloId);
+  });
+
+  it('metà con sostituto (inizio dopo la fine dell\'ex), metà senza (il ruolo è Vacante, con fonte)', () => {
+    const conSostituto = conFine.filter((ex) => G.incarichi.some((n) => stessoRuolo(ex)(n) && !n.fine && n.inizio));
+    const senza = conFine.filter((ex) => G.vacanti.some(stessoRuolo(ex)));
+    expect(conSostituto).toHaveLength(OBIETTIVI.cessati!.conSostituto);
+    expect(senza).toHaveLength(OBIETTIVI.vacanti);
+    expect(conSostituto.length + senza.length).toBe(conFine.length);
+    for (const ex of conSostituto) {
+      const nuovo = G.incarichi.find((n) => stessoRuolo(ex)(n) && !n.fine)!;
+      expect(nuovo.inizio! > ex.fine!, `${ex.clubId} / ${ex.ruoloId}`).toBe(true);
+      expect(nuovo.dalla).toBe(G.stagione);
+    }
+    for (const ex of senza) {
+      const vac = G.vacanti.find(stessoRuolo(ex))!;
+      expect(G.fonti.some((f) => f.id === vac.fonteId)).toBe(true);
+      expect(G.incarichi.some((n) => stessoRuolo(ex)(n) && !n.fine)).toBe(false);
+    }
+  });
+
+  it('date dentro la stagione corrente e prima della classifica più vecchia', () => {
+    expect(primaClassifica).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    for (const i of G.incarichi) {
+      for (const data of [i.inizio, i.fine]) {
+        if (!data) continue;
+        expect(stagioneDellaData(data), `${i.id} ${data}`).toBe(G.stagione);
+        expect(data < primaClassifica, `${i.id} ${data} < ${primaClassifica}`).toBe(true);
+      }
+    }
+  });
+
+  it('stesso seme → stessi ex titolari; i passi precedenti non cambiano (senza il blocco "cessati" restano gli stessi nomi)', () => {
+    expect(genera(ingresso())).toEqual(genera(ingresso()));
+    const senza = genera(ingresso({ obiettivi: { ...OBIETTIVI, cessati: undefined } }));
+    const con = genera(ingresso());
+    expect(con.persone.slice(0, senza.persone.length)).toEqual(senza.persone);
+    expect(con.incarichi.filter((i) => !i.fine)).toHaveLength(senza.incarichi.length);
+  });
+
+  it('i nomi esclusi non compaiono nemmeno tra gli ex titolari', () => {
+    const base = genera(ingresso());
+    const idEx = new Set(base.incarichi.filter((i) => i.fine).map((i) => i.personaId));
+    const nomiEx = base.persone.filter((p) => idEx.has(p.id)).map((p) => `${p.nome} ${p.cognome}`);
+    expect(nomiEx.length).toBeGreaterThan(0);
+    const g = genera(ingresso({ escludiNomi: nomiEx }));
+    const nomi = new Set(g.persone.map((p) => `${p.nome} ${p.cognome}`));
+    for (const n of nomiEx) expect(nomi.has(n)).toBe(false);
   });
 });
 

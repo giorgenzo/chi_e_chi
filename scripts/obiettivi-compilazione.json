@@ -1,5 +1,5 @@
 {
-  "_nota": "Ingresso del generatore (scripts/genera-dati.ts). Quote = club con almeno un nome nel ruolo, per competizione (obiettivi del piano, F2c). Serie D da F0b; Serie A e Super League: proposta. Lo Scouting (prima squadra e settore giovanile) ha la quota di 'almeno una persona'. Ruoli senza nome: quasi tutti Non trovato, 'vacanti' in tutto Vacante (2-4); 'discordanti' = ruoli con Fonti discordanti (1-2). Il test controlla che i dati generati stiano entro ±5 punti da queste quote.",
+  "_nota": "Ingresso del generatore (scripts/genera-dati.ts). Quote = club con almeno un nome nel ruolo, per competizione (obiettivi del piano, F2c). Serie D da F0b; Serie A e Super League: proposta. Lo Scouting (prima squadra e settore giovanile) ha la quota di 'almeno una persona'. Ruoli senza nome: quasi tutti Non trovato, 'vacanti' in tutto Vacante (2-4); 'discordanti' = ruoli con Fonti discordanti (1-2). Il test controlla che i dati generati stiano entro ±5 punti da queste quote. 'cessati' (F3b): ex titolari con data di fine in Direttore sportivo e Allenatore prima squadra, circa 1 club su 8: metà con sostituto già in carica ('conSostituto' club), metà senza (sono i Vacanti di 'vacanti', scelti per primi tra questi ruoli). Date tra 'fineDal' e 'fineAl' + 'giorniAlSostituto', sempre prima della classifica.",
   "seme": 20261219,
   "compilazione": {
     "serie-a": {
@@ -43,5 +43,13 @@
     "serie-d": [3, 75],
     "super-league": [1, 30]
   },
-  "stagioniMassime": 4
+  "stagioniMassime": 4,
+  "cessati": {
+    "conSostituto": 3,
+    "ruoli": ["direttore-sportivo", "allenatore"],
+    "dataRiferimento": "2026-12-05",
+    "fineDal": "2026-08-12",
+    "fineAl": "2026-11-08",
+    "giorniAlSostituto": [1, 21]
+  }
 }

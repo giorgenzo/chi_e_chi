@@ -1,11 +1,16 @@
 import { AREE, nomeRuolo } from './etichette';
-import { inStagione } from './stagioni';
-import type { Area, Competizione, Incarico, Persona, Ruolo, RuoloVacante, Stagione } from './types';
+import { inStagione, stagioneDellaData } from './stagioni';
+import type { Area, Competizione, DataIso, Incarico, Persona, Ruolo, RuoloVacante, Stagione } from './types';
 
 /** Un Incarico con la sua Persona, pronto da mostrare. */
 export interface VoceIncarico {
   incarico: Incarico;
   persona: Persona;
+  /**
+   * Data esatta di inizio, solo se cade nella stagione dell'Organigramma ("In carica dal…").
+   * Assente se la fonte non la riporta o se l'incarico è iniziato in una stagione precedente.
+   */
+  inCaricoDal?: DataIso;
 }
 
 /**
@@ -25,6 +30,12 @@ export interface PostoOrganigramma {
   /** Nome a schermo: "Allenatore Primavera", "Scouting"… */
   etichetta: string;
   stato: StatoRuolo;
+  /**
+   * Incarico concluso nella stagione (ha la data `fine`): chi ha lasciato il ruolo.
+   * Se ce n'è più d'uno, il più recente. Non fa parte dello stato: sta sotto il titolare,
+   * sotto "Vacante" o sotto "Non trovato".
+   */
+  precedente?: VoceIncarico;
 }
 
 export interface AreaOrganigramma {
@@ -41,7 +52,8 @@ export function ruoliPer(ruoli: Ruolo[], competizioneId: string): Ruolo[] {
 
 /**
  * Costruisce l'Organigramma di un Club per una Stagione: ogni ruolo compare sempre,
- * in uno dei tre stati. Se per errore un ruolo ha sia un nome sia un "vacante", vince il nome
+ * in uno dei tre stati. Gli incarichi conclusi nella stagione (con `fine`) non sono titolari:
+ * il più recente va in `precedente`. Se per errore un ruolo ha sia un nome sia un "vacante", vince il nome
  * (la verifica di coerenza segnala il caso).
  */
 export function costruisciOrganigramma(o: {
@@ -55,22 +67,32 @@ export function costruisciOrganigramma(o: {
   persona: (id: string) => Persona | undefined;
 }): AreaOrganigramma[] {
   const posti = ruoliPer(o.ruoli, o.competizione.id).map((ruolo): PostoOrganigramma => {
-    const voci = o.incarichi
+    const tutte = o.incarichi
       .filter((i) => i.ruoloId === ruolo.id && inStagione(o.stagione, i.dalla, i.alla))
       .flatMap((incarico) => {
         const persona = o.persona(incarico.personaId);
         return persona ? [{ incarico, persona }] : [];
-      })
+      });
+    // Un incarico con la data `fine` è concluso: non è più un titolare, ma resta come "Prima:…".
+    const voci = tutte
+      .filter((v) => !v.incarico.fine)
+      .map((v): VoceIncarico => v.incarico.inizio && stagioneDellaData(v.incarico.inizio) === o.stagione
+        ? { ...v, inCaricoDal: v.incarico.inizio }
+        : v)
       .sort((a, b) =>
         a.persona.cognome.localeCompare(b.persona.cognome, 'it') || a.persona.nome.localeCompare(b.persona.nome, 'it'));
+    const precedente = tutte
+      .filter((v) => v.incarico.fine)
+      .sort((a, b) => (b.incarico.fine ?? '').localeCompare(a.incarico.fine ?? ''))[0];
     const etichetta = nomeRuolo(ruolo, o.competizione);
+    const base = precedente ? { ruolo, etichetta, precedente } : { ruolo, etichetta };
     if (voci.length > 0) {
       const discordanti = voci.some((v) => v.incarico.attendibilita === 'fonti-discordanti');
-      return { ruolo, etichetta, stato: { tipo: 'nome', voci, discordanti } };
+      return { ...base, stato: { tipo: 'nome', voci, discordanti } };
     }
     const vacante = o.vacanti.find((v) => v.ruoloId === ruolo.id && v.stagione === o.stagione);
-    if (vacante) return { ruolo, etichetta, stato: { tipo: 'vacante', vacante } };
-    return { ruolo, etichetta, stato: { tipo: 'non-trovato' } };
+    if (vacante) return { ...base, stato: { tipo: 'vacante', vacante } };
+    return { ...base, stato: { tipo: 'non-trovato' } };
   });
   return AREE.map((area) => ({ area, posti: posti.filter((p) => p.ruolo.area === area) }));
 }
@@ -79,9 +101,12 @@ export function costruisciOrganigramma(o: {
 export function ultimaVerifica(aree: AreaOrganigramma[]): string | undefined {
   let ultima: string | undefined;
   for (const { posti } of aree) {
-    for (const { stato } of posti) {
-      const date = stato.tipo === 'nome' ? stato.voci.map((v) => v.incarico.verificatoIl)
-        : stato.tipo === 'vacante' ? [stato.vacante.verificatoIl] : [];
+    for (const { stato, precedente } of posti) {
+      const date = [
+        ...(stato.tipo === 'nome' ? stato.voci.map((v) => v.incarico.verificatoIl)
+          : stato.tipo === 'vacante' ? [stato.vacante.verificatoIl] : []),
+        ...(precedente ? [precedente.incarico.verificatoIl] : []),
+      ];
       for (const d of date) if (!ultima || d > ultima) ultima = d;
     }
   }

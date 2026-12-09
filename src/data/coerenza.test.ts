@@ -94,4 +94,56 @@ describe('la verifica di coerenza trova gli errori', () => {
     });
     expect(errori.some((e) => e.includes('ha anche un nome'))).toBe(true);
   });
+
+  describe('incarichi conclusi (date inizio e fine)', () => {
+    type I = DatiDemo['incarichi'][number];
+    const stessoRuolo = (a: I, b: I) => a.clubId === b.clubId && a.ruoloId === b.ruoloId;
+    const subentrato = (d: DatiDemo, e: I) => d.incarichi.find((i) => !i.fine && i.inizio && stessoRuolo(i, e));
+    /** Un ex titolare che ha un sostituto con la data di inizio, e il sostituto. */
+    const coppia = (d: DatiDemo) => {
+      const e = d.incarichi.find((i) => i.fine && subentrato(d, i))!;
+      return { ex: e, nuovo: subentrato(d, e)! };
+    };
+    const ex = (d: DatiDemo) => coppia(d).ex;
+    const sostituto = (d: DatiDemo) => coppia(d).nuovo;
+
+    it('i dati della demo hanno ex titolari e sostituti da controllare', () => {
+      const d = dati();
+      expect(d.incarichi.filter((i) => i.fine).length).toBeGreaterThanOrEqual(3);
+      expect(sostituto(d)).toBeDefined();
+      expect(d.incarichi.filter((i) => i.fine && !subentrato(d, i)).length).toBeGreaterThanOrEqual(1); // senza sostituto: Vacante
+    });
+
+    it('fine prima di inizio', () => {
+      const errori = conModifica((d) => { const i = ex(d); i.inizio = '2026-12-01'; i.fine = '2026-11-01'; });
+      expect(errori.some((e) => e.includes('fine prima di inizio'))).toBe(true);
+    });
+
+    it('chi ha lasciato finisce dopo l\'inizio di chi è subentrato nello stesso ruolo', () => {
+      const errori = conModifica((d) => { const { ex: e, nuovo } = coppia(d); e.fine = '2026-10-30'; nuovo.inizio = '2026-10-20'; });
+      expect(errori.some((e) => e.includes('dopo l\'inizio'))).toBe(true);
+    });
+
+    it('date non valide o fuori dalla stagione dell\'incarico', () => {
+      expect(conModifica((d) => { ex(d).fine = '14/10/2026'; }).some((e) => e.includes('non è una data valida'))).toBe(true);
+      expect(conModifica((d) => { ex(d).fine = '2026-02-10'; }).some((e) => e.includes('fuori dall\'ultima stagione'))).toBe(true);
+      expect(conModifica((d) => { sostituto(d).inizio = '2025-09-01'; }).some((e) => e.includes('fuori dalla prima stagione'))).toBe(true);
+    });
+
+    it('date dopo la classifica o dopo la verifica', () => {
+      expect(conModifica((d) => { ex(d).fine = '2026-12-20'; }).some((e) => e.includes('non è prima della data della classifica'))).toBe(true);
+      expect(conModifica((d) => { ex(d).verificatoIl = '2026-01-01T10:30:00.000Z'; }).some((e) => e.includes('verificato'))).toBe(true);
+    });
+
+    it('un ex titolare non occupa il ruolo: il Vacante accanto a lui è valido, ma non con un titolare in carica', () => {
+      const d = dati();
+      const v = d.vacanti.find((x) => d.incarichi.some((i) => i.fine && i.clubId === x.clubId && i.ruoloId === x.ruoloId))!;
+      expect(v).toBeDefined();
+      expect(verificaCoerenza(d)).toEqual([]);
+      expect(conModifica((x) => {
+        const e = x.incarichi.find((i) => i.fine && i.clubId === v.clubId && i.ruoloId === v.ruoloId)!;
+        x.incarichi.push({ ...e, id: 'in-carica', fine: undefined, personaId: x.persone[0].id });
+      }).some((e) => e.includes('ha anche un nome'))).toBe(true);
+    });
+  });
 });

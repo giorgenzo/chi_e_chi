@@ -73,6 +73,7 @@ Uguale per tutti i club, ruoli vuoti compresi.
   1. **Nome con attendibilità**: Alta o Media. Caso particolare: **Fonti discordanti**, con i due nominativi in sospeso.
   2. **Non trovato** (in grigio): le fonti non dicono chi ricopre il ruolo; non sappiamo se è scoperto. È ciò che nell'Excel del procuratore è "Non verificato" senza nome.
   3. **Vacante**: il ruolo è certamente scoperto (es. esonero o dimissioni senza sostituto), con la sua fonte.
+- **Chi ha lasciato il ruolo** (F3b, solo nella scheda club): se nella stagione corrente c'è un **incarico concluso** (con la data di fine), sotto il ruolo compare la riga secondaria «Prima: Nome Cognome, fino al GG/MM/AAAA». Sta sotto il titolare attuale, sotto «Vacante» o sotto «Non trovato»; toccandola si apre il pannello **Fonte** dell'incarico concluso. Se il titolare attuale è in carica da una data della stagione corrente, sotto il suo nome c'è «In carica dal GG/MM/AAAA». Senza ex titolare e senza data nessuna riga in più. Il profilo persona (storico completo) resta V2.
 - **Scouting**: prime 2 persone, poi "+N" che apre l'elenco completo in un pannello dal basso.
 - **Attendibilità** — *IPOTESI* (D2): etichetta accanto al nome solo se non è Alta (Media, Fonti discordanti). "Non verificato" non compare accanto a un nome: senza nome il ruolo è "Non trovato".
 - Toccando l'etichetta (o la riga, in V1) si apre il pannello **Fonte**: nome della fonte, indirizzo (testo, non apribile), data di verifica, attendibilità.
@@ -80,7 +81,7 @@ Uguale per tutti i club, ruoli vuoti compresi.
 - Niente "Altri dirigenti" (D1 aperta).
 
 ### Riga persona
-Ruolo sopra (1 riga, con i puntini se lungo), nome sotto (fino a 2 righe, mai tagliato), etichetta di attendibilità. Nessun tasto di contatto. In V1 il tocco apre il pannello Fonte; da V2 apre il Profilo persona.
+Ruolo sopra (1 riga, con i puntini se lungo), nome sotto (fino a 2 righe, mai tagliato), etichetta di attendibilità. Nessun tasto di contatto. In V1 il tocco apre il pannello Fonte; da V2 apre il Profilo persona. Sotto la riga possono comparire «In carica dal GG/MM/AAAA» (dentro la riga) e, come riga a parte, «Prima: Nome Cognome, fino al GG/MM/AAAA».
 
 ---
 

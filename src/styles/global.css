@@ -240,6 +240,10 @@ button.riga:active { background: var(--surface-2); transform: none; }
 .riga .nome .oppure { font-weight: 400; color: var(--text-2); }
 .riga .stato-non-trovato { font-weight: 500; color: var(--text-3); }
 .riga .stato-vacante { color: var(--warning); }
+/* "Prima: Nome, fino al…": riga secondaria sotto il ruolo, senza separatore. Resta alta 44px per il tocco
+   e sale di 10px sul riempimento della riga sopra; il testo (13, text-2) va a capo e non si taglia. */
+.riga.precedente { min-height: 44px; margin-top: -10px; padding-top: 0; padding-bottom: 0; border-top: 0; }
+.riga.precedente .dettaglio { overflow-wrap: anywhere; }
 
 /* Etichetta di attendibilità (accanto al nome solo se non è Alta) */
 .attendibilita {

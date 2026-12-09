@@ -1792,6 +1792,36 @@
       "id": "p-0358",
       "nome": "Nicolas",
       "cognome": "Hofstetter"
+    },
+    {
+      "id": "p-0359",
+      "nome": "Massimo",
+      "cognome": "Rosazza"
+    },
+    {
+      "id": "p-0360",
+      "nome": "Tommaso",
+      "cognome": "Gritti"
+    },
+    {
+      "id": "p-0361",
+      "nome": "Silvia",
+      "cognome": "Gremmo"
+    },
+    {
+      "id": "p-0362",
+      "nome": "Federico",
+      "cognome": "Bertoli"
+    },
+    {
+      "id": "p-0363",
+      "nome": "Riccardo",
+      "cognome": "Marenco"
+    },
+    {
+      "id": "p-0364",
+      "nome": "Paolo",
+      "cognome": "Tosetti"
     }
   ],
   "fonti": [
@@ -2679,21 +2709,57 @@
     },
     {
       "id": "f-com-001",
-      "nome": "Comunicato ufficiale Alessandria",
+      "nome": "Comunicato ufficiale Millesimo",
       "tipo": "comunicato",
-      "indirizzo": "alessandria.example/news/comunicato-1"
+      "indirizzo": "millesimo.example/news/comunicato-1"
     },
     {
       "id": "f-com-002",
-      "nome": "Comunicato ufficiale Millesimo",
+      "nome": "Comunicato ufficiale Imperia",
       "tipo": "comunicato",
-      "indirizzo": "millesimo.example/news/comunicato-2"
+      "indirizzo": "imperia.example/news/comunicato-2"
     },
     {
       "id": "f-com-003",
-      "nome": "Comunicato ufficiale Chisola",
+      "nome": "Comunicato ufficiale Celle Varazze",
       "tipo": "comunicato",
-      "indirizzo": "chisola.example/news/comunicato-3"
+      "indirizzo": "celle-varazze.example/news/comunicato-3"
+    },
+    {
+      "id": "f-com-004",
+      "nome": "Comunicato ufficiale Millesimo",
+      "tipo": "comunicato",
+      "indirizzo": "millesimo.example/news/comunicato-4"
+    },
+    {
+      "id": "f-com-005",
+      "nome": "Comunicato ufficiale Imperia",
+      "tipo": "comunicato",
+      "indirizzo": "imperia.example/news/comunicato-5"
+    },
+    {
+      "id": "f-com-006",
+      "nome": "Comunicato ufficiale Celle Varazze",
+      "tipo": "comunicato",
+      "indirizzo": "celle-varazze.example/news/comunicato-6"
+    },
+    {
+      "id": "f-com-007",
+      "nome": "Comunicato ufficiale Lecce",
+      "tipo": "comunicato",
+      "indirizzo": "lecce.example/news/comunicato-7"
+    },
+    {
+      "id": "f-com-008",
+      "nome": "Comunicato ufficiale Inter",
+      "tipo": "comunicato",
+      "indirizzo": "inter.example/news/comunicato-8"
+    },
+    {
+      "id": "f-com-009",
+      "nome": "Comunicato ufficiale Roma",
+      "tipo": "comunicato",
+      "indirizzo": "roma.example/news/comunicato-9"
     }
   ],
   "incarichi": [
@@ -3692,10 +3758,11 @@
       "personaId": "p-0100",
       "clubId": "inter",
       "ruoloId": "allenatore",
-      "dalla": "2025-26",
+      "dalla": "2026-27",
       "fonteId": "f-sito-inter",
       "verificatoGiorniFa": 2,
-      "attendibilita": "alta"
+      "attendibilita": "alta",
+      "inizio": "2026-10-26"
     },
     {
       "id": "inc-0101",
@@ -3722,10 +3789,11 @@
       "personaId": "p-0103",
       "clubId": "lecce",
       "ruoloId": "allenatore",
-      "dalla": "2025-26",
+      "dalla": "2026-27",
       "fonteId": "f-sito-lecce",
       "verificatoGiorniFa": 4,
-      "attendibilita": "alta"
+      "attendibilita": "alta",
+      "inizio": "2026-10-08"
     },
     {
       "id": "inc-0104",
@@ -3772,10 +3840,11 @@
       "personaId": "p-0108",
       "clubId": "roma",
       "ruoloId": "allenatore",
-      "dalla": "2025-26",
+      "dalla": "2026-27",
       "fonteId": "f-sito-roma",
       "verificatoGiorniFa": 5,
-      "attendibilita": "alta"
+      "attendibilita": "alta",
+      "inizio": "2026-08-18"
     },
     {
       "id": "inc-0109",
@@ -6276,34 +6345,106 @@
       "fonteId": "f-sito-zurigo",
       "verificatoGiorniFa": 7,
       "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0359",
+      "personaId": "p-0359",
+      "clubId": "millesimo",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2022-23",
+      "alla": "2026-27",
+      "fine": "2026-08-15",
+      "fonteId": "f-com-004",
+      "verificatoGiorniFa": 66,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0360",
+      "personaId": "p-0360",
+      "clubId": "imperia",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2023-24",
+      "alla": "2026-27",
+      "fine": "2026-11-04",
+      "fonteId": "f-com-005",
+      "verificatoGiorniFa": 4,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0361",
+      "personaId": "p-0361",
+      "clubId": "celle-varazze",
+      "ruoloId": "direttore-sportivo",
+      "dalla": "2022-23",
+      "alla": "2026-27",
+      "fine": "2026-08-21",
+      "fonteId": "f-com-006",
+      "verificatoGiorniFa": 50,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0362",
+      "personaId": "p-0362",
+      "clubId": "lecce",
+      "ruoloId": "allenatore",
+      "dalla": "2023-24",
+      "alla": "2026-27",
+      "fine": "2026-09-24",
+      "fonteId": "f-com-007",
+      "verificatoGiorniFa": 53,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0363",
+      "personaId": "p-0363",
+      "clubId": "inter",
+      "ruoloId": "allenatore",
+      "dalla": "2022-23",
+      "alla": "2026-27",
+      "fine": "2026-10-19",
+      "fonteId": "f-com-008",
+      "verificatoGiorniFa": 41,
+      "attendibilita": "alta"
+    },
+    {
+      "id": "inc-0364",
+      "personaId": "p-0364",
+      "clubId": "roma",
+      "ruoloId": "allenatore",
+      "dalla": "2026-27",
+      "alla": "2026-27",
+      "fine": "2026-08-14",
+      "fonteId": "f-com-009",
+      "verificatoGiorniFa": 76,
+      "attendibilita": "alta"
     }
   ],
   "vacanti": [
     {
       "id": "vac-01",
-      "clubId": "alessandria",
-      "ruoloId": "allenatore-giovanile",
-      "stagione": "2026-27",
-      "fonteId": "f-com-001",
-      "verificatoGiorniFa": 1,
-      "nota": "Esonero, sostituto non ancora annunciato"
-    },
-    {
-      "id": "vac-02",
       "clubId": "millesimo",
       "ruoloId": "direttore-sportivo",
       "stagione": "2026-27",
+      "fonteId": "f-com-001",
+      "verificatoGiorniFa": 7,
+      "nota": "Dimissioni, nessun sostituto annunciato"
+    },
+    {
+      "id": "vac-02",
+      "clubId": "imperia",
+      "ruoloId": "direttore-sportivo",
+      "stagione": "2026-27",
       "fonteId": "f-com-002",
-      "verificatoGiorniFa": 10,
+      "verificatoGiorniFa": 4,
       "nota": "Dimissioni, nessun sostituto annunciato"
     },
     {
       "id": "vac-03",
-      "clubId": "chisola",
-      "ruoloId": "responsabile-settore-giovanile",
+      "clubId": "celle-varazze",
+      "ruoloId": "direttore-sportivo",
       "stagione": "2026-27",
       "fonteId": "f-com-003",
-      "verificatoGiorniFa": 7,
+      "verificatoGiorniFa": 3,
       "nota": "Dimissioni, nessun sostituto annunciato"
     }
   ],

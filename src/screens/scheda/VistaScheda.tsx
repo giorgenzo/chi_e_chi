@@ -2,13 +2,13 @@
 // così i test le provano con i dati della demo, senza browser.
 import type { CSSProperties, HTMLAttributes } from 'react';
 import { IconaAvanti, IconaIndietro } from '../../components/Icone';
-import { RigaPersona } from '../../components/RigaPersona';
+import { RigaPersona, RigaPrecedente } from '../../components/RigaPersona';
 import { Stemma } from '../../components/Stemma';
 import type { RiferimentoFonte, SchedaClub } from '../../data/DataService';
 import { ETICHETTA_AREA } from '../../domain/etichette';
 import type { PostoOrganigramma } from '../../domain/organigramma';
 import type { Area } from '../../domain/types';
-import { fontiDellaRiga, righeDelPosto } from '../../lib/righeOrganigramma';
+import { fontiDellaRiga, fonteDelPrecedente, righeDelPosto } from '../../lib/righeOrganigramma';
 import { righeInVista, testoAggiornato, testoClassifica, testoIndicatore } from './logica';
 
 /** Dove sta il club nella lista di provenienza (vedi `useSequenzaClub`). */
@@ -69,7 +69,7 @@ export function TabAree({ aree, attiva, onTab }: { aree: Area[]; attiva: Area; o
 
 /**
  * I ruoli di un'area, tutti, nei tre stati. Scouting: prime 2 persone, poi "+N".
- * In V1 il tocco su una riga apre il pannello Fonte.
+ * Se qualcuno ha lasciato il ruolo, sotto compare "Prima: …". In V1 il tocco su una riga apre il pannello Fonte.
  */
 export function RuoliArea({ area, posti, onFonte, onElenco }: {
   area: Area;
@@ -80,7 +80,7 @@ export function RuoliArea({ area, posti, onFonte, onElenco }: {
   return (
     <section className="blocco" role="tabpanel" id={`area-${area}`} aria-labelledby={`tab-${area}`}>
       {posti.flatMap((posto) => {
-        const { righe, altri } = righeInVista(posto);
+        const { righe, altri, precedente } = righeInVista(posto);
         const viste = righe.map((c, i) => (
           <RigaPersona key={`${posto.ruolo.id}-${i}`} ruolo={posto.etichetta} contenuto={c}
             onApri={c.tipo === 'non-trovato' ? undefined : () => onFonte(fontiDellaRiga(c))} />
@@ -92,6 +92,12 @@ export function RuoliArea({ area, posti, onFonte, onElenco }: {
               <span className="corpo"><span className="piu">+{altri} {altri === 1 ? 'altro' : 'altri'}</span></span>
               <IconaAvanti size={20} />
             </button>,
+          );
+        }
+        if (precedente) {
+          viste.push(
+            <RigaPrecedente key={`${posto.ruolo.id}-prima`} ruolo={posto.etichetta} voce={precedente}
+              onApri={() => onFonte(fonteDelPrecedente(precedente))} />,
           );
         }
         return viste;
