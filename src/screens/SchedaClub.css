@@ -1,0 +1,29 @@
+/* Stili della Scheda club: file di F2b (gli stili condivisi stanno in styles/global.css). */
+
+/* Intestazione: stemma, nome (va a capo, mai tagliato), competizione, posizione e punti, aggiornamento. */
+.scheda-testa { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 12px; }
+.scheda-testa .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.scheda-testa .titolo { overflow-wrap: anywhere; margin-bottom: 2px; }
+
+/* Frecce ‹ › con l'indicatore "3 di 18 · Serie D Girone A". */
+.sfoglia {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: var(--surface-1); border-radius: 12px; margin-bottom: 8px;
+}
+.sfoglia .tasto-icona:disabled { color: var(--border); cursor: default; }
+.sfoglia .tasto-icona:disabled:active { background: none; }
+.sfoglia .posizione {
+  flex: 1; min-width: 0; padding: 4px 0;
+  font-size: var(--fs-13); font-weight: 500; color: var(--text-2); text-align: center;
+}
+
+/* "+N" dello Scouting: apre l'elenco completo in un pannello dal basso. */
+.riga.altri { min-height: 48px; color: var(--text-2); }
+.riga.altri .piu { font-size: var(--fs-15); font-weight: 600; }
+.riga.altri svg { color: var(--text-3); }
+
+/* Elenco completo nel pannello (sfondo surface-2): le righe restano su surface-1. */
+.elenco-persone { margin-top: 4px; }
+
+/* L'accenno dello swipe parte quando la scheda è già entrata. */
+.scheda-club .accenno { animation-delay: 350ms; }

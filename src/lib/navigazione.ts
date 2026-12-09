@@ -1,34 +1,34 @@
 import { useCallback, useEffect, useLayoutEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import type { RiferimentoFonte } from '../data/DataService';
 import type { Area } from '../domain/types';
 import { memoria } from '../store/archivio';
 
-export type Sezione = 'squadre' | 'novita' | 'preferiti' | 'recenti';
+/** Rotte dell'app (HashRouter). */
+export const ROTTE = {
+  esplora: '/',
+  club: (id: string) => `/club/${id}`,
+} as const;
 
-export const RADICE_SEZIONE: Record<Sezione, string> = {
-  squadre: '/squadre',
-  novita: '/novita',
-  preferiti: '/preferiti',
-  recenti: '/recenti',
-};
-
+/**
+ * Pannelli dal basso. Stanno nella cronologia: il tasto Indietro chiude prima il pannello.
+ * - `fonte`: pannello Fonte (uno o più riferimenti: due con Fonti discordanti);
+ * - `elenco`: elenco completo di un ruolo multiplo ("+N" dello Scouting); `chiave` la sceglie la schermata.
+ */
 export type Pannello =
-  | { tipo: 'menu'; incaricoId: string }
-  | { tipo: 'numero'; incaricoId: string }
-  | { tipo: 'recapito'; clubId: string };
+  | { tipo: 'fonte'; rif: RiferimentoFonte[] }
+  | { tipo: 'elenco'; chiave: string };
 
 /** Ciò che viaggia con ogni pagina nella cronologia del browser. */
 export interface StatoNav {
-  /** Sezione della barra in basso da cui si è arrivati. */
-  sezione?: Sezione;
-  /** Sequenza di club da sfogliare nella scheda (lista di provenienza). */
+  /** Club da sfogliare nella scheda, nell'ordine della lista di provenienza (vedi listaScheda.ts). */
   sequenza?: string[];
-  /** "Serie C Girone A", "Risultati", "Preferiti", "Novità". */
+  /** "Serie D Girone A": mostrata nell'indicatore "3 di 18 · …". */
   etichetta?: string;
+  /** Identifica la lista di provenienza (per evidenziare il club al ritorno). */
+  chiaveLista?: string;
   /** Tab della scheda club. */
   tab?: Area;
-  /** Incarico da mostrare ed evidenziare nella scheda (arrivando da ricerca, Preferiti, Novità). */
-  evidenzia?: string;
   /** Pannello dal basso aperto sopra la pagina. */
   pannello?: Pannello;
 }
@@ -37,26 +37,18 @@ export function useStatoNav(): StatoNav {
   return (useLocation().state as StatoNav | null) ?? {};
 }
 
-export function sezioneDa(pathname: string, stato: StatoNav): Sezione {
-  if (pathname.startsWith('/novita')) return 'novita';
-  if (pathname.startsWith('/preferiti')) return 'preferiti';
-  if (pathname.startsWith('/recenti')) return 'recenti';
-  if (pathname.startsWith('/club')) return stato.sezione ?? 'squadre';
-  return 'squadre';
-}
-
 /** Quante pagine dell'app ci sono prima di questa nella cronologia. */
 function indiceCronologia(): number {
   const s = window.history.state as { idx?: number } | null;
   return s?.idx ?? 0;
 }
 
-/** Freccia ‹ dell'app: come il tasto Indietro, ma se non c'è una pagina precedente va a Squadre. */
+/** Freccia ‹ dell'app: come il tasto Indietro; se non c'è una pagina precedente va a Esplora. */
 export function useIndietro() {
   const navigate = useNavigate();
   return useCallback(() => {
     if (indiceCronologia() > 0) navigate(-1);
-    else navigate('/squadre', { replace: true });
+    else navigate(ROTTE.esplora, { replace: true });
   }, [navigate]);
 }
 
@@ -68,7 +60,7 @@ export function usePannello() {
   const apri = useCallback(
     (p: Pannello, sostituisci = false) => {
       navigate(location.pathname + location.search, {
-        state: { ...stato, pannello: p },
+        state: { ...stato, pannello: p } satisfies StatoNav,
         replace: sostituisci && !!stato.pannello,
       });
     },

@@ -1,0 +1,177 @@
+// Esplora (V1, fase F2a): selettori fissi Paese ▸ Competizione ▸ Girone, ricordati sul telefono,
+// e i club del girone come card in ordine di classifica, con la zona.
+// Tornando da una scheda: stessa posizione e stessi selettori; se nella scheda si è sfogliato
+// fino a un altro club, la lista si sposta su quel club e lo evidenzia per un attimo.
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Attribuzione } from '../components/Attribuzione';
+import { StatoVuoto } from '../components/StatoVuoto';
+import { Logo } from '../components/Stemma';
+import { chiavi, datiPronti, useClassifica, useCompetizioni, usePaesi } from '../data/dati';
+import type { Paese } from '../domain/types';
+import { giornoMese } from '../lib/date';
+import { chiaveListaDi, prendiClubSfogliato, provenienzaDaClassifica, useApriClub } from '../lib/listaScheda';
+import { usePosizione } from '../lib/navigazione';
+import { CardClub } from './esplora/CardClub';
+import { statoLista } from './esplora/modello';
+import { RigaSegmenti } from './esplora/RigaSegmenti';
+import {
+  competizioneScelta, conCompetizione, conGirone, conPaese, creaMemoriaScelta, gironeScelto, paeseScelto, pulisciScelta,
+} from './esplora/scelta';
+import './Esplora.css';
+
+/** La scelta dei selettori, sul telefono. */
+const memoriaScelta = creaMemoriaScelta();
+
+/** Quanto resta evidenziato il club su cui si è arrivati sfogliando, prima di sfumare (600ms, in CSS). */
+const EVIDENZA_MS = 500;
+
+export function Esplora() {
+  const grezza = memoriaScelta.use();
+  const scelta = useMemo(() => pulisciScelta(grezza), [grezza]);
+
+  const paesi = usePaesi();
+  const paese = paesi && paeseScelto(scelta, paesi);
+  const competizioni = useCompetizioni(paese?.id ?? null);
+  const competizione = paese && competizioni ? competizioneScelta(scelta, paese.id, competizioni) : undefined;
+  const girone = competizione && gironeScelto(scelta, competizione);
+  const nonIncluso = !!girone && !girone.incluso;
+
+  const idClassifica = competizione && !nonIncluso ? competizione.id : null;
+  const classifica = useClassifica(idClassifica, girone?.id);
+  const stato = statoLista({
+    competizione, girone, classifica,
+    pronta: idClassifica !== null && datiPronti(chiavi.classifica(idClassifica, girone?.id)),
+  });
+  const chiaveLista = competizione ? chiaveListaDi(competizione.id, girone?.id) : '';
+
+  // Posizione di scorrimento: si ripristina una volta, quando la prima lista è pronta
+  // (tornando da una scheda è subito pronta, perché i dati sono già in memoria).
+  const giaPronta = useRef(false);
+  if (stato.tipo !== 'caricamento') giaPronta.current = true;
+  usePosizione('esplora', giaPronta.current);
+
+  // Ritorno da una scheda sfogliata: porta in vista il club e lo evidenzia per un attimo.
+  const lista = useRef<HTMLUListElement>(null);
+  const selettori = useRef<HTMLDivElement>(null);
+  const sfogliato = useRef<{ letto: boolean; id?: string; chiave?: string }>({ letto: false });
+  const [evidenziato, setEvidenziato] = useState<string>();
+  useLayoutEffect(() => {
+    if (stato.tipo === 'caricamento') return;
+    const s = sfogliato.current;
+    if (!s.letto) {
+      // Si legge una volta sola (prendiClubSfogliato lo dimentica).
+      s.letto = true;
+      s.chiave = chiaveLista;
+      s.id = prendiClubSfogliato(chiaveLista);
+      if (s.id) setEvidenziato(s.id);
+    } else if (s.chiave !== chiaveLista) {
+      s.id = undefined; // cambiata lista: non si insegue più il club
+    }
+    // Idempotente: se l'effetto si ripete dopo il ripristino della posizione (StrictMode), riporta in vista il club.
+    const card = s.id ? lista.current?.querySelector<HTMLElement>(`[data-club="${CSS.escape(s.id)}"]`) : null;
+    if (!card) return;
+    const sopra = selettori.current?.getBoundingClientRect().bottom ?? 0;
+    const r = card.getBoundingClientRect();
+    if (r.top < sopra || r.bottom > window.innerHeight) card.scrollIntoView({ block: 'center' });
+  }, [stato.tipo, chiaveLista]);
+  useEffect(() => {
+    if (!evidenziato) return;
+    const t = window.setTimeout(() => setEvidenziato(undefined), EVIDENZA_MS);
+    return () => window.clearTimeout(t);
+  }, [evidenziato]);
+
+  // Cambiando selettore la nuova lista parte dall'inizio, con i selettori ancora fissi in alto.
+  const sentinella = useRef<HTMLDivElement>(null);
+  const tornaInizioLista = () => {
+    const s = sentinella.current;
+    const f = selettori.current;
+    if (!s || !f) return;
+    const fisso = parseFloat(getComputedStyle(f).top) || 0;
+    const inizio = s.getBoundingClientRect().top + window.scrollY - fisso;
+    if (window.scrollY > inizio) window.scrollTo(0, Math.max(0, inizio));
+  };
+  const scegli = (f: (s: typeof scelta) => typeof scelta) => {
+    tornaInizioLista();
+    memoriaScelta.set(f(scelta));
+  };
+
+  const apriClub = useApriClub();
+
+  return (
+    <main className="schermata esplora">
+      <header className="testata">
+        <Logo />
+        <h1 className="sr-only">Esplora</h1>
+      </header>
+      {paesi?.map((p) => <PrecaricaCompetizioni key={p.id} paese={p} />)}
+
+      <div ref={sentinella} />
+      <div ref={selettori} className="esplora-selettori">
+        {paesi && paesi.length > 0 && (
+          <RigaSegmenti nome="Paese" voci={paesi.map((p) => ({ id: p.id, testo: p.nome }))}
+            scelto={paese?.id} onScegli={(id) => scegli((s) => conPaese(s, id))} />
+        )}
+        {paese && competizioni && competizioni.length > 0 && (
+          <RigaSegmenti nome="Competizione" voci={competizioni.map((c) => ({ id: c.id, testo: c.nome }))}
+            scelto={competizione?.id} onScegli={(id) => scegli((s) => conCompetizione(s, paese.id, id))} />
+        )}
+        {competizione && competizione.gironi.length > 0 && (
+          <RigaSegmenti nome="Girone" titolo="Girone"
+            voci={competizione.gironi.map((g) => ({ id: g.id, testo: g.id, etichetta: g.nome, attenuato: !g.incluso }))}
+            scelto={girone?.id} onScegli={(id) => scegli((s) => conGirone(s, competizione.id, id))} />
+        )}
+      </div>
+
+      {/* Area della lista alta almeno quanto lo schermo: cambiando selettore, mentre la nuova
+          classifica arriva, la pagina non si accorcia e i selettori restano fissi in alto. */}
+      <div className="esplora-contenuto">
+        {stato.tipo === 'classifica' && (
+          <section className="esplora-classifica" aria-label={`Classifica ${stato.classifica.etichetta}`}>
+            <p className="meta data-classifica">
+              Classifica al {giornoMese(stato.classifica.attribuzione.dataVersione)}
+              {stato.classifica.attribuzione.segnaposto && <span className="segnaposto"> (valori di prova)</span>}
+            </p>
+            <ul ref={lista} className="lista">
+              {stato.card.map((c) => (
+                <li key={c.club.id}>
+                  <CardClub card={c} evidenziata={c.club.id === evidenziato}
+                    onApri={() => apriClub(c.club.id, provenienzaDaClassifica(stato.classifica))} />
+                </li>
+              ))}
+            </ul>
+            <Attribuzione a={stato.classifica.attribuzione} />
+          </section>
+        )}
+        {stato.tipo === 'non-incluso' && <StatoVuoto icona={<IconaGironeNonIncluso />} testo={stato.testo} />}
+        {(stato.tipo === 'non-disponibile' || stato.tipo === 'vuota') && <StatoVuoto icona={<IconaClassifica />} testo={stato.testo} />}
+      </div>
+    </main>
+  );
+}
+
+/** Legge in anticipo le competizioni di ogni paese: cambiando paese i selettori non saltano. */
+function PrecaricaCompetizioni({ paese }: { paese: Paese }) {
+  useCompetizioni(paese.id);
+  return null;
+}
+
+/** Icone degli stati vuoti: stesso tratto delle icone condivise (components/Icone.tsx). */
+function IconaClassifica() {
+  return (
+    <svg width={40} height={40} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3.5" y="4" width="17" height="16" rx="2" />
+      <path d="M3.5 9h17M3.5 14.5h17M9 4v16" />
+    </svg>
+  );
+}
+
+function IconaGironeNonIncluso() {
+  return (
+    <svg width={40} height={40} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3.5" y="4" width="17" height="16" rx="2" />
+      <path d="M3.5 9h17M4 19.5 20 4.5" />
+    </svg>
+  );
+}

@@ -1,0 +1,221 @@
+import { describe, expect, it } from 'vitest';
+import type { FileClassifica, FileClub } from '../../src/data/formatoFile';
+import club from '../../src/data/demo/club.json';
+import vociFile from '../classifica-voci.json';
+import {
+  controllaEAbbina, dataVersione, ErroreClassifica, leggiTabella, linkVersione, scaricaClassifica, testo, trovaSezione,
+  type Chiedi, type RigaWiki, type Sezione, type VoceClassifica,
+} from './classifica';
+import serieA from './fixture/serie-a-porzione.html?raw';
+import serieD from './fixture/serie-d-porzione.html?raw';
+
+const VOCI = (vociFile as unknown as { voci: VoceClassifica[] }).voci;
+const CLUB = club as FileClub;
+
+/** Voce di prova sulla porzione di Serie A salvata (5 club, con tre squadre a pari merito al 2° posto). */
+const voceA: VoceClassifica = {
+  file: 'prova.json', competizioneId: 'serie-a', titolo: 'Serie A 2026-2027', sezione: ['Classifica'], clubAttesi: 5,
+  corrispondenze: { Lazio: 'lazio', Roma: 'roma', Inter: 'inter', Milan: 'milan', Como: 'como' },
+};
+const clubA = ['lazio', 'roma', 'inter', 'milan', 'como'];
+
+/** Si aspetta un ErroreClassifica con un messaggio che contiene il testo indicato. */
+function fallisceCon(f: () => unknown, atteso: RegExp) {
+  try {
+    f();
+  } catch (e) {
+    expect(e).toBeInstanceOf(ErroreClassifica);
+    expect((e as Error).message).toMatch(atteso);
+    return;
+  }
+  throw new Error('doveva fermarsi');
+}
+
+describe('lettura della tabella di Wikipedia (fixture salvata, senza rete)', () => {
+  it('legge posizione, nome, punti, giocate, V-N-P dalla Serie A', () => {
+    const righe = leggiTabella(serieA, 'Serie A 2026-2027');
+    expect(righe).toHaveLength(5);
+    expect(righe[0]).toEqual({ posizione: 1, nome: 'Lazio', punti: 36, giocate: 14, vinte: 11, pareggiate: 3, perse: 0 });
+    expect(righe.map((r) => r.posizione)).toEqual([1, 2, 2, 2, 5]);
+  });
+
+  it('legge anche i nomi senza link (Serie D) e le entità HTML', () => {
+    const righe = leggiTabella(serieD, 'Serie D');
+    expect(righe.map((r) => r.nome)).toEqual(['Alessandria', 'Chisola', 'Biellese']);
+    expect(testo('A&#160;B&amp;C &nbsp; D')).toBe('A B&C D');
+  });
+
+  it('penalizzazione scritta accanto al nome', () => {
+    const conPenalita = serieA.replace('>Como</a>', '>Como</a><sup>(-2)</sup>').replace('<td><b>29</b></td>', '<td><b>27</b></td>');
+    const como = leggiTabella(conPenalita, 'x').find((r) => r.nome === 'Como')!;
+    expect(como.penalita).toBe(2);
+    expect(como.punti).toBe(27);
+  });
+
+  it('si ferma se la tabella non c\'è o non ha le colonne attese', () => {
+    fallisceCon(() => leggiTabella('<p>Nessuna tabella</p>', 'Serie A 2026-2027'), /Serie A 2026-2027.*tabella di classifica/);
+    fallisceCon(() => leggiTabella(serieA.replace('<abbr title="Punti">Pt</abbr>', 'Xx'), 'Serie A 2026-2027'), /tabella di classifica/);
+  });
+
+  it('si ferma se una riga ha un numero di celle diverso', () => {
+    fallisceCon(() => leggiTabella(serieA.replace('<td>+20\n</td>', ''), 'x'), /celle invece di/);
+  });
+});
+
+describe('sezioni della voce', () => {
+  const sezioni: Sezione[] = [
+    { index: '1', level: '2', line: 'Girone A' }, { index: '2', level: '3', line: 'Classifica' }, { index: '3', level: '3', line: 'Risultati' },
+    { index: '4', level: '2', line: 'Girone B' }, { index: '5', level: '3', line: 'Classifica' },
+    { index: '6', level: '2', line: 'Statistiche' }, { index: '7', level: '3', line: 'Classifica marcatori' },
+  ];
+
+  it('segue il percorso dei titoli', () => {
+    expect(trovaSezione(sezioni, ['Girone A', 'Classifica'], 'v')).toBe('2');
+    expect(trovaSezione(sezioni, ['Girone B', 'Classifica'], 'v')).toBe('5');
+  });
+
+  it('si ferma se la sezione manca o è ambigua, dicendo quale', () => {
+    fallisceCon(() => trovaSezione(sezioni, ['Girone C', 'Classifica'], 'Serie D 2026-2027 (gironi A-B-C)'), /Serie D 2026-2027 \(gironi A-B-C\).*«Girone C»/);
+    fallisceCon(() => trovaSezione(sezioni, ['Statistiche', 'Classifica'], 'v'), /«Statistiche» ▸ «Classifica»/);
+    fallisceCon(() => trovaSezione(sezioni, ['Classifica'], 'v'), /2 sezioni/);
+  });
+});
+
+describe('controlli e corrispondenza dei nomi', () => {
+  const righe = () => leggiTabella(serieA, 'Serie A 2026-2027');
+
+  it('abbina i nomi, tiene l\'ordine della tabella e la posizione scritta nella fonte (pari merito compresi)', () => {
+    const fonte = righe();
+    const { righe: r, avvisi } = controllaEAbbina(voceA, fonte, clubA);
+    expect(r.map((x) => x.posizione)).toEqual(fonte.map((x) => x.posizione));
+    expect(r.map((x) => [x.clubId, x.posizione, x.punti, x.giocate])).toEqual([
+      ['lazio', 1, 36, 14], ['roma', 2, 33, 14], ['inter', 2, 33, 14], ['milan', 2, 33, 14], ['como', 5, 29, 14],
+    ]);
+    expect(avvisi).toEqual([]);
+  });
+
+  it('si ferma se un nome non è nella tabella di corrispondenza', () => {
+    const { Como: _, ...senzaComo } = voceA.corrispondenze;
+    fallisceCon(() => controllaEAbbina({ ...voceA, corrispondenze: senzaComo }, righe(), clubA), /«Como» non è nella tabella di corrispondenza/);
+  });
+
+  it('si ferma se il club abbinato non partecipa o manca dalla classifica', () => {
+    fallisceCon(() => controllaEAbbina(voceA, righe(), ['lazio', 'roma', 'inter', 'milan']), /"como".*non partecipa/);
+    fallisceCon(() => controllaEAbbina(voceA, righe(), [...clubA, 'parma']), /"parma".*non compare/);
+  });
+
+  it('si ferma se il numero di club non è quello atteso', () => {
+    fallisceCon(() => controllaEAbbina({ ...voceA, clubAttesi: 20 }, righe(), clubA), /5 club, ne aspettavo 20/);
+  });
+
+  it('si ferma se i punti non sono 3 × V + N', () => {
+    const r = righe();
+    r[4] = { ...r[4], punti: 28 };
+    fallisceCon(() => controllaEAbbina(voceA, r, clubA), /punti di «Como» non tornano.*28.*3 × 9 \+ 2 = 29/);
+  });
+
+  it('penalizzazione solo se indicata nella tabella della fonte: poi i conti tornano e viene segnalata', () => {
+    const r = righe();
+    r[4] = { ...r[4], punti: 27, penalita: 2 };
+    expect(controllaEAbbina(voceA, r, clubA).penalizzazioni).toEqual(['«Como»: 2 punti di penalizzazione']);
+  });
+
+  it('nessuna correzione a mano: punti che non tornano fermano sempre lo script', () => {
+    const r = righe();
+    r[4] = { ...r[4], punti: 28 };
+    fallisceCon(() => controllaEAbbina(voceA, r, clubA), /Nessuna correzione a mano/);
+  });
+
+  it('si ferma se le posizioni hanno buchi o parità a punti diversi', () => {
+    const buco = righe().map((x, i): RigaWiki => (i === 4 ? { ...x, posizione: 6 } : x));
+    fallisceCon(() => controllaEAbbina(voceA, buco, clubA), /posizione 6 di «Como» fuori ordine/);
+    const parita = righe().map((x, i): RigaWiki => (i === 4 ? { ...x, posizione: 2 } : x));
+    fallisceCon(() => controllaEAbbina(voceA, parita, clubA), /fuori ordine/);
+  });
+
+  it('G ≠ V + N + P non ferma, ma finisce tra le cose da controllare', () => {
+    const voceD: VoceClassifica = { ...voceA, titolo: 'D', clubAttesi: 3, corrispondenze: { Alessandria: 'alessandria', Chisola: 'chisola', Biellese: 'biellese' } };
+    const { avvisi } = controllaEAbbina(voceD, leggiTabella(serieD, 'D'), ['alessandria', 'chisola', 'biellese']);
+    expect(avvisi).toEqual(['«Alessandria»: giocate 15, ma V + N + P = 16 (controlla la voce)']);
+  });
+});
+
+describe('scaricamento con API finta (nessuna rete)', () => {
+  /** Risponde come l'API MediaWiki con la fixture di Serie A; `come` cambia le risposte. */
+  const apiFinta = (come: { mancante?: boolean; redirect?: boolean; sezioni?: Sezione[] } = {}): Chiedi => async (p) => {
+    if (p.action === 'query') {
+      return { query: { pages: [come.mancante
+        ? { title: p.titles, missing: true }
+        : { title: p.titles, redirect: come.redirect, revisions: [{ revid: 123456, timestamp: '2026-12-07T23:30:00Z' }] }] } };
+    }
+    if (p.prop === 'sections') return { parse: { sections: come.sezioni ?? [{ index: '10', level: '2', line: 'Classifica' }] } };
+    if (p.prop === 'text') {
+      expect(p.oldid).toBe('123456'); // legge la stessa versione di cui salva il revid
+      expect(p.section).toBe('10');
+      return { parse: { text: serieA } };
+    }
+    throw new Error('richiesta inattesa');
+  };
+
+  it('scrive il file con righe e attribuzione completa (link alla versione, licenza)', async () => {
+    const { file } = await scaricaClassifica(apiFinta(), voceA, '2026-27', clubA);
+    expect(file.righe).toHaveLength(5);
+    expect(file.attribuzione).toEqual({
+      fonte: 'Wikipedia in italiano',
+      titolo: 'Serie A 2026-2027',
+      url: 'https://it.wikipedia.org/w/index.php?title=Serie_A_2026-2027&oldid=123456',
+      revid: 123456,
+      dataVersione: '2026-12-08', // 23:30 UTC = 00:30 a Roma
+      licenza: 'CC BY-SA 4.0',
+      licenzaUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.it',
+    });
+    expect(file.attribuzione.segnaposto).toBeUndefined();
+    expect(file._nota).toMatch(/CC BY-SA 4\.0/);
+  });
+
+  it('si ferma con un messaggio chiaro se la voce non esiste o è un redirect', async () => {
+    await expect(scaricaClassifica(apiFinta({ mancante: true }), voceA, '2026-27', clubA)).rejects.toThrow(/La voce «Serie A 2026-2027» non esiste/);
+    await expect(scaricaClassifica(apiFinta({ redirect: true }), voceA, '2026-27', clubA)).rejects.toThrow(/redirect/);
+  });
+
+  it('si ferma se la sezione Classifica non c\'è', async () => {
+    await expect(scaricaClassifica(apiFinta({ sezioni: [{ index: '1', level: '2', line: 'Risultati' }] }), voceA, '2026-27', clubA))
+      .rejects.toThrow(/manca la sezione «Classifica»/);
+  });
+
+  it('link alla versione e data nel fuso di Roma', () => {
+    expect(linkVersione('Serie D 2026-2027 (gironi A-B-C)', 7)).toBe('https://it.wikipedia.org/w/index.php?title=Serie_D_2026-2027_(gironi_A-B-C)&oldid=7');
+    expect(dataVersione('2026-06-30T22:30:00Z')).toBe('2026-07-01');
+  });
+});
+
+describe('istantanee salvate nel repository', () => {
+  const file = import.meta.glob<FileClassifica>('../../src/data/demo/classifiche/*.json', { eager: true, import: 'default' });
+
+  it('una per voce, nessuna con segnaposto, con revid, link alla versione e licenza', () => {
+    expect(Object.keys(file).map((k) => k.split('/').pop()).sort()).toEqual(VOCI.map((v) => v.file).sort());
+    for (const k of Object.values(file)) {
+      const a = k.attribuzione;
+      expect(a.segnaposto, k.competizioneId).toBeUndefined();
+      expect(a.revid).toBeGreaterThan(0);
+      expect(a.url).toBe(linkVersione(a.titolo, a.revid!));
+      expect(a.licenza).toBe('CC BY-SA 4.0');
+      expect(k._nota).toMatch(/CC BY-SA 4\.0/);
+    }
+  });
+
+  it('numero di club atteso, posizioni della fonte (parità solo a pari punti), tutti i club della competizione', () => {
+    for (const voce of VOCI) {
+      const k = file[`../../src/data/demo/classifiche/${voce.file}`];
+      expect(k.attribuzione.titolo).toBe(voce.titolo);
+      expect(k.righe).toHaveLength(voce.clubAttesi);
+      k.righe.forEach((r, i) => {
+        const prima = k.righe[i - 1];
+        const ok = i === 0 ? r.posizione === 1 : r.posizione === i + 1 || (r.posizione === prima.posizione && r.punti === prima.punti);
+        expect(ok, `${voce.file}: riga ${i + 1}`).toBe(true);
+      });
+      const attesi = CLUB.partecipazioni.filter((p) => p.competizioneId === voce.competizioneId && p.gironeId === voce.gironeId).map((p) => p.clubId);
+      expect(new Set(k.righe.map((r) => r.clubId))).toEqual(new Set(attesi));
+    }
+  });
+});

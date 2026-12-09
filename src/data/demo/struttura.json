@@ -1,0 +1,69 @@
+{
+  "stagioneCorrente": "2026-27",
+  "paesi": [
+    { "id": "it", "nome": "Italia", "ordine": 1 },
+    { "id": "ch", "nome": "Svizzera", "ordine": 2 },
+    { "id": "li", "nome": "Liechtenstein", "ordine": 3 }
+  ],
+  "competizioni": [
+    {
+      "id": "serie-a",
+      "paeseId": "it",
+      "nome": "Serie A",
+      "livello": 1,
+      "squadraGiovanilePrincipale": "Primavera",
+      "gironi": [],
+      "zone": [
+        { "tipo": "retrocessione", "da": 18, "a": 20 }
+      ]
+    },
+    {
+      "id": "serie-d",
+      "paeseId": "it",
+      "nome": "Serie D",
+      "livello": 4,
+      "squadraGiovanilePrincipale": "Juniores Nazionale U19",
+      "gironi": [
+        {
+          "id": "A", "nome": "Girone A", "incluso": true,
+          "zone": [
+            { "tipo": "promozione", "da": 1, "a": 1 },
+            { "tipo": "playoff", "da": 2, "a": 5 },
+            { "tipo": "salvezza", "da": 13, "a": 16, "etichetta": "Playout" },
+            { "tipo": "retrocessione", "da": 17, "a": 18 }
+          ]
+        },
+        { "id": "B", "nome": "Girone B", "incluso": false },
+        { "id": "C", "nome": "Girone C", "incluso": false },
+        { "id": "D", "nome": "Girone D", "incluso": false },
+        { "id": "E", "nome": "Girone E", "incluso": false },
+        { "id": "F", "nome": "Girone F", "incluso": false },
+        { "id": "G", "nome": "Girone G", "incluso": false },
+        { "id": "H", "nome": "Girone H", "incluso": false },
+        { "id": "I", "nome": "Girone I", "incluso": false }
+      ],
+      "zone": []
+    },
+    {
+      "id": "super-league",
+      "paeseId": "ch",
+      "nome": "Super League",
+      "livello": 1,
+      "squadraGiovanilePrincipale": "U21",
+      "gironi": [],
+      "zone": [
+        { "tipo": "salvezza", "da": 11, "a": 11, "etichetta": "Spareggio" },
+        { "tipo": "retrocessione", "da": 12, "a": 12 }
+      ]
+    }
+  ],
+  "ruoli": [
+    { "id": "presidente", "nome": "Presidente / CEO", "area": "prima-squadra", "multiplo": false, "ordine": 1 },
+    { "id": "direttore-sportivo", "nome": "Direttore sportivo", "area": "prima-squadra", "multiplo": false, "ordine": 2 },
+    { "id": "scouting-prima-squadra", "nome": "Scouting", "area": "prima-squadra", "multiplo": true, "ordine": 3 },
+    { "id": "allenatore", "nome": "Allenatore prima squadra", "area": "prima-squadra", "multiplo": false, "ordine": 4 },
+    { "id": "responsabile-settore-giovanile", "nome": "Responsabile settore giovanile", "area": "settore-giovanile", "multiplo": false, "ordine": 1 },
+    { "id": "scouting-settore-giovanile", "nome": "Scouting", "area": "settore-giovanile", "multiplo": true, "ordine": 2 },
+    { "id": "allenatore-giovanile", "nome": "Allenatore {squadraGiovanile}", "area": "settore-giovanile", "multiplo": false, "ordine": 3 }
+  ]
+}

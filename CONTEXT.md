@@ -33,13 +33,16 @@ Annata sportiva (es. 2026-27). Ogni Incarico e ogni appartenenza di un Club a un
 Suddivisione di una Competizione (Serie C: A-C; Serie D: A-I). Non esiste in tutte.
 
 **Club**
-Società calcistica. Appartiene a una Competizione per ogni Stagione.
+Società calcistica. Appartiene a una Competizione per ogni Stagione. Ha un suo Paese, che può essere diverso da quello della Competizione (es. Vaduz: Liechtenstein, gioca in Super League).
+
+**Partecipazione**
+Un Club in una Competizione (e nel suo Girone) per una Stagione.
 
 **Classifica**
-Posizione e punti di un Club nel suo Girone o nella sua Competizione.
+Posizione, punti e partite giocate di un Club nel suo Girone o nella sua Competizione. È un dato reale, con la sua fonte e licenza.
 
 **Zona di classifica**
-Fascia della Classifica: promozione, playoff, salvezza, retrocessione.
+Fascia della Classifica: solo promozione, playoff, salvezza, retrocessione. Il nome a schermo può cambiare (salvezza = "Playout" in Serie D, "Spareggio" in Super League).
 
 ## Persone e ruoli
 
@@ -65,7 +68,11 @@ La squadra giovanile più alta del Club. Il nome dipende dalla Competizione: Pri
 Ruoli fuori dall'Organigramma standard (DG, DT, coordinatori). _Termine provvisorio: da decidere dopo lo studio delle fonti._
 
 **Ruolo vacante**
-Ruolo dell'Organigramma standard senza nessuna Persona confermata.
+Ruolo dell'Organigramma standard **certamente scoperto**: una Fonte dice che non c'è nessuno (es. esonero o dimissioni senza sostituto). Mostrato come "Vacante". _IPOTESI su D2, in prova nella Demo 2._
+_Da non confondere con_: Non trovato.
+
+**Non trovato**
+Ruolo dell'Organigramma standard di cui le Fonti non dicono chi lo ricopre: non sappiamo se è occupato o scoperto. Mostrato come "Non trovato", in grigio. Nell'Excel del procuratore corrisponde a "Non verificato" senza nominativo. _IPOTESI su D2, in prova nella Demo 2._
 
 ## Incarichi e carriere
 
@@ -73,7 +80,10 @@ Ruolo dell'Organigramma standard senza nessuna Persona confermata.
 Persona + Ruolo + Club per una o più Stagioni, con date esatte solo se note. Ha sempre una Fonte, una Data di verifica e un'Attendibilità.
 
 **Incarico attuale**
-L'Incarico della Stagione in corso. Se manca, si mostra l'**Ultimo incarico**.
+L'Incarico della Stagione in corso, senza data di fine. Se manca, si mostra l'**Ultimo incarico**.
+
+**Incarico concluso**
+Incarico della Stagione in corso con la data di fine esatta: la Persona ha lasciato il Ruolo e non è più titolare. Nella scheda club si vede come «Prima: Nome Cognome, fino al GG/MM/AAAA», sotto il titolare, sotto «Vacante» o sotto «Non trovato». Chi gli è subentrato mostra «In carica dal GG/MM/AAAA».
 
 **Storico**
 Tutti gli Incarichi passati di una Persona.
@@ -91,7 +101,7 @@ Ultimo giorno in cui un dato è stato confermato su una Fonte.
 Quanto è sicuro un dato:
 - **Alta**: fonte ufficiale o comunicato ripreso integralmente.
 - **Media**: fonte secondaria identificabile.
-- **Non verificato**: conferma insufficiente.
+- **Non verificato**: conferma insufficiente. Nel lavoro del procuratore si usa per il ruolo senza nome trovato: nella Demo 2 quel caso si mostra come **Non trovato** (_IPOTESI su D2_).
 - **Fonti discordanti**: fonti in contrasto, nominativo in sospeso.
 
 ## Rete

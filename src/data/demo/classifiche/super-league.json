@@ -1,0 +1,88 @@
+{
+  "_nota": "Istantanea della classifica dalla voce «Super League 2026-2027» di Wikipedia in italiano (versione 153706521). Questo file è distribuito con licenza CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it), come la fonte; i dati inventati della demo stanno in altri file. Dati rielaborati: a pari punti Wikipedia può ripetere la posizione, qui vale l'ordine della tabella. Scritto da scripts/classifica.ts (npm run classifica): non modificare a mano.",
+  "competizioneId": "super-league",
+  "stagione": "2026-27",
+  "righe": [
+    {
+      "clubId": "lugano",
+      "posizione": 1,
+      "punti": 39,
+      "giocate": 16
+    },
+    {
+      "clubId": "young-boys",
+      "posizione": 2,
+      "punti": 37,
+      "giocate": 16
+    },
+    {
+      "clubId": "sion",
+      "posizione": 3,
+      "punti": 29,
+      "giocate": 16
+    },
+    {
+      "clubId": "san-gallo",
+      "posizione": 4,
+      "punti": 26,
+      "giocate": 16
+    },
+    {
+      "clubId": "zurigo",
+      "posizione": 5,
+      "punti": 24,
+      "giocate": 16
+    },
+    {
+      "clubId": "servette",
+      "posizione": 6,
+      "punti": 19,
+      "giocate": 16
+    },
+    {
+      "clubId": "lucerna",
+      "posizione": 7,
+      "punti": 18,
+      "giocate": 16
+    },
+    {
+      "clubId": "thun",
+      "posizione": 8,
+      "punti": 18,
+      "giocate": 16
+    },
+    {
+      "clubId": "basilea",
+      "posizione": 9,
+      "punti": 16,
+      "giocate": 16
+    },
+    {
+      "clubId": "grasshopper",
+      "posizione": 10,
+      "punti": 14,
+      "giocate": 16
+    },
+    {
+      "clubId": "vaduz",
+      "posizione": 11,
+      "punti": 12,
+      "giocate": 16
+    },
+    {
+      "clubId": "losanna",
+      "posizione": 12,
+      "punti": 10,
+      "giocate": 16
+    }
+  ],
+  "attribuzione": {
+    "fonte": "Wikipedia in italiano",
+    "titolo": "Super League 2026-2027",
+    "url": "https://it.wikipedia.org/w/index.php?title=Super_League_2026-2027&oldid=153706521",
+    "revid": 153706521,
+    "dataVersione": "2026-12-06",
+    "licenza": "CC BY-SA 4.0",
+    "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.it"
+  }
+}

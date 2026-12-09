@@ -1,0 +1,125 @@
+{
+  "_nota": "Istantanea della classifica dalla voce «Serie D 2026-2027 (gironi A-B-C)» di Wikipedia in italiano (versione 153724807). Questo file è distribuito con licenza CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it), come la fonte; i dati inventati della demo stanno in altri file. Dati rielaborati: a pari punti Wikipedia può ripetere la posizione, qui vale l'ordine della tabella. Scritto da scripts/classifica.ts (npm run classifica): non modificare a mano.",
+  "competizioneId": "serie-d",
+  "stagione": "2026-27",
+  "gironeId": "A",
+  "righe": [
+    {
+      "clubId": "alessandria",
+      "posizione": 1,
+      "punti": 36,
+      "giocate": 15
+    },
+    {
+      "clubId": "chisola",
+      "posizione": 2,
+      "punti": 31,
+      "giocate": 15
+    },
+    {
+      "clubId": "biellese",
+      "posizione": 3,
+      "punti": 30,
+      "giocate": 15
+    },
+    {
+      "clubId": "ligorna",
+      "posizione": 4,
+      "punti": 28,
+      "giocate": 15
+    },
+    {
+      "clubId": "derthona",
+      "posizione": 5,
+      "punti": 25,
+      "giocate": 15
+    },
+    {
+      "clubId": "gozzano",
+      "posizione": 6,
+      "punti": 22,
+      "giocate": 15
+    },
+    {
+      "clubId": "sanremese",
+      "posizione": 7,
+      "punti": 21,
+      "giocate": 15
+    },
+    {
+      "clubId": "millesimo",
+      "posizione": 8,
+      "punti": 21,
+      "giocate": 15
+    },
+    {
+      "clubId": "imperia",
+      "posizione": 9,
+      "punti": 20,
+      "giocate": 15
+    },
+    {
+      "clubId": "saluzzo",
+      "posizione": 10,
+      "punti": 18,
+      "giocate": 15
+    },
+    {
+      "clubId": "borgosesia",
+      "posizione": 11,
+      "punti": 18,
+      "giocate": 15
+    },
+    {
+      "clubId": "sestri-levante",
+      "posizione": 12,
+      "punti": 17,
+      "giocate": 15
+    },
+    {
+      "clubId": "fezzanese",
+      "posizione": 13,
+      "punti": 17,
+      "giocate": 15
+    },
+    {
+      "clubId": "lascaris",
+      "posizione": 14,
+      "punti": 16,
+      "giocate": 15
+    },
+    {
+      "clubId": "asti",
+      "posizione": 15,
+      "punti": 15,
+      "giocate": 15
+    },
+    {
+      "clubId": "valenzana-mado",
+      "posizione": 16,
+      "punti": 13,
+      "giocate": 15
+    },
+    {
+      "clubId": "celle-varazze",
+      "posizione": 17,
+      "punti": 11,
+      "giocate": 15
+    },
+    {
+      "clubId": "bra",
+      "posizione": 18,
+      "punti": 11,
+      "giocate": 15
+    }
+  ],
+  "attribuzione": {
+    "fonte": "Wikipedia in italiano",
+    "titolo": "Serie D 2026-2027 (gironi A-B-C)",
+    "url": "https://it.wikipedia.org/w/index.php?title=Serie_D_2026-2027_(gironi_A-B-C)&oldid=153724807",
+    "revid": 153724807,
+    "dataVersione": "2026-12-07",
+    "licenza": "CC BY-SA 4.0",
+    "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.it"
+  }
+}

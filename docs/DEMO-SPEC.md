@@ -1,117 +1,159 @@
-# Specifica della demo — Chi è Chi
+# Specifica della Demo 2 — Chi è Chi
 
-Decisioni prese nelle sessioni di grilling del 24/11/2026 (funzioni + dettagli di interazione). Termini: vedi `CONTEXT.md` (radice). Stile: vedi `DESIGN.md` (radice). Decisione sui numeri: vedi `docs/adr/0001`.
+Per il meeting del **19/12/2026**. Cosa e perché: `docs/REQUISITI-v2.md`. Fasi e tempi: `docs/PIANO-DEMO-2.md`. Termini: `CONTEXT.md`. Stile: `DESIGN.md`. Recapiti: `docs/adr/0002`.
+La demo 1 (rubrica, Chiama, WhatsApp, Recenti) resta nella storia git (commit `3b63cec`); i suoi dettagli di interazione ancora validi sono riportati in fondo.
 
-## Obiettivo della demo
-Far provare al procuratore, dal suo telefono, come funzionerebbe l'app: sapere **chi ricopre ogni ruolo** nei club di Serie A, B e C (con settori giovanili), **accorgersi dei cambi** e **contattare** chi ha già nel suo telefono, in pochi secondi.
-Se la demo convince, si passa ai requisiti e allo sviluppo vero.
+La Demo 2 si rilascia **a piccoli passi**: ogni versione viene approvata prima della successiva. Questa spec descrive **solo le versioni decise**. Il resto è elencato in "Da decidere dopo il riscontro" e non si costruisce finché non viene approvato.
+Le scelte segnate **IPOTESI** dipendono da decisioni ancora aperte nei requisiti: si confermano o si cambiano con il procuratore.
 
-## Utente
-Un solo procuratore. Non c'è login.
+| Versione | Contenuto | Stato |
+|---|---|---|
+| **V1** | Esplora + scheda club (organigramma, nomi con attendibilità, Non trovato, Vacante, fonte) | Decisa |
+| **V2** | Profilo persona, Rete, Confronto | Decisa; si prepara durante l'attesa del riscontro su V1, si pubblica solo dopo |
+| Dopo | Vedi "Da decidere dopo il riscontro" | Da decidere |
 
-## Consegna
-- Web app mobile, pubblicata su **GitHub Pages** e mandata come link su WhatsApp.
-- Da PC si vede una colonna larga quanto un telefono, centrata.
-- Installazione sulla schermata Home e funzionamento offline: **rimandati alla v1**.
-- Nessun nome dell'app a schermo: solo un logo astratto.
-- Nessuna pagina privacy e nessuna etichetta "DEMO" (scelta del committente).
+Ancora aperto (non decidere): se il 19/12 la demo sarà un **racconto guidato** o una **prova libera**.
+
+## Consegna (tutte le versioni)
+- Web app mobile su **GitHub Pages**, link mandato su WhatsApp. Da PC: colonna larga quanto un telefono, centrata.
+- Nessun nome dell'app a schermo (solo logo astratto), **nessuna etichetta "DEMO"**, nessuna pagina privacy (scelta del committente).
+- Nessun login: nelle versioni decise tutti vedono le stesse cose.
+- Installazione sulla schermata Home e funzionamento offline: rimandati.
 
 ## Dati
-- **16 club** con **nomi reali**: 5 di Serie A, 5 di Serie B, 6 di Serie C (2 per girone), della stagione in corso. Elenco verificato sul web e confermato il 26/11/2026:
-  - Serie A: Atalanta, Bologna, Inter, Monza, Napoli
-  - Serie B: Cesena, Hellas Verona, Palermo, Sampdoria, Vicenza
-  - Serie C: Novara, Trento (girone A) · Perugia, Spezia (girone B) · Bari, Catania (girone C)
-- Squadre del settore giovanile: Primavera, U18, U17, U16, U15 per A e B; Primavera, U17, U16, U15 per la C (ipotesi non verificata: sono scritte nei dati di ogni club, si correggono lì).
-- Stemmi segnaposto (cerchio con iniziali nei colori sociali), **mai loghi ufficiali**.
-- **Persone tutte inventate.** Nessun numero di persona fornito dall'app.
-- Unico recapito fornito: **segreteria del settore giovanile** (telefono ed email finti).
-- All'avvio **3-4 persone hanno già un Numero aggiunto** (finto), per mostrare subito Chiama, WhatsApp e Recenti.
-- Date di "Ultimo aggiornamento" tutte recenti; la demo appare sempre aggiornata.
-- Dati in un file separato dall'interfaccia, per poterli sostituire facilmente.
+- **Club veri** della stagione 2026-27, composizione verificata sul web e confermata prima dell'uso. Stemmi segnaposto (iniziali nei colori sociali), mai loghi ufficiali.
+- **Classifica reale** (posizione, punti, partite giocate): **istantanea** presa da **Wikipedia in italiano** da uno script, rilanciato prima di ogni versione. Il telefono non chiama mai la fonte. Dettagli e piano B: `docs/F0-RISULTATI.md`.
+- I file della classifica sono sotto **CC BY-SA 4.0** e stanno **separati** dai dati inventati (persone, incarichi, fonti finte), che non ricadono sotto quella licenza.
+- **Persone inventate**. **Fonti e link inventati**, non apribili: si vedono come testo, non come link. Unica eccezione: il link di attribuzione della classifica, vero e apribile (lo chiede la licenza).
+- Ogni Incarico ha stagioni, **fonte**, **data di verifica** e **attendibilità**, visibili a tutti.
+- **Buchi realistici**: in Serie D molti ruoli restano senza nome, con percentuali vicine all'Excel del procuratore (vedi piano, F2c); in Serie A e Super League i buchi sono meno.
+- Date degli incarichi espresse "giorni fa" rispetto all'apertura, così la demo appare sempre aggiornata. La classifica invece mostra la sua data vera ("Classifica al 07/12").
+- **Nessun recapito**.
 
-## Schermate e navigazione
-Barra in basso: **Squadre · Novità · Preferiti · Recenti**. Si apre su Squadre.
+### Club per versione
+| | Competizioni | Club |
+|---|---|---|
+| V1 | Serie A (girone unico), Serie D **Girone A**, Super League (elenco in `docs/F0-RISULTATI.md`) | 20 + 18 + 12 = **50** |
+| Dopo | Serie B, un girone di Serie C (completo), Challenge League, altri gironi | Da decidere dopo il riscontro |
 
-### Squadre
-- Selettore Serie A / B / C (con Serie C: girone A / B / C). Ricorda l'ultimo filtro.
-- Lista verticale di card compatte.
-- **Barra di ricerca unica** in basso: club, persone e numeri (con 4-5 cifre). Risultati in tre gruppi: Club, Persone, Numeri.
-- Icona **Aggiorna tutto** (simulata).
+I gironi non inclusi si vedono come "Girone non incluso".
+Nomi svizzeri in italiano dove la stampa italiana li usa (Basilea, Zurigo, Losanna, Lucerna, San Gallo). Il Vaduz è un club del Liechtenstein: compare sotto Svizzera ▸ Super League. Colori non verificati: grigio neutro.
+
+## Organigramma
+Uguale per tutti i club, ruoli vuoti compresi.
+
+| Prima squadra | Settore giovanile |
+|---|---|
+| Presidente / CEO | Responsabile settore giovanile |
+| Direttore sportivo | Scouting (0…N) |
+| Scouting (0…N) | Allenatore {squadra giovanile principale} |
+| Allenatore prima squadra | |
+
+- **Squadra giovanile principale**: *Primavera* (Serie A, B), *Juniores Nazionale U19* (Serie D), *U21* (Svizzera); Serie C *IPOTESI* (D5 aperta, non serve in V1).
+- **Ruoli in più**: si aggiunge un ruolo solo se in F0 risulta che lo hanno **quasi tutti** i club del campione (regola di conteggio nel piano, fase F0b). I casi rari (patron, co-presidenti, direttore operativo, seconde squadre come Milan Futuro…) **non entrano**: diventano domande per il procuratore.
+- Ruoli ed etichette stanno nei dati, per paese e competizione: aggiungerne uno dopo la risposta del procuratore non richiede di cambiare le schermate.
+
+---
+
+## V1 — Esplora + scheda club
+
+### Navigazione
+- L'app si apre su **Esplora**. In V1 **non c'è la barra in basso** (avrebbe una sola voce): arriva quando le sezioni sono almeno due.
+
+### Esplora
+- Selettori fissi in alto: **Paese ▸ Competizione ▸ Girone** (il girone solo dove esiste). Ricordano l'ultima scelta.
+- Club come card compatte **in ordine di classifica**: posizione, stemma, nome, città, punti, striscia colorata della **zona**: **solo i 4 tipi** promozione, playoff, salvezza, retrocessione (posizioni per competizione in `docs/F0-RISULTATI.md`, salvate nei dati). Niente zone europee, niente divisione in gruppi, niente regola del distacco.
+- Sotto i selettori, la data della classifica ("Classifica al 07/12"). Sotto la classifica, l'**attribuzione**: "Classifica da Wikipedia, voce … (versione del …), licenza CC BY-SA 4.0. Dati rielaborati.", con link apribile alla versione della voce e alla licenza.
+- Un tocco su una card apre la scheda club.
 
 ### Scheda club
-- Swipe orizzontale o frecce ‹ › per il club successivo/precedente, **nella sequenza della lista di provenienza** (categoria, ricerca o Preferiti). "Indietro" riporta lì.
+- Intestazione: frecce ‹ ›, stemma, nome, competizione e girone, **posizione e punti**, "Aggiornato N giorni fa" (la verifica più recente tra i suoi incarichi).
 - Tab **Prima squadra | Settore giovanile**, cambiabili solo toccandole.
-- Settore giovanile: responsabili in alto, poi un blocco per squadra (Primavera, U18, U17, U16, U15), poi il recapito della segreteria.
-- "Aggiornato il…" con icona **Aggiorna questo club** (simulata).
+- **Tutti i ruoli dell'organigramma sempre visibili**, in uno di tre stati — *IPOTESI* su D2 (decisione aperta, da confermare con il procuratore):
+  1. **Nome con attendibilità**: Alta o Media. Caso particolare: **Fonti discordanti**, con i due nominativi in sospeso.
+  2. **Non trovato** (in grigio): le fonti non dicono chi ricopre il ruolo; non sappiamo se è scoperto. È ciò che nell'Excel del procuratore è "Non verificato" senza nome.
+  3. **Vacante**: il ruolo è certamente scoperto (es. esonero o dimissioni senza sostituto), con la sua fonte.
+- **Chi ha lasciato il ruolo** (F3b, solo nella scheda club): se nella stagione corrente c'è un **incarico concluso** (con la data di fine), sotto il ruolo compare la riga secondaria «Prima: Nome Cognome, fino al GG/MM/AAAA». Sta sotto il titolare attuale, sotto «Vacante» o sotto «Non trovato»; toccandola si apre il pannello **Fonte** dell'incarico concluso. Se il titolare attuale è in carica da una data della stagione corrente, sotto il suo nome c'è «In carica dal GG/MM/AAAA». Senza ex titolare e senza data nessuna riga in più. Il profilo persona (storico completo) resta V2.
+- **Scouting**: prime 2 persone, poi "+N" che apre l'elenco completo in un pannello dal basso.
+- **Attendibilità** — *IPOTESI* (D2): etichetta accanto al nome solo se non è Alta (Media, Fonti discordanti). "Non verificato" non compare accanto a un nome: senza nome il ruolo è "Non trovato".
+- Toccando l'etichetta (o la riga, in V1) si apre il pannello **Fonte**: nome della fonte, indirizzo (testo, non apribile), data di verifica, attendibilità.
+- Swipe orizzontale o frecce ‹ › per il club successivo o precedente **nell'ordine di classifica** del girone di provenienza.
+- Niente "Altri dirigenti" (D1 aperta).
 
 ### Riga persona
-- Con un numero: **Chiama** + **WhatsApp** + menu ⋯ (Modifica numero, Email, Salva nei contatti `.vcf`).
-- Senza numero: **+ Aggiungi numero** + ⋯.
-- Aggiungi numero: tipo **Personale** (predefinito, segue la persona) o **Di ruolo** (resta al club). Salvato solo sul telefono.
-- Stellina Preferito, etichetta **NUOVO** per 7 giorni.
+Ruolo sopra (1 riga, con i puntini se lungo), nome sotto (fino a 2 righe, mai tagliato), etichetta di attendibilità. Nessun tasto di contatto. In V1 il tocco apre il pannello Fonte; da V2 apre il Profilo persona. Sotto la riga possono comparire «In carica dal GG/MM/AAAA» (dentro la riga) e, come riga a parte, «Prima: Nome Cognome, fino al GG/MM/AAAA».
 
-### Novità
-- Cambi recenti: nuovo arrivo, persona che cambia ruolo o club, ruolo vacante.
-- Pallino con il numero di cambi non visti sulla voce della barra.
-- Chiama direttamente dalla riga se la persona ha un Numero personale.
+---
 
-### Preferiti
-Due sezioni: **Persone** in alto, **Club** sotto.
+## V2 — Profilo persona, Rete, Confronto
 
-### Recenti
-Tocchi su Chiama o WhatsApp fatti dall'app, etichetta "Contattato". Salvati solo sul telefono.
+### Profilo persona
+- Si apre toccando un nome nella scheda club (e nella Rete).
+- Intestazione: nome, "Oggi: DS · Novara" oppure "Ultimo incarico: Allenatore · Trento (2024-25)", link professionali (inventati).
+- Sezioni, in quest'ordine:
+  1. **Incarico attuale**;
+  2. **Storico** da dirigente/allenatore: club, ruolo, stagioni;
+  3. **Carriera da calciatore**, se c'è: club e stagioni;
+  4. **Rete**: "34 persone collegate" con 3 nomi in anteprima → apre la Rete;
+  5. **Confronta con…** → scelta della seconda persona → Confronto.
+- Ogni voce ha la sua attendibilità; toccandola si apre il pannello Fonte.
+- I club dello storico che non sono nella demo si vedono come testo, non toccabili.
 
-## Tecnologia (base per l'app vera)
-- **React + TypeScript + Vite**, pubblicazione automatica su GitHub Pages a ogni push.
-- Ogni schermata ha il suo indirizzo (link diretto, tasto Indietro che funziona). Su GitHub Pages si usano indirizzi con `#` (HashRouter, scelto il 26/11/2026): niente errori 404 ricaricando una pagina interna; con un server vero si passerà a indirizzi puliti cambiando una riga.
-- Le schermate leggono i dati solo da un **servizio dati**: nella demo legge il file finto, nell'app vera chiamerà il backend (Spring Boot) senza toccare le schermate.
-- Dati del procuratore (numeri aggiunti, Preferiti, Recenti, ricerche recenti) salvati solo sul telefono.
+### Rete
+- Persone collegate a quella del profilo (stesso club, stessa stagione, qualunque ruolo), **raggruppate per club e stagione**, dalla più recente: "Chievo · 2010-11" → "Luca Bassi · compagni di squadra", "Paolo Neri · lui DS, l'altro allenatore".
+- *IPOTESI*: filtro in alto **Tutti | Oggi con un incarico**.
+- Un tocco su una persona apre il suo profilo.
 
-## Dettagli di interazione
+### Confronto tra due persone
+- La seconda persona si indica con la **scelta della persona**: un campo che trova **solo persone** per nome e cognome (tollera un errore di battitura). Non è la Cerca: niente club, niente filtri, nessuna voce nella navigazione.
+- **Club e stagioni in comune**, con i rispettivi ruoli.
+- **Conoscenze in comune**: persone collegate a entrambe, con come conoscono l'una e l'altra.
+- Se non c'è nulla: "Nessun club in comune e nessuna conoscenza in comune".
+
+### Dati in più per V2
+- Storico degli incarichi dal 2016-17 e carriere da calciatore dal 1995-96.
+- Carriere costruite apposta per far emergere la rete (le "trame" sono nel piano, fase F5b), compresi due omonimi e collegamenti con la Svizzera.
+
+---
+
+## Da decidere dopo il riscontro del procuratore
+Non si costruiscono finché non vengono approvati.
+- Barra in basso con più sezioni.
+- **Cerca** (club, persone attuali e dello storico, filtri ruolo, paese, competizione, ex calciatore).
+- **Novità** (4 tipi di cambio, riepilogo della settimana, filtri, "Chi conosce?").
+- **Seguiti** e tasto Segui.
+- **Segnala**, coda **Da approvare**, **Utenti**, login simulato (Admin / Collaboratore).
+- Vista **Per ruolo** ("tutti i DS della Serie C") e filtro **ruoli vacanti** in Esplora.
+- Altre competizioni e gironi (Serie B, Serie C, Challenge League…).
+- Ruoli rari emersi in F0.
+
+## Dettagli di interazione (dalla demo 1, ancora validi)
 
 ### Navigazione e "indietro"
-- Freccia ‹ dell'app, tasto Indietro di Android e swipe dal bordo su iPhone fanno **la stessa cosa, un passo alla volta**: prima chiudono il pannello aperto, poi tornano alla schermata precedente. Il tasto Indietro non fa mai uscire dall'app per sbaglio.
-- Nella scheda club: lo swipe che **parte dal bordo** (primi ~24px) è "indietro"; lo swipe che **parte dal centro** cambia club.
-- Tornando alla lista: **stessa posizione e stesso filtro**. Se nella scheda si è sfogliato fino a un altro club, la lista si sposta su quel club e lo evidenzia per un attimo.
-- Toccare di nuovo la voce attiva della barra in basso: 1° tocco → schermata principale della sezione; 2° → inizio lista; 3° (solo Squadre) → attiva la ricerca.
-- Scheda club: indicatore "3 di 5 · Serie C Girone A" (oppure "Risultati" o "Preferiti") tra le frecce ‹ ›. La prima volta la scheda accenna un piccolo scivolamento laterale per far capire lo swipe, poi mai più.
-- Lista club: il selettore Serie A/B/C (e girone) **resta fisso** in alto; logo e spazio sopra spariscono scorrendo.
-
-### Ricerca
-- Tornando indietro da un risultato: **ricerca intatta** (testo e risultati), tastiera chiusa; ✕ per cancellare.
-- Campo vuoto: **ultime 5 ricerche**, toccabili, ciascuna con ✕ per toglierla.
-- Ignora accenti e maiuscole e **tollera un piccolo errore di battitura**. Se non trova nulla: "Nessun risultato per '…' — prova con il cognome o con il club".
-- Con la tastiera aperta il campo **sale sopra la tastiera**, i risultati scorrono sopra e la barra in basso si nasconde. Va provato su iPhone e Android veri.
-
-### Azioni e protezione dagli errori
-- Togliere un preferito, cancellare un numero o un Recente: l'azione avviene **subito**, con un messaggio "… · ANNULLA" per 5 secondi. Nessun popup di conferma.
-- **Pressione lunga** su un numero: lo copia e mostra "Numero copiato".
-- Numeri aggiunti: qualsiasi formato in ingresso, **salvati e mostrati come +39 333 123 4567** (serve a WhatsApp e alla ricerca per cifre).
-- Recenti: **swipe a sinistra** su una riga per toglierla, **"Cancella tutto"** in alto (entrambi con Annulla).
+- Freccia ‹ dell'app, tasto Indietro di Android e swipe dal bordo su iPhone fanno la stessa cosa, **un passo alla volta**: prima chiudono il pannello aperto, poi tornano alla schermata precedente. Il tasto Indietro non fa mai uscire dall'app per sbaglio.
+- Nella scheda club lo swipe che parte dal bordo (primi ~24px) è "indietro"; quello che parte dal centro cambia club.
+- Tornando a Esplora: **stessa posizione e stessi selettori**. Se nella scheda si è sfogliato fino a un altro club, la lista si sposta su quel club e lo evidenzia per un attimo.
+- Scheda club: indicatore "3 di 18 · Serie D Girone A" tra le frecce ‹ ›. La prima volta la scheda accenna uno scivolamento laterale, poi mai più.
+- Esplora: i selettori restano fissi in alto; logo e spazio sopra spariscono scorrendo.
 
 ### Stati e contenuti
-- **Stati vuoti** (Preferiti, Recenti): icona sobria, una riga che spiega cosa fare, tasto "Vai alle squadre".
-- **Novità**: aprendo la sezione il pallino si azzera; i cambi non visti restano evidenziati con un puntino verde fino all'uscita dalla sezione.
-- **Nomi lunghi**: il nome va a capo (massimo 2 righe, mai tagliato); il ruolo sta su 1 riga con i puntini; i tasti a destra hanno sempre la loro misura.
+- Stati vuoti con icona sobria e una riga che spiega cosa succede.
+- Nomi lunghi: a capo fino a 2 righe, mai tagliati; il ruolo su 1 riga con i puntini.
 
 ### Movimento e accessibilità
-- Animazioni **sobrie e rapide** (150-250ms): la scheda entra da destra, i pannelli salgono dal basso, lo swipe segue il dito. Ridotte al minimo se il telefono chiede meno movimento.
-- Il testo segue la **dimensione dei caratteri del telefono** fino a circa +30%.
+- Animazioni sobrie e rapide (150-250ms): le schermate entrano da destra, i pannelli salgono dal basso, lo swipe segue il dito. Ridotte al minimo se il telefono chiede meno movimento.
+- Il testo segue la dimensione dei caratteri del telefono fino a circa +30%.
 
-## Fuori dalla demo (idee per dopo)
-- Segnalazione di dati errati (non serve con un solo utente).
-- Trascina in basso per aggiornare.
-- Installazione e offline (v1), sblocco con Face ID o impronta.
-- Ricerca vocale, filtro per ruolo per il "giro di chiamate" (anche come suggerimenti nella ricerca vuota), filtro per regione.
-- Durata dell'etichetta Nuovo e gestione delle Novità da rivedere.
-- Versione PC a due colonne.
+## Tecnologia (base per l'app vera)
+- React + TypeScript + Vite, HashRouter. Pubblicazione su GitHub Pages da `main`, solo con ok esplicito.
+- **Servizio dati**: le schermate chiedono club, classifica, organigramma (V1), profilo, rete, confronto (V2). Nella demo l'implementazione legge i file JSON e calcola la rete in memoria; nell'app vera chiamerà il backend (stack da decidere, D3) senza toccare le schermate.
+- **Dati**: un generatore ripetibile (seme fisso) crea persone e incarichi finti; uno script separato salva l'istantanea della classifica reale. Entrambi producono file JSON dentro l'app.
 
-## Limiti tecnici noti (web app)
-- La chiamata richiede **2 tocchi**: su iPhone compare la conferma, su Android si apre il telefono col numero già scritto.
-- I Recenti non vedono le chiamate fatte fuori dall'app.
-- "Salva nei contatti" passa da un file `.vcf` (2-3 tocchi).
-- Su iPhone, se l'app non è installata e non viene aperta per circa 7 giorni, i dati salvati (numeri, Preferiti, Recenti) possono essere cancellati dal browser.
+## Limiti noti della demo
+- La classifica è ferma alla data dell'istantanea.
+- Il collegamento è per **stagione** (N1): risultano collegate anche due persone che nella stessa stagione non si sono incrociate (es. allenatore esonerato a ottobre e il suo sostituto).
 
 ## Da verificare prima di pubblicare
-- Su GitHub Pages, il repository deve essere pubblico (Pages su repo privati richiede un piano a pagamento): ok perché i dati sono finti.
-- Il nome del repository decide l'indirizzo (`…github.io/<nome>/`) e deve coincidere con `base` in `vite.config.ts`.
+- Repository pubblico: solo codice, dati finti e spec. Nessun materiale del procuratore (vedi `CLAUDE.md`).
+- Condizioni d'uso della fonte della classifica rispettate (attribuzione se richiesta).
+- Il nome del repository decide l'indirizzo (`…github.io/chi_e_chi/`) e deve coincidere con `base` in `vite.config.ts`.

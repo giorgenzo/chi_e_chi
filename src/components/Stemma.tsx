@@ -1,12 +1,13 @@
+import { COLORI_NEUTRI, siglaClub } from '../domain/etichette';
 import type { Club } from '../domain/types';
 
-/** Stemma segnaposto: cerchio nei colori sociali con le iniziali. Mai loghi ufficiali. */
-export function Stemma({ club, size = 40 }: { club: Pick<Club, 'colori' | 'sigla'>; size?: number }) {
-  const [sfondo, testo] = club.colori;
+/** Stemma segnaposto: cerchio nei colori sociali con le iniziali. Mai loghi ufficiali. Colori ignoti → grigio neutro. */
+export function Stemma({ club, size = 40 }: { club: Pick<Club, 'nome' | 'colori' | 'sigla'>; size?: number }) {
+  const [sfondo, testo] = club.colori ?? COLORI_NEUTRI;
   return (
     <span className="stemma" aria-hidden="true"
       style={{ width: size, height: size, background: sfondo, color: testo, fontSize: size * 0.36 }}>
-      {club.sigla}
+      {siglaClub(club)}
     </span>
   );
 }

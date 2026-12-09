@@ -1,0 +1,92 @@
+/* Stili della schermata Esplora (F2a). Token e componenti condivisi stanno in styles/global.css. */
+
+/* Selettori fissi in alto: logo e spazio sopra spariscono scorrendo, i selettori restano. */
+.esplora-selettori {
+  position: sticky;
+  top: var(--safe-top);
+  z-index: 10;
+  display: flex; flex-direction: column; gap: 8px;
+  margin: 0 -16px;
+  padding: 4px 16px 12px;
+  background: var(--bg);
+}
+.esplora-selettori:empty { display: none; }
+
+.esplora-selettore { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.esplora-selettore .titolo-selettore {
+  flex-shrink: 0;
+  font-size: var(--fs-13); font-weight: 500; color: var(--text-2);
+}
+
+/* Segmenti: con poche voci si allargano a tutta la riga, con molte la riga scorre (solo lei). */
+.esplora-segmenti {
+  flex: 1; min-width: 0;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  position: relative; /* riferimento per offsetLeft delle voci */
+}
+.esplora-segmenti::-webkit-scrollbar { display: none; }
+.esplora-segmenti button {
+  flex: 1 0 auto;
+  /* --voce-min: allargata da RigaSegmenti quando la riga scorre (l'ultima voce visibile resta a metà). */
+  min-width: var(--voce-min, 44px); min-height: 40px;
+  padding: 0 12px;
+  white-space: nowrap;
+  transition: background-color var(--t-press) linear;
+}
+.esplora-segmenti button:active { background: var(--surface-2); }
+/* Girone che esiste ma non è nella demo: si sceglie, ma è in grigio. */
+.esplora-segmenti button.attenuato { color: var(--text-3); font-weight: 500; }
+.esplora-segmenti button.attenuato[aria-pressed='true'] { color: var(--text-2); }
+
+/* Area sotto i selettori alta almeno quanto lo schermo (meno i selettori più bassi, 2 righe):
+   la posizione "inizio lista con selettori in alto" esiste sempre, anche durante il caricamento. */
+.esplora-contenuto { min-height: calc(100dvh - 100px); }
+
+/* Data della classifica, sotto i selettori */
+.data-classifica { margin: 0 0 8px; }
+.data-classifica .segnaposto { color: var(--warning); }
+
+.esplora-classifica .lista { margin-bottom: 12px; }
+
+/* Card club: striscia della zona · posizione · stemma · nome e città · punti */
+.esplora-card {
+  position: relative; overflow: hidden;
+  width: 100%; text-align: left;
+  gap: 10px;
+  padding: 10px 12px 10px 14px;
+}
+.esplora-card .striscia { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+.esplora-card.zona-promozione { --zona: var(--zona-promozione); }
+.esplora-card.zona-playoff { --zona: var(--zona-playoff); }
+.esplora-card.zona-salvezza { --zona: var(--zona-salvezza); }
+.esplora-card.zona-retrocessione { --zona: var(--zona-retrocessione); }
+.esplora-card .striscia { background: var(--zona); }
+
+.esplora-card .posizione {
+  flex-shrink: 0; min-width: 2ch; text-align: right;
+  font-size: var(--fs-15); font-weight: 600; color: var(--text-2);
+}
+/* Il nome va a capo (fino a 2 righe con i nomi lunghi) e non si taglia mai. */
+.esplora-card .nome { overflow-wrap: anywhere; line-height: 1.25; }
+.esplora-card .sotto {
+  display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; row-gap: 2px;
+  font-size: var(--fs-13); font-weight: 500; color: var(--text-2);
+}
+.esplora-card .citta { overflow-wrap: anywhere; }
+.esplora-card .zona {
+  display: inline-flex; align-items: center; gap: 5px;
+  color: var(--zona); font-weight: 600; white-space: nowrap;
+}
+.esplora-card .zona::before {
+  content: ''; width: 6px; height: 6px; border-radius: 999px; background: var(--zona);
+}
+.esplora-card .punti {
+  flex-shrink: 0; min-width: 36px;
+  display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15;
+}
+.esplora-card .punti .valore { font-size: var(--fs-17); font-weight: 600; }
+.esplora-card .punti .unita { font-size: var(--fs-13); font-weight: 500; color: var(--text-2); }
+
+/* Evidenza del club al ritorno: accent-soft che sfuma in 600ms (transizione in global.css). */
+.esplora-card.evidenzia { background: var(--accent-soft); }
