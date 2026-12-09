@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { zonaPer, zoneDi } from './classifica';
 import { etichettaCompetizione, nomeRuolo, siglaClub } from './etichette';
 import { costruisciOrganigramma, ruoliPer, ultimaVerifica } from './organigramma';
-import { inStagione, stagionePrecedente, stagioneValida } from './stagioni';
+import { inStagione, stagioneDellaData, stagionePrecedente, stagioneValida } from './stagioni';
 import type { Competizione, Incarico, Persona, Ruolo, RuoloVacante } from './types';
 
 const ruoli: Ruolo[] = [
@@ -86,6 +86,63 @@ describe('organigramma', () => {
     expect(ultimaVerifica(organigramma([]))).toBeUndefined();
   });
 
+  describe('incarichi conclusi nella stagione (F3b)', () => {
+    const ex = inc('ex', 'p2', 'all', { dalla: '2023-24', alla: '2026-27', fine: '2026-09-10' });
+    const nuovo = inc('nuovo', 'p1', 'all', { dalla: '2026-27', inizio: '2026-09-20' });
+    const posto = (i: Incarico[], v: RuoloVacante[] = []) => organigramma(i, v)[0].posti[1]; // Allenatore prima squadra
+
+    it('ex con sostituto: il titolare è chi è subentrato, "In carica dal…", e l\'ex è il precedente', () => {
+      const p = posto([ex, nuovo]);
+      expect(p.stato.tipo).toBe('nome');
+      if (p.stato.tipo !== 'nome') return;
+      expect(p.stato.voci).toHaveLength(1);
+      expect(p.stato.voci[0].persona.id).toBe('p1');
+      expect(p.stato.voci[0].inCaricoDal).toBe('2026-09-20');
+      expect(p.stato.discordanti).toBe(false);
+      expect(p.precedente?.persona.id).toBe('p2');
+      expect(p.precedente?.incarico.fine).toBe('2026-09-10');
+    });
+
+    it('ex senza sostituto: il ruolo è Vacante (con la sua fonte) e l\'ex è il precedente', () => {
+      const vac: RuoloVacante = { id: 'v', clubId: 'c', ruoloId: 'all', stagione: '2026-27', fonteId: 'f', verificatoIl: '2026-12-05' };
+      const p = posto([ex], [vac]);
+      expect(p.stato).toEqual({ tipo: 'vacante', vacante: vac });
+      expect(p.precedente?.persona.id).toBe('p2');
+    });
+
+    it('ex senza altro dato: Non trovato, con il precedente', () => {
+      const p = posto([ex]);
+      expect(p.stato.tipo).toBe('non-trovato');
+      expect(p.precedente?.incarico.id).toBe('ex');
+    });
+
+    it('nessun ex: nessun precedente e nessuna data "In carica dal"', () => {
+      const senzaEx = organigramma([inc('a', 'p1', 'all', { dalla: '2024-25' }), inc('b', 'p3', 'pres')]);
+      for (const { stato, precedente } of senzaEx.flatMap((a) => a.posti)) {
+        expect(precedente).toBeUndefined();
+        if (stato.tipo === 'nome') for (const v of stato.voci) expect(v.inCaricoDal).toBeUndefined();
+      }
+    });
+
+    it('"In carica dal…" solo se l\'inizio cade nella stagione corrente', () => {
+      const vecchio = posto([inc('a', 'p1', 'all', { dalla: '2024-25', inizio: '2024-09-01' })]);
+      if (vecchio.stato.tipo === 'nome') expect(vecchio.stato.voci[0].inCaricoDal).toBeUndefined();
+      expect(vecchio.stato.tipo).toBe('nome');
+    });
+
+    it('un ex di una stagione passata non è il precedente; il più recente tra più ex sì', () => {
+      const passato = inc('vecchio', 'p3', 'all', { dalla: '2019-20', alla: '2025-26', fine: '2026-05-30' });
+      expect(posto([passato]).precedente).toBeUndefined();
+      const altroEx = inc('ex2', 'p4', 'all', { dalla: '2026-27', alla: '2026-27', fine: '2026-10-01' });
+      expect(posto([ex, altroEx]).precedente?.incarico.id).toBe('ex2');
+    });
+
+    it('la verifica dell\'ex conta per "Aggiornato…"', () => {
+      const aree = organigramma([{ ...ex, verificatoIl: '2026-12-09' }, { ...nuovo, verificatoIl: '2026-12-01' }]);
+      expect(ultimaVerifica(aree)).toBe('2026-12-09');
+    });
+  });
+
   it('ruoliPer filtra per competizione', () => {
     expect(ruoliPer(ruoli, 'super-league').map((r) => r.id)).toContain('solo-ch');
   });
@@ -101,6 +158,16 @@ describe('stagioni', () => {
     expect(inStagione('2026-27', '2024-25', '2025-26')).toBe(false);
     expect(stagionePrecedente('2026-27')).toBe('2025-26');
     expect(stagionePrecedente('2000-01')).toBe('1999-00');
+  });
+
+  it('la stagione di una data va dal 1 luglio al 30 giugno', () => {
+    expect(stagioneDellaData('2026-10-14')).toBe('2026-27');
+    expect(stagioneDellaData('2026-07-01')).toBe('2026-27');
+    expect(stagioneDellaData('2027-06-30')).toBe('2026-27');
+    expect(stagioneDellaData('2026-06-30')).toBe('2025-26');
+    expect(stagioneDellaData('2026-12-07T10:30:00.000Z')).toBe('2026-27');
+    expect(stagioneDellaData('2026-13-01')).toBeUndefined();
+    expect(stagioneDellaData('ieri')).toBeUndefined();
   });
 });
 

@@ -34,3 +34,8 @@ export function fontiDellaRiga(c: ContenutoRiga): RiferimentoFonte[] {
     case 'non-trovato': return [];
   }
 }
+
+/** La fonte da aprire toccando "Prima: …": quella dell'incarico concluso. */
+export function fonteDelPrecedente(v: VoceIncarico): RiferimentoFonte[] {
+  return [{ tipo: 'incarico', id: v.incarico.id }];
+}

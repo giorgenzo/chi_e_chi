@@ -10,8 +10,28 @@
 import type { FileClub, FileGenerati, FileStruttura, IncaricoNelFile, VacanteNelFile } from '../../src/data/formatoFile.ts';
 import type { Competizione, Fonte, Persona, Ruolo, Stagione } from '../../src/domain/types.ts';
 import { stagionePrecedente } from '../../src/domain/stagioni.ts';
-import { creaCasuale } from './casuale.ts';
+import { creaCasuale, type Casuale } from './casuale.ts';
 import { elenchiPer, testatePer } from './nomi.ts';
+
+/**
+ * Incarichi conclusi nella stagione (decisione n. 34, F3b): chi ha lasciato un ruolo e da quando.
+ * Due casi, che insieme fanno circa 1 club su 8:
+ * - con sostituto: l'ex ha `fine`, chi è in carica ha `inizio` dopo di essa;
+ * - senza sostituto: l'ex ha `fine` e il ruolo è Vacante (sono i Vacanti di `vacanti`, quelli dei ruoli indicati).
+ */
+export interface ObiettiviCessati {
+  /** Quanti club hanno un ex titolare con un sostituto già in carica. */
+  conSostituto: number;
+  /** Ruoli in cui si generano gli ex titolari (id): Direttore sportivo e Allenatore prima squadra. */
+  ruoli: string[];
+  /** Giorno in cui i dati si considerano scritti (AAAA-MM-GG): le verifiche non possono essere precedenti alle date. */
+  dataRiferimento: string;
+  /** Finestra [dal, al] in cui cade la `fine` dell'ex; deve stare dentro la stagione e prima della classifica. */
+  fineDal: string;
+  fineAl: string;
+  /** Giorni tra la `fine` dell'ex e l'`inizio` del sostituto: [min, max]. */
+  giorniAlSostituto: [number, number];
+}
 
 /** Contenuto di scripts/obiettivi-compilazione.json. */
 export interface Obiettivi {
@@ -31,6 +51,8 @@ export interface Obiettivi {
   giorniVerifica: Record<string, [number, number]>;
   /** Da quante stagioni al massimo dura un incarico attuale (0 = iniziato in questa stagione). */
   stagioniMassime: number;
+  /** Ex titolari con data di fine (F3b). Assente = nessun incarico concluso. */
+  cessati?: ObiettiviCessati;
 }
 
 export interface IngressoGeneratore {
@@ -99,7 +121,14 @@ export function generaConConteggi(ingresso: IngressoGeneratore): { dati: FileGen
   // 2. Casi particolari: pochi ruoli con Fonti discordanti (tra quelli con un nome)
   //    e pochi Vacanti (tra quelli senza nome). Solo ruoli singoli, non lo Scouting.
   const discordanti = new Set(rnd.mescola(compilati.filter((p) => !p.ruolo.multiplo)).slice(0, obiettivi.discordanti));
-  const daVacanti = rnd.mescola(vuoti.filter((p) => !p.ruolo.multiplo)).slice(0, obiettivi.vacanti);
+  // I Vacanti sono ruoli rimasti scoperti dopo l'uscita di qualcuno: si scelgono prima tra i ruoli
+  // degli ex titolari (F3b). Il mescolamento è lo stesso di prima, quindi il resto dei dati non cambia.
+  const ruoliCessati = new Set(obiettivi.cessati?.ruoli ?? []);
+  const singoliVuoti = rnd.mescola(vuoti.filter((p) => !p.ruolo.multiplo));
+  const daVacanti = [
+    ...singoliVuoti.filter((p) => ruoliCessati.has(p.ruolo.id)),
+    ...singoliVuoti.filter((p) => !ruoliCessati.has(p.ruolo.id)),
+  ].slice(0, obiettivi.vacanti);
 
   // 3. Fonti inventate (indirizzi .example: dominio riservato, non porta da nessuna parte).
   const fonteUfficiale = (clubId: string): string => {
@@ -123,11 +152,11 @@ export function generaConConteggi(ingresso: IngressoGeneratore): { dati: FileGen
   };
 
   // 4. Persone inventate, nome completo mai ripetuto e mai nell'elenco di esclusione.
-  const nuovaPersona = (paeseId: string): Persona => {
+  const nuovaPersona = (paeseId: string, r: Casuale = rnd): Persona => {
     const { nomi, cognomi } = elenchiPer(paeseId);
     for (let tentativo = 0; tentativo < 5000; tentativo++) {
-      const nome = rnd.scegli(nomi);
-      const cognome = rnd.scegli(cognomi);
+      const nome = r.scegli(nomi);
+      const cognome = r.scegli(cognomi);
       const chiave = normalizza(`${nome} ${cognome}`);
       // L'elenco può avere "Nome Cognome" o "Cognome Nome": si controllano entrambi gli ordini.
       if (esclusi.has(chiave) || esclusi.has(normalizza(`${cognome} ${nome}`))) { scartati.add(chiave); continue; }
@@ -144,9 +173,9 @@ export function generaConConteggi(ingresso: IngressoGeneratore): { dati: FileGen
     const [min, max] = obiettivi.giorniVerifica[competizioneId] ?? [1, 30];
     return rnd.intero(min, max);
   };
-  const stagioneInizio = (): Stagione => {
+  const stagioneInizio = (r: Casuale = rnd): Stagione => {
     let s = stagione;
-    for (let i = rnd.intero(0, obiettivi.stagioniMassime); i > 0; i--) s = stagionePrecedente(s);
+    for (let i = r.intero(0, obiettivi.stagioniMassime); i > 0; i--) s = stagionePrecedente(s);
     return s;
   };
 
@@ -187,6 +216,63 @@ export function generaConConteggi(ingresso: IngressoGeneratore): { dati: FileGen
         ? 'Esonero, sostituto non ancora annunciato'
         : 'Dimissioni, nessun sostituto annunciato',
     });
+  }
+
+  // 7. Incarichi conclusi (F3b). Passaggio a parte, con un casuale proprio derivato dal seme:
+  //    non consuma numeri della sequenza principale, quindi i dati dei passi 1-6 restano identici.
+  if (obiettivi.cessati) {
+    const c = obiettivi.cessati;
+    const rc = creaCasuale((seme ^ 0x9e3779b9) >>> 0);
+    const GIORNO = 24 * 60 * 60 * 1000;
+    const giorniTra = (da: string, a: string) => Math.round((Date.parse(a) - Date.parse(da)) / GIORNO);
+    const piu = (iso: string, n: number) => new Date(Date.parse(iso) + n * GIORNO).toISOString().slice(0, 10);
+    const clubConEx = new Set<string>();
+
+    /** L'ex titolare di un posto: ruolo in `stagione` fino al giorno `fine`, con il comunicato della società. */
+    const aggiungiEx = (posto: Posto, fine: string) => {
+      const persona = nuovaPersona(posto.competizione.paeseId, rc);
+      incarichi.push({
+        id: `inc-${String(incarichi.length + 1).padStart(4, '0')}`,
+        personaId: persona.id,
+        clubId: posto.clubId,
+        ruoloId: posto.ruolo.id,
+        dalla: stagioneInizio(rc),
+        alla: stagione,
+        fine,
+        fonteId: nuovoComunicato(posto.clubId),
+        verificatoGiorniFa: rc.intero(1, Math.max(1, giorniTra(fine, c.dataRiferimento))),
+        attendibilita: 'alta',
+      });
+      clubConEx.add(posto.clubId);
+    };
+    const giornoDiFine = () => piu(c.fineDal, rc.intero(0, giorniTra(c.fineDal, c.fineAl)));
+
+    // Senza sostituto: i Vacanti dei ruoli indicati. Il ruolo resta scoperto e ha la sua fonte.
+    daVacanti.forEach((posto, i) => {
+      if (!ruoliCessati.has(posto.ruolo.id)) return;
+      const fine = giornoDiFine();
+      aggiungiEx(posto, fine);
+      vacanti[i].verificatoGiorniFa = rc.intero(1, Math.min(10, Math.max(1, giorniTra(fine, c.dataRiferimento))));
+    });
+
+    // Con sostituto: un titolare già generato diventa chi è subentrato, l'ex viene aggiunto.
+    const candidati = rc.mescola(compilati.filter((p) =>
+      !p.ruolo.multiplo && ruoliCessati.has(p.ruolo.id) && !discordanti.has(p)));
+    let fatti = 0;
+    for (const posto of candidati) {
+      if (fatti >= c.conSostituto) break;
+      if (clubConEx.has(posto.clubId)) continue;
+      const attuale = incarichi.find((i) => i.clubId === posto.clubId && i.ruoloId === posto.ruolo.id && !i.fine);
+      if (!attuale) continue;
+      const fine = giornoDiFine();
+      const inizio = piu(fine, rc.intero(c.giorniAlSostituto[0], c.giorniAlSostituto[1]));
+      aggiungiEx(posto, fine);
+      attuale.dalla = stagione;
+      attuale.inizio = inizio;
+      // La verifica non può essere precedente all'inizio dell'incarico.
+      attuale.verificatoGiorniFa = Math.max(1, Math.min(attuale.verificatoGiorniFa, giorniTra(inizio, c.dataRiferimento)));
+      fatti++;
+    }
   }
 
   const dati: FileGenerati = {

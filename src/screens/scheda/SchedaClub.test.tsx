@@ -6,7 +6,7 @@ import { caricaDatiDemo } from '../../data/caricaDemo';
 import type { RiferimentoFonte, SchedaClub } from '../../data/DataService';
 import { DemoDataService } from '../../data/DemoDataService';
 import type { AreaOrganigramma, PostoOrganigramma, StatoRuolo, VoceIncarico } from '../../domain/organigramma';
-import type { Area, Attendibilita, Ruolo } from '../../domain/types';
+import type { Area, Attendibilita, Incarico, Ruolo } from '../../domain/types';
 import { posizioneIn } from '../../lib/listaScheda';
 import type { Pannello, StatoNav } from '../../lib/navigazione';
 import {
@@ -156,6 +156,76 @@ describe('scheda club: i tre stati dei ruoli', () => {
   });
 });
 
+describe('incarichi conclusi: "In carica dal" e "Prima: …" (F3b)', () => {
+  const ds = ruolo('direttore-sportivo', 'Direttore sportivo', 'prima-squadra');
+  const exVoce = (nome: string, cognome: string, fine = '2026-09-10'): VoceIncarico => {
+    const v = voce(nome, cognome);
+    return { ...v, incarico: { ...v.incarico, alla: '2026-27', fine } as Incarico };
+  };
+  const subentrato = (nome: string, cognome: string, inCaricoDal: string): VoceIncarico => {
+    const v = voce(nome, cognome);
+    return { ...v, incarico: { ...v.incarico, inizio: inCaricoDal } as Incarico, inCaricoDal };
+  };
+  const htmlPosti = (posti: PostoOrganigramma[], aperte: RiferimentoFonte[][] = []) =>
+    html(RuoliArea({ area: 'prima-squadra', posti, onFonte: (r) => aperte.push(r), onElenco: nulla }) as ReactElement);
+
+  it('ex con sostituto: "In carica dal" sotto il titolare e "Prima: …" sotto di lui', () => {
+    const ex = exVoce('Ugo', 'Uscente');
+    const h = htmlPosti([{ ...posto(ds, conNome([subentrato('Nino', 'Nuovo', '2026-10-14')])), precedente: ex }]);
+    expect(testo(h)).toBe('Direttore sportivo Nino Nuovo In carica dal 14/10/2026 Prima: Ugo Uscente, fino al 10/09/2026');
+    expect(h.indexOf('Nino Nuovo')).toBeLessThan(h.indexOf('Prima:'));
+    expect(h).toMatch(/<button[^>]*class="riga tocco precedente"/);
+  });
+
+  it('ex senza sostituto: "Prima: …" sotto Vacante', () => {
+    const h = htmlPosti([{ ...posto(ds, { tipo: 'vacante', vacante: { ...VACANTE, ruoloId: 'direttore-sportivo' } }), precedente: exVoce('Ugo', 'Uscente') }]);
+    expect(testo(h)).toBe('Direttore sportivo Vacante Esonero, sostituto non ancora annunciato Prima: Ugo Uscente, fino al 10/09/2026');
+  });
+
+  it('ex con ruolo Non trovato: "Prima: …" sotto Non trovato (la riga principale non si tocca)', () => {
+    const h = htmlPosti([{ ...posto(ds, { tipo: 'non-trovato' }), precedente: exVoce('Ugo', 'Uscente') }]);
+    expect(h).toMatch(/<div class="riga non-trovato">/);
+    expect(testo(h)).toBe('Direttore sportivo Non trovato Prima: Ugo Uscente, fino al 10/09/2026');
+  });
+
+  it('nessun ex: nessuna riga in più e nessuna data "In carica dal"', () => {
+    const h = corpo('prima-squadra') + corpo('settore-giovanile');
+    expect(h).not.toContain('riga precedente');
+    expect(h).not.toContain('riga tocco precedente');
+    expect(h).not.toContain('Prima:');
+    expect(h).not.toContain('In carica dal');
+    expect(htmlPosti([posto(ds, conNome([voce('Nino', 'Nuovo')]))])).not.toContain('Prima:');
+  });
+
+  it('il tocco su "Prima: …" apre la fonte dell\'incarico concluso, non quella del titolare', () => {
+    const ex = exVoce('Ugo', 'Uscente');
+    const nuovo = subentrato('Nino', 'Nuovo', '2026-10-14');
+    const aperte: RiferimentoFonte[][] = [];
+    const albero = RuoliArea({ area: 'prima-squadra', posti: [{ ...posto(ds, conNome([nuovo])), precedente: ex }], onFonte: (r) => aperte.push(r), onElenco: nulla });
+    const righe = elementi(albero, (p) => typeof p.onApri === 'function');
+    expect(righe).toHaveLength(2);
+    (righe[1].props.onApri as () => void)();
+    expect(aperte).toEqual([[{ tipo: 'incarico', id: ex.incarico.id }]]);
+    (righe[0].props.onApri as () => void)();
+    expect(aperte[1]).toEqual([{ tipo: 'incarico', id: nuovo.incarico.id }]);
+  });
+
+  it('nomi lunghi: il testo c\'è per intero, in testo secondario e non nella riga del ruolo (che ha i puntini)', () => {
+    const lungo = exVoce('Maria Giovanna Bartolomea', 'Ferrari-Castelnuovo di San Giovanni Valdarno');
+    const h = htmlPosti([{ ...posto(ds, { tipo: 'non-trovato' }), precedente: lungo }]);
+    expect(testo(h)).toContain('Prima: Maria Giovanna Bartolomea Ferrari-Castelnuovo di San Giovanni Valdarno, fino al 10/09/2026');
+    expect(h).toMatch(/<span class="dettaglio">Prima: /);
+    expect(h).not.toMatch(/<span class="ruolo">[^<]*Prima/);
+  });
+
+  it('Scouting: la riga "Prima: …" sta dopo il "+N"', () => {
+    const sc = ruolo('scouting-prima-squadra', 'Scouting', 'prima-squadra', true);
+    const h = htmlPosti([{ ...posto(sc, conNome([voce('A', 'Uno'), voce('B', 'Due'), voce('C', 'Tre')])), precedente: exVoce('Ugo', 'Uscente') }]);
+    expect(h.indexOf('+1 altro')).toBeGreaterThan(-1);
+    expect(h.indexOf('+1 altro')).toBeLessThan(h.indexOf('Prima:'));
+  });
+});
+
 describe('Scouting: prime 2 persone, poi "+N"', () => {
   it('5 persone: 2 in vista e "+3 altri"', () => {
     const prima = corpo('prima-squadra');
@@ -287,6 +357,33 @@ describe('testi della scheda', () => {
 
 describe('con i dati della demo (Atalanta, Biellese, Lugano)', () => {
   const servizio = new DemoDataService(caricaDatiDemo(ORA));
+
+  it('nei 50 club: almeno 3 club con "Prima: …", almeno uno con ex titolare e Vacante, "In carica dal" dove c\'è un sostituto', async () => {
+    const club = caricaDatiDemo(ORA).club.map((c) => c.id);
+    const conPrima: string[] = [];
+    let exEVacante = 0, exConSostituto = 0;
+    for (const id of club) {
+      const scheda = (await servizio.schedaClub(id))!;
+      let trovato = false;
+      for (const { area, posti } of scheda.organigramma) {
+        const h = corpo(area, { indice: 0, totale: 1, etichetta: '' }, scheda);
+        for (const p of posti.filter((x) => x.precedente)) {
+          trovato = true;
+          expect(testo(h)).toContain(`Prima: ${p.precedente!.persona.nome} ${p.precedente!.persona.cognome}, fino al `);
+          if (p.stato.tipo === 'vacante') exEVacante++;
+          if (p.stato.tipo === 'nome') {
+            exConSostituto++;
+            expect(p.stato.voci[0].inCaricoDal).toBeDefined();
+            expect(testo(h)).toContain('In carica dal ');
+          }
+        }
+      }
+      if (trovato) conPrima.push(id);
+    }
+    expect(conPrima.length).toBeGreaterThanOrEqual(3);
+    expect(exEVacante).toBeGreaterThanOrEqual(1);
+    expect(exConSostituto).toBeGreaterThanOrEqual(1);
+  });
 
   it.each(['atalanta', 'biellese', 'lugano'])('%s: ogni ruolo di entrambe le tab compare nel suo stato', async (id) => {
     const scheda = (await servizio.schedaClub(id))!;

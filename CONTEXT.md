@@ -80,7 +80,10 @@ Ruolo dell'Organigramma standard di cui le Fonti non dicono chi lo ricopre: non 
 Persona + Ruolo + Club per una o più Stagioni, con date esatte solo se note. Ha sempre una Fonte, una Data di verifica e un'Attendibilità.
 
 **Incarico attuale**
-L'Incarico della Stagione in corso. Se manca, si mostra l'**Ultimo incarico**.
+L'Incarico della Stagione in corso, senza data di fine. Se manca, si mostra l'**Ultimo incarico**.
+
+**Incarico concluso**
+Incarico della Stagione in corso con la data di fine esatta: la Persona ha lasciato il Ruolo e non è più titolare. Nella scheda club si vede come «Prima: Nome Cognome, fino al GG/MM/AAAA», sotto il titolare, sotto «Vacante» o sotto «Non trovato». Chi gli è subentrato mostra «In carica dal GG/MM/AAAA».
 
 **Storico**
 Tutti gli Incarichi passati di una Persona.

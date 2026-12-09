@@ -1,6 +1,6 @@
 // Logica della Scheda club (F2b), senza React: si prova nei test senza disegnare la schermata.
 import type { RigaClassificaClub, SchedaClub } from '../../data/DataService';
-import type { PostoOrganigramma } from '../../domain/organigramma';
+import type { PostoOrganigramma, VoceIncarico } from '../../domain/organigramma';
 import type { Area } from '../../domain/types';
 import { tempoFa } from '../../lib/date';
 import type { Pannello } from '../../lib/navigazione';
@@ -14,16 +14,20 @@ export interface RigheInVista {
   righe: ContenutoRiga[];
   /** Persone in più, visibili solo nel pannello con l'elenco completo. 0 = nessun "+N". */
   altri: number;
+  /** Chi ha lasciato il ruolo nella stagione, per la riga "Prima: …" sotto le righe del ruolo. */
+  precedente?: VoceIncarico;
 }
 
 /**
  * Scouting: prime 2 persone, poi "+N". Gli altri ruoli (e gli stati Non trovato, Vacante,
  * Fonti discordanti) hanno sempre una riga sola e si mostrano interi.
+ * Se qualcuno ha lasciato il ruolo nella stagione, c'è in più `precedente`.
  */
 export function righeInVista(posto: PostoOrganigramma): RigheInVista {
   const tutte = righeDelPosto(posto);
-  if (!posto.ruolo.multiplo || tutte.length <= PERSONE_IN_VISTA) return { righe: tutte, altri: 0 };
-  return { righe: tutte.slice(0, PERSONE_IN_VISTA), altri: tutte.length - PERSONE_IN_VISTA };
+  const { precedente } = posto;
+  if (!posto.ruolo.multiplo || tutte.length <= PERSONE_IN_VISTA) return { righe: tutte, altri: 0, precedente };
+  return { righe: tutte.slice(0, PERSONE_IN_VISTA), altri: tutte.length - PERSONE_IN_VISTA, precedente };
 }
 
 /** Il pannello con l'elenco completo di un ruolo multiplo. La chiave lega club e ruolo. */

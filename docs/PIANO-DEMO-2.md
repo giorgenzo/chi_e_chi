@@ -123,6 +123,7 @@ Regola comune: un agente tocca solo i file della sua fase. Se serve cambiare un 
 - Unione di F2a, F2b, F2c e degli eventuali cambi ai file condivisi; test e build verdi; push del ramo.
 - ➡ **Io**: provo sul telefono in rete locale (~20 minuti), poi ok al merge su `main`, che pubblica.
 - ➡ **Io**: mando il link al procuratore, con le 5 domande di `docs/F0-RISULTATI.md` §5.
+- **F3b «Cessato e data»** (ramo `demo2/f3b-cessato`, da `demo2/v1`): nella scheda club «Prima: …, fino al…» e «In carica dal…», con dati finti per circa 1 club su 8; il merge in `demo2/v1` dopo la mia prova, niente `main` né pubblicazione senza il mio ok.
 
 ### 🔒 R1 — Riscontro del procuratore su V1
 
