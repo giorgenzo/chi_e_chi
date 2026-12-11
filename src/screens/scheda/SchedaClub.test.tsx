@@ -96,6 +96,76 @@ function elementi(nodo: ReactNode, filtro: (props: Record<string, unknown>) => b
 
 // ---------------------------------------------------------------------------
 
+describe('scheda club: ruoli in più e qualifica (F3c)', () => {
+  const conQualifica = (nome: string, cognome: string, qualifica?: string, att: Attendibilita = 'alta'): VoceIncarico => {
+    const v = voce(nome, cognome, att);
+    return qualifica ? { ...v, incarico: { ...v.incarico, qualifica } } : v;
+  };
+  const presidente = { ...ruolo('presidente', 'Presidente', 'prima-squadra'), conQualifica: true };
+  const dg = { ...ruolo('direttore-generale', 'Direttore generale', 'prima-squadra'), soloSePresente: true };
+  const scoutGio = { ...ruolo('scouting-settore-giovanile', 'Scouting', 'settore-giovanile', true), conQualifica: true };
+  const altre = { ...ruolo('allenatore-altra-squadra-giovanile', 'Allenatore squadra giovanile', 'settore-giovanile', true), soloSePresente: true, conQualifica: true };
+  const scheda = (prima: PostoOrganigramma[], giovanile: PostoOrganigramma[]) => ({
+    ...schedaProva, organigramma: [{ area: 'prima-squadra', posti: prima }, { area: 'settore-giovanile', posti: giovanile }],
+  }) as unknown as SchedaClub;
+
+  it('co-presidente e patron: righe del Presidente, con la qualifica in testo secondario accanto al nome', () => {
+    const h = corpo('prima-squadra', SFOGLIA, scheda([
+      posto(presidente, conNome([conQualifica('Aldo', 'Esempio'), conQualifica('Bea', 'Finta', 'Co-presidente'), conQualifica('Cino', 'Prova', 'Patron')])),
+    ], []));
+    expect(testo(h)).toContain('Presidente Aldo Esempio');
+    expect(testo(h)).toContain('Presidente Bea Finta · Co-presidente');
+    expect(testo(h)).toContain('Presidente Cino Prova · Patron');
+    expect(testo(h)).not.toMatch(/Aldo Esempio ·/);
+    expect(h).toMatch(/<span class="oppure qualifica">· Patron<\/span>/);
+  });
+
+  it('la qualifica sta prima dell\'etichetta di attendibilità', () => {
+    const h = corpo('prima-squadra', SFOGLIA, scheda([
+      posto(presidente, conNome([conQualifica('Bea', 'Finta', 'Co-presidente', 'media')])),
+    ], []));
+    expect(testo(h)).toContain('Bea Finta · Co-presidente Media');
+  });
+
+  it('Fonti discordanti sul Presidente: il patron non è una delle alternative', () => {
+    const h = corpo('prima-squadra', SFOGLIA, scheda([
+      posto(presidente, conNome([voce('Ivo', 'Contrasto', 'fonti-discordanti'), voce('Leo', 'Disaccordo', 'fonti-discordanti'), conQualifica('Cino', 'Prova', 'Patron')])),
+    ], []));
+    expect(testo(h)).toContain('Ivo Contrasto o Leo Disaccordo Fonti discordanti');
+    expect(testo(h)).toContain('Presidente Cino Prova · Patron');
+    expect(testo(h)).not.toContain('o Cino');
+  });
+
+  it('un ruolo "solo se presente" senza dato non ha riga; con il dato sì, e la riga apre la fonte', () => {
+    const senza = corpo('prima-squadra', SFOGLIA, scheda([posto(presidente, conNome([voce('Aldo', 'Esempio')]))], []));
+    expect(senza).not.toContain('Direttore generale');
+    expect(senza).not.toContain('Non trovato');
+    const con = corpo('prima-squadra', SFOGLIA, scheda([
+      posto(presidente, conNome([voce('Aldo', 'Esempio')])), posto(dg, conNome([voce('Dina', 'Generale')])),
+    ], []));
+    expect(testo(con)).toContain('Direttore generale Dina Generale');
+    expect(con).toMatch(/<button[^>]*class="riga tocco nome"[^>]*aria-label="Direttore generale: Dina Generale/);
+  });
+
+  it('scout e allenatori delle altre squadre giovanili: ciascuno con la sua squadra', () => {
+    const h = corpo('settore-giovanile', SFOGLIA, scheda([], [
+      posto(scoutGio, conNome([conQualifica('Mario', 'Uno', 'U17'), conQualifica('Nino', 'Due')])),
+      posto(altre, conNome([conQualifica('Oreste', 'Terzo', 'U17'), conQualifica('Pino', 'Quarto', 'U16')])),
+    ]));
+    expect(testo(h)).toContain('Scouting Mario Uno · U17');
+    expect(testo(h)).toContain('Scouting Nino Due');
+    expect(testo(h)).not.toMatch(/Nino Due ·/);
+    expect(testo(h)).toContain('Allenatore squadra giovanile Oreste Terzo · U17');
+    expect(testo(h)).toContain('Allenatore squadra giovanile Pino Quarto · U16');
+  });
+
+  it('lo Scouting con la squadra resta "prime 2 + N"', () => {
+    const l = righeInVista(posto(scoutGio, conNome([conQualifica('A', 'Uno', 'U17'), conQualifica('B', 'Due'), conQualifica('C', 'Tre', 'U15')])));
+    expect(l.righe).toHaveLength(2);
+    expect(l.altri).toBe(1);
+  });
+});
+
 describe('scheda club: i tre stati dei ruoli', () => {
   const prima = corpo('prima-squadra');
   const giovanile = corpo('settore-giovanile');

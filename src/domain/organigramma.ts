@@ -52,7 +52,7 @@ export function ruoliPer(ruoli: Ruolo[], competizioneId: string): Ruolo[] {
 
 /**
  * Costruisce l'Organigramma di un Club per una Stagione: ogni ruolo compare sempre,
- * in uno dei tre stati. Gli incarichi conclusi nella stagione (con `fine`) non sono titolari:
+ * in uno dei tre stati; fanno eccezione i ruoli `soloSePresente`, che senza dati non compaiono. Gli incarichi conclusi nella stagione (con `fine`) non sono titolari:
  * il più recente va in `precedente`. Se per errore un ruolo ha sia un nome sia un "vacante", vince il nome
  * (la verifica di coerenza segnala il caso).
  */
@@ -66,7 +66,7 @@ export function costruisciOrganigramma(o: {
   vacanti: RuoloVacante[];
   persona: (id: string) => Persona | undefined;
 }): AreaOrganigramma[] {
-  const posti = ruoliPer(o.ruoli, o.competizione.id).map((ruolo): PostoOrganigramma => {
+  const posti = ruoliPer(o.ruoli, o.competizione.id).flatMap((ruolo): PostoOrganigramma[] => {
     const tutte = o.incarichi
       .filter((i) => i.ruoloId === ruolo.id && inStagione(o.stagione, i.dalla, i.alla))
       .flatMap((incarico) => {
@@ -80,6 +80,8 @@ export function costruisciOrganigramma(o: {
         ? { ...v, inCaricoDal: v.incarico.inizio }
         : v)
       .sort((a, b) =>
+        // Prima i titolari, poi chi ha una qualifica (patron, co-presidente, squadra seguita).
+        Number(!!a.incarico.qualifica) - Number(!!b.incarico.qualifica) ||
         a.persona.cognome.localeCompare(b.persona.cognome, 'it') || a.persona.nome.localeCompare(b.persona.nome, 'it'));
     const precedente = tutte
       .filter((v) => v.incarico.fine)
@@ -87,12 +89,15 @@ export function costruisciOrganigramma(o: {
     const etichetta = nomeRuolo(ruolo, o.competizione);
     const base = precedente ? { ruolo, etichetta, precedente } : { ruolo, etichetta };
     if (voci.length > 0) {
-      const discordanti = voci.some((v) => v.incarico.attendibilita === 'fonti-discordanti');
-      return { ...base, stato: { tipo: 'nome', voci, discordanti } };
+      // Le Fonti discordanti riguardano solo i titolari: patron e co-presidenti non sono "alternative".
+      const discordanti = voci.some((v) => !v.incarico.qualifica && v.incarico.attendibilita === 'fonti-discordanti');
+      return [{ ...base, stato: { tipo: 'nome', voci, discordanti } }];
     }
     const vacante = o.vacanti.find((v) => v.ruoloId === ruolo.id && v.stagione === o.stagione);
-    if (vacante) return { ...base, stato: { tipo: 'vacante', vacante } };
-    return { ...base, stato: { tipo: 'non-trovato' } };
+    if (vacante) return [{ ...base, stato: { tipo: 'vacante', vacante } }];
+    // Un ruolo "solo se presente" senza dati non compare: mai "Non trovato".
+    if (ruolo.soloSePresente) return [];
+    return [{ ...base, stato: { tipo: 'non-trovato' } }];
   });
   return AREE.map((area) => ({ area, posti: posti.filter((p) => p.ruolo.area === area) }));
 }

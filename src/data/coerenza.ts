@@ -109,6 +109,11 @@ export function verificaCoerenza(d: DatiDemo): string[] {
     if (!ruoli.has(i.ruoloId)) err(`${dove}: ruolo inesistente`);
     if (!i.fonteId || !fonti.has(i.fonteId)) err(`${dove}: senza fonte`);
     if (!ATTENDIBILITA.includes(i.attendibilita)) err(`${dove}: senza attendibilità valida`);
+    // La qualifica (patron, co-presidente, squadra seguita) esiste solo nei ruoli che la prevedono.
+    if (i.qualifica !== undefined) {
+      if (!i.qualifica.trim()) err(`${dove}: qualifica vuota`);
+      if (ruoli.has(i.ruoloId) && !ruoli.get(i.ruoloId)!.conQualifica) err(`${dove}: il ruolo ${i.ruoloId} non prevede una qualifica`);
+    }
     if (!i.verificatoIl) err(`${dove}: senza data di verifica`);
     if (!stagioneValida(i.dalla) || (i.alla !== undefined && (!stagioneValida(i.alla) || i.alla < i.dalla))) err(`${dove}: stagioni non valide`);
     controllaDate(i);
@@ -157,10 +162,13 @@ export function verificaCoerenza(d: DatiDemo): string[] {
     for (const { posti } of aree) {
       for (const { ruolo, stato } of posti) {
         const dove = `organigramma ${p.clubId} / ${ruolo.id}`;
+        if (ruolo.soloSePresente && stato.tipo === 'non-trovato') err(`${dove}: un ruolo "solo se presente" non può essere Non trovato`);
         if (stato.tipo === 'nome') {
           if (stato.voci.length === 0) err(`${dove}: stato "nome" senza persone`);
-          if (stato.discordanti && stato.voci.length < 2) err(`${dove}: Fonti discordanti con un solo nome`);
-          if (!ruolo.multiplo && stato.voci.length > 1 && !stato.voci.every((v) => v.incarico.attendibilita === 'fonti-discordanti')) {
+          // I titolari sono le persone senza qualifica: patron e co-presidenti si aggiungono al Presidente.
+          const titolari = stato.voci.filter((v) => !v.incarico.qualifica);
+          if (stato.discordanti && titolari.length < 2) err(`${dove}: Fonti discordanti con un solo nome`);
+          if (!ruolo.multiplo && titolari.length > 1 && !titolari.every((v) => v.incarico.attendibilita === 'fonti-discordanti')) {
             err(`${dove}: più persone in un ruolo singolo senza Fonti discordanti`);
           }
         } else if (stato.tipo !== 'non-trovato' && stato.tipo !== 'vacante') {

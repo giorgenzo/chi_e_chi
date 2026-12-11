@@ -123,7 +123,8 @@ Riga su `surface-1`, altezza ~72px: striscia della zona a sinistra · posizione 
 - Frecce ‹ › con l'indicatore "3 di 18 · Serie D Girone A": club precedente/successivo **nell'ordine di classifica** della lista di provenienza.
 - Tab **Prima squadra | Settore giovanile**: si cambiano **solo toccando**. Lo swipe orizzontale cambia club.
 - **Tutti i ruoli dell'organigramma sempre visibili**, nei tre stati (vedi Riga persona). Scouting: prime 2 persone, poi "+N" che apre l'elenco completo in un pannello dal basso.
-- Niente Recapito del club, niente "Altri dirigenti".
+- **Ruoli in più** (F3c): righe solo se i dati le hanno, mai "Non trovato" (vedi `docs/DEMO-SPEC.md`). Un club senza ruoli in più è identico a prima, salvo l'etichetta «Presidente».
+- Niente Recapito del club.
 
 ### Riga persona
 - Ruolo (13/500, `text-2`, una riga con i puntini) sopra, nome (17/600) sotto: va a capo (di norma fino a 2 righe) e **non si taglia mai**.
@@ -132,6 +133,7 @@ Riga su `surface-1`, altezza ~72px: striscia della zona a sinistra · posizione 
   1. **Nome**, con l'etichetta di attendibilità solo se non è Alta. **Fonti discordanti**: i due nomi in sospeso, "Nome A o Nome B", con l'etichetta FONTI DISCORDANTI.
   2. **Non trovato**: testo "Non trovato" in `text-3` (grigio, 500); la riga **non si tocca** (non c'è una fonte da mostrare).
   3. **Vacante**: testo "Vacante" in `warning` (17/600) e sotto la nota della fonte (13, `text-2`, es. "Esonero, sostituto non ancora annunciato").
+- **Qualifica** (F3c): accanto al nome, dopo «·», in testo secondario (400, `text-2`): «Co-presidente», «Patron», la squadra seguita da uno scout o da un allenatore giovanile («U17»). Va a capo col nome e prima dell'etichetta di attendibilità. Nel codice usa per ora lo stile esistente `oppure` (stessa dimensione del nome); una regola `.qualifica` più piccola (13) richiede di toccare `global.css`, fuori da F3c.
 - **Riga secondaria** (F3b, solo scheda club), in testo secondario (13, `text-2`, come la nota del Vacante), sempre per intero: va a capo, non usa i puntini e non taglia i nomi lunghi (a 375px e con testo +30%).
   - «In carica dal GG/MM/AAAA»: dentro la riga del titolare, sotto il nome, solo se la fonte riporta la data di inizio nella stagione corrente.
   - «Prima: Nome Cognome, fino al GG/MM/AAAA»: riga a parte (`riga precedente`, alta almeno 44px, senza separatore) sotto il titolare, sotto «Vacante» o sotto «Non trovato». Il tocco apre il pannello Fonte dell'incarico concluso. Nessun colore o etichetta nuovi.

@@ -19,9 +19,13 @@ export function righeDelPosto(posto: PostoOrganigramma): ContenutoRiga[] {
   switch (stato.tipo) {
     case 'non-trovato': return [{ tipo: 'non-trovato' }];
     case 'vacante': return [{ tipo: 'vacante', vacante: stato.vacante }];
-    case 'nome':
-      if (stato.discordanti) return [{ tipo: 'discordanti', voci: stato.voci }];
-      return stato.voci.map((voce) => ({ tipo: 'nome', voce }));
+    case 'nome': {
+      if (!stato.discordanti) return stato.voci.map((voce) => ({ tipo: 'nome', voce }));
+      // Fonti discordanti: solo i titolari sono "A o B"; chi ha una qualifica (patron…) resta una riga a sé.
+      const titolari = stato.voci.filter((v) => !v.incarico.qualifica);
+      const altri = stato.voci.filter((v) => v.incarico.qualifica);
+      return [{ tipo: 'discordanti', voci: titolari }, ...altri.map((voce): ContenutoRiga => ({ tipo: 'nome', voce }))];
+    }
   }
 }
 

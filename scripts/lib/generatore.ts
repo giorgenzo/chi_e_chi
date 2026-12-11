@@ -33,6 +33,47 @@ export interface ObiettiviCessati {
   giorniAlSostituto: [number, number];
 }
 
+/**
+ * Ruoli fuori organigramma (F3c): compaiono solo nei club che li hanno. Generati in un passaggio a parte,
+ * con un casuale proprio derivato dal seme: non consumano numeri della sequenza principale, quindi i dati
+ * degli altri ruoli restano identici a prima.
+ */
+export interface ObiettiviRuoliInPiu {
+  /** Per competizione e per ruolo `soloSePresente`: in quanti club c'è (conteggi, non quote). */
+  club: Record<string, Record<string, number>>;
+  /** Per competizione: una persona in più accanto al Presidente per ogni qualifica elencata, in club diversi. */
+  presidenteConQualifica: Record<string, string[]>;
+  /** Persone con la squadra giovanile seguita: i ruoli (id) e la quota delle loro persone. */
+  squadraSeguita: { ruoli: string[]; quota: number };
+  /** Ruolo degli allenatori delle altre squadre giovanili (id), ciascuno con la sua squadra. */
+  allenatoriAltreSquadre: string;
+  /** Per competizione: quanti allenatori [min, max] nei club che hanno il ruolo (al massimo le squadre disponibili). */
+  allenatoriPerClub: Record<string, [number, number]>;
+}
+
+/**
+ * Obiettivi di F3c. Stanno qui, e non in scripts/obiettivi-compilazione.json, perché in F3c non si tocca quel file;
+ * `Obiettivi.ruoliInPiu` li sostituisce quando ci sarà. Serie A e Super League: DG in circa metà dei club, AD in circa 1 su 4,
+ * Direttore operativo in 3 club in tutto, patron o co-presidente in 3 in tutto; Serie D girone A: pochi casi;
+ * Coordinatore in circa 1 club su 4, Capo scouting in circa 1 su 5; allenatori delle altre squadre in circa 1 club su 3
+ * di Serie A e Super League, uno solo in Serie D.
+ */
+export const OBIETTIVI_RUOLI_IN_PIU: ObiettiviRuoliInPiu = {
+  club: {
+    'serie-a': { 'direttore-generale': 10, 'amministratore-delegato': 5, 'direttore-operativo': 2, 'coordinatore-settore-giovanile': 5, 'capo-scouting': 4, 'allenatore-altra-squadra-giovanile': 7 },
+    'serie-d': { 'direttore-generale': 4, 'amministratore-delegato': 0, 'direttore-operativo': 0, 'coordinatore-settore-giovanile': 4, 'capo-scouting': 3, 'allenatore-altra-squadra-giovanile': 1 },
+    'super-league': { 'direttore-generale': 6, 'amministratore-delegato': 3, 'direttore-operativo': 1, 'coordinatore-settore-giovanile': 3, 'capo-scouting': 2, 'allenatore-altra-squadra-giovanile': 4 },
+  },
+  presidenteConQualifica: {
+    'serie-a': ['Co-presidente', 'Patron'],
+    'serie-d': ['Co-presidente'],
+    'super-league': ['Co-presidente'],
+  },
+  squadraSeguita: { ruoli: ['scouting-settore-giovanile', 'capo-scouting'], quota: 0.5 },
+  allenatoriAltreSquadre: 'allenatore-altra-squadra-giovanile',
+  allenatoriPerClub: { 'serie-a': [2, 4], 'serie-d': [1, 2], 'super-league': [2, 4] },
+};
+
 /** Contenuto di scripts/obiettivi-compilazione.json. */
 export interface Obiettivi {
   _nota?: string;
@@ -53,6 +94,8 @@ export interface Obiettivi {
   stagioniMassime: number;
   /** Ex titolari con data di fine (F3b). Assente = nessun incarico concluso. */
   cessati?: ObiettiviCessati;
+  /** Ruoli fuori organigramma (F3c). Assente = `OBIETTIVI_RUOLI_IN_PIU`. */
+  ruoliInPiu?: ObiettiviRuoliInPiu;
 }
 
 export interface IngressoGeneratore {
@@ -110,7 +153,8 @@ export function generaConConteggi(ingresso: IngressoGeneratore): { dati: FileGen
     if (clubIds.length === 0) continue;
     const quote = obiettivi.compilazione[competizione.id];
     if (!quote) throw new Error(`Obiettivi di compilazione mancanti per la competizione "${competizione.id}"`);
-    for (const ruolo of ruoliDi(struttura.ruoli, competizione.id)) {
+    // I ruoli "solo se presente" (F3c) non hanno una quota di compilazione: li genera il passo 8.
+    for (const ruolo of ruoliDi(struttura.ruoli, competizione.id).filter((r) => !r.soloSePresente)) {
       const quota = quote[ruolo.id];
       if (quota === undefined) throw new Error(`Obiettivo mancante per "${competizione.id}" / "${ruolo.id}"`);
       const scelti = new Set(rnd.mescola(clubIds).slice(0, Math.round(quota * clubIds.length)));
@@ -272,6 +316,73 @@ export function generaConConteggi(ingresso: IngressoGeneratore): { dati: FileGen
       // La verifica non può essere precedente all'inizio dell'incarico.
       attuale.verificatoGiorniFa = Math.max(1, Math.min(attuale.verificatoGiorniFa, giorniTra(inizio, c.dataRiferimento)));
       fatti++;
+    }
+  }
+
+  // 8. Ruoli fuori organigramma (F3c): solo nei club che li hanno. Passaggio a parte, con un casuale proprio
+  //    derivato dal seme: i passi 1-7 non cambiano. Gli id nuovi (persone, incarichi, fonti) si accodano.
+  {
+    const o = obiettivi.ruoliInPiu ?? OBIETTIVI_RUOLI_IN_PIU;
+    const rp = creaCasuale((seme ^ 0x85ebca6b) >>> 0);
+    const quotaMedia = obiettivi.quotaMedia;
+
+    /** Un nuovo incarico attuale (persona inventata, fonte ufficiale o articolo) in un ruolo di un club. */
+    const aggiungi = (competizione: Competizione, clubId: string, ruolo: Ruolo, qualifica?: string) => {
+      const persona = nuovaPersona(competizione.paeseId, rp);
+      const attendibilita = rp.numero() < quotaMedia ? 'media' : 'alta';
+      const [min, max] = obiettivi.giorniVerifica[competizione.id] ?? [1, 30];
+      const fonteId = attendibilita === 'alta'
+        ? fonteUfficiale(clubId)
+        : nuovoArticolo({ clubId, competizione, ruolo }, rp.scegli(testatePer(competizione.paeseId)));
+      incarichi.push({
+        id: `inc-${String(incarichi.length + 1).padStart(4, '0')}`,
+        personaId: persona.id,
+        clubId,
+        ruoloId: ruolo.id,
+        dalla: stagioneInizio(rp),
+        fonteId,
+        verificatoGiorniFa: rp.intero(min, max),
+        attendibilita,
+        ...(qualifica ? { qualifica } : {}),
+      });
+    };
+    const ruoloPerId = (id: string): Ruolo => {
+      const r = struttura.ruoli.find((x) => x.id === id);
+      if (!r) throw new Error(`Ruolo "${id}" degli obiettivi F3c non presente in struttura.json`);
+      return r;
+    };
+
+    for (const competizione of struttura.competizioni) {
+      const clubIds = partecipazioni.filter((p) => p.competizioneId === competizione.id).map((p) => p.clubId).sort();
+      if (clubIds.length === 0) continue;
+      const squadre = competizione.squadreGiovanili ?? [competizione.squadraGiovanilePrincipale];
+      const altre = squadre.filter((s) => s !== competizione.squadraGiovanilePrincipale);
+
+      // Ruoli "solo se presente": in tanti club quanti indicato (un nome ciascuno; gli allenatori delle altre squadre, più nomi).
+      for (const [ruoloId, quanti] of Object.entries(o.club[competizione.id] ?? {})) {
+        const ruolo = ruoloPerId(ruoloId);
+        for (const clubId of rp.mescola(clubIds).slice(0, quanti)) {
+          if (ruoloId !== o.allenatoriAltreSquadre) { aggiungi(competizione, clubId, ruolo); continue; }
+          const [min, max] = o.allenatoriPerClub[competizione.id] ?? [1, 2];
+          const quante = Math.min(rp.intero(min, max), altre.length);
+          for (const squadra of rp.mescola(altre).slice(0, quante)) aggiungi(competizione, clubId, ruolo, squadra);
+        }
+      }
+
+      // Patron e co-presidenti: una persona in più accanto al Presidente, in club che hanno già un Presidente.
+      const conPresidente = rp.mescola(clubIds.filter((clubId) =>
+        incarichi.some((i) => i.clubId === clubId && i.ruoloId === 'presidente' && !i.fine && !i.qualifica)));
+      (o.presidenteConQualifica[competizione.id] ?? []).forEach((qualifica, i) => {
+        if (conPresidente[i]) aggiungi(competizione, conPresidente[i], ruoloPerId('presidente'), qualifica);
+      });
+
+      // Squadra seguita: circa metà delle persone dei ruoli indicati, nei club di questa competizione.
+      for (const ruoloId of o.squadraSeguita.ruoli) {
+        const persone = incarichi.filter((i) => i.ruoloId === ruoloId && !i.fine && !i.qualifica && clubIds.includes(i.clubId));
+        for (const i of rp.mescola(persone).slice(0, Math.round(o.squadraSeguita.quota * persone.length))) {
+          i.qualifica = rp.scegli(squadre);
+        }
+      }
     }
   }
 

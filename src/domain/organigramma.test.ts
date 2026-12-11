@@ -86,6 +86,77 @@ describe('organigramma', () => {
     expect(ultimaVerifica(organigramma([]))).toBeUndefined();
   });
 
+  describe('ruoli "solo se presente" e qualifica (F3c)', () => {
+    const ruoliPiu: Ruolo[] = [
+      { id: 'pres', nome: 'Presidente', area: 'prima-squadra', multiplo: false, ordine: 1, conQualifica: true },
+      { id: 'dg', nome: 'Direttore generale', area: 'prima-squadra', multiplo: false, ordine: 2, soloSePresente: true },
+      { id: 'ds', nome: 'Direttore sportivo', area: 'prima-squadra', multiplo: false, ordine: 3 },
+      { id: 'sc-gio', nome: 'Scouting', area: 'settore-giovanile', multiplo: true, ordine: 1, conQualifica: true },
+    ];
+    const piu = (incarichi: Incarico[], vacanti: RuoloVacante[] = []) => costruisciOrganigramma({
+      ruoli: ruoliPiu, competizione, stagione: '2026-27', incarichi, vacanti,
+      persona: (id) => persone.find((p) => p.id === id),
+    });
+    const ids = (a: ReturnType<typeof piu>) => a[0].posti.map((p) => p.ruolo.id);
+
+    it('senza dati il ruolo non compare: nessuna riga, e mai Non trovato', () => {
+      const aree = piu([]);
+      expect(ids(aree)).toEqual(['pres', 'ds']);
+      expect(aree.flatMap((a) => a.posti).every((p) => p.stato.tipo === 'non-trovato')).toBe(true);
+    });
+
+    it('con un incarico il ruolo compare, nella sua posizione, con il nome', () => {
+      const aree = piu([inc('a', 'p1', 'dg')]);
+      expect(ids(aree)).toEqual(['pres', 'dg', 'ds']);
+      expect(aree[0].posti[1].stato).toMatchObject({ tipo: 'nome', discordanti: false });
+    });
+
+    it('con un Vacante esplicito compare come Vacante; con un incarico passato o concluso senza titolare no', () => {
+      const vac: RuoloVacante = { id: 'v', clubId: 'c', ruoloId: 'dg', stagione: '2026-27', fonteId: 'f', verificatoIl: '2026-12-05' };
+      expect(piu([], [vac])[0].posti[1].stato.tipo).toBe('vacante');
+      expect(ids(piu([inc('a', 'p1', 'dg', { dalla: '2020-21', alla: '2025-26' })]))).toEqual(['pres', 'ds']);
+      expect(ids(piu([inc('a', 'p1', 'dg', { alla: '2026-27', fine: '2026-09-10' })]))).toEqual(['pres', 'ds']);
+    });
+
+    it('può avere "Prima: …" come gli altri ruoli, se c\'è anche il titolare', () => {
+      const p = piu([
+        inc('ex', 'p2', 'dg', { dalla: '2023-24', alla: '2026-27', fine: '2026-09-10' }),
+        inc('nuovo', 'p1', 'dg', { inizio: '2026-09-20', dalla: '2026-27' }),
+      ])[0].posti[1];
+      expect(p.stato.tipo).toBe('nome');
+      expect(p.precedente?.persona.id).toBe('p2');
+    });
+
+    it('Presidente con patron e co-presidente: il titolare per primo, poi chi ha la qualifica', () => {
+      const p = piu([
+        inc('a', 'p1', 'pres', { qualifica: 'Patron' }), // cognome "Rota": dopo "Bassani" ma comunque dopo il titolare
+        inc('b', 'p3', 'pres', { qualifica: 'Co-presidente' }),
+        inc('c', 'p2', 'pres'),
+      ])[0].posti[0];
+      expect(p.stato.tipo).toBe('nome');
+      if (p.stato.tipo !== 'nome') return;
+      expect(p.stato.voci.map((v) => [v.persona.cognome, v.incarico.qualifica])).toEqual([
+        ['Corna', undefined], ['Bassani', 'Co-presidente'], ['Rota', 'Patron'],
+      ]);
+      expect(p.stato.discordanti).toBe(false);
+    });
+
+    it('Fonti discordanti: contano solo i titolari, non chi ha una qualifica', () => {
+      const discorde = (id: string, p: string, extra: Partial<Incarico> = {}) =>
+        inc(id, p, 'pres', { attendibilita: 'fonti-discordanti', ...extra });
+      const solo = piu([discorde('a', 'p1', { qualifica: 'Patron' }), inc('b', 'p2', 'pres')])[0].posti[0];
+      expect(solo.stato).toMatchObject({ tipo: 'nome', discordanti: false });
+      const due = piu([discorde('a', 'p1'), discorde('b', 'p2'), inc('c', 'p3', 'pres', { qualifica: 'Patron' })])[0].posti[0];
+      expect(due.stato).toMatchObject({ tipo: 'nome', discordanti: true });
+    });
+
+    it('Scouting: la squadra seguita è la qualifica di ciascuna persona', () => {
+      const p = piu([inc('a', 'p1', 'sc-gio', { qualifica: 'U17' }), inc('b', 'p2', 'sc-gio')])[1].posti[0];
+      if (p.stato.tipo !== 'nome') throw new Error('atteso un nome');
+      expect(p.stato.voci.map((v) => v.incarico.qualifica)).toEqual([undefined, 'U17']);
+    });
+  });
+
   describe('incarichi conclusi nella stagione (F3b)', () => {
     const ex = inc('ex', 'p2', 'all', { dalla: '2023-24', alla: '2026-27', fine: '2026-09-10' });
     const nuovo = inc('nuovo', 'p1', 'all', { dalla: '2026-27', inizio: '2026-09-20' });

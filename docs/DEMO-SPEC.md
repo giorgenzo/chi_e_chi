@@ -88,10 +88,11 @@ Uguale per tutti i club, ruoli vuoti compresi.
      - Accanto a ogni **scout** del settore giovanile (e al Capo scouting, se ne ha una) compare in testo secondario la **squadra che segue** (per esempio «U17»).
      - Sotto l'allenatore della squadra giovanile principale, solo se presenti, gli **allenatori delle altre squadre giovanili**, ciascuno con la sua squadra («U17», «U16»).
      - L'elenco delle squadre giovanili possibili è un **dato per competizione** in `struttura.json` (Serie A: Primavera, U18, U17, U16, U15; Serie D: Juniores Nazionale U19 e poche categorie regionali; Super League: U21, U19, U18, U17, U16), non scritto nelle schermate.
+  - **Dettagli** (F3c): le persone con una qualifica (patron, co-presidenti, squadra seguita) sono righe a sé sotto lo stesso ruolo, come lo Scouting; il titolare viene prima. Le Fonti discordanti riguardano solo i titolari. Se di un ruolo «solo se presente» resta soltanto chi l'ha lasciato (incarico concluso) e nessun Vacante, il ruolo non compare. Lo Scouting resta «prime 2 + N», anche con la squadra seguita.
   5. I ruoli nuovi **non entrano nel Confronto** (solo ruoli standard, `REQUISITI-v2.md` §3.2) e **non hanno mai lo stato «Non trovato»**. Possono avere «Prima: …, fino al…» come gli altri.
 
 ### Riga persona
-Ruolo sopra (1 riga, con i puntini se lungo), nome sotto (fino a 2 righe, mai tagliato), etichetta di attendibilità. Nessun tasto di contatto. In V1 il tocco apre il pannello Fonte; da V2 apre il Profilo persona. Sotto la riga possono comparire «In carica dal GG/MM/AAAA» (dentro la riga) e, come riga a parte, «Prima: Nome Cognome, fino al GG/MM/AAAA».
+Ruolo sopra (1 riga, con i puntini se lungo), nome sotto (fino a 2 righe, mai tagliato), etichetta di attendibilità. Nessun tasto di contatto. In V1 il tocco apre il pannello Fonte; da V2 apre il Profilo persona. Accanto al nome può comparire una **qualifica** in testo secondario («· Co-presidente», «· U17»). Sotto la riga possono comparire «In carica dal GG/MM/AAAA» (dentro la riga) e, come riga a parte, «Prima: Nome Cognome, fino al GG/MM/AAAA».
 
 ---
 

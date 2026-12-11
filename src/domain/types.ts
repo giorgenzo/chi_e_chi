@@ -47,6 +47,11 @@ export interface Competizione {
   livello: number;
   /** Nome della Squadra giovanile principale: "Primavera", "Juniores Nazionale U19", "U21". */
   squadraGiovanilePrincipale: string;
+  /**
+   * Tutte le squadre giovanili possibili nella Competizione (compresa la principale). Servono per dire
+   * quale squadra segue uno scout o allena un tecnico (F3c). Assente = solo la principale.
+   */
+  squadreGiovanili?: string[];
   /** Vuoto = girone unico. */
   gironi: Girone[];
   /** Zone di classifica (valgono per tutti i gironi che non hanno le proprie). */
@@ -130,6 +135,17 @@ export interface Ruolo {
   ordine: number;
   /** Solo per queste Competizioni. Assente = tutte. */
   competizioni?: string[];
+  /**
+   * Ruolo fuori dall'Organigramma standard (F3c): compare solo se c'è almeno un Incarico (o un Vacante),
+   * mai come "Non trovato". Assente = falso: il ruolo è sempre visibile.
+   */
+  soloSePresente?: boolean;
+  /**
+   * Le Persone del ruolo possono avere una qualifica in testo secondario (`Incarico.qualifica`):
+   * "Patron" o "Co-presidente" accanto al Presidente, la squadra giovanile seguita da scout e allenatori.
+   * In un ruolo non multiplo le Persone con qualifica non contano come titolari: si aggiungono al titolare.
+   */
+  conQualifica?: boolean;
 }
 
 /** Link a un profilo professionale. Nella demo è inventato e si mostra come testo, non apribile. */
@@ -188,6 +204,11 @@ export interface Incarico extends DatoVerificato {
   /** Date esatte, solo se la fonte le riporta. */
   inizio?: DataIso;
   fine?: DataIso;
+  /**
+   * Testo secondario accanto al nome, solo nei ruoli `conQualifica` (F3c): "Co-presidente", "Patron",
+   * oppure la squadra giovanile seguita ("U17").
+   */
+  qualifica?: string;
 }
 
 /** Ruolo certamente scoperto in un Club, con la Fonte che lo dice (stato deciso dal committente l'11/12/2026). */

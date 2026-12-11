@@ -12,6 +12,7 @@
       "nome": "Serie A",
       "livello": 1,
       "squadraGiovanilePrincipale": "Primavera",
+      "squadreGiovanili": ["Primavera", "U18", "U17", "U16", "U15"],
       "gironi": [],
       "zone": [
         { "tipo": "retrocessione", "da": 18, "a": 20 }
@@ -23,6 +24,7 @@
       "nome": "Serie D",
       "livello": 4,
       "squadraGiovanilePrincipale": "Juniores Nazionale U19",
+      "squadreGiovanili": ["Juniores Nazionale U19", "Allievi Regionali U17", "Giovanissimi Regionali U15"],
       "gironi": [
         {
           "id": "A", "nome": "Girone A", "incluso": true,
@@ -50,6 +52,7 @@
       "nome": "Super League",
       "livello": 1,
       "squadraGiovanilePrincipale": "U21",
+      "squadreGiovanili": ["U21", "U19", "U18", "U17", "U16"],
       "gironi": [],
       "zone": [
         { "tipo": "salvezza", "da": 11, "a": 11, "etichetta": "Spareggio" },
@@ -58,12 +61,18 @@
     }
   ],
   "ruoli": [
-    { "id": "presidente", "nome": "Presidente / CEO", "area": "prima-squadra", "multiplo": false, "ordine": 1 },
-    { "id": "direttore-sportivo", "nome": "Direttore sportivo", "area": "prima-squadra", "multiplo": false, "ordine": 2 },
-    { "id": "scouting-prima-squadra", "nome": "Scouting", "area": "prima-squadra", "multiplo": true, "ordine": 3 },
-    { "id": "allenatore", "nome": "Allenatore prima squadra", "area": "prima-squadra", "multiplo": false, "ordine": 4 },
+    { "id": "presidente", "nome": "Presidente", "area": "prima-squadra", "multiplo": false, "ordine": 1, "conQualifica": true },
+    { "id": "direttore-generale", "nome": "Direttore generale", "area": "prima-squadra", "multiplo": false, "ordine": 2, "soloSePresente": true },
+    { "id": "amministratore-delegato", "nome": "Amministratore delegato / CEO", "area": "prima-squadra", "multiplo": false, "ordine": 3, "soloSePresente": true },
+    { "id": "direttore-operativo", "nome": "Direttore operativo", "area": "prima-squadra", "multiplo": false, "ordine": 4, "soloSePresente": true },
+    { "id": "direttore-sportivo", "nome": "Direttore sportivo", "area": "prima-squadra", "multiplo": false, "ordine": 5 },
+    { "id": "scouting-prima-squadra", "nome": "Scouting", "area": "prima-squadra", "multiplo": true, "ordine": 6 },
+    { "id": "allenatore", "nome": "Allenatore prima squadra", "area": "prima-squadra", "multiplo": false, "ordine": 7 },
     { "id": "responsabile-settore-giovanile", "nome": "Responsabile settore giovanile", "area": "settore-giovanile", "multiplo": false, "ordine": 1 },
-    { "id": "scouting-settore-giovanile", "nome": "Scouting", "area": "settore-giovanile", "multiplo": true, "ordine": 2 },
-    { "id": "allenatore-giovanile", "nome": "Allenatore {squadraGiovanile}", "area": "settore-giovanile", "multiplo": false, "ordine": 3 }
+    { "id": "coordinatore-settore-giovanile", "nome": "Coordinatore settore giovanile", "area": "settore-giovanile", "multiplo": false, "ordine": 2, "soloSePresente": true },
+    { "id": "capo-scouting", "nome": "Capo scouting", "area": "settore-giovanile", "multiplo": false, "ordine": 3, "soloSePresente": true, "conQualifica": true },
+    { "id": "scouting-settore-giovanile", "nome": "Scouting", "area": "settore-giovanile", "multiplo": true, "ordine": 4, "conQualifica": true },
+    { "id": "allenatore-giovanile", "nome": "Allenatore {squadraGiovanile}", "area": "settore-giovanile", "multiplo": false, "ordine": 5 },
+    { "id": "allenatore-altra-squadra-giovanile", "nome": "Allenatore squadra giovanile", "area": "settore-giovanile", "multiplo": true, "ordine": 6, "soloSePresente": true, "conQualifica": true }
   ]
 }

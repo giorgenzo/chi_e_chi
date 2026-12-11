@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { TIPI_ZONA } from '../domain/etichette';
-import { costruisciOrganigramma } from '../domain/organigramma';
+import { costruisciOrganigramma, ruoliPer } from '../domain/organigramma';
 import { inStagione } from '../domain/stagioni';
 import { caricaDatiDemo } from './caricaDemo';
 import { verificaCoerenza } from './coerenza';
@@ -32,10 +32,13 @@ describe('coerenza dei dati della demo', () => {
         persona: (id) => d.persone.find((x) => x.id === id),
       });
       const posti = aree.flatMap((a) => a.posti);
-      expect(posti.length).toBe(d.ruoli.length);
-      for (const { stato } of posti) {
+      // I ruoli standard ci sono sempre; quelli "solo se presente" (F3c) solo con dati, mai come Non trovato.
+      expect(posti.filter((x) => !x.ruolo.soloSePresente).map((x) => x.ruolo.id))
+        .toEqual(ruoliPer(d.ruoli, competizione.id).filter((r) => !r.soloSePresente).map((r) => r.id));
+      for (const { stato, ruolo } of posti) {
         expect(['nome', 'non-trovato', 'vacante']).toContain(stato.tipo);
         if (stato.tipo === 'nome') expect(stato.voci.length).toBeGreaterThan(0);
+        if (ruolo.soloSePresente) expect(stato.tipo).not.toBe('non-trovato');
       }
     }
   });
@@ -93,6 +96,32 @@ describe('la verifica di coerenza trova gli errori', () => {
       d.vacanti.push({ id: 'v-x', clubId: i.clubId, ruoloId: i.ruoloId, stagione: d.stagione, fonteId: i.fonteId, verificatoIl: i.verificatoIl });
     });
     expect(errori.some((e) => e.includes('ha anche un nome'))).toBe(true);
+  });
+
+  describe('ruoli in più e qualifica (F3c)', () => {
+    const titolareDi = (d: DatiDemo, ruoloId: string) => d.incarichi.find((i) => i.ruoloId === ruoloId && !i.fine && !i.qualifica)!;
+
+    it('i dati della demo hanno patron o co-presidenti accanto a un Presidente', () => {
+      const d = dati();
+      const extra = d.incarichi.filter((i) => i.ruoloId === 'presidente' && i.qualifica);
+      expect(extra.length).toBeGreaterThanOrEqual(3);
+      for (const e of extra) expect(d.incarichi.some((i) => i.clubId === e.clubId && i.ruoloId === 'presidente' && !i.qualifica)).toBe(true);
+    });
+
+    it('qualifica in un ruolo che non la prevede, o vuota', () => {
+      expect(conModifica((d) => { titolareDi(d, 'allenatore').qualifica = 'U17'; }).some((e) => e.includes('non prevede una qualifica'))).toBe(true);
+      expect(conModifica((d) => { titolareDi(d, 'presidente').qualifica = ' '; }).some((e) => e.includes('qualifica vuota'))).toBe(true);
+    });
+
+    it('un secondo Presidente senza qualifica è un errore; con la qualifica è valido', () => {
+      const secondo = (d: DatiDemo, qualifica?: string) => {
+        const t = titolareDi(d, 'presidente');
+        d.persone.push({ id: 'p-extra', nome: 'Prova', cognome: 'Finto' });
+        d.incarichi.push({ ...t, id: 'inc-extra', personaId: 'p-extra', qualifica });
+      };
+      expect(conModifica((d) => secondo(d)).some((e) => e.includes('più persone in un ruolo singolo'))).toBe(true);
+      expect(conModifica((d) => secondo(d, 'Patron'))).toEqual([]);
+    });
   });
 
   describe('incarichi conclusi (date inizio e fine)', () => {

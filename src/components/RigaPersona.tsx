@@ -9,6 +9,7 @@ import { EtichettaAttendibilita } from './EtichettaAttendibilita';
  * Riga persona: ruolo sopra (1 riga, con i puntini), nome sotto (fino a 2 righe, mai tagliato),
  * etichetta di attendibilità solo se non è Alta. Nessun tasto di contatto.
  * Stati senza nome: "Non trovato" in grigio (non toccabile), "Vacante" (con la sua fonte).
+ * Accanto al nome, in testo secondario, l'eventuale qualifica: "Co-presidente", "Patron", la squadra seguita ("U17").
  * Sotto il nome, se la fonte riporta la data di inizio nella stagione: "In carica dal GG/MM/AAAA".
  * In V1 il tocco apre il pannello Fonte; da V2 aprirà il Profilo persona.
  */
@@ -75,6 +76,7 @@ function Contenuto({ c }: { c: ContenutoRiga }) {
         <>
           <span className="nome">
             {nomeCompleto(c.voce.persona)}{' '}
+            {c.voce.incarico.qualifica && <><span className="oppure qualifica">· {c.voce.incarico.qualifica}</span>{' '}</>}
             <EtichettaAttendibilita attendibilita={c.voce.incarico.attendibilita} />
           </span>
           {c.voce.inCaricoDal && <span className="dettaglio">In carica dal {dataEstesa(c.voce.inCaricoDal)}</span>}
@@ -106,7 +108,7 @@ function Contenuto({ c }: { c: ContenutoRiga }) {
 
 function testoAccessibile(c: ContenutoRiga): string {
   switch (c.tipo) {
-    case 'nome': return nomeCompleto(c.voce.persona);
+    case 'nome': return c.voce.incarico.qualifica ? `${nomeCompleto(c.voce.persona)}, ${c.voce.incarico.qualifica}` : nomeCompleto(c.voce.persona);
     case 'discordanti': return `fonti discordanti tra ${c.voci.map((v) => nomeCompleto(v.persona)).join(' e ')}`;
     case 'vacante': return 'vacante';
     case 'non-trovato': return 'non trovato';
