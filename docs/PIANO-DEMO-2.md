@@ -130,12 +130,21 @@ Regola comune: un agente tocca solo i file della sua fase. Se serve cambiare un 
 ### ✅ R1 — Riscontro del procuratore su V1 (ricevuto l'11/12/2026)
 Le decisioni che ne derivano sono scritte in `docs/REQUISITI-v2.md` (D1 in parte, D2, D6, Rete, Novità) e in `docs/DEMO-SPEC.md`. Le nuove fasi sono F3c (sotto) e F5e.
 
-### F3c — Scheda club: ruoli in più e squadra di riferimento (1 agente, `demo2/f3c-ruoli-in-piu`, da `demo2/v2`) · ~mezza giornata
+### F3c — «Ruoli in più» (1 agente, `demo2/f3c-ruoli`, da `demo2/v2`, in un worktree) · ~mezza giornata
 Prima di F4, perché cambia la scheda club e il modello dei ruoli.
-- **Ruoli «solo se presenti»**: Direttore generale, Amministratore delegato (distinto dal presidente), Direttore operativo; patron e co-presidenti accanto al presidente; nel settore giovanile Coordinatore e Capo scouting. Compaiono solo se la fonte li riporta, con attendibilità e Fonte; senza dato nessuna riga. Nessun altro ruolo fuori organigramma.
-- **Squadra di riferimento** del settore giovanile nella scheda club (dettagli in `docs/DEMO-SPEC.md`, *IPOTESI* da confermare).
-- **Dati**: il generatore produce questi ruoli solo per alcuni club (non tutti), con fonte e attendibilità; nomi inventati, mai quelli dell'elenco di esclusione. Nessuna seconda squadra nella demo.
-- Fatto: test che il ruolo compare solo con dato e che senza dato la riga manca; i ruoli standard restano sempre visibili; nessun ruolo fuori dall'elenco deciso; test di coerenza sui 50 club; `npm test` e `npm run build` verdi; su 360px nessun testo tagliato; push del ramo e resoconto breve.
+- **Obiettivo**: nella scheda club mostrare, **solo quando i dati li riportano**, i ruoli in più scelti dal committente, senza cambiare i ruoli standard e senza far comparire «Non trovato» per i ruoli nuovi. Sono ruoli rari: per questo compaiono solo quando ci sono.
+- **Scelte di schermata** (ipotesi confermate il 11/12/2026): il testo completo sta in `docs/DEMO-SPEC.md`, «Scheda club».
+  1. Prima squadra, dopo «Presidente»: Direttore generale, Amministratore delegato / CEO, Direttore operativo, solo se presenti. «Presidente / CEO» diventa «Presidente».
+  2. Patron e co-presidenti **nella riga del Presidente**, come persone in più con la qualifica in testo secondario.
+  3. Settore giovanile, dopo «Responsabile settore giovanile»: Coordinatore settore giovanile e Capo scouting, solo se presenti; «Scouting» resta com'è.
+  4. **Squadra di riferimento** (due cose distinte dalla squadra giovanile principale): accanto a ogni scout del settore giovanile (e al Capo scouting) la **squadra che segue**; sotto l'allenatore della squadra giovanile principale, solo se presenti, gli **allenatori delle altre squadre giovanili**, ciascuno con la sua squadra. L'elenco delle squadre giovanili possibili è un **dato per competizione** in `struttura.json`.
+  5. I ruoli nuovi **non** entrano nel Confronto e **non** hanno mai lo stato «Non trovato». Possono avere «Prima: …, fino al…».
+- **Modello**, il minimo: un campo «solo se presente» su `Ruolo`; una qualifica facoltativa sull'incarico (patron, co-presidente, squadra seguita); Presidente con più persone. I ruoli nuovi sono dati in `struttura.json`, le schermate non li conoscono per nome.
+- **Dati finti** (generatore, seme fisso, ripetibile): Serie A e Super League con Direttore generale in circa metà dei club, AD in circa 1 su 4, Direttore operativo in 2-3 club, patron o co-presidente in 2-3 club; Serie D girone A con pochi casi; Coordinatore in circa 1 club su 4, Capo scouting in circa 1 su 5; squadra seguita per circa metà degli scout giovanili; allenatori di altre squadre giovanili in circa 1 club su 3 di Serie A e Super League, pochissimi in Serie D. I casi di F3b restano invariati.
+- **File consentiti**: `src/domain/*`, `src/lib/righeOrganigramma.ts`, `src/screens/scheda/*`, `src/components/RigaPersona.tsx`, `src/data/demo/struttura.json`, `src/data/demo/generati.json` (rigenerato), `src/data/coerenza.ts`, `scripts/lib/generatore.ts`, i relativi test, `docs/DEMO-SPEC.md`, `DESIGN.md`.
+- **Non fare**: profilo persona, rete, confronto, schermate nuove (F4-F5); nuovi valori di attendibilità; modifiche a classifica e zone; seconde squadre; recapiti, dati o nomi reali; browser senza chiedere; merge su `main` o su `demo2/v2`; modifiche fuori dall'elenco (se serve, fermarsi e chiedere).
+- **Fatto**: `npm test` e `npm run build` verdi; in Serie A almeno 5 club con Direttore generale, 1 con AD, 1 con co-presidente o patron nella riga del Presidente, 3 con Coordinatore o Capo scouting; almeno 3 club con scout che mostrano la loro squadra e 3 con allenatori di altre squadre giovanili; un club senza ruoli in più è identico a V1 tranne l'etichetta «Presidente»; nessuna riga rotta con testo +30% e nomi lunghi a 375 px; `git status` pulito dopo il push del ramo.
+- **Resoconto** (da incollare a Giorgio): file toccati; scelte di modello; club che mostrano i casi nuovi; comandi per provare sul telefono; cosa non è stato fatto o è dubbio.
 - ➡ **Io**: provo sul telefono, poi ok al merge in `demo2/v2`. Niente `main` né pubblicazione senza il mio ok.
 
 ---

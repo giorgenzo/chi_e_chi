@@ -9,7 +9,7 @@ Le scelte segnate **IPOTESI** dipendono da decisioni ancora aperte nei requisiti
 | Versione | Contenuto | Stato |
 |---|---|---|
 | **V1** | Esplora + scheda club (organigramma, nomi con attendibilità, Non trovato, Vacante, fonte) | Decisa |
-| **F3c** | Scheda club: ruoli in più «solo se presenti» e squadra di riferimento (si aggiunge a V1 e V2) | Decisa l'11/12/2026 |
+| **F3c** | Scheda club: «Ruoli in più», solo se presenti, e squadra di riferimento nel settore giovanile (si aggiunge a V1 e V2) | Decisa l'11/12/2026 |
 | **V2** | Profilo persona, Rete, Confronto, **Novità**, barra in basso (Esplora · Novità) | Decisa; si prepara durante l'attesa del riscontro su V1, si pubblica solo dopo |
 | Dopo | Vedi "Da decidere dopo il riscontro" | Da decidere |
 
@@ -45,7 +45,7 @@ Uguale per tutti i club, ruoli vuoti compresi.
 
 | Prima squadra | Settore giovanile |
 |---|---|
-| Presidente / CEO | Responsabile settore giovanile |
+| Presidente | Responsabile settore giovanile |
 | Direttore sportivo | Scouting (0…N) |
 | Scouting (0…N) | Allenatore {squadra giovanile principale} |
 | Allenatore prima squadra | |
@@ -80,8 +80,15 @@ Uguale per tutti i club, ruoli vuoti compresi.
 - **Attendibilità** (D2): etichetta accanto al nome solo se non è Alta (Media, Fonti discordanti). "Non verificato" non compare accanto a un nome: senza nome il ruolo è "Non trovato".
 - Toccando l'etichetta (o la riga, in V1) si apre il pannello **Fonte**: nome della fonte, indirizzo (testo, non apribile), data di verifica, attendibilità.
 - Swipe orizzontale o frecce ‹ › per il club successivo o precedente **nell'ordine di classifica** del girone di provenienza.
-- **Ruoli in più «solo se presenti»** (F3c, D1 decisa in parte): i ruoli fuori organigramma elencati sopra compaiono **solo se la fonte li riporta**, con nome, attendibilità e Fonte come gli altri. Senza dato **nessuna riga** (a differenza dei ruoli standard, che restano sempre visibili come Non trovato o Vacante). Nessun altro ruolo fuori organigramma.
-- **Squadra di riferimento** (F3c): nel Settore giovanile la scheda dice a quale squadra si riferiscono i ruoli (la squadra giovanile principale, es. *Primavera*). *IPOTESI*: il dettaglio visivo si conferma con la Parte B della richiesta dell'11/12.
+- **Ruoli in più «solo se presenti»** (F3c, D1 decisa in parte; ipotesi di schermata confermate l'11/12/2026). Senza dato **nessuna riga** (a differenza dei ruoli standard, sempre visibili come Non trovato o Vacante); con dato, nome, attendibilità e Fonte come gli altri. Nessun altro ruolo fuori organigramma.
+  1. **Prima squadra**, dopo «Presidente»: «Direttore generale», «Amministratore delegato / CEO», «Direttore operativo». L'etichetta «Presidente / CEO» diventa **«Presidente»** (il CEO ha la sua riga).
+  2. **Patron e co-presidenti** stanno **nella riga del Presidente**, come persone in più con la qualifica in testo secondario («Co-presidente», «Patron»).
+  3. **Settore giovanile**, dopo «Responsabile settore giovanile»: «Coordinatore settore giovanile» e «Capo scouting». La riga «Scouting» resta com'è.
+  4. **Squadra di riferimento** nel settore giovanile. Non è la squadra giovanile principale: sono due cose.
+     - Accanto a ogni **scout** del settore giovanile (e al Capo scouting, se ne ha una) compare in testo secondario la **squadra che segue** (per esempio «U17»).
+     - Sotto l'allenatore della squadra giovanile principale, solo se presenti, gli **allenatori delle altre squadre giovanili**, ciascuno con la sua squadra («U17», «U16»).
+     - L'elenco delle squadre giovanili possibili è un **dato per competizione** in `struttura.json` (Serie A: Primavera, U18, U17, U16, U15; Serie D: Juniores Nazionale U19 e poche categorie regionali; Super League: U21, U19, U18, U17, U16), non scritto nelle schermate.
+  5. I ruoli nuovi **non entrano nel Confronto** (solo ruoli standard, `REQUISITI-v2.md` §3.2) e **non hanno mai lo stato «Non trovato»**. Possono avere «Prima: …, fino al…» come gli altri.
 
 ### Riga persona
 Ruolo sopra (1 riga, con i puntini se lungo), nome sotto (fino a 2 righe, mai tagliato), etichetta di attendibilità. Nessun tasto di contatto. In V1 il tocco apre il pannello Fonte; da V2 apre il Profilo persona. Sotto la riga possono comparire «In carica dal GG/MM/AAAA» (dentro la riga) e, come riga a parte, «Prima: Nome Cognome, fino al GG/MM/AAAA».
