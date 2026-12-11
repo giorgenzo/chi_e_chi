@@ -14,7 +14,7 @@ export interface VoceIncarico {
 }
 
 /**
- * I tre stati di un ruolo nell'Organigramma (IPOTESI su D2):
+ * I tre stati di un ruolo nell'Organigramma (deciso dal committente l'11/12/2026):
  * - `nome`: una o più Persone (più di una solo per Scouting, o con Fonti discordanti);
  * - `non-trovato`: le fonti non dicono chi lo ricopre. Si ricava: nessun dato per quel ruolo;
  * - `vacante`: una fonte dice che è scoperto. È un dato esplicito, con la sua fonte.

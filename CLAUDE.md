@@ -58,6 +58,8 @@ Se un termine viene chiarito, aggiorna `CONTEXT.md`.
 - I comandi da eseguire vanno scritti per macOS (zsh). Se lavoro da Windows te lo dico e passi a PowerShell.
 - Alla fine di ogni risposta operativa: **riepilogo passo passo numerato**, con comandi pronti da copiare e, per ogni passo, cosa devo vedere.
 - **Commit e push dei rami di lavoro** su GitHub: puoi farli da solo.
+- **Nessun browser (nemmeno Chrome) senza chiedere**: solo ricerca e lettura web.
+- **Prima di ogni push**: `git status` e controllo che tra i file inviati non ci sia nulla di privato.
 - **Merge su `main` e pubblicazione su GitHub Pages: solo con il mio ok esplicito**, ogni volta. Un push su `main` pubblica: mai push diretti su `main`.
 - Una versione successiva si può preparare su rami non pubblicati mentre si aspetta il riscontro del procuratore sulla precedente, ma **non entra in `main` prima del suo riscontro e del mio ok**.
 - Distingui quando serve: cosa hai **verificato**, cosa **deduci**, cosa **non sai**.

@@ -22,6 +22,12 @@ Si parte dall'Italia (Serie A, B, C, D) con una struttura che permette di aggiun
 | U4 | **Nessun recapito** nell'app: niente telefoni né email, né personali né del club. Spariscono Chiama, WhatsApp, Aggiungi numero, Recenti, Salva nei contatti (vedi ADR 0002). |
 | U5 | Ammessi solo link a **profili professionali pubblici** (LinkedIn, pagine ufficiali di club/federazioni). Niente social personali. |
 
+**Aperto per la v0.3**
+
+| # | Requisito | Stato |
+|---|---|---|
+| U6 | Una credenziale funziona su **un solo telefono**; più telefoni si ottengono con **pacchetti**. Da progettare con il login vero. | APERTO (v0.3) |
+
 ## 3. Struttura dei dati
 
 ### 3.1 Geografia e competizioni — DECISO
@@ -42,9 +48,14 @@ Uguale per tutti i club, ruoli vuoti compresi.
 - **Scouting** è un ruolo con più persone: nella scheda si vedono le prime 2, poi "+N".
 - **Squadra giovanile principale**: stesso ruolo, nome a schermo per competizione — *Primavera* (Serie A, B), *Juniores Nazionale U19* (Serie D), *U21* (Svizzera); Serie C **da verificare** club per club.
 - Il confronto tra club si fa **solo** sui ruoli standard.
+- **Seconde squadre** (es. Milan Futuro): fanno parte del **settore giovanile del club principale** (deciso dal committente l'11/12/2026). Nella Demo 2 non ce ne sono.
 
-### 3.3 Ruoli fuori organigramma (DG, DT, coordinatori…) — APERTO
-Proposta: sezione "Altri dirigenti" riempita solo quando la fonte li riporta. **Si decide dopo lo studio delle fonti.**
+### 3.3 Ruoli fuori organigramma — DECISO IN PARTE (D1)
+Deciso dal committente l'11/12/2026. Si mostrano, **solo quando la fonte li riporta**:
+- in prima squadra: **Direttore generale**, **Amministratore delegato** (se distinto dal presidente), **Direttore operativo**; **patron** e **co-presidenti** accanto al presidente;
+- nel settore giovanile: **Coordinatore** e **Capo scouting**.
+
+Restano **fuori** gli altri ruoli (per esempio Responsabile area tecnica). **Ancora aperto**: se e come si estende l'elenco, e il nome della sezione ("Altri dirigenti" è provvisorio): si decide dopo lo studio delle fonti.
 
 ### 3.4 Incarico — DECISO
 Ogni incarico (persona + ruolo + club) ha:
@@ -52,8 +63,13 @@ Ogni incarico (persona + ruolo + club) ha:
 - **fonte** (link), **data di verifica**, **attendibilità**: *Alta* (fonte ufficiale) · *Media* (fonte secondaria identificabile) · *Non verificato* · *Fonti discordanti* — stessa scala dell'Excel del procuratore.
 - Fonte, data e attendibilità sono **visibili a tutti gli utenti**.
 
-### 3.5 Ruoli non verificati o vuoti — APERTO
-Come mostrarli (stato visibile, candidato probabile, nascosti) si decide **dopo lo studio delle fonti**. Nell'Excel di Serie D sono circa 4 incarichi su 10.
+### 3.5 Ruoli non verificati o vuoti — DECISO (D2)
+Deciso dal committente l'11/12/2026. Ogni ruolo dell'organigramma è sempre visibile, in uno di **tre stati**:
+1. **nome con attendibilità** (Alta, Media; con Fonti discordanti i due nominativi in sospeso);
+2. **Non trovato**: le fonti non dicono chi lo ricopre;
+3. **Vacante**: il ruolo è certamente scoperto, con la sua fonte.
+
+Nell'Excel di Serie D i ruoli senza nome verificato sono circa 4 su 10.
 
 ## 4. Profilo persona — DECISO
 Toccando un nome si apre il profilo con:
@@ -68,12 +84,12 @@ Ogni voce mostra la sua fonte.
 | # | Requisito | Stato |
 |---|---|---|
 | N1 | Due persone sono **collegate** se sono state nello **stesso club nella stessa stagione**, in qualunque ruolo (dirigente, allenatore, calciatore). Il collegamento dice come (es. "compagni al Chievo 2010-11", "DS e allenatore al Bari 2022-23"). | DECISO |
-| N2 | **Rete di una persona**: nel profilo, le persone collegate raggruppate per club e stagione. | IPOTESI (demo 19/12) |
+| N2 | **Rete di una persona**: nel profilo, **una riga per persona collegata**; in cima chi ha un incarico oggi, poi chi ha più stagioni in comune; sotto ogni nome, club, stagioni e come si sono conosciuti. Filtro **Tutti / Oggi con un incarico**. Decisa l'11/12/2026 come **punto di partenza da rivalutare** (sostituisce il raggruppamento per club e stagione). | DECISO (da rivalutare) |
 | N3 | **Confronto tra due persone**: club, stagioni e conoscenze in comune. | IPOTESI (demo 19/12) |
 | N4 | **"Come arrivo a X"**: dalle persone che il team conosce al DS cercato, percorso più corto. Richiede di salvare le conoscenze del team. | IPOTESI (versione vera) |
 | N5 | **Mappa visiva** della rete. | IPOTESI (versione PC) |
 | N6 | Architettura a **grafo** (persone, club, stagioni come nodi). Tecnologia da scegliere in sviluppo. | DECISO (scelta tecnica APERTA) |
-| N7 | AI/ML per: (1) **riconoscere la stessa persona** scritta in modi diversi e distinguere gli omonimi — punto più critico; (2) estrarre incarichi e carriere dalle fonti; (3) suggerire collegamenti probabili da verificare. LLM locale o in cloud da valutare. | DECISO (scelta tecnica APERTA) |
+| N7 | AI/ML per: (1) **riconoscere la stessa persona** scritta in modi diversi e distinguere gli omonimi — punto più critico; (2) estrarre incarichi e carriere dalle fonti; (3) suggerire collegamenti probabili da verificare. Preferenza per modelli **locali** (privacy); scelta ancora da valutare. | DECISO (scelta tecnica APERTA) |
 
 ## 6. Aggiornamento
 
@@ -92,15 +108,16 @@ Barra in basso: **Esplora · Cerca · Novità · Seguiti**.
 - **Esplora**: paesi → campionati → gironi → club; elenchi per ruolo.
 - **Cerca**: schermata dedicata.
 - Rete e confronto si aprono dal profilo di una persona.
+- **Demo 2**: barra in basso con **due voci, Esplora e Novità** (IPOTESI); Cerca e Seguiti restano fuori e arrivano dopo il riscontro (vedi `docs/DEMO-SPEC.md`).
 - Menu riservato agli admin: coda **Da approvare**, gestione utenti.
 - Restano validi i dettagli di interazione della demo 1 (indietro un passo alla volta, swipe tra club, Annulla, ecc.) — vedi `docs/DEMO-SPEC.md`.
 
-### 7.2 Cerca — DECISO
+### 7.2 Cerca — DECISO (nella Demo 2: dopo il riscontro)
 Trova club, persone con incarico attuale **e persone dello storico** (oggi libere), con tolleranza agli errori e **filtri avanzati**: ruolo, paese, competizione, ex calciatore. Ogni risultato dice "oggi: …" o "ultimo incarico: …".
 
-### 7.3 Novità — DECISO
+### 7.3 Novità — DECISO (nella Demo 2: dalla V2, deciso dal committente l'11/12/2026)
 - **Tipi di cambio**: nuovo incarico, uscita, ruolo vacante, cambio di ruolo nello stesso club — con icona, fonte e data.
-- **Filtri**: paese, competizione, girone, ruolo, solo seguiti.
+- **Filtri**: paese, competizione, girone, ruolo, solo seguiti. Nella Demo 2 **senza «solo seguiti»**: Seguiti non c'è.
 - **Riepilogo della settimana** in cima (es. "7 nuovi DS, 3 esoneri, 4 ruoli vacanti in Serie D").
 - **"Chi conosce?"** su un cambio apre la rete della persona.
 
@@ -117,7 +134,9 @@ Ex Preferiti: si seguono persone e club; i loro cambi sono evidenziati nelle Nov
 
 ## 8. Privacy
 - Nessun recapito (U4); solo profili professionali (U5); fonte dichiarata su ogni dato (3.4).
-- Consulente privacy: **prima della vendita** (scelta del committente).
+- **Scheda dei rischi** privacy: **prima della v0.3** (dati reali).
+- **Consulente privacy**: prima di **qualsiasi apertura esterna o vendita**.
+- Entrambe le scelte: deciso dal committente l'11/12/2026 (D6 chiusa).
 - ⚠️ **Rischio noto**: con nomi, carriere e rete di **persone reali**, il GDPR si applica già nell'uso interno del team (profilazione su dati pubblici: base giuridica, informativa ai sensi dell'art. 14, diritto di opposizione). Da rivalutare **prima di caricare i dati reali** (v0.3).
 
 ---
@@ -128,8 +147,8 @@ Ogni versione viene **mostrata e accettata dal procuratore** prima di passare al
 
 | Versione | Quando | Contenuto | Dati |
 |---|---|---|---|
-| **Demo 2** | Meeting **19/12/2026**, rilasciata **a passi** (piano: `docs/PIANO-DEMO-2.md`; spec: `docs/DEMO-SPEC.md`) | **V1** (~9/12): Esplora (paesi, competizioni, gironi, club in ordine di classifica con le zone) e scheda club con l'organigramma nuovo, ruoli vacanti, attendibilità e fonte. **V2** (~14-15/12): profilo persona (storico + carriera), rete di una persona, confronto tra due. **Svizzera** come esempio estero. Il resto (Cerca, Novità, Seguiti, Segnala, Da approvare, utenti, login simulato) **si decide dopo il riscontro** del procuratore. Nessun recapito. | **Persone, fonti e link finti**, club veri, **classifica reale** da istantanea (vedi §10). GitHub Pages. |
-| **Studio fonti** | Dicembre–gennaio, in parallelo | Catalogo fonti per paese/competizione/ruolo, prova su **un girone di Serie D**, costi, limiti legali, frequenza. Chiude 3.3, 3.5, A5 e la scelta dello stack. | — |
+| **Demo 2** | Meeting **19/12/2026**, rilasciata **a passi** (piano: `docs/PIANO-DEMO-2.md`; spec: `docs/DEMO-SPEC.md`) | **V1** (pubblicata il 10/12): Esplora (paesi, competizioni, gironi, club in ordine di classifica con le zone) e scheda club con l'organigramma nuovo, ruoli vacanti, attendibilità e fonte. **V2** (15/12): ruoli in più nella scheda club (solo se la fonte li riporta, vedi 3.3), profilo persona (storico + carriera), rete di una persona, confronto tra due, **Novità** (4 tipi di cambio, riepilogo della settimana, filtri). **Svizzera** come esempio estero. Il resto (Cerca, Seguiti, Segnala, Da approvare, utenti, login simulato) **si decide dopo il riscontro** del procuratore. Nessun recapito. | **Persone, fonti e link finti**, club veri, **classifica reale** da istantanea (vedi §10). GitHub Pages. |
+| **Studio fonti** | Dicembre–gennaio, in parallelo | Catalogo fonti per paese/competizione/ruolo, prova su **un girone di Serie D**, costi, limiti legali, frequenza. Chiude il resto di 3.3, A5 e la scelta dello stack. | — |
 | **v0.3 – Dati reali** | Dopo il 19/12 | Backend scelto, **login vero**, hosting **privato**, import dell'Excel Serie D 2026-27 e dello storico 2022-23. | Reali (Serie D + campione A-C) |
 | **v0.4 – AI pilota** | Dopo lo studio fonti | Aggiornamento AI su un girone, coda "Da approvare" reale, segnalazioni reali, riconoscimento della stessa persona. | Reali |
 | **v1.0 – Team** | — | Serie A-D complete e aggiornate, ricerca su carriera, notifiche sui seguiti. | Reali |
@@ -140,15 +159,16 @@ Ogni versione viene **mostrata e accettata dal procuratore** prima di passare al
 - **Classifica reale**: uno script salva un'**istantanea** nei dati dell'app, con data e fonte; si rilancia prima di ogni versione. Il telefono non chiama mai la fonte. Fonte e condizioni d'uso si verificano e si approvano prima (F0 del piano).
 - **Persone, fonti e link finti**, non apribili. Per la V2, carriere costruite apposta per far emergere la rete: ex compagni di squadra oggi DS e allenatore, catena di conoscenze, omonimi, collegamenti con la Svizzera.
 - Incarichi con tutte le attendibilità e alcuni ruoli vacanti.
+- Per le Novità (V2), **cambi finti** coerenti con lo storico, con fonte e data.
 - Nessuna etichetta "DEMO".
 
 ## 11. Decisioni aperte
 | # | Tema | Quando si decide |
 |---|---|---|
-| D1 | Ruoli fuori organigramma (3.3) | Dopo lo studio fonti |
-| D2 | Visualizzazione ruoli non verificati (3.5) | Dopo lo studio fonti |
+| D1 | Ruoli fuori organigramma (3.3) | **Decisa in parte** l'11/12/2026; il resto dopo lo studio fonti |
+| D2 | Visualizzazione ruoli non verificati (3.5) | **Decisa** l'11/12/2026 |
 | D3 | Stack backend (Supabase, Spring Boot, ibrido) e database a grafo | Dopo il 19/12 |
 | D4 | Fonti, frequenza, costi, AI locale o cloud | Studio fonti |
 | D5 | Nome della squadra giovanile principale in Serie C | Studio fonti |
-| D6 | Momento del consulente privacy (vedi §8) | Prima della v0.3 |
+| D6 | Momento del consulente privacy (vedi §8) | **Chiusa** l'11/12/2026: scheda dei rischi prima della v0.3, consulente prima di qualsiasi apertura esterna o vendita |
 | D7 | Repository: torna privato quando arrivano i dati reali | v0.3 |

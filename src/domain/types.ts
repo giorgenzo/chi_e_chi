@@ -152,7 +152,7 @@ export interface Persona {
 
 /**
  * Quanto è sicuro un dato con un nome. "Non verificato" senza nome non è un'attendibilità:
- * nella Demo 2 diventa lo stato "Non trovato" del ruolo (IPOTESI su D2).
+ * nell'app diventa lo stato "Non trovato" del ruolo (deciso dal committente l'11/12/2026).
  */
 export type Attendibilita = 'alta' | 'media' | 'fonti-discordanti';
 
@@ -190,7 +190,7 @@ export interface Incarico extends DatoVerificato {
   fine?: DataIso;
 }
 
-/** Ruolo certamente scoperto in un Club, con la Fonte che lo dice (IPOTESI su D2). */
+/** Ruolo certamente scoperto in un Club, con la Fonte che lo dice (stato deciso dal committente l'11/12/2026). */
 export interface RuoloVacante {
   id: string;
   clubId: string;

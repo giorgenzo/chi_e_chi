@@ -1,7 +1,7 @@
 # Glossario — Chi è Chi
 
 Glossario del dominio. Solo termini e significati: niente scelte tecniche.
-Aggiornato al 01/12/2026 (requisiti v2). I termini della demo 1 non più validi sono in fondo.
+Aggiornato all'11/12/2026 (requisiti v2). I termini della demo 1 non più validi sono in fondo.
 
 ## Utenti
 
@@ -65,14 +65,14 @@ Ruolo che può avere da 0 a più Persone, sia in Prima squadra sia nel Settore g
 La squadra giovanile più alta del Club. Il nome dipende dalla Competizione: Primavera (Serie A, B), Juniores Nazionale U19 (Serie D), U21 (Svizzera).
 
 **Altri dirigenti**
-Ruoli fuori dall'Organigramma standard (DG, DT, coordinatori). _Termine provvisorio: da decidere dopo lo studio delle fonti._
+Ruoli fuori dall'Organigramma standard, mostrati **solo quando la Fonte li riporta**: Direttore generale, Amministratore delegato (distinto dal presidente), Direttore operativo; patron e co-presidenti accanto al Presidente; nel Settore giovanile Coordinatore e Capo scouting. Gli altri ruoli (per esempio Responsabile area tecnica) restano fuori. _Deciso in parte dal committente l'11/12/2026 (D1); il termine resta provvisorio._
 
 **Ruolo vacante**
-Ruolo dell'Organigramma standard **certamente scoperto**: una Fonte dice che non c'è nessuno (es. esonero o dimissioni senza sostituto). Mostrato come "Vacante". _IPOTESI su D2, in prova nella Demo 2._
+Ruolo dell'Organigramma standard **certamente scoperto**: una Fonte dice che non c'è nessuno (es. esonero o dimissioni senza sostituto). Mostrato come "Vacante". _Deciso dal committente l'11/12/2026._
 _Da non confondere con_: Non trovato.
 
 **Non trovato**
-Ruolo dell'Organigramma standard di cui le Fonti non dicono chi lo ricopre: non sappiamo se è occupato o scoperto. Mostrato come "Non trovato", in grigio. Nell'Excel del procuratore corrisponde a "Non verificato" senza nominativo. _IPOTESI su D2, in prova nella Demo 2._
+Ruolo dell'Organigramma standard di cui le Fonti non dicono chi lo ricopre: non sappiamo se è occupato o scoperto. Mostrato come "Non trovato", in grigio. Nell'Excel del procuratore corrisponde a "Non verificato" senza nominativo. _Deciso dal committente l'11/12/2026._
 
 ## Incarichi e carriere
 
@@ -101,7 +101,7 @@ Ultimo giorno in cui un dato è stato confermato su una Fonte.
 Quanto è sicuro un dato:
 - **Alta**: fonte ufficiale o comunicato ripreso integralmente.
 - **Media**: fonte secondaria identificabile.
-- **Non verificato**: conferma insufficiente. Nel lavoro del procuratore si usa per il ruolo senza nome trovato: nella Demo 2 quel caso si mostra come **Non trovato** (_IPOTESI su D2_).
+- **Non verificato**: conferma insufficiente. Nel lavoro del procuratore si usa per il ruolo senza nome trovato: nell'app quel caso si mostra come **Non trovato**.
 - **Fonti discordanti**: fonti in contrasto, nominativo in sospeso.
 
 ## Rete

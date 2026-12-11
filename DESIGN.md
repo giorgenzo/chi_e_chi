@@ -128,7 +128,7 @@ Riga su `surface-1`, altezza ~72px: striscia della zona a sinistra · posizione 
 ### Riga persona
 - Ruolo (13/500, `text-2`, una riga con i puntini) sopra, nome (17/600) sotto: va a capo (di norma fino a 2 righe) e **non si taglia mai**.
 - **Nessun tasto di contatto**: niente Chiama, WhatsApp, Aggiungi numero, menu ⋯, stellina.
-- Tre stati (*IPOTESI* su D2):
+- Tre stati (D2 chiusa, deciso dal committente l'11/12/2026):
   1. **Nome**, con l'etichetta di attendibilità solo se non è Alta. **Fonti discordanti**: i due nomi in sospeso, "Nome A o Nome B", con l'etichetta FONTI DISCORDANTI.
   2. **Non trovato**: testo "Non trovato" in `text-3` (grigio, 500); la riga **non si tocca** (non c'è una fonte da mostrare).
   3. **Vacante**: testo "Vacante" in `warning` (17/600) e sotto la nota della fonte (13, `text-2`, es. "Esonero, sostituto non ancora annunciato").

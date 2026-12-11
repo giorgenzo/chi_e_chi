@@ -2,6 +2,7 @@
 
 Meeting con il procuratore: **sabato 19/12/2026**. Cosa fa ogni versione: `docs/DEMO-SPEC.md`. Regole di lavoro (rami, worktree, merge, repository pubblico): `CLAUDE.md`.
 Decisioni del 02-03/12/2026 alla base di questo piano: rilascio a piccoli passi, agenti in parallelo dopo una fase di fondamenta, classifica reale da istantanea, nessuna funzione non approvata, V2 preparata durante l'attesa di R1 ma non pubblicata prima.
+Decisioni del committente dell'11/12/2026 (dopo la V1, **R1 ricevuto l'11/12**): D2 chiusa, D1 decisa in parte (ruoli in più «solo se presenti»), **Novità entra in V2**, Rete per persona, barra in basso con due voci (IPOTESI). Branch di integrazione della V2: `demo2/v2`, creato da `main` (`84cb091`).
 
 ## Chi fa cosa
 - **Agenti**: lavorano da soli, ognuno nel suo worktree e ramo `demo2/<fase>`, con commit e push del ramo.
@@ -13,18 +14,18 @@ Le ore degli agenti sono **stime dedotte**, non misurate: vanno riviste dopo F1.
 | | Agenti (da soli) | Il mio tempo |
 |---|---|---|
 | V1 | ~1,5 giorni di calendario | ~1 ora (F0 + prova + ok) |
-| V2 | ~1 giorno di calendario | ~45 minuti (prova + ok) |
+| F3c + V2 (con Novità) | ~1-1,5 giorni di calendario | ~45 minuti (prova + ok) |
 | Totale fino al 19/12 | | **~2-2,5 ore**, più l'attesa dei riscontri |
 
-## Calendario (aggiornato l'08/12/2026)
+## Calendario (aggiornato l'11/12/2026)
 | Quando | Cosa | Dipende da |
 |---|---|---|
 | 3 – 8/12 | F0 ricerche, fatte e confermate (`docs/F0-RISULTATI.md`) | — |
 | mar 8/12 | F1 fondamenta | — |
 | mer 9/12 | F2a, F2b, F2c in parallelo | — |
-| gio 10/12 | F3 integrazione V1 → provo sul telefono → ok al merge su `main` | me |
-| **ven 11/12 mattina** | **V1 al procuratore**, con le 5 domande di `docs/F0-RISULTATI.md` | me |
-| 11 – 14/12 | 🔒 R1 riscontro su V1, **scadenza lun 14/12 ore 12**. Intanto F4-F5 su rami non pubblicati | procuratore |
+| gio 10/12 | F3 integrazione V1 → provo sul telefono → ok al merge su `main`: **V1 pubblicata** | me |
+| ven 11/12 | **V1 al procuratore**, con le 5 domande di `docs/F0-RISULTATI.md`; ✅ **R1 ricevuto l'11/12** (decisioni sopra). Parte A: ramo `demo2/v2` e documenti | procuratore, me |
+| 11 – 14/12 | F3c, poi F4 e F5a-e su rami non pubblicati (nessun merge su `main` prima del mio ok) | — |
 | lun 14/12 pomeriggio | correzioni da R1, F6 integrazione V2 → provo → ok | me |
 | **mar 15/12** | **V2 al procuratore** | me |
 | 15 – 17/12 | 🔒 R2 riscontro su V2, **scadenza gio 17/12 sera** | procuratore |
@@ -38,8 +39,9 @@ Le ore degli agenti sono **stime dedotte**, non misurate: vanno riviste dopo F1.
 | F1 | No | Tutto il resto dipende dal modello e dall'interfaccia |
 | F2a, F2b, F2c | **Sì** | File separati: le rotte, i componenti condivisi e il passaggio "lista → scheda" li fissa F1 |
 | F3 | No | Integrazione |
-| F4 | No | Contratto della V2 (piccolo) |
-| F5a, F5b, F5c, F5d | **Sì** | Logica, dati e due gruppi di schermate separati; le schermate usano dati di prova finché non arriva F5b |
+| F3c | No | Tocca la scheda club (file condivisi con V1); precede F4 |
+| F4 | No | Contratto della V2 (piccolo), ora anche per Novità |
+| F5a, F5b, F5c, F5d, F5e | **Sì** | Logica, dati e tre gruppi di schermate separati; le schermate usano dati di prova finché non arriva F5b |
 | F6 | No | Integrazione |
 
 Regola comune: un agente tocca solo i file della sua fase. Se serve cambiare un file condiviso, lo scrive nel resoconto e lo fa l'integrazione.
@@ -58,7 +60,7 @@ Regola comune: un agente tocca solo i file della sua fase. Se serve cambiare un 
   - A parte si riporta quanti di questi sono "Non verificato".
   - Questo Excel non può far emergere ruoli nuovi.
 - **Ruoli nuovi**: si cercano solo nel campione web (3 club per ciascun campionato tra Serie A, B, C e Svizzera). I ruoli della rubrica 2022-23 (DG, Coordinatore giovanili) si verificano sul campione, senza aprire la rubrica.
-- **Regola per aggiungere un ruolo**: deve valere **tutto** questo:
+- **Regola per aggiungere un ruolo** (*superata l'11/12/2026 per i ruoli fuori organigramma*: D1 decisa in parte, vedi F3c; resta valida come criterio per eventuali altri ruoli): deve valere **tutto** questo:
   - compilato in almeno l'**80%** dei club di Serie D (se il ruolo esiste nell'Excel);
   - presente in almeno **2 club su 3** in **ciascun** campionato del campione web.
 - Fatto:
@@ -125,22 +127,32 @@ Regola comune: un agente tocca solo i file della sua fase. Se serve cambiare un 
 - ➡ **Io**: mando il link al procuratore, con le 5 domande di `docs/F0-RISULTATI.md` §5.
 - **F3b «Cessato e data»** (ramo `demo2/f3b-cessato`, da `demo2/v1`): nella scheda club «Prima: …, fino al…» e «In carica dal…», con dati finti per circa 1 club su 8; il merge in `demo2/v1` dopo la mia prova, niente `main` né pubblicazione senza il mio ok.
 
-### 🔒 R1 — Riscontro del procuratore su V1
+### ✅ R1 — Riscontro del procuratore su V1 (ricevuto l'11/12/2026)
+Le decisioni che ne derivano sono scritte in `docs/REQUISITI-v2.md` (D1 in parte, D2, D6, Rete, Novità) e in `docs/DEMO-SPEC.md`. Le nuove fasi sono F3c (sotto) e F5e.
+
+### F3c — Scheda club: ruoli in più e squadra di riferimento (1 agente, `demo2/f3c-ruoli-in-piu`, da `demo2/v2`) · ~mezza giornata
+Prima di F4, perché cambia la scheda club e il modello dei ruoli.
+- **Ruoli «solo se presenti»**: Direttore generale, Amministratore delegato (distinto dal presidente), Direttore operativo; patron e co-presidenti accanto al presidente; nel settore giovanile Coordinatore e Capo scouting. Compaiono solo se la fonte li riporta, con attendibilità e Fonte; senza dato nessuna riga. Nessun altro ruolo fuori organigramma.
+- **Squadra di riferimento** del settore giovanile nella scheda club (dettagli in `docs/DEMO-SPEC.md`, *IPOTESI* da confermare).
+- **Dati**: il generatore produce questi ruoli solo per alcuni club (non tutti), con fonte e attendibilità; nomi inventati, mai quelli dell'elenco di esclusione. Nessuna seconda squadra nella demo.
+- Fatto: test che il ruolo compare solo con dato e che senza dato la riga manca; i ruoli standard restano sempre visibili; nessun ruolo fuori dall'elenco deciso; test di coerenza sui 50 club; `npm test` e `npm run build` verdi; su 360px nessun testo tagliato; push del ramo e resoconto breve.
+- ➡ **Io**: provo sul telefono, poi ok al merge in `demo2/v2`. Niente `main` né pubblicazione senza il mio ok.
 
 ---
 
-## V2 — Profilo persona, Rete, Confronto
+## V2 — Profilo persona, Rete, Confronto, Novità
 
 **Deciso il 03/12**: gli agenti la preparano durante l'attesa di R1, su rami non pubblicati. **Nessun merge su `main` prima di R1 e del mio ok.** Rischio accettato: se R1 cambia il modello, qualcosa va rifatto.
 
 ### F4 — Contratto V2 (1 agente, `demo2/f4-contratto-v2`) · ~1 ora
-- Interfaccia del servizio dati estesa (profilo, rete, confronto, persone per la scelta della persona), con un'implementazione di prova; rotte Profilo, Rete e Confronto con schermate segnaposto.
+- Interfaccia del servizio dati estesa (profilo, rete, confronto, persone per la scelta della persona, **elenco dei cambi per Novità** con filtri e riepilogo della settimana), con un'implementazione di prova; rotte Profilo, Rete, Confronto e **Novità** con schermate segnaposto; barra in basso a due voci (Esplora, Novità), *IPOTESI*.
+- Tipi per Cambio (4 tipi, fonte, data): nuovi in questa fase; niente tipi per Proposte, Seguiti o Utenti.
 - Fatto: build verde; le firme sono descritte in poche righe nel resoconto.
 
 ### F5 — In parallelo (4 agenti) · ~mezza giornata ciascuno
 **F5a Calcolo rete e confronto** (`demo2/f5a-rete`)
-- Collegamenti per club e stagione, con il "come" (compagni di squadra, DS e allenatore…); club e stagioni in comune; conoscenze in comune.
-- Fatto: test scritti prima del codice su casi piccoli (catena A-B-C, omonimi distinti, persona senza collegamenti); risposta sotto 100 ms su 50 club.
+- Collegamenti per club e stagione, con il "come" (compagni di squadra, DS e allenatore…); **Rete per persona** (una riga per persona, con club, stagioni e come; ordine: incarico oggi in cima, poi più stagioni in comune; filtro Oggi con un incarico); club e stagioni in comune; conoscenze in comune.
+- Fatto: test scritti prima del codice su casi piccoli (catena A-B-C, omonimi distinti, persona senza collegamenti, ordine della Rete); risposta sotto 100 ms su 50 club.
 
 **F5b Dati V2: storico, carriere e trame** (`demo2/f5b-dati`)
 - Storico incarichi dal 2016-17, carriere da calciatore dal 1995-96, trame scritte a mano:
@@ -150,25 +162,30 @@ Regola comune: un agente tocca solo i file della sua fase. Se serve cambiare un 
   4. un DS italiano in Svizzera ex compagno di un allenatore di Serie A o D, e un allenatore U21 che ha giocato in Italia;
   5. una persona oggi libera con l'ultimo incarico nel 2024-25;
   6. un cambio di ruolo nello stesso club, nello storico.
-- Fatto: ogni trama ha un test che la ritrova nei dati.
+- **Cambi per Novità**: genera anche i cambi finti dei 4 tipi (nuovo incarico, uscita, ruolo vacante, cambio di ruolo nello stesso club), coerenti con lo storico e con gli incarichi attuali, con fonte e data (giorni fa), distribuiti su più paesi, competizioni, gironi e ruoli perché i filtri abbiano senso; almeno un cambio per una persona con una Rete interessante, per «Chi conosce?».
+- Fatto: ogni trama ha un test che la ritrova nei dati; i cambi sono coerenti con lo storico (test) e coprono tutti e 4 i tipi.
 
 **F5c Profilo persona** (`demo2/f5c-profilo`)
 - Intestazione, incarico attuale o ultimo, storico, carriera, anteprima della Rete, pannello Fonte, "Confronta con…".
 - Fatto: test su "oggi" e "ultimo incarico"; persona senza carriera da calciatore gestita; funziona con l'implementazione di prova di F4.
 
 **F5d Rete e Confronto** (`demo2/f5d-rete-confronto`)
-- Rete raggruppata per club e stagione, filtro Tutti | Oggi con un incarico (*IPOTESI*), **scelta della persona** (solo persone, non è la Cerca), Confronto.
-- Fatto: test sui gruppi e sul caso "nessun punto in comune"; indietro un passo alla volta.
+- Rete **per persona** (una riga per persona collegata, ordine e filtro Tutti | Oggi con un incarico come in `docs/DEMO-SPEC.md`), **scelta della persona** (solo persone, non è la Cerca), Confronto.
+- Fatto: test sull'ordine delle righe, sul filtro e sul caso "nessun punto in comune"; indietro un passo alla volta.
+
+**F5e Novità** (`demo2/f5e-novita`)
+- Schermata Novità: elenco dei cambi con icona, fonte e data; riepilogo della settimana in cima; filtri paese, competizione, girone, ruolo (**senza «solo seguiti»**); «Chi conosce?» che apre la Rete della persona; stati vuoti (filtri senza risultati).
+- Fatto: test su filtri, riepilogo e stato vuoto; su 360px nessun testo tagliato; indietro un passo alla volta; funziona con l'implementazione di prova di F4.
 
 ### F6 — Integrazione V2 (`demo2/v2`) · ~1-2 ore
-- Come F3. ➡ **Io**: provo sul telefono (~30 minuti), ok al merge e alla pubblicazione, link al procuratore.
+- Come F3, includendo F3c e F5e. ➡ **Io**: provo sul telefono (~30 minuti), ok al merge e alla pubblicazione, link al procuratore.
 
 ### 🔒 R2 — Riscontro del procuratore su V2
 
 ---
 
 ## 🔒 Dopo i riscontri
-Nessuna di queste funzioni si costruisce senza approvazione (vedi `docs/DEMO-SPEC.md`, "Da decidere dopo il riscontro"): Cerca, Novità, Seguiti, Segnala, Da approvare, Utenti, login simulato, vista Per ruolo, filtro vacanti, altre competizioni, ruoli rari.
+Nessuna di queste funzioni si costruisce senza approvazione (vedi `docs/DEMO-SPEC.md`, "Da decidere dopo il riscontro"): Cerca, Seguiti, Segnala, Da approvare, Utenti, login simulato, vista Per ruolo, filtro vacanti, altre competizioni, altri ruoli fuori organigramma.
 Prima del 19/12 restano 1-2 giorni: si sceglie con il procuratore cosa vale la pena aggiungere.
 
 ## Prova sul telefono (per ogni versione)
