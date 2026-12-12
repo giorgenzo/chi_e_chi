@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { TIPI_ZONA } from '../domain/etichette';
-import { costruisciOrganigramma } from '../domain/organigramma';
+import { costruisciOrganigramma, postiDellaRiga } from '../domain/organigramma';
 import { inStagione } from '../domain/stagioni';
 import { caricaDatiDemo } from './caricaDemo';
 import { verificaCoerenza } from './coerenza';
@@ -22,7 +22,7 @@ describe('coerenza dei dati della demo', () => {
     for (const c of d.competizioni) expect(d.partecipazioni.some((p) => p.competizioneId === c.id)).toBe(true);
   });
 
-  it('ogni ruolo dell\'organigramma ha un nome, Non trovato o Vacante', () => {
+  it('compaiono solo ruoli con un nome o Vacanti', () => {
     for (const p of d.partecipazioni) {
       const competizione = d.competizioni.find((c) => c.id === p.competizioneId)!;
       const aree = costruisciOrganigramma({
@@ -31,10 +31,8 @@ describe('coerenza dei dati della demo', () => {
         vacanti: d.vacanti.filter((v) => v.clubId === p.clubId),
         persona: (id) => d.persone.find((x) => x.id === id),
       });
-      const posti = aree.flatMap((a) => a.posti);
-      expect(posti.length).toBe(d.ruoli.length);
-      for (const { stato } of posti) {
-        expect(['nome', 'non-trovato', 'vacante']).toContain(stato.tipo);
+      for (const { stato } of aree.flatMap((a) => a.posti).flatMap(postiDellaRiga)) {
+        expect(['nome', 'vacante']).toContain(stato.tipo);
         if (stato.tipo === 'nome') expect(stato.voci.length).toBeGreaterThan(0);
       }
     }
@@ -61,7 +59,7 @@ describe('coerenza dei dati della demo', () => {
     for (const z of zone) expect(TIPI_ZONA).toContain(z.tipo);
   });
 
-  it('nei dati d\'esempio compaiono tutti e tre gli stati e le Fonti discordanti', () => {
+  it('nei dati d\'esempio compaiono Vacanti, Fonti discordanti e nomi Media', () => {
     expect(d.vacanti.length).toBeGreaterThan(0);
     expect(d.incarichi.some((i) => i.attendibilita === 'fonti-discordanti')).toBe(true);
     expect(d.incarichi.some((i) => i.attendibilita === 'media')).toBe(true);
@@ -93,6 +91,42 @@ describe('la verifica di coerenza trova gli errori', () => {
       d.vacanti.push({ id: 'v-x', clubId: i.clubId, ruoloId: i.ruoloId, stagione: d.stagione, fonteId: i.fonteId, verificatoIl: i.verificatoIl });
     });
     expect(errori.some((e) => e.includes('ha anche un nome'))).toBe(true);
+  });
+
+  describe('patron, co-presidenti e squadra seguita (F3c, F3e)', () => {
+    const titolareDi = (d: DatiDemo, ruoloId: string) => d.incarichi.find((i) => i.ruoloId === ruoloId && !i.fine && !i.qualifica)!;
+
+    it('i dati della demo hanno Patron e Co-presidenti, ruoli propri senza qualifica', () => {
+      const d = dati();
+      const extra = d.incarichi.filter((i) => i.ruoloId === 'patron' || i.ruoloId === 'co-presidente');
+      expect(extra.length).toBeGreaterThanOrEqual(3);
+      expect(extra.every((i) => i.qualifica === undefined)).toBe(true);
+    });
+
+    it('qualifica in un ruolo che non la prevede, o vuota', () => {
+      for (const ruoloId of ['presidente', 'patron', 'co-presidente', 'allenatore']) {
+        expect(conModifica((d) => { titolareDi(d, ruoloId).qualifica = 'U17'; }).some((e) => e.includes('non prevede una qualifica')), ruoloId).toBe(true);
+      }
+      expect(conModifica((d) => { titolareDi(d, 'capo-scouting').qualifica = ' '; }).some((e) => e.includes('qualifica vuota'))).toBe(true);
+    });
+
+    it('un secondo Presidente è un errore; come Patron è valido', () => {
+      const secondo = (ruoloId: string) => (d: DatiDemo) => {
+        const t = titolareDi(d, 'presidente');
+        d.persone.push({ id: 'p-extra', nome: 'Prova', cognome: 'Finto' });
+        // Un club senza Patron: il secondo "patron" nello stesso club sarebbe a sua volta un doppione.
+        d.incarichi.push({ ...t, id: 'inc-extra', personaId: 'p-extra', ruoloId });
+      };
+      expect(conModifica(secondo('presidente')).some((e) => e.includes('più persone in un ruolo singolo'))).toBe(true);
+      expect(conModifica(secondo('patron'))).toEqual([]);
+    });
+
+    it('un ruolo può stare solo nella riga di un ruolo principale della stessa area, che viene prima', () => {
+      const conRiga = (inRigaDi: string) => conModifica((d) => { d.ruoli.find((r) => r.id === 'patron')!.inRigaDi = inRigaDi; });
+      for (const sbagliato of ['nessuno', 'co-presidente', 'responsabile-settore-giovanile', 'allenatore']) {
+        expect(conRiga(sbagliato).some((e) => e.includes('non può stare nella riga')), sbagliato).toBe(true);
+      }
+    });
   });
 
   describe('incarichi conclusi (date inizio e fine)', () => {

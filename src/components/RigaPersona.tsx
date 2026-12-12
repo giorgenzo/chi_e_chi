@@ -4,22 +4,27 @@ import type { VoceIncarico } from '../domain/organigramma';
 import { dataEstesa } from '../lib/date';
 import type { ContenutoRiga } from '../lib/righeOrganigramma';
 import { EtichettaAttendibilita } from './EtichettaAttendibilita';
+import { IndicatorePersone } from './IndicatorePersone';
 
 /**
  * Riga persona: ruolo sopra (1 riga, con i puntini), nome sotto (fino a 2 righe, mai tagliato),
- * etichetta di attendibilità solo se non è Alta. Nessun tasto di contatto.
- * Stati senza nome: "Non trovato" in grigio (non toccabile), "Vacante" (con la sua fonte).
+ * nessuna etichetta di attendibilità (sta nel pannello Fonte), tranne "Fonti discordanti". Nessun tasto di contatto.
+ * Stato senza nome: solo "Vacante" (con la sua fonte). Un ruolo senza dati non ha riga.
+ * Con altre persone nello stesso ruolo, accanto alla riga c'è l'indicatore che apre l'elenco (`altri`).
+ * Accanto al nome, in testo secondario, l'eventuale squadra seguita ("U17").
  * Sotto il nome, se la fonte riporta la data di inizio nella stagione: "In carica dal GG/MM/AAAA".
  * In V1 il tocco apre il pannello Fonte; da V2 aprirà il Profilo persona.
  */
-export function RigaPersona({ ruolo, contenuto, onApri, id }: {
+export function RigaPersona({ ruolo, contenuto, onApri, id, altri }: {
   /** Nome del ruolo a schermo: "Allenatore Primavera". */
   ruolo: string;
   contenuto: ContenutoRiga;
-  /** Tocco sulla riga. Ignorato per "Non trovato". */
+  /** Tocco sulla riga. */
   onApri?: () => void;
   /** Id dell'elemento (per portarlo in vista). */
   id?: string;
+  /** Persone in più nello stesso ruolo: quante sono e come aprire l'elenco completo. */
+  altri?: { quanti: number; onApri: () => void };
 }) {
   const corpo = (
     <span className="corpo">
@@ -28,12 +33,21 @@ export function RigaPersona({ ruolo, contenuto, onApri, id }: {
     </span>
   );
 
-  if (contenuto.tipo === 'non-trovato' || !onApri) {
+  if (!onApri) {
     return <div className={`riga ${contenuto.tipo}`} id={id}>{corpo}</div>;
   }
+  const etichetta = `${ruolo}: ${testoAccessibile(contenuto)}. Apri la fonte`;
+  if (altri) {
+    // Due tasti affiancati (mai uno dentro l'altro): il nome apre la fonte, l'indicatore l'elenco.
+    return (
+      <div className={`riga con-altri ${contenuto.tipo}`} id={id}>
+        <button type="button" className="apri" onClick={onApri} aria-label={etichetta}>{corpo}</button>
+        <IndicatorePersone ruolo={ruolo} quanti={altri.quanti} onApri={altri.onApri} />
+      </div>
+    );
+  }
   return (
-    <button type="button" className={`riga tocco ${contenuto.tipo}`} id={id} onClick={onApri}
-      aria-label={`${ruolo}: ${testoAccessibile(contenuto)}. Apri la fonte`}>
+    <button type="button" className={`riga tocco ${contenuto.tipo}`} id={id} onClick={onApri} aria-label={etichetta}>
       {corpo}
     </button>
   );
@@ -75,6 +89,7 @@ function Contenuto({ c }: { c: ContenutoRiga }) {
         <>
           <span className="nome">
             {nomeCompleto(c.voce.persona)}{' '}
+            {c.voce.incarico.qualifica && <><span className="qualifica">· {c.voce.incarico.qualifica}</span>{' '}</>}
             <EtichettaAttendibilita attendibilita={c.voce.incarico.attendibilita} />
           </span>
           {c.voce.inCaricoDal && <span className="dettaglio">In carica dal {dataEstesa(c.voce.inCaricoDal)}</span>}
@@ -99,16 +114,13 @@ function Contenuto({ c }: { c: ContenutoRiga }) {
           {c.vacante.nota && <span className="dettaglio">{c.vacante.nota}</span>}
         </>
       );
-    case 'non-trovato':
-      return <span className="nome stato-non-trovato">Non trovato</span>;
   }
 }
 
 function testoAccessibile(c: ContenutoRiga): string {
   switch (c.tipo) {
-    case 'nome': return nomeCompleto(c.voce.persona);
+    case 'nome': return c.voce.incarico.qualifica ? `${nomeCompleto(c.voce.persona)}, ${c.voce.incarico.qualifica}` : nomeCompleto(c.voce.persona);
     case 'discordanti': return `fonti discordanti tra ${c.voci.map((v) => nomeCompleto(v.persona)).join(' e ')}`;
     case 'vacante': return 'vacante';
-    case 'non-trovato': return 'non trovato';
   }
 }

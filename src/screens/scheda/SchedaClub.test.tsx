@@ -10,7 +10,7 @@ import type { Area, Attendibilita, Incarico, Ruolo } from '../../domain/types';
 import { posizioneIn } from '../../lib/listaScheda';
 import type { Pannello, StatoNav } from '../../lib/navigazione';
 import {
-  pannelloElenco, passoIndietro, postoDelPannello, righeInVista, tabAttiva, testoAggiornato, testoClassifica, testoIndicatore,
+  pannelloElenco, passoIndietro, postoDelPannello, rigaInVista, tabAttiva, testoAggiornato, testoClassifica, testoIndicatore,
 } from './logica';
 import { BarraSfoglia, CorpoScheda, ElencoPersone, RuoliArea, type Sfoglia } from './VistaScheda';
 
@@ -52,7 +52,7 @@ const primaSquadra: PostoOrganigramma[] = [
     conNome([voce('Ivo', 'Contrasto', 'fonti-discordanti'), voce('Leo', 'Disaccordo', 'fonti-discordanti')])),
 ];
 const settoreGiovanile: PostoOrganigramma[] = [
-  posto(ruolo('responsabile-settore-giovanile', 'Responsabile settore giovanile', 'settore-giovanile'), { tipo: 'non-trovato' }),
+  posto(ruolo('responsabile-settore-giovanile', 'Responsabile settore giovanile', 'settore-giovanile'), conNome([voce('Olga', 'Responsabile')])),
   posto(ruolo('scouting-settore-giovanile', 'Scouting', 'settore-giovanile', true), conNome([voce('Mario', 'Uno'), voce('Nino', 'Due')])),
   posto(ruolo('allenatore-giovanile', 'Allenatore {squadraGiovanile}', 'settore-giovanile'),
     { tipo: 'vacante', vacante: VACANTE }, 'Allenatore Juniores Nazionale U19'),
@@ -96,22 +96,113 @@ function elementi(nodo: ReactNode, filtro: (props: Record<string, unknown>) => b
 
 // ---------------------------------------------------------------------------
 
-describe('scheda club: i tre stati dei ruoli', () => {
+describe('scheda club: patron, co-presidenti e squadra seguita (F3c, F3e)', () => {
+  const conQualifica = (nome: string, cognome: string, qualifica?: string, att: Attendibilita = 'alta'): VoceIncarico => {
+    const v = voce(nome, cognome, att);
+    return qualifica ? { ...v, incarico: { ...v.incarico, qualifica } } : v;
+  };
+  const presidente = ruolo('presidente', 'Presidente', 'prima-squadra');
+  const coPresidente = { ...ruolo('co-presidente', 'Co-presidente', 'prima-squadra', true), inRigaDi: 'presidente' };
+  const patron = { ...ruolo('patron', 'Patron', 'prima-squadra'), inRigaDi: 'presidente' };
+  const dg = { ...ruolo('direttore-generale', 'Direttore generale', 'prima-squadra'), fuoriStandard: true };
+  const scoutGio = { ...ruolo('scouting-settore-giovanile', 'Scouting', 'settore-giovanile', true), conQualifica: true };
+  const altre = { ...ruolo('allenatore-altra-squadra-giovanile', 'Allenatore squadra giovanile', 'settore-giovanile', true), fuoriStandard: true, conQualifica: true };
+  const scheda = (prima: PostoOrganigramma[], giovanile: PostoOrganigramma[]) => ({
+    ...schedaProva, organigramma: [{ area: 'prima-squadra', posti: prima }, { area: 'settore-giovanile', posti: giovanile }],
+  }) as unknown as SchedaClub;
+
+  const elenco = (p: PostoOrganigramma) => testo(html(<ElencoPersone posto={p} onFonte={nulla} />));
+  const uno = (r: Ruolo, nome: string, cognome: string) => posto(r, conNome([voce(nome, cognome)]));
+
+  it('co-presidente e patron: in riga solo il Presidente con l\'indicatore; nell\'elenco ciascuno con la sua etichetta', () => {
+    const p = { ...uno(presidente, 'Aldo', 'Esempio'), inPiu: [uno(coPresidente, 'Bea', 'Finta'), uno(patron, 'Cino', 'Prova')] };
+    const h = corpo('prima-squadra', SFOGLIA, scheda([p], []));
+    expect(testo(h)).toContain('Presidente Aldo Esempio +2');
+    expect(testo(h)).not.toContain('Finta');
+    expect(testo(h)).not.toContain('Patron');
+    expect(h).toContain('aria-label="Presidente: altre 2 persone. Apri l&#x27;elenco completo"');
+    expect(elenco(p)).toBe('Presidente Aldo Esempio Co-presidente Bea Finta Patron Cino Prova');
+    expect(elenco(p)).not.toContain('·');
+  });
+
+  it('senza Presidente la riga mostra il ruolo vero', () => {
+    const solo = corpo('prima-squadra', SFOGLIA, scheda([uno(patron, 'Cino', 'Prova')], []));
+    expect(testo(solo)).toContain('Patron Cino Prova');
+    expect(testo(solo)).not.toContain('Presidente');
+    expect(solo).not.toContain('indicatore-persone');
+    const due = corpo('prima-squadra', SFOGLIA, scheda([{ ...uno(coPresidente, 'Bea', 'Finta'), inPiu: [uno(patron, 'Cino', 'Prova')] }], []));
+    expect(testo(due)).toContain('Co-presidente Bea Finta +1');
+    expect(testo(due)).not.toContain('Patron');
+  });
+
+  it('indicatore e nome sono due tasti affiancati: uno apre l\'elenco, l\'altro la fonte', () => {
+    const p = { ...uno(presidente, 'Aldo', 'Esempio'), inPiu: [uno(patron, 'Cino', 'Prova')] };
+    const h = corpo('prima-squadra', SFOGLIA, scheda([p], []));
+    expect(h).toMatch(/<div class="riga con-altri nome"><button type="button" class="apri" aria-label="Presidente: Aldo Esempio\. Apri la fonte">/);
+    expect(h).toContain('aria-label="Presidente: un&#x27;altra persona. Apri l&#x27;elenco completo"');
+    const aperte: RiferimentoFonte[][] = [];
+    const elenchi: PostoOrganigramma[] = [];
+    const [riga] = elementi(RuoliArea({ area: 'prima-squadra', posti: [p], onFonte: (r) => aperte.push(r), onElenco: (x) => elenchi.push(x) }),
+      (x) => !!x.altri);
+    (riga.props.onApri as () => void)();
+    expect(aperte).toHaveLength(1);
+    expect(elenchi).toEqual([]);
+    (riga.props.altri as { onApri: () => void }).onApri();
+    expect(elenchi).toEqual([p]);
+    expect(aperte).toHaveLength(1);
+  });
+
+  it('Fonti discordanti sul Presidente: il patron non è una delle alternative e si conta a parte', () => {
+    const h = corpo('prima-squadra', SFOGLIA, scheda([{
+      ...posto(presidente, conNome([voce('Ivo', 'Contrasto', 'fonti-discordanti'), voce('Leo', 'Disaccordo', 'fonti-discordanti')])),
+      inPiu: [uno(patron, 'Cino', 'Prova')],
+    }], []));
+    expect(testo(h)).toContain('Ivo Contrasto o Leo Disaccordo Fonti discordanti +1');
+    expect(testo(h)).not.toContain('Cino');
+  });
+
+  it('un "Prima: …" del patron si legge nell\'elenco, sotto il patron', () => {
+    const ex = voce('Ugo', 'Uscente');
+    const precedente = { ...ex, incarico: { ...ex.incarico, alla: '2026-27', fine: '2026-09-10' } };
+    const p = { ...uno(presidente, 'Aldo', 'Esempio'), inPiu: [{ ...uno(patron, 'Cino', 'Prova'), precedente }] };
+    expect(elenco(p)).toContain('Patron Cino Prova Prima: Ugo Uscente, fino al 10/09/2026');
+  });
+
+  it('un ruolo senza dato non ha riga; con il dato sì, e la riga apre la fonte', () => {
+    const senza = corpo('prima-squadra', SFOGLIA, scheda([posto(presidente, conNome([voce('Aldo', 'Esempio')]))], []));
+    expect(senza).not.toContain('Direttore generale');
+    const con = corpo('prima-squadra', SFOGLIA, scheda([
+      posto(presidente, conNome([voce('Aldo', 'Esempio')])), posto(dg, conNome([voce('Dina', 'Generale')])),
+    ], []));
+    expect(testo(con)).toContain('Direttore generale Dina Generale');
+    expect(con).toMatch(/<button[^>]*class="riga tocco nome"[^>]*aria-label="Direttore generale: Dina Generale/);
+  });
+
+  it('scout e allenatori delle altre squadre giovanili: una riga, poi nell\'elenco ciascuno con la sua squadra', () => {
+    const sc = posto(scoutGio, conNome([conQualifica('Nino', 'Due'), conQualifica('Mario', 'Uno', 'U17')]));
+    const al = posto(altre, conNome([conQualifica('Oreste', 'Terzo', 'U17'), conQualifica('Pino', 'Quarto', 'U16'), conQualifica('Rino', 'Quinto', 'U15')]));
+    const h = corpo('settore-giovanile', SFOGLIA, scheda([], [sc, al]));
+    expect(testo(h)).toContain('Scouting Nino Due +1');
+    expect(testo(h)).toContain('Allenatore squadra giovanile Oreste Terzo · U17 +2');
+    expect(testo(h)).not.toContain('Pino');
+    expect(elenco(sc)).toContain('Scouting Mario Uno · U17');
+    expect(elenco(al)).toContain('Allenatore squadra giovanile Pino Quarto · U16');
+    expect(elenco(al)).toContain('Allenatore squadra giovanile Rino Quinto · U15');
+  });
+});
+
+describe('scheda club: gli stati dei ruoli', () => {
   const prima = corpo('prima-squadra');
   const giovanile = corpo('settore-giovanile');
 
-  it('nome con attendibilità: etichetta solo se non è Alta', () => {
+  it('accanto al nome nessuna etichetta Alta o Media: stanno nel pannello Fonte', () => {
     expect(testo(prima)).toContain('Presidente / CEO Aldo Esempio');
-    expect(prima).not.toMatch(/attendibilita alta/);
-    expect(prima).toMatch(/Bruno Fittizio <span class="attendibilita media">Media<\/span>/);
+    expect(testo(prima)).toContain('Direttore sportivo Bruno Fittizio Scouting');
+    expect(prima + giovanile).not.toMatch(/attendibilita (alta|media)/);
   });
 
   it('Fonti discordanti: i due nomi in sospeso, con l\'etichetta', () => {
     expect(testo(prima)).toContain('Ivo Contrasto o Leo Disaccordo Fonti discordanti');
-  });
-
-  it('Non trovato in grigio e non toccabile', () => {
-    expect(giovanile).toMatch(/<div class="riga non-trovato">.*?Responsabile settore giovanile.*?stato-non-trovato">Non trovato/);
   });
 
   it('Vacante con la nota della fonte, e nome della squadra giovanile della competizione', () => {
@@ -119,7 +210,15 @@ describe('scheda club: i tre stati dei ruoli', () => {
     expect(giovanile).toMatch(/<button[^>]*class="riga tocco vacante"/);
   });
 
-  it('ogni ruolo dell\'area è sempre visibile, anche senza nome', () => {
+  it('una tab senza nessun dato lo dice con una riga non toccabile; con dei ruoli la riga non c\'è', () => {
+    const vuota = corpo('settore-giovanile', SFOGLIA, {
+      ...schedaProva, organigramma: [{ area: 'prima-squadra', posti: primaSquadra }, { area: 'settore-giovanile', posti: [] }],
+    } as SchedaClub);
+    expect(vuota).toContain('<p class="riga nessun-dato">Nessun dato per questa sezione</p>');
+    expect(prima + giovanile).not.toContain('Nessun dato');
+  });
+
+  it('tutti i ruoli passati alla scheda hanno la loro riga', () => {
     for (const p of primaSquadra) expect(prima).toContain(p.etichetta);
     for (const p of settoreGiovanile) expect(giovanile).toContain(p.etichetta);
   });
@@ -146,13 +245,9 @@ describe('scheda club: i tre stati dei ruoli', () => {
     const allenatore = primaSquadra[3].stato as Extract<StatoRuolo, { tipo: 'nome' }>;
     expect(aperte).toContainEqual(allenatore.voci.map((v) => ({ tipo: 'incarico', id: v.incarico.id })));
     expect(aperte).toContainEqual([{ tipo: 'vacante', id: 'vac-prova' }]);
-    // Non trovato: la riga non apre nulla (nessuna fonte da mostrare).
-    expect(aperte).toHaveLength(8);
+    // Ogni riga mostrata ha un dato, quindi una fonte.
+    expect(aperte).toHaveLength(7);
     expect(aperte.every((r) => r.length > 0)).toBe(true);
-    const nonTrovato = elementi(RuoliArea({ area: 'settore-giovanile', posti: settoreGiovanile, onFonte: nulla, onElenco: nulla }),
-      (p) => (p.contenuto as { tipo?: string } | undefined)?.tipo === 'non-trovato');
-    expect(nonTrovato).toHaveLength(1);
-    expect(nonTrovato[0].props.onApri).toBeUndefined();
   });
 });
 
@@ -182,12 +277,6 @@ describe('incarichi conclusi: "In carica dal" e "Prima: …" (F3b)', () => {
     expect(testo(h)).toBe('Direttore sportivo Vacante Esonero, sostituto non ancora annunciato Prima: Ugo Uscente, fino al 10/09/2026');
   });
 
-  it('ex con ruolo Non trovato: "Prima: …" sotto Non trovato (la riga principale non si tocca)', () => {
-    const h = htmlPosti([{ ...posto(ds, { tipo: 'non-trovato' }), precedente: exVoce('Ugo', 'Uscente') }]);
-    expect(h).toMatch(/<div class="riga non-trovato">/);
-    expect(testo(h)).toBe('Direttore sportivo Non trovato Prima: Ugo Uscente, fino al 10/09/2026');
-  });
-
   it('nessun ex: nessuna riga in più e nessuna data "In carica dal"', () => {
     const h = corpo('prima-squadra') + corpo('settore-giovanile');
     expect(h).not.toContain('riga precedente');
@@ -212,51 +301,44 @@ describe('incarichi conclusi: "In carica dal" e "Prima: …" (F3b)', () => {
 
   it('nomi lunghi: il testo c\'è per intero, in testo secondario e non nella riga del ruolo (che ha i puntini)', () => {
     const lungo = exVoce('Maria Giovanna Bartolomea', 'Ferrari-Castelnuovo di San Giovanni Valdarno');
-    const h = htmlPosti([{ ...posto(ds, { tipo: 'non-trovato' }), precedente: lungo }]);
+    const h = htmlPosti([{ ...posto(ds, conNome([voce('Nino', 'Nuovo')])), precedente: lungo }]);
     expect(testo(h)).toContain('Prima: Maria Giovanna Bartolomea Ferrari-Castelnuovo di San Giovanni Valdarno, fino al 10/09/2026');
     expect(h).toMatch(/<span class="dettaglio">Prima: /);
     expect(h).not.toMatch(/<span class="ruolo">[^<]*Prima/);
   });
 
-  it('Scouting: la riga "Prima: …" sta dopo il "+N"', () => {
+  it('Scouting: la riga "Prima: …" sta dopo la riga con l\'indicatore', () => {
     const sc = ruolo('scouting-prima-squadra', 'Scouting', 'prima-squadra', true);
     const h = htmlPosti([{ ...posto(sc, conNome([voce('A', 'Uno'), voce('B', 'Due'), voce('C', 'Tre')])), precedente: exVoce('Ugo', 'Uscente') }]);
-    expect(h.indexOf('+1 altro')).toBeGreaterThan(-1);
-    expect(h.indexOf('+1 altro')).toBeLessThan(h.indexOf('Prima:'));
+    expect(h.indexOf('indicatore-persone')).toBeGreaterThan(-1);
+    expect(h.indexOf('indicatore-persone')).toBeLessThan(h.indexOf('Prima:'));
   });
 });
 
-describe('Scouting: prime 2 persone, poi "+N"', () => {
-  it('5 persone: 2 in vista e "+3 altri"', () => {
+describe('persone in più: una riga e l\'indicatore', () => {
+  it('Scouting con 5 persone: la prima in vista e "+4"', () => {
     const prima = corpo('prima-squadra');
-    expect(testo(prima)).toContain('Carlo Primo');
-    expect(testo(prima)).toContain('Dario Secondo');
-    expect(testo(prima)).not.toContain('Elio Terzo');
-    expect(testo(prima)).toContain('+3 altri');
-    expect(prima).toContain('aria-label="Scouting: altre 3 persone. Apri l&#x27;elenco completo"');
+    expect(testo(prima)).toContain('Scouting Carlo Primo +4');
+    expect(testo(prima)).not.toContain('Dario Secondo');
+    expect(prima).toContain('aria-label="Scouting: altre 4 persone. Apri l&#x27;elenco completo"');
   });
 
-  it('2 persone: nessun "+N"', () => {
-    const giovanile = corpo('settore-giovanile');
-    expect(testo(giovanile)).toContain('Mario Uno');
-    expect(testo(giovanile)).toContain('Nino Due');
-    expect(giovanile).not.toMatch(/\+\d/);
-  });
-
-  it('il conteggio: 3 → "+1", 2 → nessuno, ruoli singoli e stati senza nome → una riga', () => {
+  it('il conteggio: oltre alla riga; ruoli con una persona e Vacante non hanno indicatore', () => {
     const scouting = ruolo('s', 'Scouting', 'prima-squadra', true);
-    expect(righeInVista(posto(scouting, conNome([voce('A', 'A'), voce('B', 'B'), voce('C', 'C')])))).toMatchObject({ altri: 1 });
-    expect(righeInVista(posto(scouting, conNome([voce('A', 'A'), voce('B', 'B')])))).toMatchObject({ altri: 0 });
-    expect(righeInVista(posto(scouting, { tipo: 'non-trovato' })).righe).toHaveLength(1);
-    expect(righeInVista(primaSquadra[3]).righe).toHaveLength(1);
+    expect(rigaInVista(posto(scouting, conNome([voce('A', 'A'), voce('B', 'B'), voce('C', 'C')])))).toMatchObject({ altri: 2 });
+    expect(rigaInVista(posto(scouting, conNome([voce('A', 'A')])))).toMatchObject({ altri: 0 });
+    expect(rigaInVista(posto(scouting, { tipo: 'vacante', vacante: VACANTE }))).toMatchObject({ altri: 0 });
+    expect(rigaInVista(primaSquadra[3])).toMatchObject({ altri: 0 });
+    expect(corpo('settore-giovanile', SFOGLIA, {
+      ...schedaProva, organigramma: [{ area: 'settore-giovanile', posti: [settoreGiovanile[0], settoreGiovanile[2]] }],
+    })).not.toContain('indicatore-persone');
   });
 
-  it('"+N" apre il pannello con l\'elenco completo di quel ruolo', () => {
+  it('l\'indicatore apre il pannello con l\'elenco completo di quel ruolo', () => {
     const elenchi: PostoOrganigramma[] = [];
-    const piu = elementi(RuoliArea({ area: 'prima-squadra', posti: primaSquadra, onFonte: nulla, onElenco: (p) => elenchi.push(p) }),
-      (p) => p.className === 'riga tocco altri');
-    expect(piu).toHaveLength(1);
-    (piu[0].props.onClick as () => void)();
+    const [riga] = elementi(RuoliArea({ area: 'prima-squadra', posti: primaSquadra, onFonte: nulla, onElenco: (p) => elenchi.push(p) }),
+      (p) => !!p.altri);
+    (riga.props.altri as { onApri: () => void }).onApri();
     expect(elenchi).toEqual([primaSquadra[2]]);
 
     const p = pannelloElenco('club-prova', 'scouting-prima-squadra');
@@ -385,6 +467,19 @@ describe('con i dati della demo (Atalanta, Biellese, Lugano)', () => {
     expect(exConSostituto).toBeGreaterThanOrEqual(1);
   });
 
+  it.each([['napoli', 'Patron'], ['bologna', 'Co-presidente']])(
+    '%s: in riga il Presidente con "+1", che apre "%s"', async (id, etichetta) => {
+      const scheda = (await servizio.schedaClub(id))!;
+      const presidente = scheda.organigramma[0].posti.find((p) => p.ruolo.id === 'presidente')!;
+      expect(rigaInVista(presidente).altri).toBe(1);
+      const h = corpo('prima-squadra', SFOGLIA, scheda);
+      expect(h).toContain('aria-label="Presidente: un&#x27;altra persona.');
+      expect(testo(h)).not.toContain(etichetta);
+      const elenco = testo(html(<ElencoPersone posto={presidente} onFonte={nulla} />));
+      expect(elenco).toContain(`${etichetta} ${presidente.inPiu![0].stato.tipo === 'nome' ? presidente.inPiu![0].stato.voci[0].persona.nome : ''}`);
+      expect(elenco).not.toContain('·');
+    });
+
   it.each(['atalanta', 'biellese', 'lugano'])('%s: ogni ruolo di entrambe le tab compare nel suo stato', async (id) => {
     const scheda = (await servizio.schedaClub(id))!;
     expect(scheda).toBeDefined();
@@ -394,10 +489,9 @@ describe('con i dati della demo (Atalanta, Biellese, Lugano)', () => {
       expect(h).toContain(scheda.club.nome);
       for (const p of posti) {
         expect(h).toContain(p.etichetta);
-        const { righe, altri } = righeInVista(p);
-        if (altri > 0) expect(testo(h)).toContain(`+${altri} ${altri === 1 ? 'altro' : 'altri'}`);
-        for (const r of righe) {
-          if (r.tipo === 'non-trovato') expect(h).toContain('Non trovato');
+        const { riga, altri } = rigaInVista(p);
+        if (altri > 0) expect(testo(h)).toContain(`+${altri}`);
+        for (const r of [riga]) {
           if (r.tipo === 'vacante') expect(h).toContain('Vacante');
           if (r.tipo === 'discordanti') expect(h).toContain('Fonti discordanti');
           if (r.tipo === 'nome') expect(h).toContain(`${r.voce.persona.nome} ${r.voce.persona.cognome}`);
@@ -406,14 +500,19 @@ describe('con i dati della demo (Atalanta, Biellese, Lugano)', () => {
     }
   });
 
-  it('nei 50 club della demo compaiono tutti gli stati: nome, Media, Fonti discordanti, Non trovato, Vacante, "+N"', async () => {
+  it('nei 50 club della demo: mai "Non trovato" né l\'etichetta Alta o Media, né nella scheda né negli elenchi', async () => {
     const pagine: string[] = [];
     for (const id of caricaDatiDemo(ORA).club.map((c) => c.id)) {
       const scheda = (await servizio.schedaClub(id))!;
-      for (const { area } of scheda.organigramma) pagine.push(corpo(area, { indice: 0, totale: 1, etichetta: '' }, scheda));
+      for (const { area, posti } of scheda.organigramma) {
+        pagine.push(corpo(area, { indice: 0, totale: 1, etichetta: '' }, scheda));
+        for (const posto of posti) pagine.push(html(<ElencoPersone posto={posto} onFonte={nulla} />));
+      }
     }
     const tutto = pagine.join('');
-    for (const t of ['attendibilita media', 'attendibilita fonti-discordanti', 'stato-non-trovato', 'stato-vacante', 'riga tocco altri']) {
+    expect(tutto).not.toMatch(/attendibilita (alta|media)/);
+    expect(tutto).not.toMatch(/non[ -]trovato/i);
+    for (const t of ['attendibilita fonti-discordanti', 'stato-vacante', 'indicatore-persone']) {
       expect(tutto).toContain(t);
     }
   });

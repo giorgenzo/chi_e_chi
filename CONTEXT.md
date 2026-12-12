@@ -55,7 +55,7 @@ Funzione di una Persona in un Club. Fa parte dell'Organigramma standard o degli 
 
 **Organigramma standard**
 I ruoli uguali per tutti i Club:
-- Prima squadra: Presidente / CEO, Direttore sportivo, Scouting, Allenatore prima squadra.
+- Prima squadra: Presidente, Direttore sportivo, Scouting, Allenatore prima squadra.
 - Settore giovanile: Responsabile settore giovanile, Scouting, Allenatore squadra giovanile principale.
 
 **Scouting**
@@ -65,14 +65,11 @@ Ruolo che può avere da 0 a più Persone, sia in Prima squadra sia nel Settore g
 La squadra giovanile più alta del Club. Il nome dipende dalla Competizione: Primavera (Serie A, B), Juniores Nazionale U19 (Serie D), U21 (Svizzera).
 
 **Altri dirigenti**
-Ruoli fuori dall'Organigramma standard, mostrati **solo quando la Fonte li riporta**: Direttore generale, Amministratore delegato (distinto dal presidente), Direttore operativo; patron e co-presidenti accanto al Presidente; nel Settore giovanile Coordinatore e Capo scouting. Gli altri ruoli (per esempio Responsabile area tecnica) restano fuori. _Deciso in parte dal committente l'11/12/2026 (D1); il termine resta provvisorio._
+Ruoli fuori dall'Organigramma standard, mostrati **solo quando la Fonte li riporta**: Direttore generale, Amministratore delegato (distinto dal presidente), Direttore operativo, Co-presidente, Patron (questi ultimi due nella riga del Presidente); nel Settore giovanile Coordinatore e Capo scouting. Gli altri ruoli (per esempio Responsabile area tecnica) restano fuori. _Deciso in parte dal committente l'11/12/2026 (D1); il termine resta provvisorio._
 
 **Ruolo vacante**
-Ruolo dell'Organigramma standard **certamente scoperto**: una Fonte dice che non c'è nessuno (es. esonero o dimissioni senza sostituto). Mostrato come "Vacante". _Deciso dal committente l'11/12/2026._
-_Da non confondere con_: Non trovato.
-
-**Non trovato**
-Ruolo dell'Organigramma standard di cui le Fonti non dicono chi lo ricopre: non sappiamo se è occupato o scoperto. Mostrato come "Non trovato", in grigio. Nell'Excel del procuratore corrisponde a "Non verificato" senza nominativo. _Deciso dal committente l'11/12/2026._
+Ruolo **certamente scoperto**: una Fonte dice che non c'è nessuno (es. esonero o dimissioni senza sostituto). Mostrato come "Vacante". _Deciso dal committente l'11/12/2026._
+_Da non confondere con_: un ruolo di cui le Fonti non dicono nulla, che non compare.
 
 ## Incarichi e carriere
 
@@ -83,7 +80,7 @@ Persona + Ruolo + Club per una o più Stagioni, con date esatte solo se note. Ha
 L'Incarico della Stagione in corso, senza data di fine. Se manca, si mostra l'**Ultimo incarico**.
 
 **Incarico concluso**
-Incarico della Stagione in corso con la data di fine esatta: la Persona ha lasciato il Ruolo e non è più titolare. Nella scheda club si vede come «Prima: Nome Cognome, fino al GG/MM/AAAA», sotto il titolare, sotto «Vacante» o sotto «Non trovato». Chi gli è subentrato mostra «In carica dal GG/MM/AAAA».
+Incarico della Stagione in corso con la data di fine esatta: la Persona ha lasciato il Ruolo e non è più titolare. Nella scheda club si vede come «Prima: Nome Cognome, fino al GG/MM/AAAA», sotto il titolare o sotto «Vacante». Chi gli è subentrato mostra «In carica dal GG/MM/AAAA».
 
 **Storico**
 Tutti gli Incarichi passati di una Persona.
@@ -101,7 +98,7 @@ Ultimo giorno in cui un dato è stato confermato su una Fonte.
 Quanto è sicuro un dato:
 - **Alta**: fonte ufficiale o comunicato ripreso integralmente.
 - **Media**: fonte secondaria identificabile.
-- **Non verificato**: conferma insufficiente. Nel lavoro del procuratore si usa per il ruolo senza nome trovato: nell'app quel caso si mostra come **Non trovato**.
+- **Non verificato**: conferma insufficiente. Nel lavoro del procuratore si usa per il ruolo senza nome trovato: nell'app quel ruolo non compare. _Deciso dal committente il 12/12/2026._
 - **Fonti discordanti**: fonti in contrasto, nominativo in sospeso.
 
 ## Rete

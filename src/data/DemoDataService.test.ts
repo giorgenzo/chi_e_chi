@@ -64,10 +64,10 @@ describe('servizio dati della demo (V1)', () => {
     expect(s.ultimaVerifica).toBeDefined();
   });
 
-  it('nei dati compaiono i tre stati e le Fonti discordanti', async () => {
+  it('nei dati compaiono nomi, Vacanti e Fonti discordanti', async () => {
     const d = datiProva();
     const posti = (await tutteLeSchede(new DemoDataService(d), d)).flatMap((s) => s.organigramma.flatMap((a) => a.posti));
-    expect(new Set(posti.map((p) => p.stato.tipo))).toEqual(new Set(['nome', 'non-trovato', 'vacante']));
+    expect(new Set(posti.map((p) => p.stato.tipo))).toEqual(new Set(['nome', 'vacante']));
     expect(posti.some((p) => p.stato.tipo === 'nome' && p.stato.discordanti)).toBe(true);
   });
 
@@ -98,7 +98,7 @@ describe('servizio dati della demo (V1)', () => {
     const s = (await new DemoDataService(d).schedaClub('vaduz-prova'))!;
     expect(s.paese.id).toBe('li');
     expect(s.competizione.paeseId).toBe('ch');
-    expect(s.organigramma.flatMap((a) => a.posti).every((p) => p.stato.tipo === 'non-trovato')).toBe(true);
+    expect(s.organigramma.flatMap((a) => a.posti)).toEqual([]); // nessun dato: nessun ruolo
   });
 
   it('restituisce copie: modificarle non cambia i dati', async () => {

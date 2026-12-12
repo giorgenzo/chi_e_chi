@@ -47,6 +47,11 @@ export interface Competizione {
   livello: number;
   /** Nome della Squadra giovanile principale: "Primavera", "Juniores Nazionale U19", "U21". */
   squadraGiovanilePrincipale: string;
+  /**
+   * Tutte le squadre giovanili possibili nella Competizione (compresa la principale). Servono per dire
+   * quale squadra segue uno scout o allena un tecnico (F3c). Assente = solo la principale.
+   */
+  squadreGiovanili?: string[];
   /** Vuoto = girone unico. */
   gironi: Girone[];
   /** Zone di classifica (valgono per tutti i gironi che non hanno le proprie). */
@@ -130,6 +135,18 @@ export interface Ruolo {
   ordine: number;
   /** Solo per queste Competizioni. Assente = tutte. */
   competizioni?: string[];
+  /**
+   * Ruolo fuori dall'Organigramma standard (F3c): il generatore non gli dà una quota di compilazione e
+   * (in V2) non entra nel Confronto. A schermo vale la regola di tutti: senza dati non compare. Assente = falso.
+   */
+  fuoriStandard?: boolean;
+  /**
+   * Id del ruolo nella cui riga stanno le Persone di questo (Patron e Co-presidente in quella del Presidente).
+   * Il ruolo resta a sé, con il suo nome. Stessa area, e `ordine` maggiore di quello del ruolo principale.
+   */
+  inRigaDi?: string;
+  /** Le Persone del ruolo possono avere la squadra giovanile seguita (`Incarico.qualifica`): scout e allenatori. */
+  conQualifica?: boolean;
 }
 
 /** Link a un profilo professionale. Nella demo è inventato e si mostra come testo, non apribile. */
@@ -152,7 +169,7 @@ export interface Persona {
 
 /**
  * Quanto è sicuro un dato con un nome. "Non verificato" senza nome non è un'attendibilità:
- * nell'app diventa lo stato "Non trovato" del ruolo (deciso dal committente l'11/12/2026).
+ * nell'app quel ruolo non compare (deciso dal committente il 12/12/2026).
  */
 export type Attendibilita = 'alta' | 'media' | 'fonti-discordanti';
 
@@ -188,6 +205,10 @@ export interface Incarico extends DatoVerificato {
   /** Date esatte, solo se la fonte le riporta. */
   inizio?: DataIso;
   fine?: DataIso;
+  /**
+   * Squadra giovanile seguita ("U17"), in testo secondario accanto al nome. Solo nei ruoli `conQualifica`.
+   */
+  qualifica?: string;
 }
 
 /** Ruolo certamente scoperto in un Club, con la Fonte che lo dice (stato deciso dal committente l'11/12/2026). */
