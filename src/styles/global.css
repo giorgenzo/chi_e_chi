@@ -238,14 +238,30 @@ button.riga:active { background: var(--surface-2); transform: none; }
 /* Il nome va a capo (fino a 2 righe nei casi normali) e non si taglia mai. */
 .riga .nome { font-size: var(--fs-17); font-weight: 600; overflow-wrap: anywhere; }
 .riga .nome .oppure { font-weight: 400; color: var(--text-2); }
-.riga .stato-non-trovato { font-weight: 500; color: var(--text-3); }
+.riga .stato-non-trovato { font-size: var(--fs-15); font-weight: 400; color: var(--text-3); }
+/* Co-presidente, Patron, squadra seguita: piccola e secondaria accanto al nome. */
+.riga .nome .qualifica { font-size: var(--fs-13); font-weight: 400; color: var(--text-2); }
 .riga .stato-vacante { color: var(--warning); }
 /* "Prima: Nome, fino al…": riga secondaria sotto il ruolo, senza separatore. Resta alta 44px per il tocco
    e sale di 10px sul riempimento della riga sopra; il testo (13, text-2) va a capo e non si taglia. */
 .riga.precedente { min-height: 44px; margin-top: -10px; padding-top: 0; padding-bottom: 0; border-top: 0; }
 .riga.precedente .dettaglio { overflow-wrap: anywhere; }
 
-/* Etichetta di attendibilità (accanto al nome solo se non è Alta) */
+/* Riga con altre persone nel ruolo: il nome (apre la fonte) e l'indicatore (apre l'elenco) affiancati. */
+.riga.con-altri { padding: 0; }
+.riga.con-altri .apri {
+  flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center;
+  padding: 10px 0 10px 14px; text-align: left;
+}
+.riga.con-altri .apri:active { background: var(--surface-2); }
+.indicatore-persone {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex-shrink: 0;
+  min-width: 56px; min-height: 44px; margin-right: 8px; padding: 0 10px; border-radius: 12px;
+  background: var(--surface-2); color: var(--text-2); font-size: var(--fs-13); font-weight: 600;
+}
+.indicatore-persone:active { background: var(--border); }
+
+/* Etichetta di attendibilità (accanto al nome solo "Fonti discordanti") */
 .attendibilita {
   display: inline-block; vertical-align: 2px;
   padding: 2px 7px; border-radius: 999px;
@@ -263,12 +279,15 @@ button.riga:active { background: var(--surface-2); transform: none; }
 .voce-fonte + .voce-fonte { border-top: 1px solid var(--border); }
 .fonte-nome { display: flex; align-items: center; gap: 8px; font-size: var(--fs-17); font-weight: 600; }
 .fonte-nome svg { color: var(--text-2); }
-/* Testo, non link: si può selezionare ma non si apre. */
-.fonte-indirizzo { font-size: var(--fs-13); color: var(--text-2); overflow-wrap: anywhere; user-select: text; }
 .fonte-righe { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-13); color: var(--text-2); }
+.fonte-link {
+  align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px;
+  font-size: var(--fs-15); font-weight: 600; text-decoration: underline; text-underline-offset: 2px;
+}
+.fonte-finta { font-size: var(--fs-13); color: var(--text-2); }
 
 /* ==========================================================================
-   Attribuzione della classifica (unici link apribili dell'app)
+   Attribuzione della classifica (con i dati demo, unici link apribili dell'app)
    ========================================================================== */
 .attribuzione { margin: 0 0 8px; font-size: var(--fs-13); color: var(--text-2); }
 .attribuzione a { color: var(--text-1); text-decoration: underline; text-underline-offset: 2px; }

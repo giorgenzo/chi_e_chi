@@ -1,5 +1,5 @@
 // Scheda club (V1, fase F2b): intestazione, frecce ‹ › e swipe nell'ordine di classifica,
-// tab Prima squadra | Settore giovanile, tutti i ruoli nei tre stati, Scouting "+N", pannello Fonte.
+// tab Prima squadra | Settore giovanile, tutti i ruoli nei tre stati, indicatore delle persone in più, pannello Fonte.
 // Le parti disegnate dai soli dati stanno in scheda/VistaScheda.tsx, la logica in scheda/logica.ts.
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';

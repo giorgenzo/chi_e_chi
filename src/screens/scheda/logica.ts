@@ -6,31 +6,26 @@ import { tempoFa } from '../../lib/date';
 import type { Pannello } from '../../lib/navigazione';
 import { righeDelPosto, type ContenutoRiga } from '../../lib/righeOrganigramma';
 
-/** Quante persone di un ruolo multiplo (Scouting) si vedono nella scheda prima del "+N". */
-export const PERSONE_IN_VISTA = 2;
-
-/** Le righe di un ruolo da mostrare nella scheda e quante restano nell'elenco completo ("+N"). */
-export interface RigheInVista {
-  righe: ContenutoRiga[];
-  /** Persone in più, visibili solo nel pannello con l'elenco completo. 0 = nessun "+N". */
+/** La riga di un ruolo da mostrare nella scheda e quante persone restano nell'elenco completo. */
+export interface RigaInVista {
+  riga: ContenutoRiga;
+  /** Persone in più, visibili solo nel pannello con l'elenco completo. 0 = nessun indicatore. */
   altri: number;
   /** Chi ha lasciato il ruolo nella stagione, per la riga "Prima: …" sotto le righe del ruolo. */
   precedente?: VoceIncarico;
 }
 
 /**
- * Scouting: prime 2 persone, poi "+N". Gli altri ruoli (e gli stati Non trovato, Vacante,
- * Fonti discordanti) hanno sempre una riga sola e si mostrano interi.
+ * Ogni ruolo ha una riga sola: il titolare (o la prima persona; con Fonti discordanti i nomi in sospeso).
+ * Le altre persone (patron, co-presidenti, altri scout e allenatori giovanili) si contano in `altri`.
  * Se qualcuno ha lasciato il ruolo nella stagione, c'è in più `precedente`.
  */
-export function righeInVista(posto: PostoOrganigramma): RigheInVista {
-  const tutte = righeDelPosto(posto);
-  const { precedente } = posto;
-  if (!posto.ruolo.multiplo || tutte.length <= PERSONE_IN_VISTA) return { righe: tutte, altri: 0, precedente };
-  return { righe: tutte.slice(0, PERSONE_IN_VISTA), altri: tutte.length - PERSONE_IN_VISTA, precedente };
+export function rigaInVista(posto: PostoOrganigramma): RigaInVista {
+  const [riga, ...resto] = righeDelPosto(posto);
+  return { riga, altri: resto.length, precedente: posto.precedente };
 }
 
-/** Il pannello con l'elenco completo di un ruolo multiplo. La chiave lega club e ruolo. */
+/** Il pannello con l'elenco completo di un ruolo con più persone. La chiave lega club e ruolo. */
 export function pannelloElenco(clubId: string, ruoloId: string): Pannello {
   return { tipo: 'elenco', chiave: `${clubId}/${ruoloId}` };
 }

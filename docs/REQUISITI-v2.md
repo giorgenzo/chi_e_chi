@@ -40,12 +40,12 @@ Uguale per tutti i club, ruoli vuoti compresi.
 
 | Prima squadra | Settore giovanile |
 |---|---|
-| Presidente / CEO | Responsabile settore giovanile |
+| Presidente | Responsabile settore giovanile |
 | Direttore sportivo | Scouting (0…N persone) |
 | Scouting (0…N persone) | Allenatore squadra giovanile principale |
 | Allenatore prima squadra | |
 
-- **Scouting** è un ruolo con più persone: nella scheda si vedono le prime 2, poi "+N".
+- **Scouting** è un ruolo con più persone: nella scheda si vede la prima, con un indicatore «persone» e il numero delle altre, che apre l'elenco (deciso il 12/12/2026).
 - **Squadra giovanile principale**: stesso ruolo, nome a schermo per competizione — *Primavera* (Serie A, B), *Juniores Nazionale U19* (Serie D), *U21* (Svizzera); Serie C **da verificare** club per club.
 - Il confronto tra club si fa **solo** sui ruoli standard.
 - **Seconde squadre** (es. Milan Futuro): fanno parte del **settore giovanile del club principale** (deciso dal committente l'11/12/2026). Nella Demo 2 non ce ne sono.

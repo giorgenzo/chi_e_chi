@@ -66,6 +66,12 @@ export function costruisciOrganigramma(o: {
   vacanti: RuoloVacante[];
   persona: (id: string) => Persona | undefined;
 }): AreaOrganigramma[] {
+  // Prima i titolari; poi per squadra giovanile, nell'ordine della Competizione; in fondo le altre qualifiche.
+  const ordineQualifica = (qualifica?: string) => {
+    if (!qualifica) return -1;
+    const i = o.competizione.squadreGiovanili?.indexOf(qualifica) ?? -1;
+    return i >= 0 ? i : Number.MAX_SAFE_INTEGER;
+  };
   const posti = ruoliPer(o.ruoli, o.competizione.id).flatMap((ruolo): PostoOrganigramma[] => {
     const tutte = o.incarichi
       .filter((i) => i.ruoloId === ruolo.id && inStagione(o.stagione, i.dalla, i.alla))
@@ -80,8 +86,7 @@ export function costruisciOrganigramma(o: {
         ? { ...v, inCaricoDal: v.incarico.inizio }
         : v)
       .sort((a, b) =>
-        // Prima i titolari, poi chi ha una qualifica (patron, co-presidente, squadra seguita).
-        Number(!!a.incarico.qualifica) - Number(!!b.incarico.qualifica) ||
+        ordineQualifica(a.incarico.qualifica) - ordineQualifica(b.incarico.qualifica) ||
         a.persona.cognome.localeCompare(b.persona.cognome, 'it') || a.persona.nome.localeCompare(b.persona.nome, 'it'));
     const precedente = tutte
       .filter((v) => v.incarico.fine)

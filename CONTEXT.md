@@ -55,7 +55,7 @@ Funzione di una Persona in un Club. Fa parte dell'Organigramma standard o degli 
 
 **Organigramma standard**
 I ruoli uguali per tutti i Club:
-- Prima squadra: Presidente / CEO, Direttore sportivo, Scouting, Allenatore prima squadra.
+- Prima squadra: Presidente, Direttore sportivo, Scouting, Allenatore prima squadra.
 - Settore giovanile: Responsabile settore giovanile, Scouting, Allenatore squadra giovanile principale.
 
 **Scouting**

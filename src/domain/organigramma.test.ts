@@ -150,6 +150,19 @@ describe('organigramma', () => {
       expect(due.stato).toMatchObject({ tipo: 'nome', discordanti: true });
     });
 
+    it('le squadre giovanili seguono l\'ordine della Competizione, dopo chi non ha qualifica', () => {
+      const conSquadre = costruisciOrganigramma({
+        ruoli: ruoliPiu, competizione: { ...competizione, squadreGiovanili: ['Primavera', 'U18', 'U17', 'U16'] },
+        stagione: '2026-27', vacanti: [], persona: (id) => persone.find((p) => p.id === id),
+        incarichi: [
+          inc('a', 'p1', 'sc-gio', { qualifica: 'U16' }), inc('b', 'p2', 'sc-gio', { qualifica: 'U18' }),
+          inc('c', 'p3', 'sc-gio', { qualifica: 'U17' }), inc('d', 'p4', 'sc-gio'),
+        ],
+      })[1].posti[0];
+      if (conSquadre.stato.tipo !== 'nome') throw new Error('atteso un nome');
+      expect(conSquadre.stato.voci.map((v) => v.incarico.qualifica)).toEqual([undefined, 'U18', 'U17', 'U16']);
+    });
+
     it('Scouting: la squadra seguita è la qualifica di ciascuna persona', () => {
       const p = piu([inc('a', 'p1', 'sc-gio', { qualifica: 'U17' }), inc('b', 'p2', 'sc-gio')])[1].posti[0];
       if (p.stato.tipo !== 'nome') throw new Error('atteso un nome');

@@ -9,7 +9,7 @@ import { ETICHETTA_AREA } from '../../domain/etichette';
 import type { PostoOrganigramma } from '../../domain/organigramma';
 import type { Area } from '../../domain/types';
 import { fontiDellaRiga, fonteDelPrecedente, righeDelPosto } from '../../lib/righeOrganigramma';
-import { righeInVista, testoAggiornato, testoClassifica, testoIndicatore } from './logica';
+import { rigaInVista, testoAggiornato, testoClassifica, testoIndicatore } from './logica';
 
 /** Dove sta il club nella lista di provenienza (vedi `useSequenzaClub`). */
 export interface Sfoglia {
@@ -68,7 +68,7 @@ export function TabAree({ aree, attiva, onTab }: { aree: Area[]; attiva: Area; o
 }
 
 /**
- * I ruoli di un'area, tutti, nei tre stati. Scouting: prime 2 persone, poi "+N".
+ * I ruoli di un'area, tutti, nei tre stati: una riga per ruolo, con l'indicatore se ci sono altre persone.
  * Se qualcuno ha lasciato il ruolo, sotto compare "Prima: …". In V1 il tocco su una riga apre il pannello Fonte.
  */
 export function RuoliArea({ area, posti, onFonte, onElenco }: {
@@ -80,20 +80,12 @@ export function RuoliArea({ area, posti, onFonte, onElenco }: {
   return (
     <section className="blocco" role="tabpanel" id={`area-${area}`} aria-labelledby={`tab-${area}`}>
       {posti.flatMap((posto) => {
-        const { righe, altri, precedente } = righeInVista(posto);
-        const viste = righe.map((c, i) => (
-          <RigaPersona key={`${posto.ruolo.id}-${i}`} ruolo={posto.etichetta} contenuto={c}
-            onApri={c.tipo === 'non-trovato' ? undefined : () => onFonte(fontiDellaRiga(c))} />
-        ));
-        if (altri > 0) {
-          viste.push(
-            <button key={`${posto.ruolo.id}-altri`} type="button" className="riga tocco altri" onClick={() => onElenco(posto)}
-              aria-label={`${posto.etichetta}: altre ${altri} persone. Apri l'elenco completo`}>
-              <span className="corpo"><span className="piu">+{altri} {altri === 1 ? 'altro' : 'altri'}</span></span>
-              <IconaAvanti size={20} />
-            </button>,
-          );
-        }
+        const { riga, altri, precedente } = rigaInVista(posto);
+        const viste = [
+          <RigaPersona key={posto.ruolo.id} ruolo={posto.etichetta} contenuto={riga}
+            onApri={riga.tipo === 'non-trovato' ? undefined : () => onFonte(fontiDellaRiga(riga))}
+            altri={altri > 0 ? { quanti: altri, onApri: () => onElenco(posto) } : undefined} />,
+        ];
         if (precedente) {
           viste.push(
             <RigaPrecedente key={`${posto.ruolo.id}-prima`} ruolo={posto.etichetta} voce={precedente}
@@ -106,7 +98,7 @@ export function RuoliArea({ area, posti, onFonte, onElenco }: {
   );
 }
 
-/** Contenuto del pannello con l'elenco completo di un ruolo multiplo (Scouting). */
+/** Contenuto del pannello con l'elenco completo di un ruolo con più persone. */
 export function ElencoPersone({ posto, onFonte }: { posto: PostoOrganigramma; onFonte: (rif: RiferimentoFonte[]) => void }) {
   return (
     <div className="blocco elenco-persone">

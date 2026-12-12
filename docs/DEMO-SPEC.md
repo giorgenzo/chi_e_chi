@@ -10,6 +10,7 @@ Le scelte segnate **IPOTESI** dipendono da decisioni ancora aperte nei requisiti
 |---|---|---|
 | **V1** | Esplora + scheda club (organigramma, nomi con attendibilità, Non trovato, Vacante, fonte) | Decisa |
 | **F3c** | Scheda club: «Ruoli in più», solo se presenti, e squadra di riferimento nel settore giovanile (si aggiunge a V1 e V2) | Decisa l'11/12/2026 |
+| **F3d** | Scheda club più pulita: indicatore delle persone in più, attendibilità e link nel pannello Fonte | Decisa il 12/12/2026 |
 | **V2** | Profilo persona, Rete, Confronto, **Novità**, barra in basso (Esplora · Novità) | Decisa; si prepara durante l'attesa del riscontro su V1, si pubblica solo dopo |
 | Dopo | Vedi "Da decidere dopo il riscontro" | Da decidere |
 
@@ -25,7 +26,7 @@ Ancora aperto (non decidere): se il 19/12 la demo sarà un **racconto guidato** 
 - **Club veri** della stagione 2026-27, composizione verificata sul web e confermata prima dell'uso. Stemmi segnaposto (iniziali nei colori sociali), mai loghi ufficiali.
 - **Classifica reale** (posizione, punti, partite giocate): **istantanea** presa da **Wikipedia in italiano** da uno script, rilanciato prima di ogni versione. Il telefono non chiama mai la fonte. Dettagli e piano B: `docs/F0-RISULTATI.md`.
 - I file della classifica sono sotto **CC BY-SA 4.0** e stanno **separati** dai dati inventati (persone, incarichi, fonti finte), che non ricadono sotto quella licenza.
-- **Persone inventate**. **Fonti e link inventati**, non apribili: si vedono come testo, non come link. Unica eccezione: il link di attribuzione della classifica, vero e apribile (lo chiede la licenza).
+- **Persone inventate**. **Fonti e link inventati**, non apribili: al loro posto il pannello Fonte dice «Link disponibile con i dati reali». Con i dati demo l'unico link apribile è l'attribuzione della classifica, vera (lo chiede la licenza).
 - Ogni Incarico ha stagioni, **fonte**, **data di verifica** e **attendibilità**, visibili a tutti.
 - **Buchi realistici**: in Serie D molti ruoli restano senza nome, con percentuali vicine all'Excel del procuratore (vedi piano, F2c); in Serie A e Super League i buchi sono meno.
 - Date degli incarichi espresse "giorni fa" rispetto all'apertura, così la demo appare sempre aggiornata. La classifica invece mostra la sua data vera ("Classifica al 07/12").
@@ -72,27 +73,27 @@ Uguale per tutti i club, ruoli vuoti compresi.
 - Intestazione: frecce ‹ ›, stemma, nome, competizione e girone, **posizione e punti**, "Aggiornato N giorni fa" (la verifica più recente tra i suoi incarichi).
 - Tab **Prima squadra | Settore giovanile**, cambiabili solo toccandole.
 - **Tutti i ruoli dell'organigramma sempre visibili**, in uno di tre stati (D2 chiusa, deciso dal committente l'11/12/2026):
-  1. **Nome con attendibilità**: Alta o Media. Caso particolare: **Fonti discordanti**, con i due nominativi in sospeso.
+  1. **Nome**: l'attendibilità (Alta o Media) si legge nel pannello Fonte. Caso particolare: **Fonti discordanti**, con i due nominativi in sospeso e l'etichetta in riga.
   2. **Non trovato** (in grigio): le fonti non dicono chi ricopre il ruolo; non sappiamo se è scoperto. È ciò che nell'Excel del procuratore è "Non verificato" senza nome.
   3. **Vacante**: il ruolo è certamente scoperto (es. esonero o dimissioni senza sostituto), con la sua fonte.
 - **Chi ha lasciato il ruolo** (F3b, solo nella scheda club): se nella stagione corrente c'è un **incarico concluso** (con la data di fine), sotto il ruolo compare la riga secondaria «Prima: Nome Cognome, fino al GG/MM/AAAA». Sta sotto il titolare attuale, sotto «Vacante» o sotto «Non trovato»; toccandola si apre il pannello **Fonte** dell'incarico concluso. Se il titolare attuale è in carica da una data della stagione corrente, sotto il suo nome c'è «In carica dal GG/MM/AAAA». Senza ex titolare e senza data nessuna riga in più. Il profilo persona (storico completo) resta V2.
-- **Scouting**: prime 2 persone, poi "+N" che apre l'elenco completo in un pannello dal basso.
-- **Attendibilità** (D2): etichetta accanto al nome solo se non è Alta (Media, Fonti discordanti). "Non verificato" non compare accanto a un nome: senza nome il ruolo è "Non trovato".
-- Toccando l'etichetta (o la riga, in V1) si apre il pannello **Fonte**: nome della fonte, indirizzo (testo, non apribile), data di verifica, attendibilità.
+- **Persone in più nello stesso ruolo** (F3d: patron e co-presidenti, Scouting, allenatori delle altre squadre giovanili): **una riga sola** con il titolare (o la prima persona) e accanto un **indicatore** con l'icona «persone» e il numero delle altre («+2»), con area di tocco di almeno 44px. Toccando l'indicatore si apre dal basso l'elenco completo, con nome e qualifica; toccando un nome dell'elenco, la sua fonte.
+- **Attendibilità** (D2, rivista con F3d): nessuna etichetta Alta o Media in riga. In riga restano gli stati **Vacante**, **Fonti discordanti** e **Non trovato** (testo grigio discreto) — *interpretazione da confermare*. "Non verificato" non compare: senza nome il ruolo è "Non trovato".
+- Toccando il nome (la riga, in V1) si apre il pannello **Fonte**: nome della fonte, data di verifica, attendibilità con una frase che la spiega e, se la fonte ha un indirizzo web http(s) vero, il link **«Apri articolo»** (nuova scheda, `rel="noopener noreferrer"`). Gli indirizzi dei dati demo sono inventati: «Link disponibile con i dati reali», non cliccabile. Mai recapiti di persone.
 - Swipe orizzontale o frecce ‹ › per il club successivo o precedente **nell'ordine di classifica** del girone di provenienza.
 - **Ruoli in più «solo se presenti»** (F3c, D1 decisa in parte; ipotesi di schermata confermate l'11/12/2026). Senza dato **nessuna riga** (a differenza dei ruoli standard, sempre visibili come Non trovato o Vacante); con dato, nome, attendibilità e Fonte come gli altri. Nessun altro ruolo fuori organigramma.
   1. **Prima squadra**, dopo «Presidente»: «Direttore generale», «Amministratore delegato / CEO», «Direttore operativo». L'etichetta «Presidente / CEO» diventa **«Presidente»** (il CEO ha la sua riga).
-  2. **Patron e co-presidenti** stanno **nella riga del Presidente**, come persone in più con la qualifica in testo secondario («Co-presidente», «Patron»).
+  2. **Patron e co-presidenti** stanno **nella riga del Presidente**: in riga il titolare con l'indicatore, nell'elenco le altre persone con la qualifica in testo secondario («Co-presidente», «Patron»).
   3. **Settore giovanile**, dopo «Responsabile settore giovanile»: «Coordinatore settore giovanile» e «Capo scouting». La riga «Scouting» resta com'è.
   4. **Squadra di riferimento** nel settore giovanile. Non è la squadra giovanile principale: sono due cose.
-     - Accanto a ogni **scout** del settore giovanile (e al Capo scouting, se ne ha una) compare in testo secondario la **squadra che segue** (per esempio «U17»).
-     - Sotto l'allenatore della squadra giovanile principale, solo se presenti, gli **allenatori delle altre squadre giovanili**, ciascuno con la sua squadra («U17», «U16»).
+     - Accanto a ogni **scout** del settore giovanile (e al Capo scouting, se ne ha una) compare in testo secondario la **squadra che segue** (per esempio «U17»), in riga per il primo e nell'elenco per gli altri.
+     - Sotto l'allenatore della squadra giovanile principale, solo se presenti, gli **allenatori delle altre squadre giovanili**: una riga con l'indicatore; nell'elenco ciascuno con la sua squadra («U17», «U16»).
      - L'elenco delle squadre giovanili possibili è un **dato per competizione** in `struttura.json` (Serie A: Primavera, U18, U17, U16, U15; Serie D: Juniores Nazionale U19 e poche categorie regionali; Super League: U21, U19, U18, U17, U16), non scritto nelle schermate.
-  - **Dettagli** (F3c): le persone con una qualifica (patron, co-presidenti, squadra seguita) sono righe a sé sotto lo stesso ruolo, come lo Scouting; il titolare viene prima. Le Fonti discordanti riguardano solo i titolari. Se di un ruolo «solo se presente» resta soltanto chi l'ha lasciato (incarico concluso) e nessun Vacante, il ruolo non compare. Lo Scouting resta «prime 2 + N», anche con la squadra seguita.
+  - **Dettagli**: dentro un ruolo il titolare (senza qualifica) viene per primo; poi le squadre giovanili nell'ordine di `squadreGiovanili` in `struttura.json` (U18, U17, U16…). Le Fonti discordanti riguardano solo i titolari. Un ruolo «solo se presente» di cui resta soltanto chi l'ha lasciato (incarico concluso), senza Vacante, non compare.
   5. I ruoli nuovi **non entrano nel Confronto** (solo ruoli standard, `REQUISITI-v2.md` §3.2) e **non hanno mai lo stato «Non trovato»**. Possono avere «Prima: …, fino al…» come gli altri.
 
 ### Riga persona
-Ruolo sopra (1 riga, con i puntini se lungo), nome sotto (fino a 2 righe, mai tagliato), etichetta di attendibilità. Nessun tasto di contatto. In V1 il tocco apre il pannello Fonte; da V2 apre il Profilo persona. Accanto al nome può comparire una **qualifica** in testo secondario («· Co-presidente», «· U17»). Sotto la riga possono comparire «In carica dal GG/MM/AAAA» (dentro la riga) e, come riga a parte, «Prima: Nome Cognome, fino al GG/MM/AAAA».
+Ruolo sopra (1 riga, con i puntini se lungo), nome sotto (fino a 2 righe, mai tagliato); l'etichetta solo per «Fonti discordanti». Accanto alla riga, se ci sono altre persone, l'indicatore. Nessun tasto di contatto. In V1 il tocco sul nome apre il pannello Fonte; da V2 apre il Profilo persona. Accanto al nome può comparire una **qualifica** piccola e secondaria («· Co-presidente», «· U17»). Sotto la riga possono comparire «In carica dal GG/MM/AAAA» (dentro la riga) e, come riga a parte, «Prima: Nome Cognome, fino al GG/MM/AAAA».
 
 ---
 

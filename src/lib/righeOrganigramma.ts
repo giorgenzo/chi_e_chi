@@ -10,9 +10,8 @@ export type ContenutoRiga =
   | { tipo: 'vacante'; vacante: RuoloVacante };
 
 /**
- * Da un posto dell'organigramma alle righe da mostrare:
- * una riga per persona nei ruoli multipli (Scouting), una sola riga negli altri casi.
- * Il taglio "prime 2 + N" dello Scouting lo fa la scheda club.
+ * Da un posto dell'organigramma alle sue righe: una per persona (con Fonti discordanti i titolari stanno
+ * in una sola). La scheda club ne mostra la prima; le altre si vedono nell'elenco completo.
  */
 export function righeDelPosto(posto: PostoOrganigramma): ContenutoRiga[] {
   const { stato } = posto;

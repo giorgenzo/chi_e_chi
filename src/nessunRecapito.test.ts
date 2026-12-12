@@ -1,7 +1,7 @@
 /**
  * ADR 0002: nessun recapito nell'app. Questo test legge TUTTI i file di codice e dati
  * (src, scripts, public, index.html, vite.config.ts) e fallisce se trova telefoni, email,
- * link tel:/mailto:/WhatsApp. Controlla anche che l'unico link apribile sia l'attribuzione della classifica.
+ * link tel:/mailto:/WhatsApp. Controlla anche che i link apribili siano solo l'attribuzione della classifica e l'articolo di una fonte vera.
  */
 import { describe, expect, it } from 'vitest';
 
@@ -61,10 +61,11 @@ describe('nessun recapito nel codice e nei dati', () => {
     }
   });
 
-  it('l\'unico link apribile è l\'attribuzione della classifica', () => {
+  // Il link "Apri articolo" del pannello Fonte si disegna solo per indirizzi web veri (vedi collegamentoFonte).
+  it('i link apribili stanno solo nell\'attribuzione della classifica e nel pannello Fonte', () => {
     const conLink = Object.entries(file)
-      .filter(([nome]) => nome.endsWith('.tsx') && /\bhref\s*=/.test(file[nome]))
+      .filter(([nome]) => nome.endsWith('.tsx') && !nome.endsWith('.test.tsx') && /\bhref\s*=/.test(file[nome]))
       .map(([nome]) => nome);
-    expect(conLink).toEqual(['/src/components/Attribuzione.tsx']);
+    expect(conLink).toEqual(['/src/components/Attribuzione.tsx', '/src/components/PannelloFonte.tsx']);
   });
 });

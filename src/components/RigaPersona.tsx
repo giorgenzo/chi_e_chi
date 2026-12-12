@@ -4,16 +4,18 @@ import type { VoceIncarico } from '../domain/organigramma';
 import { dataEstesa } from '../lib/date';
 import type { ContenutoRiga } from '../lib/righeOrganigramma';
 import { EtichettaAttendibilita } from './EtichettaAttendibilita';
+import { IndicatorePersone } from './IndicatorePersone';
 
 /**
  * Riga persona: ruolo sopra (1 riga, con i puntini), nome sotto (fino a 2 righe, mai tagliato),
- * etichetta di attendibilità solo se non è Alta. Nessun tasto di contatto.
- * Stati senza nome: "Non trovato" in grigio (non toccabile), "Vacante" (con la sua fonte).
+ * nessuna etichetta di attendibilità (sta nel pannello Fonte), tranne "Fonti discordanti". Nessun tasto di contatto.
+ * Stati senza nome: "Non trovato" in grigio discreto (non toccabile), "Vacante" (con la sua fonte).
+ * Con altre persone nello stesso ruolo, accanto alla riga c'è l'indicatore che apre l'elenco (`altri`).
  * Accanto al nome, in testo secondario, l'eventuale qualifica: "Co-presidente", "Patron", la squadra seguita ("U17").
  * Sotto il nome, se la fonte riporta la data di inizio nella stagione: "In carica dal GG/MM/AAAA".
  * In V1 il tocco apre il pannello Fonte; da V2 aprirà il Profilo persona.
  */
-export function RigaPersona({ ruolo, contenuto, onApri, id }: {
+export function RigaPersona({ ruolo, contenuto, onApri, id, altri }: {
   /** Nome del ruolo a schermo: "Allenatore Primavera". */
   ruolo: string;
   contenuto: ContenutoRiga;
@@ -21,6 +23,8 @@ export function RigaPersona({ ruolo, contenuto, onApri, id }: {
   onApri?: () => void;
   /** Id dell'elemento (per portarlo in vista). */
   id?: string;
+  /** Persone in più nello stesso ruolo: quante sono e come aprire l'elenco completo. */
+  altri?: { quanti: number; onApri: () => void };
 }) {
   const corpo = (
     <span className="corpo">
@@ -32,9 +36,18 @@ export function RigaPersona({ ruolo, contenuto, onApri, id }: {
   if (contenuto.tipo === 'non-trovato' || !onApri) {
     return <div className={`riga ${contenuto.tipo}`} id={id}>{corpo}</div>;
   }
+  const etichetta = `${ruolo}: ${testoAccessibile(contenuto)}. Apri la fonte`;
+  if (altri) {
+    // Due tasti affiancati (mai uno dentro l'altro): il nome apre la fonte, l'indicatore l'elenco.
+    return (
+      <div className={`riga con-altri ${contenuto.tipo}`} id={id}>
+        <button type="button" className="apri" onClick={onApri} aria-label={etichetta}>{corpo}</button>
+        <IndicatorePersone ruolo={ruolo} quanti={altri.quanti} onApri={altri.onApri} />
+      </div>
+    );
+  }
   return (
-    <button type="button" className={`riga tocco ${contenuto.tipo}`} id={id} onClick={onApri}
-      aria-label={`${ruolo}: ${testoAccessibile(contenuto)}. Apri la fonte`}>
+    <button type="button" className={`riga tocco ${contenuto.tipo}`} id={id} onClick={onApri} aria-label={etichetta}>
       {corpo}
     </button>
   );
@@ -76,7 +89,7 @@ function Contenuto({ c }: { c: ContenutoRiga }) {
         <>
           <span className="nome">
             {nomeCompleto(c.voce.persona)}{' '}
-            {c.voce.incarico.qualifica && <><span className="oppure qualifica">· {c.voce.incarico.qualifica}</span>{' '}</>}
+            {c.voce.incarico.qualifica && <><span className="qualifica">· {c.voce.incarico.qualifica}</span>{' '}</>}
             <EtichettaAttendibilita attendibilita={c.voce.incarico.attendibilita} />
           </span>
           {c.voce.inCaricoDal && <span className="dettaglio">In carica dal {dataEstesa(c.voce.inCaricoDal)}</span>}

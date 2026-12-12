@@ -6,6 +6,13 @@ export const ETICHETTA_ATTENDIBILITA: Record<Attendibilita, string> = {
   'fonti-discordanti': 'Fonti discordanti',
 };
 
+/** La frase che spiega l'etichetta, nel pannello Fonte. */
+export const SPIEGAZIONE_ATTENDIBILITA: Record<Attendibilita, string> = {
+  alta: 'Confermata da una fonte ufficiale o da un comunicato.',
+  media: 'Riportata da una fonte secondaria identificabile.',
+  'fonti-discordanti': 'Le fonti sono in contrasto: il nome resta in sospeso.',
+};
+
 export const ETICHETTA_AREA: Record<Area, string> = {
   'prima-squadra': 'Prima squadra',
   'settore-giovanile': 'Settore giovanile',
