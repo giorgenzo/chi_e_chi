@@ -36,7 +36,7 @@ export interface SchedaClub {
   etichetta: string;
   /** Posizione, punti e zona; assente se la classifica non ha il club. */
   classifica?: RigaClassificaClub;
-  /** Prima squadra, poi Settore giovanile: ogni ruolo è sempre presente, in uno dei tre stati. */
+  /** Prima squadra, poi Settore giovanile: solo i ruoli con un nome o Vacanti (un'area può essere vuota). */
   organigramma: AreaOrganigramma[];
   /** La verifica più recente tra i dati dell'organigramma ("Aggiornato N giorni fa"). */
   ultimaVerifica?: DataIso;

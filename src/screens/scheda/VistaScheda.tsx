@@ -6,7 +6,7 @@ import { RigaPersona, RigaPrecedente } from '../../components/RigaPersona';
 import { Stemma } from '../../components/Stemma';
 import type { RiferimentoFonte, SchedaClub } from '../../data/DataService';
 import { ETICHETTA_AREA } from '../../domain/etichette';
-import type { PostoOrganigramma } from '../../domain/organigramma';
+import { postiDellaRiga, type PostoOrganigramma } from '../../domain/organigramma';
 import type { Area } from '../../domain/types';
 import { fontiDellaRiga, fonteDelPrecedente, righeDelPosto } from '../../lib/righeOrganigramma';
 import { rigaInVista, testoAggiornato, testoClassifica, testoIndicatore } from './logica';
@@ -68,7 +68,7 @@ export function TabAree({ aree, attiva, onTab }: { aree: Area[]; attiva: Area; o
 }
 
 /**
- * I ruoli di un'area, tutti, nei tre stati: una riga per ruolo, con l'indicatore se ci sono altre persone.
+ * I ruoli di un'area che hanno dati (un nome o "Vacante"): una riga per ruolo, con l'indicatore se ci sono altre persone.
  * Se qualcuno ha lasciato il ruolo, sotto compare "Prima: …". In V1 il tocco su una riga apre il pannello Fonte.
  */
 export function RuoliArea({ area, posti, onFonte, onElenco }: {
@@ -83,7 +83,7 @@ export function RuoliArea({ area, posti, onFonte, onElenco }: {
         const { riga, altri, precedente } = rigaInVista(posto);
         const viste = [
           <RigaPersona key={posto.ruolo.id} ruolo={posto.etichetta} contenuto={riga}
-            onApri={riga.tipo === 'non-trovato' ? undefined : () => onFonte(fontiDellaRiga(riga))}
+            onApri={() => onFonte(fontiDellaRiga(riga))}
             altri={altri > 0 ? { quanti: altri, onApri: () => onElenco(posto) } : undefined} />,
         ];
         if (precedente) {
@@ -98,13 +98,26 @@ export function RuoliArea({ area, posti, onFonte, onElenco }: {
   );
 }
 
-/** Contenuto del pannello con l'elenco completo di un ruolo con più persone. */
+/**
+ * Contenuto del pannello con l'elenco completo di una riga: ogni persona con l'etichetta del suo ruolo
+ * ("Presidente", "Patron"…). Il "Prima: …" della riga in vista sta già nella scheda; qui quello degli altri ruoli.
+ */
 export function ElencoPersone({ posto, onFonte }: { posto: PostoOrganigramma; onFonte: (rif: RiferimentoFonte[]) => void }) {
   return (
     <div className="blocco elenco-persone">
-      {righeDelPosto(posto).map((c, i) => (
-        <RigaPersona key={i} ruolo={posto.etichetta} contenuto={c} onApri={() => onFonte(fontiDellaRiga(c))} />
-      ))}
+      {postiDellaRiga(posto).flatMap((p, n) => {
+        const { precedente } = p;
+        const viste = righeDelPosto(p).map((c, i) => (
+          <RigaPersona key={`${p.ruolo.id}-${i}`} ruolo={p.etichetta} contenuto={c} onApri={() => onFonte(fontiDellaRiga(c))} />
+        ));
+        if (n > 0 && precedente) {
+          viste.push(
+            <RigaPrecedente key={`${p.ruolo.id}-prima`} ruolo={p.etichetta} voce={precedente}
+              onApri={() => onFonte(fonteDelPrecedente(precedente))} />,
+          );
+        }
+        return viste;
+      })}
     </div>
   );
 }

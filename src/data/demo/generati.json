@@ -3328,7 +3328,7 @@
       "id": "f-art-0117",
       "nome": "Cronache di Campo",
       "tipo": "articolo",
-      "indirizzo": "cronache-di-campo.example/valenzana-mado/presidente-117"
+      "indirizzo": "cronache-di-campo.example/valenzana-mado/co-presidente-117"
     },
     {
       "id": "f-art-0118",
@@ -3370,7 +3370,7 @@
       "id": "f-art-0124",
       "nome": "Il Bordocampo",
       "tipo": "articolo",
-      "indirizzo": "il-bordocampo.example/basilea/presidente-124"
+      "indirizzo": "il-bordocampo.example/basilea/co-presidente-124"
     }
   ],
   "incarichi": [
@@ -7579,23 +7579,21 @@
       "id": "inc-0414",
       "personaId": "p-0414",
       "clubId": "bologna",
-      "ruoloId": "presidente",
+      "ruoloId": "co-presidente",
       "dalla": "2024-25",
       "fonteId": "f-sito-bologna",
       "verificatoGiorniFa": 4,
-      "attendibilita": "alta",
-      "qualifica": "Co-presidente"
+      "attendibilita": "alta"
     },
     {
       "id": "inc-0415",
       "personaId": "p-0415",
       "clubId": "napoli",
-      "ruoloId": "presidente",
+      "ruoloId": "patron",
       "dalla": "2022-23",
       "fonteId": "f-sito-napoli",
       "verificatoGiorniFa": 11,
-      "attendibilita": "alta",
-      "qualifica": "Patron"
+      "attendibilita": "alta"
     },
     {
       "id": "inc-0416",
@@ -7724,12 +7722,11 @@
       "id": "inc-0428",
       "personaId": "p-0428",
       "clubId": "valenzana-mado",
-      "ruoloId": "presidente",
+      "ruoloId": "co-presidente",
       "dalla": "2026-27",
       "fonteId": "f-art-0117",
       "verificatoGiorniFa": 17,
-      "attendibilita": "media",
-      "qualifica": "Co-presidente"
+      "attendibilita": "media"
     },
     {
       "id": "inc-0429",
@@ -8007,12 +8004,11 @@
       "id": "inc-0455",
       "personaId": "p-0455",
       "clubId": "basilea",
-      "ruoloId": "presidente",
+      "ruoloId": "co-presidente",
       "dalla": "2023-24",
       "fonteId": "f-art-0124",
       "verificatoGiorniFa": 11,
-      "attendibilita": "media",
-      "qualifica": "Co-presidente"
+      "attendibilita": "media"
     }
   ],
   "vacanti": [

@@ -1,5 +1,5 @@
 import { TIPI_ZONA } from '../domain/etichette';
-import { costruisciOrganigramma } from '../domain/organigramma';
+import { costruisciOrganigramma, postiDellaRiga } from '../domain/organigramma';
 import { inStagione, stagioneDellaData, stagioneValida } from '../domain/stagioni';
 import type { Attendibilita, Zona } from '../domain/types';
 import type { DatiDemo } from './formatoFile';
@@ -49,6 +49,14 @@ export function verificaCoerenza(d: DatiDemo): string[] {
     controllaZone(`competizione ${c.id}`, c.zone);
     for (const g of c.gironi) if (g.zone) controllaZone(`competizione ${c.id} girone ${g.id}`, g.zone);
     if (!d.ruoli.some((r) => !r.competizioni || r.competizioni.includes(c.id))) err(`competizione ${c.id}: nessun ruolo nell'organigramma`);
+  }
+
+  // Ruoli che stanno nella riga di un altro: il principale esiste, è nella stessa area e viene prima.
+  for (const r of d.ruoli.filter((x) => x.inRigaDi !== undefined)) {
+    const principale = ruoli.get(r.inRigaDi!);
+    if (!principale || principale.inRigaDi !== undefined || principale.area !== r.area || principale.ordine >= r.ordine) {
+      err(`ruolo ${r.id}: non può stare nella riga di "${r.inRigaDi}"`);
+    }
   }
 
   for (const c of d.club) if (!paesi.has(c.paeseId)) err(`club ${c.id}: paese inesistente "${c.paeseId}"`);
@@ -109,7 +117,7 @@ export function verificaCoerenza(d: DatiDemo): string[] {
     if (!ruoli.has(i.ruoloId)) err(`${dove}: ruolo inesistente`);
     if (!i.fonteId || !fonti.has(i.fonteId)) err(`${dove}: senza fonte`);
     if (!ATTENDIBILITA.includes(i.attendibilita)) err(`${dove}: senza attendibilità valida`);
-    // La qualifica (patron, co-presidente, squadra seguita) esiste solo nei ruoli che la prevedono.
+    // La qualifica (squadra seguita) esiste solo nei ruoli che la prevedono.
     if (i.qualifica !== undefined) {
       if (!i.qualifica.trim()) err(`${dove}: qualifica vuota`);
       if (ruoli.has(i.ruoloId) && !ruoli.get(i.ruoloId)!.conQualifica) err(`${dove}: il ruolo ${i.ruoloId} non prevede una qualifica`);
@@ -149,7 +157,7 @@ export function verificaCoerenza(d: DatiDemo): string[] {
     if (!fonti.has(c.fonteId)) err(`carriera ${c.id}: senza fonte`);
   }
 
-  // Organigramma di ogni club della stagione: ogni ruolo ha un nome, Non trovato o Vacante.
+  // Organigramma di ogni club della stagione: ogni ruolo che compare ha persone sensate.
   for (const p of d.partecipazioni.filter((x) => x.stagione === d.stagione)) {
     const competizione = competizioni.get(p.competizioneId);
     if (!competizione) continue;
@@ -160,19 +168,13 @@ export function verificaCoerenza(d: DatiDemo): string[] {
       persona: (id) => persone.get(id),
     });
     for (const { posti } of aree) {
-      for (const { ruolo, stato } of posti) {
+      for (const { ruolo, stato } of posti.flatMap(postiDellaRiga)) {
+        if (stato.tipo !== 'nome') continue;
         const dove = `organigramma ${p.clubId} / ${ruolo.id}`;
-        if (ruolo.soloSePresente && stato.tipo === 'non-trovato') err(`${dove}: un ruolo "solo se presente" non può essere Non trovato`);
-        if (stato.tipo === 'nome') {
-          if (stato.voci.length === 0) err(`${dove}: stato "nome" senza persone`);
-          // I titolari sono le persone senza qualifica: patron e co-presidenti si aggiungono al Presidente.
-          const titolari = stato.voci.filter((v) => !v.incarico.qualifica);
-          if (stato.discordanti && titolari.length < 2) err(`${dove}: Fonti discordanti con un solo nome`);
-          if (!ruolo.multiplo && titolari.length > 1 && !titolari.every((v) => v.incarico.attendibilita === 'fonti-discordanti')) {
-            err(`${dove}: più persone in un ruolo singolo senza Fonti discordanti`);
-          }
-        } else if (stato.tipo !== 'non-trovato' && stato.tipo !== 'vacante') {
-          err(`${dove}: stato sconosciuto`);
+        if (stato.voci.length === 0) err(`${dove}: stato "nome" senza persone`);
+        if (stato.discordanti && stato.voci.length < 2) err(`${dove}: Fonti discordanti con un solo nome`);
+        if (!ruolo.multiplo && stato.voci.length > 1 && !stato.voci.every((v) => v.incarico.attendibilita === 'fonti-discordanti')) {
+          err(`${dove}: più persone in un ruolo singolo senza Fonti discordanti`);
         }
       }
     }

@@ -136,15 +136,16 @@ export interface Ruolo {
   /** Solo per queste Competizioni. Assente = tutte. */
   competizioni?: string[];
   /**
-   * Ruolo fuori dall'Organigramma standard (F3c): compare solo se c'è almeno un Incarico (o un Vacante),
-   * mai come "Non trovato". Assente = falso: il ruolo è sempre visibile.
+   * Ruolo fuori dall'Organigramma standard (F3c): il generatore non gli dà una quota di compilazione e
+   * (in V2) non entra nel Confronto. A schermo vale la regola di tutti: senza dati non compare. Assente = falso.
    */
-  soloSePresente?: boolean;
+  fuoriStandard?: boolean;
   /**
-   * Le Persone del ruolo possono avere una qualifica in testo secondario (`Incarico.qualifica`):
-   * "Patron" o "Co-presidente" accanto al Presidente, la squadra giovanile seguita da scout e allenatori.
-   * In un ruolo non multiplo le Persone con qualifica non contano come titolari: si aggiungono al titolare.
+   * Id del ruolo nella cui riga stanno le Persone di questo (Patron e Co-presidente in quella del Presidente).
+   * Il ruolo resta a sé, con il suo nome. Stessa area, e `ordine` maggiore di quello del ruolo principale.
    */
+  inRigaDi?: string;
+  /** Le Persone del ruolo possono avere la squadra giovanile seguita (`Incarico.qualifica`): scout e allenatori. */
   conQualifica?: boolean;
 }
 
@@ -168,7 +169,7 @@ export interface Persona {
 
 /**
  * Quanto è sicuro un dato con un nome. "Non verificato" senza nome non è un'attendibilità:
- * nell'app diventa lo stato "Non trovato" del ruolo (deciso dal committente l'11/12/2026).
+ * nell'app quel ruolo non compare (deciso dal committente il 12/12/2026).
  */
 export type Attendibilita = 'alta' | 'media' | 'fonti-discordanti';
 
@@ -205,8 +206,7 @@ export interface Incarico extends DatoVerificato {
   inizio?: DataIso;
   fine?: DataIso;
   /**
-   * Testo secondario accanto al nome, solo nei ruoli `conQualifica` (F3c): "Co-presidente", "Patron",
-   * oppure la squadra giovanile seguita ("U17").
+   * Squadra giovanile seguita ("U17"), in testo secondario accanto al nome. Solo nei ruoli `conQualifica`.
    */
   qualifica?: string;
 }

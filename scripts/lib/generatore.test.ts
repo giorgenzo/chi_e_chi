@@ -16,7 +16,7 @@ import { genera, OBIETTIVI_RUOLI_IN_PIU, type IngressoGeneratore, type Obiettivi
 const OBIETTIVI = obiettivi as unknown as Obiettivi;
 /** Obiettivi F3c vuoti: il generatore si comporta come prima di F3c. */
 const SENZA_RUOLI_IN_PIU: ObiettiviRuoliInPiu = {
-  club: {}, presidenteConQualifica: {}, squadraSeguita: { ruoli: [], quota: 0 }, allenatoriAltreSquadre: '', allenatoriPerClub: {},
+  club: {}, accantoAlPresidente: {}, squadraSeguita: { ruoli: [], quota: 0 }, allenatoriAltreSquadre: '', allenatoriPerClub: {},
 };
 
 const ingresso = (extra: Partial<IngressoGeneratore> = {}): IngressoGeneratore => ({
@@ -84,7 +84,7 @@ describe('generatore dei dati finti', () => {
     expect(g.incarichi.some((i) => i.attendibilita === 'media')).toBe(true);
   });
 
-  it('i ruoli senza nome sono quasi tutti Non trovato: i Vacanti sono quanti indicato', () => {
+  it('i Vacanti sono quanti indicato', () => {
     const g = genera(ingresso({ obiettivi: { ...OBIETTIVI, vacanti: 3 } }));
     expect(g.vacanti).toHaveLength(3);
     // Chi ha lasciato il ruolo (con `fine`) c'è ancora: nessuno è in carica.
@@ -196,11 +196,11 @@ describe('ruoli in più (F3c)', () => {
     return S.competizioni.find((c) => c.id === p.competizioneId)!.squadreGiovanili!;
   };
 
-  it('i ruoli nuovi sono dati: "solo se presente", senza quota di compilazione', () => {
-    const nuovi = S.ruoli.filter((r) => r.soloSePresente).map((r) => r.id);
+  it('i ruoli nuovi sono dati: fuori organigramma, senza quota di compilazione', () => {
+    const nuovi = S.ruoli.filter((r) => r.fuoriStandard).map((r) => r.id);
     expect(nuovi.sort()).toEqual([
-      'allenatore-altra-squadra-giovanile', 'amministratore-delegato', 'capo-scouting', 'coordinatore-settore-giovanile',
-      'direttore-generale', 'direttore-operativo',
+      'allenatore-altra-squadra-giovanile', 'amministratore-delegato', 'capo-scouting', 'co-presidente',
+      'coordinatore-settore-giovanile', 'direttore-generale', 'direttore-operativo', 'patron',
     ]);
     for (const quote of Object.values(OBIETTIVI.compilazione)) for (const id of nuovi) expect(quote[id]).toBeUndefined();
   });
@@ -216,8 +216,8 @@ describe('ruoli in più (F3c)', () => {
   it('Serie A: almeno 5 club con DG, 1 con AD, 1 con patron o co-presidente, 3 con Coordinatore o Capo scouting', () => {
     expect(clubCon(di('direttore-generale'), 'serie-a').size).toBeGreaterThanOrEqual(5);
     expect(clubCon(di('amministratore-delegato'), 'serie-a').size).toBeGreaterThanOrEqual(1);
-    const extra = di('presidente').filter((i) => i.qualifica && clubDi('serie-a').includes(i.clubId));
-    expect(extra.map((i) => i.qualifica).sort()).toEqual(['Co-presidente', 'Patron']);
+    const extra = [...di('patron'), ...di('co-presidente')].filter((i) => clubDi('serie-a').includes(i.clubId));
+    expect(extra.map((i) => i.ruoloId).sort()).toEqual(['co-presidente', 'patron']);
     const conCoordinamento = new Set([...di('coordinatore-settore-giovanile'), ...di('capo-scouting')]
       .filter((i) => clubDi('serie-a').includes(i.clubId)).map((i) => i.clubId));
     expect(conCoordinamento.size).toBeGreaterThanOrEqual(3);
@@ -237,12 +237,14 @@ describe('ruoli in più (F3c)', () => {
     }
   });
 
-  it('la qualifica sta solo nei ruoli che la prevedono; patron e co-presidenti solo accanto a un Presidente', () => {
+  it('la qualifica è solo la squadra seguita; patron e co-presidenti solo dove c\'è un Presidente', () => {
     const conQualifica = new Set(S.ruoli.filter((r) => r.conQualifica).map((r) => r.id));
     for (const i of G.incarichi.filter((x) => x.qualifica)) expect(conQualifica.has(i.ruoloId), i.id).toBe(true);
-    for (const e of di('presidente').filter((i) => i.qualifica)) {
-      expect(['Patron', 'Co-presidente']).toContain(e.qualifica);
-      expect(di('presidente').some((i) => i.clubId === e.clubId && !i.qualifica)).toBe(true);
+    for (const i of G.incarichi.filter((x) => x.qualifica)) {
+      expect(S.competizioni.flatMap((c) => c.squadreGiovanili ?? []), i.id).toContain(i.qualifica);
+    }
+    for (const e of [...di('patron'), ...di('co-presidente')]) {
+      expect(di('presidente').some((i) => i.clubId === e.clubId && !i.fine)).toBe(true);
     }
   });
 

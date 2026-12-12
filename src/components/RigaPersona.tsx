@@ -9,9 +9,9 @@ import { IndicatorePersone } from './IndicatorePersone';
 /**
  * Riga persona: ruolo sopra (1 riga, con i puntini), nome sotto (fino a 2 righe, mai tagliato),
  * nessuna etichetta di attendibilità (sta nel pannello Fonte), tranne "Fonti discordanti". Nessun tasto di contatto.
- * Stati senza nome: "Non trovato" in grigio discreto (non toccabile), "Vacante" (con la sua fonte).
+ * Stato senza nome: solo "Vacante" (con la sua fonte). Un ruolo senza dati non ha riga.
  * Con altre persone nello stesso ruolo, accanto alla riga c'è l'indicatore che apre l'elenco (`altri`).
- * Accanto al nome, in testo secondario, l'eventuale qualifica: "Co-presidente", "Patron", la squadra seguita ("U17").
+ * Accanto al nome, in testo secondario, l'eventuale squadra seguita ("U17").
  * Sotto il nome, se la fonte riporta la data di inizio nella stagione: "In carica dal GG/MM/AAAA".
  * In V1 il tocco apre il pannello Fonte; da V2 aprirà il Profilo persona.
  */
@@ -19,7 +19,7 @@ export function RigaPersona({ ruolo, contenuto, onApri, id, altri }: {
   /** Nome del ruolo a schermo: "Allenatore Primavera". */
   ruolo: string;
   contenuto: ContenutoRiga;
-  /** Tocco sulla riga. Ignorato per "Non trovato". */
+  /** Tocco sulla riga. */
   onApri?: () => void;
   /** Id dell'elemento (per portarlo in vista). */
   id?: string;
@@ -33,7 +33,7 @@ export function RigaPersona({ ruolo, contenuto, onApri, id, altri }: {
     </span>
   );
 
-  if (contenuto.tipo === 'non-trovato' || !onApri) {
+  if (!onApri) {
     return <div className={`riga ${contenuto.tipo}`} id={id}>{corpo}</div>;
   }
   const etichetta = `${ruolo}: ${testoAccessibile(contenuto)}. Apri la fonte`;
@@ -114,8 +114,6 @@ function Contenuto({ c }: { c: ContenutoRiga }) {
           {c.vacante.nota && <span className="dettaglio">{c.vacante.nota}</span>}
         </>
       );
-    case 'non-trovato':
-      return <span className="nome stato-non-trovato">Non trovato</span>;
   }
 }
 
@@ -124,6 +122,5 @@ function testoAccessibile(c: ContenutoRiga): string {
     case 'nome': return c.voce.incarico.qualifica ? `${nomeCompleto(c.voce.persona)}, ${c.voce.incarico.qualifica}` : nomeCompleto(c.voce.persona);
     case 'discordanti': return `fonti discordanti tra ${c.voci.map((v) => nomeCompleto(v.persona)).join(' e ')}`;
     case 'vacante': return 'vacante';
-    case 'non-trovato': return 'non trovato';
   }
 }

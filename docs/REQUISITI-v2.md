@@ -36,7 +36,7 @@ Si parte dall'Italia (Serie A, B, C, D) con una struttura che permette di aggiun
 - Ruoli ed etichette delle squadre giovanili **adattabili per paese e competizione**.
 
 ### 3.2 Organigramma standard — DECISO (salvo 3.3)
-Uguale per tutti i club, ruoli vuoti compresi.
+Uguale per tutti i club; a schermo solo i ruoli con un nome o vacanti (3.5).
 
 | Prima squadra | Settore giovanile |
 |---|---|
@@ -52,7 +52,7 @@ Uguale per tutti i club, ruoli vuoti compresi.
 
 ### 3.3 Ruoli fuori organigramma — DECISO IN PARTE (D1)
 Deciso dal committente l'11/12/2026. Si mostrano, **solo quando la fonte li riporta**:
-- in prima squadra: **Direttore generale**, **Amministratore delegato** (se distinto dal presidente), **Direttore operativo**; **patron** e **co-presidenti** accanto al presidente;
+- in prima squadra: **Direttore generale**, **Amministratore delegato** (se distinto dal presidente), **Direttore operativo**; **patron** e **co-presidenti**, ruoli propri nella riga del presidente;
 - nel settore giovanile: **Coordinatore** e **Capo scouting**.
 
 Restano **fuori** gli altri ruoli (per esempio Responsabile area tecnica). **Ancora aperto**: se e come si estende l'elenco, e il nome della sezione ("Altri dirigenti" è provvisorio): si decide dopo lo studio delle fonti.
@@ -64,10 +64,11 @@ Ogni incarico (persona + ruolo + club) ha:
 - Fonte, data e attendibilità sono **visibili a tutti gli utenti**.
 
 ### 3.5 Ruoli non verificati o vuoti — DECISO (D2)
-Deciso dal committente l'11/12/2026. Ogni ruolo dell'organigramma è sempre visibile, in uno di **tre stati**:
+Deciso dal committente il 12/12/2026 (sostituisce la scelta dell'11/12). Un ruolo compare in uno di **due stati**:
 1. **nome con attendibilità** (Alta, Media; con Fonti discordanti i due nominativi in sospeso);
-2. **Non trovato**: le fonti non dicono chi lo ricopre;
-3. **Vacante**: il ruolo è certamente scoperto, con la sua fonte.
+2. **Vacante**: il ruolo è certamente scoperto, con la sua fonte.
+
+Un ruolo di cui le fonti non dicono chi lo ricopre **non compare**.
 
 Nell'Excel di Serie D i ruoli senza nome verificato sono circa 4 su 10.
 

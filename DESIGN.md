@@ -27,7 +27,7 @@ Regola dei 3 tocchi: dall'apertura all'organigramma di un club qualsiasi non ser
 |---|---|---|
 | `text-1` | `#F5F5F5` | Nomi, titoli |
 | `text-2` | `#A1A1A6` | Ruoli, città, date, punti (contrasto ≥ 4,5:1 su `surface-1`) |
-| `text-3` | `#8E8E93` | Stato **Non trovato**, testo segnaposto; contrasto ≥ 4,5:1 anche su `surface-2` |
+| `text-3` | `#8E8E93` | Testo segnaposto, icone degli stati vuoti; contrasto ≥ 4,5:1 anche su `surface-2` |
 
 ### Accento e semantici
 | Token | Valore | Uso |
@@ -122,28 +122,27 @@ Riga su `surface-1`, altezza ~72px: striscia della zona a sinistra · posizione 
 - Intestazione: freccia indietro, stemma, nome club (22/700), competizione e girone, **posizione e punti**, "Aggiornato N giorni fa" (la verifica più recente tra i suoi dati). Nessun tasto Aggiorna.
 - Frecce ‹ › con l'indicatore "3 di 18 · Serie D Girone A": club precedente/successivo **nell'ordine di classifica** della lista di provenienza.
 - Tab **Prima squadra | Settore giovanile**: si cambiano **solo toccando**. Lo swipe orizzontale cambia club.
-- **Tutti i ruoli dell'organigramma sempre visibili**, nei tre stati (vedi Riga persona). Scouting: prime 2 persone, poi "+N" che apre l'elenco completo in un pannello dal basso.
-- **Ruoli in più** (F3c): righe solo se i dati le hanno, mai "Non trovato" (vedi `docs/DEMO-SPEC.md`). Un club senza ruoli in più è identico a prima, salvo l'etichetta «Presidente».
+- **Solo i ruoli con un nome o Vacanti** (F3e), in ordine di organigramma. Un ruolo senza dati non ha riga. Le altre persone della riga stanno dietro l'indicatore «persone +N», che apre l'elenco completo in un pannello dal basso.
+- **Co-presidente e Patron** (F3e): ruoli con la loro etichetta, nel «+N» del Presidente. Senza Presidente la riga porta il nome del ruolo vero.
 - Niente Recapito del club.
 
 ### Riga persona
 - Ruolo (13/500, `text-2`, una riga con i puntini) sopra, nome (17/600) sotto: va a capo (di norma fino a 2 righe) e **non si taglia mai**.
 - **Nessun tasto di contatto**: niente Chiama, WhatsApp, Aggiungi numero, menu ⋯, stellina.
-- Tre stati (D2 chiusa, deciso dal committente l'11/12/2026):
-  1. **Nome**, con l'etichetta di attendibilità solo se non è Alta. **Fonti discordanti**: i due nomi in sospeso, "Nome A o Nome B", con l'etichetta FONTI DISCORDANTI.
-  2. **Non trovato**: testo "Non trovato" in `text-3` (grigio, 500); la riga **non si tocca** (non c'è una fonte da mostrare).
-  3. **Vacante**: testo "Vacante" in `warning` (17/600) e sotto la nota della fonte (13, `text-2`, es. "Esonero, sostituto non ancora annunciato").
-- **Qualifica** (F3c): accanto al nome, dopo «·», in testo secondario (400, `text-2`): «Co-presidente», «Patron», la squadra seguita da uno scout o da un allenatore giovanile («U17»). Va a capo col nome e prima dell'etichetta di attendibilità. Nel codice usa per ora lo stile esistente `oppure` (stessa dimensione del nome); una regola `.qualifica` più piccola (13) richiede di toccare `global.css`, fuori da F3c.
+- Due stati (F3e, deciso il 12/12/2026):
+  1. **Nome**, senza etichette di attendibilità (stanno nel pannello Fonte). **Fonti discordanti**: i due nomi in sospeso, "Nome A o Nome B", con l'etichetta FONTI DISCORDANTI.
+  2. **Vacante**: testo "Vacante" in `warning` (17/600) e sotto la nota della fonte (13, `text-2`, es. "Esonero, sostituto non ancora annunciato").
+- **Squadra seguita** (F3c): accanto al nome, dopo «·», in testo secondario (13/400, `text-2`, stile `.qualifica`): «U17», per scout e allenatori giovanili. Va a capo col nome.
 - **Riga secondaria** (F3b, solo scheda club), in testo secondario (13, `text-2`, come la nota del Vacante), sempre per intero: va a capo, non usa i puntini e non taglia i nomi lunghi (a 375px e con testo +30%).
   - «In carica dal GG/MM/AAAA»: dentro la riga del titolare, sotto il nome, solo se la fonte riporta la data di inizio nella stagione corrente.
-  - «Prima: Nome Cognome, fino al GG/MM/AAAA»: riga a parte (`riga precedente`, alta almeno 44px, senza separatore) sotto il titolare, sotto «Vacante» o sotto «Non trovato». Il tocco apre il pannello Fonte dell'incarico concluso. Nessun colore o etichetta nuovi.
+  - «Prima: Nome Cognome, fino al GG/MM/AAAA»: riga a parte (`riga precedente`, alta almeno 44px, senza separatore) sotto il titolare o sotto «Vacante». Il tocco apre il pannello Fonte dell'incarico concluso. Nessun colore o etichetta nuovi.
 - In V1 il tocco sulla riga apre il **pannello Fonte**; da V2 aprirà il Profilo persona.
 
 ### Etichetta di attendibilità
-Pillola 11/700 maiuscola accanto al nome. **Media**: contorno `border`, testo `text-2`. **Fonti discordanti**: sfondo `warning-soft`, testo `warning`. **Alta**: non compare accanto al nome; nel pannello Fonte si mostra con sfondo `accent-soft` e testo `accent`.
+Pillola 11/700 maiuscola. In riga compare solo **Fonti discordanti** (sfondo `warning-soft`, testo `warning`). Nel pannello Fonte: **Alta** con sfondo `accent-soft` e testo `accent`, **Media** con contorno `border` e testo `text-2`.
 
 ### Pannello Fonte
-Pannello dal basso: chi (persona · ruolo · club, oppure "Ruolo vacante"), nome della fonte con icona, **indirizzo come testo** (non apribile: le fonti della demo sono inventate), "Verificato il 05/12/2026 (3 giorni fa)", attendibilità. Con Fonti discordanti mostra le due fonti una sotto l'altra. Si chiude toccando fuori o con Indietro.
+Pannello dal basso: chi (persona · ruolo · club, oppure "Ruolo vacante"), nome della fonte con icona, "Verificato il 05/12/2026 (3 giorni fa)", attendibilità. Con un indirizzo web vero il link «Apri articolo»; con le fonti inventate della demo «Link disponibile con i dati reali», non cliccabile. Con Fonti discordanti mostra le due fonti una sotto l'altra. Si chiude toccando fuori o con Indietro.
 
 ### Messaggi brevi (toast)
 In basso, sopra la zona sicura, 2,5 secondi.
@@ -174,7 +173,7 @@ Con `prefers-reduced-motion`: solo dissolvenze brevi, niente scorrimenti.
 ### Do
 - Mettere il nome della persona al centro di ogni elemento.
 - Un solo accento verde, per l'elemento scelto e la zona Promozione.
-- Mostrare sempre tutti i ruoli dell'organigramma: un ruolo senza nome si vede come Non trovato o Vacante, non sparisce.
+- Mostrare solo ciò che si sa: un nome o un Vacante con la sua fonte. Niente righe per dire che un dato manca.
 - Aree toccabili ≥ 44×44px, almeno 8px tra due tasti.
 - Icone SVG coerenti (stesso spessore), sempre con testo o etichetta accessibile.
 - Contrasto ≥ 4,5:1 verificato sul tema scuro.
@@ -184,7 +183,7 @@ Con `prefers-reduced-motion`: solo dissolvenze brevi, niente scorrimenti.
 - Nessun nome dell'app a schermo, nessuno splash, nessuna introduzione, nessuna etichetta "DEMO".
 - Nessun logo o elemento grafico ufficiale dei club.
 - Nessun recapito e nessun tasto di contatto (ADR 0002): niente telefoni, email, Chiama, WhatsApp, Aggiungi numero, Recenti.
-- Nessun link apribile tranne la riga di attribuzione della classifica: fonti e profili inventati si mostrano come testo.
+- Nessun link inventato apribile: con i dati demo l'unico link è l'attribuzione della classifica; fonti e profili inventati si mostrano come testo.
 - Nessuna emoji come icona.
 - Niente ombre, sfumature o effetti vetro.
 - Niente testo sotto 11px, niente testo grigio su grigio.

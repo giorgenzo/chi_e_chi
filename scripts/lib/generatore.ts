@@ -34,15 +34,15 @@ export interface ObiettiviCessati {
 }
 
 /**
- * Ruoli fuori organigramma (F3c): compaiono solo nei club che li hanno. Generati in un passaggio a parte,
+ * Ruoli fuori organigramma (F3c): sono solo in alcuni club. Generati in un passaggio a parte,
  * con un casuale proprio derivato dal seme: non consumano numeri della sequenza principale, quindi i dati
  * degli altri ruoli restano identici a prima.
  */
 export interface ObiettiviRuoliInPiu {
-  /** Per competizione e per ruolo `soloSePresente`: in quanti club c'è (conteggi, non quote). */
+  /** Per competizione e per ruolo `fuoriStandard`: in quanti club c'è (conteggi, non quote). */
   club: Record<string, Record<string, number>>;
-  /** Per competizione: una persona in più accanto al Presidente per ogni qualifica elencata, in club diversi. */
-  presidenteConQualifica: Record<string, string[]>;
+  /** Per competizione: ruoli che stanno nella riga del Presidente (id), uno per club, in club diversi. */
+  accantoAlPresidente: Record<string, string[]>;
   /** Persone con la squadra giovanile seguita: i ruoli (id) e la quota delle loro persone. */
   squadraSeguita: { ruoli: string[]; quota: number };
   /** Ruolo degli allenatori delle altre squadre giovanili (id), ciascuno con la sua squadra. */
@@ -64,10 +64,10 @@ export const OBIETTIVI_RUOLI_IN_PIU: ObiettiviRuoliInPiu = {
     'serie-d': { 'direttore-generale': 4, 'amministratore-delegato': 0, 'direttore-operativo': 0, 'coordinatore-settore-giovanile': 4, 'capo-scouting': 3, 'allenatore-altra-squadra-giovanile': 1 },
     'super-league': { 'direttore-generale': 6, 'amministratore-delegato': 3, 'direttore-operativo': 1, 'coordinatore-settore-giovanile': 3, 'capo-scouting': 2, 'allenatore-altra-squadra-giovanile': 4 },
   },
-  presidenteConQualifica: {
-    'serie-a': ['Co-presidente', 'Patron'],
-    'serie-d': ['Co-presidente'],
-    'super-league': ['Co-presidente'],
+  accantoAlPresidente: {
+    'serie-a': ['co-presidente', 'patron'],
+    'serie-d': ['co-presidente'],
+    'super-league': ['co-presidente'],
   },
   squadraSeguita: { ruoli: ['scouting-settore-giovanile', 'capo-scouting'], quota: 0.5 },
   allenatoriAltreSquadre: 'allenatore-altra-squadra-giovanile',
@@ -86,7 +86,7 @@ export interface Obiettivi {
   quotaMedia: number;
   /** Quanti ruoli con Fonti discordanti, in tutto. */
   discordanti: number;
-  /** Quanti ruoli senza nome sono Vacante, in tutto (gli altri restano Non trovato). */
+  /** Quanti ruoli senza nome sono Vacante, in tutto (gli altri non compaiono nella scheda). */
   vacanti: number;
   /** Per competizione: giorni dalla verifica [min, max]. */
   giorniVerifica: Record<string, [number, number]>;
@@ -153,8 +153,8 @@ export function generaConConteggi(ingresso: IngressoGeneratore): { dati: FileGen
     if (clubIds.length === 0) continue;
     const quote = obiettivi.compilazione[competizione.id];
     if (!quote) throw new Error(`Obiettivi di compilazione mancanti per la competizione "${competizione.id}"`);
-    // I ruoli "solo se presente" (F3c) non hanno una quota di compilazione: li genera il passo 8.
-    for (const ruolo of ruoliDi(struttura.ruoli, competizione.id).filter((r) => !r.soloSePresente)) {
+    // I ruoli fuori organigramma (F3c) non hanno una quota di compilazione: li genera il passo 8.
+    for (const ruolo of ruoliDi(struttura.ruoli, competizione.id).filter((r) => !r.fuoriStandard)) {
       const quota = quote[ruolo.id];
       if (quota === undefined) throw new Error(`Obiettivo mancante per "${competizione.id}" / "${ruolo.id}"`);
       const scelti = new Set(rnd.mescola(clubIds).slice(0, Math.round(quota * clubIds.length)));
@@ -358,7 +358,7 @@ export function generaConConteggi(ingresso: IngressoGeneratore): { dati: FileGen
       const squadre = competizione.squadreGiovanili ?? [competizione.squadraGiovanilePrincipale];
       const altre = squadre.filter((s) => s !== competizione.squadraGiovanilePrincipale);
 
-      // Ruoli "solo se presente": in tanti club quanti indicato (un nome ciascuno; gli allenatori delle altre squadre, più nomi).
+      // Ruoli fuori organigramma: in tanti club quanti indicato (un nome ciascuno; gli allenatori delle altre squadre, più nomi).
       for (const [ruoloId, quanti] of Object.entries(o.club[competizione.id] ?? {})) {
         const ruolo = ruoloPerId(ruoloId);
         for (const clubId of rp.mescola(clubIds).slice(0, quanti)) {
@@ -369,11 +369,11 @@ export function generaConConteggi(ingresso: IngressoGeneratore): { dati: FileGen
         }
       }
 
-      // Patron e co-presidenti: una persona in più accanto al Presidente, in club che hanno già un Presidente.
+      // Patron e co-presidenti: in club che hanno già un Presidente.
       const conPresidente = rp.mescola(clubIds.filter((clubId) =>
-        incarichi.some((i) => i.clubId === clubId && i.ruoloId === 'presidente' && !i.fine && !i.qualifica)));
-      (o.presidenteConQualifica[competizione.id] ?? []).forEach((qualifica, i) => {
-        if (conPresidente[i]) aggiungi(competizione, conPresidente[i], ruoloPerId('presidente'), qualifica);
+        incarichi.some((i) => i.clubId === clubId && i.ruoloId === 'presidente' && !i.fine)));
+      (o.accantoAlPresidente[competizione.id] ?? []).forEach((ruoloId, i) => {
+        if (conPresidente[i]) aggiungi(competizione, conPresidente[i], ruoloPerId(ruoloId));
       });
 
       // Squadra seguita: circa metà delle persone dei ruoli indicati, nei club di questa competizione.

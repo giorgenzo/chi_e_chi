@@ -1,5 +1,5 @@
 // Scheda club (V1, fase F2b): intestazione, frecce ‹ › e swipe nell'ordine di classifica,
-// tab Prima squadra | Settore giovanile, tutti i ruoli nei tre stati, indicatore delle persone in più, pannello Fonte.
+// tab Prima squadra | Settore giovanile, i ruoli con un nome o Vacanti, indicatore delle persone in più, pannello Fonte.
 // Le parti disegnate dai soli dati stanno in scheda/VistaScheda.tsx, la logica in scheda/logica.ts.
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -9,7 +9,7 @@ import { StatoVuoto } from '../components/StatoVuoto';
 import type { RiferimentoFonte } from '../data/DataService';
 import { chiavi, datiPronti, useSchedaClub } from '../data/dati';
 import { ETICHETTA_AREA } from '../domain/etichette';
-import type { PostoOrganigramma } from '../domain/organigramma';
+import { postiDellaRiga, type PostoOrganigramma } from '../domain/organigramma';
 import type { Area } from '../domain/types';
 import { useSequenzaClub } from '../lib/listaScheda';
 import { useIndietro, usePannello, useStatoNav, type StatoNav } from '../lib/navigazione';
@@ -130,6 +130,6 @@ export function SchedaClub() {
 }
 
 function persone(posto: PostoOrganigramma): string {
-  const n = posto.stato.tipo === 'nome' ? posto.stato.voci.length : 0;
+  const n = postiDellaRiga(posto).reduce((somma, p) => somma + (p.stato.tipo === 'nome' ? p.stato.voci.length : 0), 0);
   return n === 1 ? '1 persona' : `${n} persone`;
 }

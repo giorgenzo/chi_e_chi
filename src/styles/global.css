@@ -238,8 +238,7 @@ button.riga:active { background: var(--surface-2); transform: none; }
 /* Il nome va a capo (fino a 2 righe nei casi normali) e non si taglia mai. */
 .riga .nome { font-size: var(--fs-17); font-weight: 600; overflow-wrap: anywhere; }
 .riga .nome .oppure { font-weight: 400; color: var(--text-2); }
-.riga .stato-non-trovato { font-size: var(--fs-15); font-weight: 400; color: var(--text-3); }
-/* Co-presidente, Patron, squadra seguita: piccola e secondaria accanto al nome. */
+/* Squadra seguita: piccola e secondaria accanto al nome. */
 .riga .nome .qualifica { font-size: var(--fs-13); font-weight: 400; color: var(--text-2); }
 .riga .stato-vacante { color: var(--warning); }
 /* "Prima: Nome, fino al…": riga secondaria sotto il ruolo, senza separatore. Resta alta 44px per il tocco

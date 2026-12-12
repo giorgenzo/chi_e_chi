@@ -1,6 +1,6 @@
 // Logica della Scheda club (F2b), senza React: si prova nei test senza disegnare la schermata.
 import type { RigaClassificaClub, SchedaClub } from '../../data/DataService';
-import type { PostoOrganigramma, VoceIncarico } from '../../domain/organigramma';
+import { postiDellaRiga, type PostoOrganigramma, type VoceIncarico } from '../../domain/organigramma';
 import type { Area } from '../../domain/types';
 import { tempoFa } from '../../lib/date';
 import type { Pannello } from '../../lib/navigazione';
@@ -17,11 +17,12 @@ export interface RigaInVista {
 
 /**
  * Ogni ruolo ha una riga sola: il titolare (o la prima persona; con Fonti discordanti i nomi in sospeso).
- * Le altre persone (patron, co-presidenti, altri scout e allenatori giovanili) si contano in `altri`.
+ * Le altre persone (altri scout e allenatori giovanili; co-presidenti e patron nella riga del Presidente)
+ * si contano in `altri`.
  * Se qualcuno ha lasciato il ruolo nella stagione, c'è in più `precedente`.
  */
 export function rigaInVista(posto: PostoOrganigramma): RigaInVista {
-  const [riga, ...resto] = righeDelPosto(posto);
+  const [riga, ...resto] = postiDellaRiga(posto).flatMap(righeDelPosto);
   return { riga, altri: resto.length, precedente: posto.precedente };
 }
 

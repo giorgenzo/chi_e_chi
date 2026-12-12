@@ -50,8 +50,7 @@ describe('righe dell\'organigramma', () => {
     expect(fontiDellaRiga(righe[0])).toHaveLength(2);
   });
 
-  it('Non trovato senza fonte, Vacante con la sua fonte', () => {
-    expect(fontiDellaRiga(righeDelPosto(posto({ tipo: 'non-trovato' }))[0])).toEqual([]);
+  it('Vacante con la sua fonte', () => {
     const vacante = { id: 'v1', clubId: 'c', ruoloId: 'r', stagione: '2026-27', fonteId: 'f', verificatoIl: '2026-12-01' };
     expect(fontiDellaRiga(righeDelPosto(posto({ tipo: 'vacante', vacante }))[0])).toEqual([{ tipo: 'vacante', id: 'v1' }]);
   });
