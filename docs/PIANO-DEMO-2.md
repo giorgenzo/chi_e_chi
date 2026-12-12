@@ -25,7 +25,7 @@ Le ore degli agenti sono **stime dedotte**, non misurate: vanno riviste dopo F1.
 | mer 9/12 | F2a, F2b, F2c in parallelo | — |
 | gio 10/12 | F3 integrazione V1 → provo sul telefono → ok al merge su `main`: **V1 pubblicata** | me |
 | ven 11/12 | **V1 al procuratore**, con le 5 domande di `docs/F0-RISULTATI.md`; ✅ **R1 ricevuto l'11/12** (decisioni sopra). Parte A: ramo `demo2/v2` e documenti | procuratore, me |
-| 11 – 14/12 | F3c, poi F4 e F5a-e su rami non pubblicati (nessun merge su `main` prima del mio ok) | — |
+| 11 – 14/12 | ✅ F3c, F3d, F3e fatte e unite in `demo2/v2` il 12/12. **Prossima: F4** (con Novità), poi F5a-e su rami non pubblicati (nessun merge su `main` prima del mio ok) | — |
 | lun 14/12 pomeriggio | correzioni da R1, F6 integrazione V2 → provo → ok | me |
 | **mar 15/12** | **V2 al procuratore** | me |
 | 15 – 17/12 | 🔒 R2 riscontro su V2, **scadenza gio 17/12 sera** | procuratore |
@@ -130,7 +130,7 @@ Regola comune: un agente tocca solo i file della sua fase. Se serve cambiare un 
 ### ✅ R1 — Riscontro del procuratore su V1 (ricevuto l'11/12/2026)
 Le decisioni che ne derivano sono scritte in `docs/REQUISITI-v2.md` (D1 in parte, D2, D6, Rete, Novità) e in `docs/DEMO-SPEC.md`. Le nuove fasi sono F3c (sotto) e F5e.
 
-### F3c — «Ruoli in più» (1 agente, `demo2/f3c-ruoli`, da `demo2/v2`, in un worktree) · ~mezza giornata
+### F3c — «Ruoli in più» (1 agente, `demo2/f3c-ruoli`, da `demo2/v2`, in un worktree) · ~mezza giornata · ✅ fatta, unita in `demo2/v2`
 Prima di F4, perché cambia la scheda club e il modello dei ruoli.
 - **Obiettivo**: nella scheda club mostrare, **solo quando i dati li riportano**, i ruoli in più scelti dal committente, senza cambiare i ruoli standard e senza far comparire «Non trovato» per i ruoli nuovi. Sono ruoli rari: per questo compaiono solo quando ci sono.
 - **Scelte di schermata** (ipotesi confermate il 11/12/2026): il testo completo sta in `docs/DEMO-SPEC.md`, «Scheda club».
@@ -147,13 +147,19 @@ Prima di F4, perché cambia la scheda club e il modello dei ruoli.
 - **Resoconto** (da incollare a Giorgio): file toccati; scelte di modello; club che mostrano i casi nuovi; comandi per provare sul telefono; cosa non è stato fatto o è dubbio.
 - ➡ **Io**: provo sul telefono, poi ok al merge in `demo2/v2`. Niente `main` né pubblicazione senza il mio ok.
 
+### F3d — Persone in più e fonti (`demo2/f3d-ui-fonti`) · ✅ fatta, unita in `demo2/v2`
+- Una riga per ruolo con l'indicatore «+N» e l'elenco al tocco; «Apri articolo» solo per indirizzi web veri; attendibilità Alta e Media fuori dalla riga.
+
+### F3e — Solo ruoli con un dato (`demo2/f3e-ruoli-propri`) · ✅ fatta, unita in `demo2/v2`
+- «Non trovato» non esiste più; Co-presidente e Patron sono ruoli propri nel «+N» del Presidente; una tab senza ruoli mostra «Nessun dato per questa sezione». Dove F3c dice diversamente, vale `docs/DEMO-SPEC.md`.
+
 ---
 
 ## V2 — Profilo persona, Rete, Confronto, Novità
 
 **Deciso il 03/12**: gli agenti la preparano durante l'attesa di R1, su rami non pubblicati. **Nessun merge su `main` prima di R1 e del mio ok.** Rischio accettato: se R1 cambia il modello, qualcosa va rifatto.
 
-### F4 — Contratto V2 (1 agente, `demo2/f4-contratto-v2`) · ~1 ora
+### F4 — Contratto V2 (1 agente, `demo2/f4-contratto-v2`) · ~1 ora · ⏭ prossima fase
 - Interfaccia del servizio dati estesa (profilo, rete, confronto, persone per la scelta della persona, **elenco dei cambi per Novità** con filtri e riepilogo della settimana), con un'implementazione di prova; rotte Profilo, Rete, Confronto e **Novità** con schermate segnaposto; barra in basso a due voci (Esplora, Novità), *IPOTESI*.
 - Tipi per Cambio (4 tipi, fonte, data): nuovi in questa fase; niente tipi per Proposte, Seguiti o Utenti.
 - Fatto: build verde; le firme sono descritte in poche righe nel resoconto.
