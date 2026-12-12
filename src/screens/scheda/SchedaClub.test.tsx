@@ -210,6 +210,14 @@ describe('scheda club: gli stati dei ruoli', () => {
     expect(giovanile).toMatch(/<button[^>]*class="riga tocco vacante"/);
   });
 
+  it('una tab senza nessun dato lo dice con una riga non toccabile; con dei ruoli la riga non c\'è', () => {
+    const vuota = corpo('settore-giovanile', SFOGLIA, {
+      ...schedaProva, organigramma: [{ area: 'prima-squadra', posti: primaSquadra }, { area: 'settore-giovanile', posti: [] }],
+    } as SchedaClub);
+    expect(vuota).toContain('<p class="riga nessun-dato">Nessun dato per questa sezione</p>');
+    expect(prima + giovanile).not.toContain('Nessun dato');
+  });
+
   it('tutti i ruoli passati alla scheda hanno la loro riga', () => {
     for (const p of primaSquadra) expect(prima).toContain(p.etichetta);
     for (const p of settoreGiovanile) expect(giovanile).toContain(p.etichetta);

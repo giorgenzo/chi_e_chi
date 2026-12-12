@@ -70,6 +70,7 @@ export function TabAree({ aree, attiva, onTab }: { aree: Area[]; attiva: Area; o
 /**
  * I ruoli di un'area che hanno dati (un nome o "Vacante"): una riga per ruolo, con l'indicatore se ci sono altre persone.
  * Se qualcuno ha lasciato il ruolo, sotto compare "Prima: …". In V1 il tocco su una riga apre il pannello Fonte.
+ * Un'area senza nessun ruolo con dati ha solo la riga "Nessun dato per questa sezione".
  */
 export function RuoliArea({ area, posti, onFonte, onElenco }: {
   area: Area;
@@ -79,6 +80,7 @@ export function RuoliArea({ area, posti, onFonte, onElenco }: {
 }) {
   return (
     <section className="blocco" role="tabpanel" id={`area-${area}`} aria-labelledby={`tab-${area}`}>
+      {posti.length === 0 && <p className="riga nessun-dato">Nessun dato per questa sezione</p>}
       {posti.flatMap((posto) => {
         const { riga, altri, precedente } = rigaInVista(posto);
         const viste = [

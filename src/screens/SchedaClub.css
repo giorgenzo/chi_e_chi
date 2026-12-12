@@ -20,5 +20,8 @@
 /* Elenco completo nel pannello (sfondo surface-2): le righe restano su surface-1. */
 .elenco-persone { margin-top: 4px; }
 
+/* Area senza nessun ruolo con dati: una riga grigia, non toccabile. */
+.riga.nessun-dato { margin: 0; font-size: var(--fs-13); color: var(--text-2); }
+
 /* L'accenno dello swipe parte quando la scheda è già entrata. */
 .scheda-club .accenno { animation-delay: 350ms; }
