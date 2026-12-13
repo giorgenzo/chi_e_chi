@@ -1,0 +1,59 @@
+/* Stili della schermata Novità (F5e). Token e componenti condivisi stanno in styles/global.css.
+   Nessun testo su una riga sola: tutto va a capo, anche a 360px. */
+
+.novita-riepilogo { background: var(--surface-1); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+.novita-riepilogo h2 { margin: 0 0 8px; }
+.novita-riepilogo p { margin: 0; color: var(--text-2); }
+.novita-riepilogo ul {
+  display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none;
+}
+.novita-riepilogo li { display: flex; align-items: center; gap: 6px; font-size: var(--fs-15); font-weight: 600; }
+.novita-riepilogo li svg { color: var(--text-2); }
+.novita-riepilogo li.ruolo-vacante svg { color: var(--warning); }
+
+/* Due filtri per riga. */
+.novita-filtri { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.novita-filtro {
+  position: relative;
+  display: flex; align-items: center; gap: 8px;
+  min-height: 52px; padding: 6px 10px 6px 12px;
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px;
+}
+.novita-filtro.attivo { border-color: var(--accent); }
+.novita-filtro .testo { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.novita-filtro .nome-filtro { font-size: var(--fs-13); color: var(--text-2); }
+.novita-filtro .valore { font-size: var(--fs-15); font-weight: 600; overflow-wrap: anywhere; }
+.novita-filtro svg { color: var(--text-2); }
+/* Il menu del telefono copre tutto il riquadro; 16px: iPhone non ingrandisce la pagina. */
+.novita-filtro select {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; font-size: 16px; cursor: pointer;
+}
+.novita-filtro:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.novita-cambio {
+  display: flex; flex-direction: column;
+  background: var(--surface-1); border-radius: 14px; padding: 10px 14px;
+  overflow-wrap: anywhere;
+}
+.novita-cambio .intestazione { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+.novita-cambio .tipo { display: flex; align-items: center; gap: 6px; color: var(--text-2); }
+.novita-cambio.ruolo-vacante .tipo svg { color: var(--warning); }
+.novita-cambio .persona {
+  display: flex; align-items: center; min-height: 44px;
+  font-size: var(--fs-17); font-weight: 600;
+}
+.novita-cambio .persona.vacante { color: var(--warning); }
+.novita-cambio .ruolo { font-size: var(--fs-13); font-weight: 500; color: var(--text-2); }
+.novita-cambio .club { display: flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 4px; }
+.novita-cambio .club > span:last-child { min-width: 0; }
+.novita-cambio .nome-club { display: block; font-weight: 600; }
+.novita-cambio .piede {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px;
+  margin-top: 4px; border-top: 1px solid var(--border);
+}
+.novita-cambio .fonte {
+  display: flex; align-items: center; gap: 6px; min-height: 44px; min-width: 0;
+  text-align: left; font-size: var(--fs-13); color: var(--text-2);
+}
+.novita-cambio a:active, .novita-cambio .fonte:active { background: var(--surface-2); border-radius: 8px; }
