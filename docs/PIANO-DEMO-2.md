@@ -25,7 +25,7 @@ Le ore degli agenti sono **stime dedotte**, non misurate: vanno riviste dopo F1.
 | mer 9/12 | F2a, F2b, F2c in parallelo | — |
 | gio 10/12 | F3 integrazione V1 → provo sul telefono → ok al merge su `main`: **V1 pubblicata** | me |
 | ven 11/12 | **V1 al procuratore**, con le 5 domande di `docs/F0-RISULTATI.md`; ✅ **R1 ricevuto l'11/12** (decisioni sopra). Parte A: ramo `demo2/v2` e documenti | procuratore, me |
-| 11 – 14/12 | ✅ F3c, F3d, F3e fatte e unite in `demo2/v2` il 12/12; ✅ F4 fatta il 13/12 su `demo2/f4-contratto-v2` (da unire). **Prossima: F5a-e**, su rami non pubblicati (nessun merge su `main` prima del mio ok) | — |
+| 11 – 14/12 | ✅ F3c, F3d, F3e fatte e unite in `demo2/v2` il 12/12; ✅ F4 fatta e unita in `demo2/v2` il 13/12. **Prossima: F5a-e**, su rami non pubblicati (nessun merge su `main` prima del mio ok) | — |
 | lun 14/12 pomeriggio | correzioni da R1, F6 integrazione V2 → provo → ok | me |
 | **mar 15/12** | **V2 al procuratore** | me |
 | 15 – 17/12 | 🔒 R2 riscontro su V2, **scadenza gio 17/12 sera** | procuratore |
@@ -159,7 +159,7 @@ Prima di F4, perché cambia la scheda club e il modello dei ruoli.
 
 **Deciso il 03/12**: gli agenti la preparano durante l'attesa di R1, su rami non pubblicati. **Nessun merge su `main` prima di R1 e del mio ok.** Rischio accettato: se R1 cambia il modello, qualcosa va rifatto.
 
-### F4 — Contratto V2 (1 agente, `demo2/f4-contratto-v2`) · ~1 ora · ✅ fatta, da unire in `demo2/v2`
+### F4 — Contratto V2 (1 agente, `demo2/f4-contratto-v2`) · ~1 ora · ✅ fatta, unita in `demo2/v2` il 13/12
 - Interfaccia del servizio dati estesa (profilo, rete, confronto, persone per la scelta della persona, **elenco dei cambi per Novità** con filtri e riepilogo della settimana), con un'implementazione di prova; rotte Profilo, Rete, Confronto e **Novità** con schermate segnaposto; barra in basso a due voci (Esplora, Novità), *IPOTESI*.
 - Tipi per Cambio (4 tipi, fonte, data): nuovi in questa fase; niente tipi per Proposte, Seguiti o Utenti.
 - Fatto: build verde; le firme sono descritte in poche righe nel resoconto.
@@ -176,7 +176,9 @@ Partono da `demo2/v2` dopo l'unione di F4. Ogni fase tocca solo i suoi file (con
 | F5e | `src/screens/Novita.tsx` (e `screens/novita/`), `src/domain/novita.ts` |
 
 Tutto il resto è condiviso e lo tocca solo F6 (tra gli altri `DataService.ts`, `DemoDataService.ts`, `types.ts`, `App.tsx`, `navigazione.ts`, la barra, `global.css`, `dati.tsx`, `package.json`).
+
 **F5a Calcolo rete e confronto** (`demo2/f5a-rete`)
+- Il **Confronto comprende i ruoli in più** (deciso il 13/12/2026; supera il punto 5 di F3c).
 - Collegamenti per club e stagione, con il "come" (compagni di squadra, DS e allenatore…); **Rete per persona** (una riga per persona, con club, stagioni e come; ordine: incarico oggi in cima, poi più stagioni in comune; filtro Oggi con un incarico); club e stagioni in comune; conoscenze in comune.
 - Fatto: test scritti prima del codice su casi piccoli (catena A-B-C, omonimi distinti, persona senza collegamenti, ordine della Rete); risposta sotto 100 ms su 50 club.
 
@@ -188,7 +190,8 @@ Tutto il resto è condiviso e lo tocca solo F6 (tra gli altri `DataService.ts`, 
   4. un DS italiano in Svizzera ex compagno di un allenatore di Serie A o D, e un allenatore U21 che ha giocato in Italia;
   5. una persona oggi libera con l'ultimo incarico nel 2024-25;
   6. un cambio di ruolo nello stesso club, nello storico.
-- **Cambi per Novità**: genera anche i cambi finti dei 4 tipi (nuovo incarico, uscita, ruolo vacante, cambio di ruolo nello stesso club), coerenti con lo storico e con gli incarichi attuali, con fonte e data (giorni fa), distribuiti su più paesi, competizioni, gironi e ruoli perché i filtri abbiano senso; almeno un cambio per una persona con una Rete interessante, per «Chi conosce?».
+- **Cambi per Novità**: genera anche i cambi finti dei 4 tipi (nuovo incarico, uscita, ruolo vacante, cambio di ruolo nello stesso club), coerenti con lo storico e con gli incarichi attuali, con fonte e data (**N giorni prima della data di riferimento dei dati**, `dataRiferimento()`), distribuiti su più paesi, competizioni, gironi e ruoli perché i filtri abbiano senso; almeno un cambio per una persona con una Rete interessante, per «Chi conosce?».
+- Ogni **ruolo vacante** ha il campo `dal` (deciso il 13/12/2026), anch'esso relativo alla data di riferimento.
 - Fatto: ogni trama ha un test che la ritrova nei dati; i cambi sono coerenti con lo storico (test) e coprono tutti e 4 i tipi.
 
 **F5c Profilo persona** (`demo2/f5c-profilo`)

@@ -91,7 +91,7 @@ Uguale per tutti i club; a schermo compaiono solo i ruoli con un nome o «Vacant
      - Sotto l'allenatore della squadra giovanile principale, solo se presenti, gli **allenatori delle altre squadre giovanili**: una riga con l'indicatore; nell'elenco ciascuno con la sua squadra («U17», «U16»).
      - L'elenco delle squadre giovanili possibili è un **dato per competizione** in `struttura.json` (Serie A: Primavera, U18, U17, U16, U15; Serie D: Juniores Nazionale U19 e poche categorie regionali; Super League: U21, U19, U18, U17, U16), non scritto nelle schermate.
   - **Dettagli**: dentro un ruolo viene prima chi non ha una squadra seguita; poi le squadre giovanili nell'ordine di `squadreGiovanili` in `struttura.json` (U18, U17, U16…). La qualifica sull'incarico serve **solo** per la squadra seguita (scout e allenatori giovanili). Un ruolo di cui resta soltanto chi l'ha lasciato (incarico concluso), senza Vacante, non compare.
-  5. I ruoli nuovi **non entrano nel Confronto** (solo ruoli standard, `REQUISITI-v2.md` §3.2). Possono avere «Prima: …, fino al…» come gli altri (nell'elenco, per chi sta nel «+N»).
+  5. I ruoli in più **entrano nel Confronto tra persone** (deciso il 13/12/2026): club e stagioni in comune con i rispettivi ruoli, anche Direttore generale, Amministratore delegato, Direttore operativo, Patron, Co-presidente, Coordinatore e Capo scouting. `REQUISITI-v2.md` §3.2 parla del confronto tra **club** e non cambia. Possono avere «Prima: …, fino al…» come gli altri (nell'elenco, per chi sta nel «+N»).
 
 ### Riga persona
 Ruolo sopra (1 riga, con i puntini se lungo), nome sotto (fino a 2 righe, mai tagliato); l'etichetta solo per «Fonti discordanti». Accanto alla riga, se ci sono altre persone, l'indicatore. Nessun tasto di contatto. In V1 il tocco sul nome apre il pannello Fonte; da V2 apre il Profilo persona. Accanto al nome può comparire la **squadra seguita**, piccola e secondaria («· U17»). Sotto la riga possono comparire «In carica dal GG/MM/AAAA» (dentro la riga) e, come riga a parte, «Prima: Nome Cognome, fino al GG/MM/AAAA».
@@ -113,12 +113,12 @@ Il servizio dati (`src/data/DataService.ts`) calcola, le schermate chiedono:
 - `novita(filtri)`, `riepilogoSettimana(filtri)`, `opzioniNovita(filtri)`: filtri per paese, competizione, girone, ruolo. Calcolo in `src/domain/novita.ts`.
 - `profilo(id)`, `cercaPersone(testo, {escludi})`, `grafoRete(id)`, `rete(id, 'tutti' | 'oggi')`, `confronto(a, b)`. Rete e confronto in `src/domain/rete.ts` (versione minima, la completa F5a).
 
-Regole dei Cambi (*IPOTESI*, da confermare):
+Regole dei Cambi (decise il 13/12/2026):
 - I Cambi non si salvano: incarico con `inizio` = nuovo incarico; con `fine` = uscita; ruolo vacante = vacante.
 - Fine di un ruolo e inizio di un altro, stessa persona e stesso club, entro **30 giorni** = un solo **cambio di ruolo**.
-- Data di un vacante: il suo campo `dal`, altrimenti l'ultima uscita da quel ruolo, altrimenti la verifica (non oltre «oggi»).
+- Data di un vacante: nei dati finti c'è **sempre** `dal` (lo scrive F5b). Come ripiego, se manca: l'ultima uscita da quel ruolo, altrimenti la verifica (non oltre «oggi»).
 - Uscita e vacante dello stesso giorno sono **due** cambi.
-- Solo la **stagione corrente** e nessuna data futura. Il riepilogo conta gli ultimi 7 giorni, con gli stessi filtri.
+- Solo la **stagione corrente** e nessuna data futura. Il riepilogo conta gli ultimi 7 giorni, con gli stessi filtri (*IPOTESI*).
 - Il paese di un cambio è quello della competizione (il Vaduz sta sotto la Svizzera).
 
 ### Profilo persona
@@ -150,7 +150,7 @@ Mostrata **per persona** (deciso dal committente l'11/12/2026, **punto di parten
 ### Dati in più per V2
 - Storico degli incarichi dal 2016-17 e carriere da calciatore dal 1995-96.
 - Carriere costruite apposta per far emergere la rete (le "trame" sono nel piano, fase F5b), compresi due omonimi e collegamenti con la Svizzera.
-- **Cambi finti** per Novità (fase F5b), coerenti con lo storico, con fonte e data (giorni fa rispetto all'apertura).
+- **Cambi finti** per Novità (fase F5b), coerenti con lo storico, con fonte e data: N giorni prima della **data di riferimento dei dati** (`dataRiferimento()`).
 
 ### Novità
 Passa da "Da decidere dopo il riscontro" alla V2 (deciso dal committente l'11/12/2026). Seconda voce della barra in basso.
