@@ -1,53 +1,74 @@
-// SEGNAPOSTO (F4): mostra i dati del servizio, senza design. La schermata vera e la scelta della persona sono di F5d.
-import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { datiPronti, useDati } from '../data/dati';
+// Confronto (V2, fase F5d): prima la scelta della seconda persona, poi ciò che le due hanno in comune.
+// Le parti disegnate dai soli dati stanno in rete/VistaScelta.tsx e rete/VistaConfronto.tsx.
+import { useEffect, useState } from 'react';
+import { useLocation, useParams } from 'react-router-dom';
+import { StatoVuoto } from '../components/StatoVuoto';
+import type { PersonaTrovata, ProfiloPersona } from '../data/DataService';
+import { datiPronti, useDataService, useDati } from '../data/dati';
 import { nomeCompleto } from '../domain/etichette';
-import { ROTTE, useIndietro } from '../lib/navigazione';
+import { usePosizione } from '../lib/navigazione';
+import { memoria } from '../store/archivio';
+import { Testata } from './rete/Testata';
+import { CorpoConfronto, type Presentazione } from './rete/VistaConfronto';
+import { RisultatiScelta } from './rete/VistaScelta';
+import './rete/rete.css';
 
 export function Confronto() {
   const { id = '', altra } = useParams();
-  const indietro = useIndietro();
-
   return (
     <main className="schermata">
-      <header className="testata">
-        <button type="button" className="tasto-contorno tocco" onClick={indietro}>Indietro</button>
-        <h1 className="titolo">Confronto</h1>
-      </header>
-      {altra ? <Risultato a={id} b={altra} /> : <Scelta di={id} />}
+      <Testata titolo="Confronto" />
+      {altra ? <DuePersone aId={id} bId={altra} /> : <SceltaPersona key={id} id={id} />}
     </main>
   );
 }
 
-function Scelta({ di }: { di: string }) {
-  const [testo, setTesto] = useState('');
-  const trovate = useDati(`persone:${di}:${testo}`, (s) => s.cercaPersone(testo, { escludi: di }));
+const chiaveProfilo = (id: string) => `f5d:profilo:${id}`;
+
+const presenta = (p: ProfiloPersona | undefined): Presentazione | undefined =>
+  p && { incarico: p.attuale ?? p.ultimo, oggi: !!p.attuale };
+
+/** Il campo che trova solo persone, per nome e cognome. */
+function SceltaPersona({ id }: { id: string }) {
+  const servizio = useDataService();
+  const profilo = useDati(chiaveProfilo(id), (s) => s.profilo(id));
+  // Il testo scritto si ritrova tornando indietro dal confronto.
+  const chiaveTesto = `scelta:${id}:${useLocation().key}`;
+  const [testo, setTesto] = useState(() => (memoria.get(chiaveTesto) as string | undefined) ?? '');
+  const [trovate, setTrovate] = useState<PersonaTrovata[]>();
+
+  usePosizione(chiaveTesto, !!trovate);
+
+  useEffect(() => {
+    let vivo = true;
+    servizio.cercaPersone(testo, { escludi: id }).then((r) => { if (vivo) setTrovate(r); });
+    return () => { vivo = false; };
+  }, [servizio, testo, id]);
+
+  if (!profilo && datiPronti(chiaveProfilo(id))) return <StatoVuoto testo="Persona non trovata." conTasto />;
+
+  const scrivi = (v: string) => { memoria.set(chiaveTesto, v); setTesto(v); };
+
   return (
     <>
-      <label>Seconda persona <input value={testo} onChange={(e) => setTesto(e.target.value)} /></label>
-      <ul>
-        {trovate?.map((t) => (
-          <li key={t.persona.id}>
-            <Link to={ROTTE.confronto(di, t.persona.id)} replace>{nomeCompleto(t.persona)}</Link>
-            {t.incarico && ` · ${t.incarico.ruolo}, ${t.incarico.club.nome}`}
-          </li>
-        ))}
-      </ul>
+      {profilo && <p className="meta">Con chi confrontare {nomeCompleto(profilo.persona)}?</p>}
+      <input type="search" className="rete-campo" value={testo} onChange={(e) => scrivi(e.target.value)}
+        aria-label="Nome e cognome della persona" placeholder="Nome e cognome" autoComplete="off" autoFocus />
+      {testo.trim() && trovate && <RisultatiScelta daId={id} trovate={trovate} />}
     </>
   );
 }
 
-function Risultato({ a, b }: { a: string; b: string }) {
-  const chiave = `confronto:${a}:${b}`;
-  const c = useDati(chiave, (s) => s.confronto(a, b));
-  if (!c) return datiPronti(chiave) ? <p>Confronto non disponibile.</p> : null;
-  return (
-    <>
-      <p>{nomeCompleto(c.a)} e {nomeCompleto(c.b)}</p>
-      {c.inComune.length === 0 && c.conoscenze.length === 0 && <p>Nessun club in comune e nessuna conoscenza in comune</p>}
-      <ul>{c.inComune.map((x) => <li key={x.club.id + x.stagione}>{x.club.nome} {x.stagione}</li>)}</ul>
-      <ul>{c.conoscenze.map((x) => <li key={x.persona.id}>{nomeCompleto(x.persona)}</li>)}</ul>
-    </>
-  );
+function DuePersone({ aId, bId }: { aId: string; bId: string }) {
+  const chiave = `f5d:confronto:${aId}:${bId}`;
+  const confronto = useDati(chiave, (s) => s.confronto(aId, bId));
+  const a = useDati(chiaveProfilo(aId), (s) => s.profilo(aId));
+  const b = useDati(chiaveProfilo(bId), (s) => s.profilo(bId));
+  const { key } = useLocation();
+  usePosizione(`confronto:${aId}:${bId}:${key}`, !!confronto);
+
+  if (!confronto) {
+    return datiPronti(chiave) ? <StatoVuoto testo="Per il confronto servono due persone diverse presenti nei dati." conTasto /> : null;
+  }
+  return <CorpoConfronto confronto={confronto} presentaA={presenta(a)} presentaB={presenta(b)} />;
 }
