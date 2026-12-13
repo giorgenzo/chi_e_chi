@@ -1,10 +1,11 @@
 // Rete (Collegamenti di una Persona) come grafo, vista per persona e Confronto.
-// VERSIONE MINIMA (F4): solo stesso Club e stessa Stagione dagli Incarichi. La completa F5a in questo file
-// (Carriere da calciatore, testo del "come", omonimi, tempi su 50 club).
+// Due Persone sono collegate se sono state nello stesso Club nella stessa Stagione, in qualunque Ruolo:
+// dagli Incarichi e dalla Carriera da calciatore. Le Persone si distinguono per id, mai per nome.
+import { nomeRuolo } from './etichette';
 import type { Indice } from './indice';
 import { situazione, type VoceStorico } from './profilo';
 import { stagioneDellaData, stagioniTra } from './stagioni';
-import type { Club, Persona, Stagione } from './types';
+import type { Club, Incarico, Persona, Stagione } from './types';
 
 /** Come una Persona è stata in un Club in una Stagione. */
 export type Come =
@@ -41,7 +42,7 @@ export interface ComuneRete {
   stagione: Stagione;
   mio: Come[];
   suo: Come[];
-  /** "compagni di squadra", "Direttore sportivo e Allenatore prima squadra". */
+  /** "compagni di squadra", "DS e allenatore": prima la persona di `mio`, poi quella di `suo`. */
   come: string;
 }
 
@@ -90,37 +91,49 @@ export interface Confronto {
 }
 
 export interface OpzioniGrafo {
-  /** Solo i ruoli dell'Organigramma standard (regola del Confronto in DEMO-SPEC.md). */
+  /** Solo i ruoli dell'Organigramma standard. Il Confronto non la usa: comprende i ruoli in più. */
   soloStandard?: boolean;
 }
 
 const chiaveDi = (l: Pick<LegameRete, 'clubId' | 'stagione'>) => `${l.clubId}|${l.stagione}`;
 
-/** MINIMO: un legame per ogni stagione di ogni Incarico. F5a aggiunge le Carriere da calciatore. */
+/** Un legame per ogni stagione di ogni Incarico. */
 function legamiDagliIncarichi(indice: Indice, o: OpzioniGrafo): LegameRete[] {
   return indice.incarichi.flatMap((i) => {
     const ruolo = indice.ruoloPerId.get(i.ruoloId);
     if (!ruolo || !indice.clubPerId.has(i.clubId) || (o.soloStandard && ruolo.fuoriStandard)) return [];
     const ultima = i.alla ?? (i.fine ? stagioneDellaData(i.fine) : undefined) ?? indice.stagione;
     const collocazione = indice.collocazione(i.clubId);
-    const come: Come = {
-      tipo: 'incarico', ruoloId: ruolo.id,
-      ruolo: ruolo.nome.replace('{squadraGiovanile}', collocazione?.competizione.squadraGiovanilePrincipale ?? 'squadra giovanile principale'),
-    };
+    const come: Come = { tipo: 'incarico', ruoloId: ruolo.id, ruolo: nomeRuolo(ruolo, collocazione?.competizione) };
     return stagioniTra(i.dalla, ultima).map((stagione) => ({ personaId: i.personaId, clubId: i.clubId, stagione, come }));
   });
 }
 
+/** Un legame per ogni stagione di ogni periodo della Carriera da calciatore. */
+function legamiDaCalciatore(indice: Indice): LegameRete[] {
+  return indice.carriere.flatMap((c) => !indice.clubPerId.has(c.clubId) ? [] : stagioniTra(c.dalla, c.alla)
+    .map((stagione): LegameRete => ({ personaId: c.personaId, clubId: c.clubId, stagione, come: { tipo: 'calciatore' } })));
+}
+
 export function grafoDi(indice: Indice, personaId: string, opzioni: OpzioniGrafo = {}): GrafoRete | undefined {
   if (!indice.personaPerId.has(personaId)) return undefined;
-  const tutti = legamiDagliIncarichi(indice, opzioni);
+  const tutti = [...legamiDagliIncarichi(indice, opzioni), ...legamiDaCalciatore(indice)];
   const mie = new Set(tutti.filter((l) => l.personaId === personaId).map(chiaveDi));
   const legami = tutti.filter((l) => mie.has(chiaveDi(l)) && indice.personaPerId.has(l.personaId));
 
   const persone = new Set([personaId, ...legami.map((l) => l.personaId)]);
+  // Gli incarichi raccolti per persona una volta sola: `situazione` non li rilegge tutti per ogni nodo.
+  const perPersona = new Map<string, Incarico[]>();
+  for (const i of indice.incarichi) {
+    if (!persone.has(i.personaId)) continue;
+    const suoi = perPersona.get(i.personaId);
+    if (suoi) suoi.push(i);
+    else perPersona.set(i.personaId, [i]);
+  }
+  const incaricoOggi = (id: string) => situazione({ ...indice, incarichi: perPersona.get(id) ?? [] }, id).attuale;
   const nodi: NodoRete[] = [
     ...[...persone].map((id): NodoRete => ({
-      tipo: 'persona', id, persona: indice.personaPerId.get(id)!, incaricoOggi: situazione(indice, id).attuale,
+      tipo: 'persona', id, persona: indice.personaPerId.get(id)!, incaricoOggi: incaricoOggi(id),
     })),
     ...[...new Set(legami.map((l) => l.clubId))].map((id): NodoRete => ({
       tipo: 'club', id, club: indice.clubPerId.get(id)!, inDemo: !!indice.collocazione(id),
@@ -130,11 +143,23 @@ export function grafoDi(indice: Indice, personaId: string, opzioni: OpzioniGrafo
   return { centroId: personaId, nodi, legami };
 }
 
-/** MINIMO (F4): F5a rifinisce le frasi ("DS e allenatore", "lui DS, l'altro allenatore"). */
+/** I ruoli che nel "come" hanno un nome breve; gli altri usano il loro, con l'iniziale minuscola. */
+const NOMI_BREVI: Record<string, string> = {
+  'direttore-sportivo': 'DS',
+  allenatore: 'allenatore',
+  'scouting-prima-squadra': 'scout',
+  'scouting-settore-giovanile': 'scout',
+  'amministratore-delegato': 'amministratore delegato',
+};
+
+const nomeBreve = (c: Come) =>
+  c.tipo === 'calciatore' ? 'calciatore' : NOMI_BREVI[c.ruoloId] ?? c.ruolo.charAt(0).toLowerCase() + c.ruolo.slice(1);
+
+/** "compagni di squadra", "DS e allenatore", "entrambi: scout"; più ruoli della stessa persona: "DS/allenatore". */
 function descriviCome(mio: Come[], suo: Come[]): string {
-  if ([...mio, ...suo].every((c) => c.tipo === 'calciatore')) return 'compagni di squadra';
-  const nomi = (v: Come[]) => [...new Set(v.map((c) => (c.tipo === 'incarico' ? c.ruolo : 'calciatore')))].join(', ');
-  return `${nomi(mio)} e ${nomi(suo)}`;
+  const [a, b] = [mio, suo].map((v) => [...new Set(v.map(nomeBreve))].join('/'));
+  if (a !== b) return `${a} e ${b}`;
+  return a === 'calciatore' ? 'compagni di squadra' : `entrambi: ${a}`;
 }
 
 /** Senza doppioni (due incarichi nello stesso ruolo nella stessa stagione contano una volta). */
@@ -193,12 +218,12 @@ export function vistaPerPersona(grafo: GrafoRete, filtro: FiltroRete = 'tutti'):
   return { filtro, totale: tutte.length, righe };
 }
 
-/** DI PROVA (F4), completa F5a: club e stagioni in comune e conoscenze in comune, dai due grafi. */
+/** Club e stagioni in comune e conoscenze in comune, dai due grafi. Comprende i ruoli in più. */
 export function confronta(indice: Indice, aId: string, bId: string): Confronto | undefined {
   const a = indice.personaPerId.get(aId);
   const b = indice.personaPerId.get(bId);
   if (!a || !b || aId === bId) return undefined;
-  const reteDi = (id: string) => vistaPerPersona(grafoDi(indice, id, { soloStandard: true })!).righe;
+  const reteDi = (id: string) => vistaPerPersona(grafoDi(indice, id)!).righe;
   const diA = reteDi(aId);
   const diB = new Map(reteDi(bId).map((r) => [r.persona.id, r]));
 
