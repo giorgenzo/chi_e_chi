@@ -1,33 +1,42 @@
-// SEGNAPOSTO (F4): mostra i dati del servizio, senza design. La schermata vera è di F5d.
-import { Link, useParams } from 'react-router-dom';
+// Rete per persona (V2, fase F5d): una riga per persona collegata, filtro Tutti | Oggi con un incarico.
+// Le parti disegnate dai soli dati stanno in rete/VistaRete.tsx.
+import { useLocation, useParams, useSearchParams } from 'react-router-dom';
+import { StatoVuoto } from '../components/StatoVuoto';
 import { datiPronti, useDati } from '../data/dati';
 import { nomeCompleto } from '../domain/etichette';
-import { ROTTE, useIndietro } from '../lib/navigazione';
+import type { FiltroRete } from '../domain/rete';
+import { usePosizione } from '../lib/navigazione';
+import { Testata } from './rete/Testata';
+import { ElencoRete, SceltaFiltro } from './rete/VistaRete';
+import './rete/rete.css';
 
 export function Rete() {
   const { id = '' } = useParams();
-  const chiave = `rete:${id}`;
-  const rete = useDati(chiave, (s) => s.rete(id));
-  const indietro = useIndietro();
+  const { key } = useLocation();
+  const [query, setQuery] = useSearchParams();
+  const filtro: FiltroRete = query.get('filtro') === 'oggi' ? 'oggi' : 'tutti';
+
+  const chiave = `rete:${id}:${filtro}`;
+  const vista = useDati(chiave, (s) => s.rete(id, filtro));
+  const profilo = useDati(`f5d:profilo:${id}`, (s) => s.profilo(id));
+  // Tornando da un Profilo si ritrova il punto della lista.
+  usePosizione(`rete:${id}:${key}`, !!vista);
+
+  /** Il filtro non entra nella cronologia: Indietro torna alla schermata di prima. */
+  const cambiaFiltro = (f: FiltroRete) => setQuery(f === 'oggi' ? { filtro: f } : {}, { replace: true });
 
   return (
     <main className="schermata">
-      <header className="testata">
-        <button type="button" className="tasto-contorno tocco" onClick={indietro}>Indietro</button>
-        <h1 className="titolo">Rete</h1>
-      </header>
-      {!rete && datiPronti(chiave) && <p>Persona non trovata.</p>}
-      {rete && <p className="meta">{rete.totale} persone collegate</p>}
-      <ul>
-        {rete?.righe.map((r) => (
-          <li key={r.persona.id}>
-            <Link to={ROTTE.persona(r.persona.id)}>{nomeCompleto(r.persona)}</Link>
-            {r.incaricoOggi && ` (oggi: ${r.incaricoOggi.ruolo}, ${r.incaricoOggi.club.nome})`}
-            {' — '}
-            {r.comune.map((c) => `${c.club.nome} ${c.stagione} · ${c.come}`).join('; ')}
-          </li>
-        ))}
-      </ul>
+      <Testata titolo="Rete" />
+      {!vista && datiPronti(chiave) ? (
+        <StatoVuoto testo="Persona non trovata." conTasto />
+      ) : (
+        <>
+          {profilo && <p className="rete-di">{nomeCompleto(profilo.persona)}</p>}
+          <SceltaFiltro filtro={filtro} onFiltro={cambiaFiltro} />
+          {vista && <ElencoRete vista={vista} />}
+        </>
+      )}
     </main>
   );
 }
