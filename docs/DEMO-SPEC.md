@@ -25,7 +25,7 @@ Ancora aperto (non decidere): se il 19/12 la demo sarà un **racconto guidato** 
 
 ## Dati
 - **Club veri** della stagione 2026-27, composizione verificata sul web e confermata prima dell'uso. Stemmi segnaposto (iniziali nei colori sociali), mai loghi ufficiali.
-- **Classifica reale** (posizione, punti, partite giocate): **istantanea** presa da **Wikipedia in italiano** da uno script, rilanciato prima di ogni versione. Il telefono non chiama mai la fonte. Dettagli e piano B: `docs/F0-RISULTATI.md`.
+- **Classifica reale** (posizione, punti, partite giocate): **istantanea** presa da **Wikipedia in italiano** da uno script, rilanciato prima di ogni versione. Il telefono non chiama mai la fonte. Se la voce ha un errore noto, la correzione si **dichiara** in `scripts/classifica-voci.json` con il suo motivo, vale solo finché la voce riporta quel numero e resta scritta nel file della classifica (deciso il 13/12/2026: Sion, 30 punti invece di 29). Una fonte migliore è da cercare. Dettagli e piano B: `docs/F0-RISULTATI.md`.
 - I file della classifica sono sotto **CC BY-SA 4.0** e stanno **separati** dai dati inventati (persone, incarichi, fonti finte), che non ricadono sotto quella licenza.
 - **Persone inventate**. **Fonti e link inventati**, non apribili: al loro posto il pannello Fonte dice «Link disponibile con i dati reali». Con i dati demo l'unico link apribile è l'attribuzione della classifica, vera (lo chiede la licenza).
 - Ogni Incarico ha stagioni, **fonte**, **data di verifica** e **attendibilità**, visibili a tutti.

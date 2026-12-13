@@ -72,6 +72,16 @@ describe('coerenza dei dati della demo', () => {
 describe('la verifica di coerenza trova gli errori', () => {
   const conModifica = (f: (d: DatiDemo) => void) => { const d = structuredClone(dati()); f(d); return verificaCoerenza(d); };
 
+  it('classifica: stessa posizione solo a pari punti, e nessun buco', () => {
+    const conRighe = (righe: [posizione: number, punti: number][]) => conModifica((x) => {
+      const k = x.classifiche.find((c) => c.competizioneId === 'serie-a')!;
+      k.righe = righe.map(([posizione, punti], i) => ({ ...k.righe[i], posizione, punti }));
+    });
+    expect(conRighe([[1, 30], [2, 25], [2, 25], [4, 20]])).toEqual([]);
+    expect(conRighe([[1, 30], [2, 25], [2, 24], [4, 20]])).toContain('classifica serie-a: posizione ripetuta a punti diversi');
+    expect(conRighe([[1, 30], [3, 25], [4, 24]])).toContain('classifica serie-a: le posizioni non vanno da 1 a 3');
+  });
+
   it('persona con due incarichi attuali', () => {
     const errori = conModifica((d) => { d.incarichi.push({ ...d.incarichi[0], id: 'doppio', ruoloId: 'presidente', clubId: 'lugano' }); });
     expect(errori.some((e) => e.includes('incarichi attuali'))).toBe(true);

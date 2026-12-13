@@ -120,10 +120,27 @@ describe('controlli e corrispondenza dei nomi', () => {
     expect(controllaEAbbina(voceA, r, clubA).penalizzazioni).toEqual(['«Como»: 2 punti di penalizzazione']);
   });
 
-  it('nessuna correzione a mano: punti che non tornano fermano sempre lo script', () => {
+  it('correzione dichiarata: si applica solo finché la fonte riporta quel numero', () => {
     const r = righe();
     r[4] = { ...r[4], punti: 28 };
-    fallisceCon(() => controllaEAbbina(voceA, r, clubA), /Nessuna correzione a mano/);
+    const voce = { ...voceA, correzioni: { Como: { inTabella: 28, punti: 29, motivo: 'prova' } } };
+    const esito = controllaEAbbina(voce, r, clubA);
+    expect(esito.righe[4].punti).toBe(29);
+    expect(esito.correzioni).toEqual(['«Como»: 29 punti invece dei 28 della voce (prova)']);
+    // La voce viene sistemata: la correzione non si applica più e lo script lo dice.
+    const dopo = controllaEAbbina(voce, righe(), clubA);
+    expect(dopo.righe[4].punti).toBe(29);
+    expect(dopo.correzioni).toEqual([]);
+    expect(dopo.avvisi[0]).toMatch(/Como.*non si applica più/);
+    // Un altro numero sbagliato ferma lo script come sempre.
+    r[4] = { ...r[4], punti: 27 };
+    fallisceCon(() => controllaEAbbina(voce, r, clubA), /non tornano/);
+  });
+
+  it('senza correzione dichiarata, punti che non tornano fermano lo script', () => {
+    const r = righe();
+    r[4] = { ...r[4], punti: 28 };
+    fallisceCon(() => controllaEAbbina(voceA, r, clubA), /Va corretta la fonte/);
   });
 
   it('si ferma se le posizioni hanno buchi o parità a punti diversi', () => {
