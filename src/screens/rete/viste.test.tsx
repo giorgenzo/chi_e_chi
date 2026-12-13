@@ -1,0 +1,127 @@
+// Rete, scelta della persona e Confronto: dati di prova scritti qui, chiesti al servizio e disegnati senza browser.
+import type { ReactElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
+import { describe, expect, it, vi } from 'vitest';
+import { DemoDataService } from '../../data/DemoDataService';
+import { incarico, indiceDiProva, persona } from '../../domain/baseDiProva';
+import type { Confronto } from '../../domain/rete';
+import { CorpoConfronto } from './VistaConfronto';
+import { ElencoRete, SceltaFiltro } from './VistaRete';
+import { RisultatiScelta } from './VistaScelta';
+
+const passato = (dalla: string, alla = dalla) => ({ dalla, alla });
+
+const servizio = new DemoDataService({
+  ...indiceDiProva({
+    persone: [
+      persona('a', 'Aldo', 'Alfa'), persona('b', 'Bruno', 'Beta'), persona('c', 'Carlo', 'Gamma'),
+      persona('d', 'Dario', 'Delta'), persona('e', 'Elio', 'Epsilon'), persona('z', 'Zeno', 'Solo'),
+      persona('m1', 'Marco', 'Prova'), persona('m2', 'Marco', 'Prova'),
+    ],
+    incarichi: [
+      incarico('a', 'x', 'direttore-sportivo', passato('2019-20', '2022-23')),
+      // Oggi con un incarico: Epsilon (2 stagioni in comune) e Beta (1). Senza: Gamma (3) e Delta (1).
+      incarico('b', 'x', 'allenatore', passato('2019-20')),
+      incarico('b', 'y', 'allenatore'),
+      incarico('c', 'x', 'allenatore', passato('2019-20', '2021-22')),
+      incarico('d', 'x', 'allenatore', passato('2022-23')),
+      incarico('e', 'x', 'scouting-prima-squadra', passato('2020-21', '2021-22')),
+      incarico('e', 'y', 'direttore-sportivo'),
+      incarico('z', 'y', 'scouting-settore-giovanile', passato('2015-16')),
+      incarico('m1', 'y', 'scouting-prima-squadra'),
+      incarico('m2', 'y', 'allenatore', passato('2024-25')),
+    ],
+  }),
+  classifiche: [],
+});
+
+const html = (el: ReactElement) => renderToStaticMarkup(<MemoryRouter>{el}</MemoryRouter>);
+/** I nomi delle righe, nell'ordine in cui si vedono. */
+const nomi = (h: string) => [...h.matchAll(/<span class="nome">([^<]*)/g)].map((m) => m[1].trim());
+const link = (h: string) => [...h.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
+
+describe('Rete', () => {
+  it('prima chi ha un incarico oggi, poi chi ha più stagioni in comune', async () => {
+    const h = html(<ElencoRete vista={(await servizio.rete('a'))!} />);
+    expect(nomi(h)).toEqual(['Elio Epsilon', 'Bruno Beta', 'Carlo Gamma', 'Dario Delta']);
+    expect(h).toContain('4 persone collegate');
+    expect(h).toContain('Oggi: Direttore sportivo · Ipsilon');
+    expect(h).toContain('Ics 2019-20 – 2021-22 · ');
+  });
+
+  it('un tocco su una persona apre il suo Profilo', async () => {
+    const h = html(<ElencoRete vista={(await servizio.rete('a'))!} />);
+    expect(link(h)).toEqual(['/persona/e', '/persona/b', '/persona/c', '/persona/d']);
+  });
+
+  it('filtro «Oggi con un incarico»', async () => {
+    const h = html(<ElencoRete vista={(await servizio.rete('a', 'oggi'))!} />);
+    expect(nomi(h)).toEqual(['Elio Epsilon', 'Bruno Beta']);
+    expect(h).toContain('2 di 4 persone collegate');
+  });
+
+  it('il filtro scelto è segnato', () => {
+    const h = html(<SceltaFiltro filtro="oggi" onFiltro={vi.fn()} />);
+    expect(h).toMatch(/aria-pressed="false">Tutti</);
+    expect(h).toMatch(/aria-pressed="true">Oggi con un incarico</);
+  });
+
+  it('nessun collegamento, o nessuno oggi', async () => {
+    const vuota = (await servizio.rete('z'))!;
+    expect(html(<ElencoRete vista={{ ...vuota, totale: 0, righe: [] }} />)).toContain('Nessuna persona collegata');
+    expect(html(<ElencoRete vista={{ filtro: 'oggi', totale: 2, righe: [] }} />))
+      .toContain('Nessuna persona collegata ha un incarico oggi');
+  });
+});
+
+describe('scelta della persona', () => {
+  const scegli = async (testo: string) =>
+    html(<RisultatiScelta daId="a" trovate={await servizio.cercaPersone(testo, { escludi: 'a' })} />);
+
+  it('tollera un errore di battitura e distingue gli omonimi dall’incarico', async () => {
+    const h = await scegli('Marko Prova');
+    expect(nomi(h)).toEqual(['Marco Prova', 'Marco Prova']);
+    expect(h).toContain('Oggi: Scouting · Ipsilon');
+    expect(h).toContain('Ultimo incarico: Allenatore prima squadra · Ipsilon (2024-25)');
+    expect(link(h).sort()).toEqual(['/confronto/a/m1', '/confronto/a/m2']);
+  });
+
+  it('non propone la persona di partenza, e non trova i club', async () => {
+    expect(await scegli('Aldo Alfa')).toContain('Nessuna persona con questo nome');
+    expect(await scegli('Ics')).not.toContain('href=');
+  });
+});
+
+describe('Confronto', () => {
+  it('nessun punto in comune', async () => {
+    const h = html(<CorpoConfronto confronto={(await servizio.confronto('a', 'z'))!} />);
+    expect(h).toContain('Nessun club in comune e nessuna conoscenza in comune');
+    expect(h).not.toContain('Club e stagioni in comune');
+    expect(nomi(h)).toEqual(['Aldo Alfa', 'Zeno Solo']);
+  });
+
+  it('club in comune con i ruoli e conoscenze in comune', async () => {
+    const h = html(<CorpoConfronto confronto={(await servizio.confronto('a', 'c'))!} />);
+    expect(h).toContain('Aldo Alfa: Direttore sportivo');
+    expect(h).toContain('Carlo Gamma: Allenatore prima squadra');
+    expect(h).toContain('2019-20 – 2021-22');
+    expect(h).toContain('Con Aldo Alfa');
+    expect(h).toContain('Con Carlo Gamma');
+    expect(link(h)).toContain('/persona/e');
+  });
+
+  it('solo conoscenze, e legami da calciatore', () => {
+    const conoscenza = {
+      persona: persona('k', 'Kevin', 'Kappa'),
+      conA: [{ club: { id: 'x', nome: 'Ics' }, stagione: '2010-11', come: 'compagni di squadra' }],
+      conB: [],
+    };
+    const confronto = {
+      a: persona('a', 'Aldo', 'Alfa'), b: persona('z', 'Zeno', 'Solo'), inComune: [], conoscenze: [conoscenza],
+    } as unknown as Confronto;
+    const h = html(<CorpoConfronto confronto={confronto} />);
+    expect(h).toContain('Nessun club in comune</p>');
+    expect(h).toContain('Ics 2010-11 · compagni di squadra');
+  });
+});

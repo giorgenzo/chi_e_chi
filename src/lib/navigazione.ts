@@ -8,7 +8,16 @@ import { memoria } from '../store/archivio';
 export const ROTTE = {
   esplora: '/',
   club: (id: string) => `/club/${id}`,
+  novita: '/novita',
+  persona: (id: string) => `/persona/${id}`,
+  rete: (id: string) => `/persona/${id}/rete`,
+  /** Senza `altra` si sceglie la seconda persona. */
+  confronto: (id: string, altra?: string) => (altra ? `/confronto/${id}/${altra}` : `/confronto/${id}`),
 } as const;
+
+/** Le due voci della barra in basso (IPOTESI, DEMO-SPEC.md). Solo qui la barra si vede. */
+export const SEZIONI = [ROTTE.esplora, ROTTE.novita] as const;
+export type Sezione = (typeof SEZIONI)[number];
 
 /**
  * Pannelli dal basso. Stanno nella cronologia: il tasto Indietro chiude prima il pannello.
@@ -31,6 +40,8 @@ export interface StatoNav {
   tab?: Area;
   /** Pannello dal basso aperto sopra la pagina. */
   pannello?: Pannello;
+  /** La Novità è stata aperta dalla barra partendo da Esplora: tornare a Esplora è un passo indietro. */
+  daEsplora?: boolean;
 }
 
 export function useStatoNav(): StatoNav {
@@ -50,6 +61,21 @@ export function useIndietro() {
     if (indiceCronologia() > 0) navigate(-1);
     else navigate(ROTTE.esplora, { replace: true });
   }, [navigate]);
+}
+
+/**
+ * Passaggio tra le sezioni della barra. Esplora è la base: Novità si apre sopra (Indietro torna a Esplora)
+ * e tornare a Esplora dalla barra toglie quel passo invece di aggiungerne un altro.
+ */
+export function useVaiSezione() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  return useCallback((a: Sezione) => {
+    if (location.pathname === a) return;
+    if (a === ROTTE.novita) navigate(a, { state: { daEsplora: true } satisfies StatoNav });
+    else if ((location.state as StatoNav | null)?.daEsplora && indiceCronologia() > 0) navigate(-1);
+    else navigate(a, { replace: true });
+  }, [navigate, location.pathname, location.state]);
 }
 
 /** Apre e chiude i pannelli dal basso: il tasto Indietro chiude prima il pannello. */

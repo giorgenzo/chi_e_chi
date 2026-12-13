@@ -1,0 +1,11 @@
+/* Stili del Profilo persona (F5c). Righe, blocchi ed etichette sono quelli di styles/global.css. */
+.profilo-testa { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.profilo-testa .titolo { overflow-wrap: anywhere; }
+.profilo-situazione { margin: 0; font-size: var(--fs-15); color: var(--text-2); overflow-wrap: anywhere; }
+.profilo .sezione { margin-left: 2px; }
+
+/* Freccia verso la scheda del club, accanto alla voce. */
+.profilo-club { margin-right: 4px; align-self: center; color: var(--text-2); }
+
+.profilo-rete svg { color: var(--text-2); }
+.profilo-confronta { width: 100%; margin-top: 24px; font-size: var(--fs-15); }

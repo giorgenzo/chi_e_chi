@@ -2,7 +2,7 @@
 
 > Formato ispirato a awesome-design-md; regole prese da ui-ux-pro-max (profilo "CRM & anagrafica" + "Squadra/club sportivo", checklist mobile "pro").
 > Nome del progetto: **Chi è Chi**. L'app non mostra il nome a schermo: si riconosce dal logo.
-> Aggiornato all'08/12/2026 per la V1 della Demo 2 (Esplora + scheda club). Le parti della demo 1 legate ai recapiti sono state tolte (ADR 0002).
+> Aggiornato al 13/12/2026 per la V2 della Demo 2 (Profilo, Rete, Confronto, Novità). Le parti della demo 1 legate ai recapiti sono state tolte (ADR 0002).
 
 ## Overview
 
@@ -27,7 +27,7 @@ Regola dei 3 tocchi: dall'apertura all'organigramma di un club qualsiasi non ser
 |---|---|---|
 | `text-1` | `#F5F5F5` | Nomi, titoli |
 | `text-2` | `#A1A1A6` | Ruoli, città, date, punti (contrasto ≥ 4,5:1 su `surface-1`) |
-| `text-3` | `#8E8E93` | Stato **Non trovato**, testo segnaposto; contrasto ≥ 4,5:1 anche su `surface-2` |
+| `text-3` | `#8E8E93` | Testo segnaposto, icone degli stati vuoti; contrasto ≥ 4,5:1 anche su `surface-2` |
 
 ### Accento e semantici
 | Token | Valore | Uso |
@@ -106,7 +106,7 @@ Componenti condivisi (fase F1): `RigaPersona`, `EtichettaAttendibilita`, `Pannel
 Simbolo astratto originale (niente testo, niente elementi di club reali): monogramma geometrico in `accent` su `bg`. Usato in alto a sinistra in Esplora e come icona dell'app sulla schermata Home del telefono.
 
 ### Barra in basso
-**Non c'è in V1** (avrebbe una sola voce): arriva quando le sezioni sono almeno due. La vecchia barra Squadre · Novità · Preferiti · Recenti non esiste più.
+Due voci, **Esplora** e **Novità** (V2, *IPOTESI*; in V1 non c'era). Fissa in basso, sfondo `bg` con un divisore `border` sopra, rispetta la zona sicura. Ogni voce: icona 24px sopra il testo (13/600); scelta in `accent`, l'altra in `text-2`. Si vede **solo nelle due sezioni**: scheda club, Profilo, Rete e Confronto hanno ‹ Indietro e niente barra. Il contenuto e i messaggi brevi stanno sopra la barra, i pannelli dal basso la coprono. La vecchia barra Squadre · Novità · Preferiti · Recenti non esiste più.
 
 ### Selettori di Esplora
 Fissi in alto: **Paese ▸ Competizione ▸ Girone** (il girone solo dove esiste), controlli a segmenti. Ricordano l'ultima scelta. Un girone che esiste ma non è nella demo si vede come "Girone non incluso".
@@ -122,26 +122,46 @@ Riga su `surface-1`, altezza ~72px: striscia della zona a sinistra · posizione 
 - Intestazione: freccia indietro, stemma, nome club (22/700), competizione e girone, **posizione e punti**, "Aggiornato N giorni fa" (la verifica più recente tra i suoi dati). Nessun tasto Aggiorna.
 - Frecce ‹ › con l'indicatore "3 di 18 · Serie D Girone A": club precedente/successivo **nell'ordine di classifica** della lista di provenienza.
 - Tab **Prima squadra | Settore giovanile**: si cambiano **solo toccando**. Lo swipe orizzontale cambia club.
-- **Tutti i ruoli dell'organigramma sempre visibili**, nei tre stati (vedi Riga persona). Scouting: prime 2 persone, poi "+N" che apre l'elenco completo in un pannello dal basso.
-- Niente Recapito del club, niente "Altri dirigenti".
+- **Solo i ruoli con un nome o Vacanti** (F3e), in ordine di organigramma. Un ruolo senza dati non ha riga. Le altre persone della riga stanno dietro l'indicatore «persone +N», che apre l'elenco completo in un pannello dal basso.
+- **Co-presidente e Patron** (F3e): ruoli con la loro etichetta, nel «+N» del Presidente. Senza Presidente la riga porta il nome del ruolo vero.
+- Niente Recapito del club.
 
 ### Riga persona
 - Ruolo (13/500, `text-2`, una riga con i puntini) sopra, nome (17/600) sotto: va a capo (di norma fino a 2 righe) e **non si taglia mai**.
 - **Nessun tasto di contatto**: niente Chiama, WhatsApp, Aggiungi numero, menu ⋯, stellina.
-- Tre stati (*IPOTESI* su D2):
-  1. **Nome**, con l'etichetta di attendibilità solo se non è Alta. **Fonti discordanti**: i due nomi in sospeso, "Nome A o Nome B", con l'etichetta FONTI DISCORDANTI.
-  2. **Non trovato**: testo "Non trovato" in `text-3` (grigio, 500); la riga **non si tocca** (non c'è una fonte da mostrare).
-  3. **Vacante**: testo "Vacante" in `warning` (17/600) e sotto la nota della fonte (13, `text-2`, es. "Esonero, sostituto non ancora annunciato").
+- Due stati (F3e, deciso il 12/12/2026):
+  1. **Nome**, senza etichette di attendibilità (stanno nel pannello Fonte). **Fonti discordanti**: i due nomi in sospeso, "Nome A o Nome B", con l'etichetta FONTI DISCORDANTI.
+  2. **Vacante**: testo "Vacante" in `warning` (17/600) e sotto la nota della fonte (13, `text-2`, es. "Esonero, sostituto non ancora annunciato").
+- **Squadra seguita** (F3c): accanto al nome, dopo «·», in testo secondario (13/400, `text-2`, stile `.qualifica`): «U17», per scout e allenatori giovanili. Va a capo col nome.
 - **Riga secondaria** (F3b, solo scheda club), in testo secondario (13, `text-2`, come la nota del Vacante), sempre per intero: va a capo, non usa i puntini e non taglia i nomi lunghi (a 375px e con testo +30%).
   - «In carica dal GG/MM/AAAA»: dentro la riga del titolare, sotto il nome, solo se la fonte riporta la data di inizio nella stagione corrente.
-  - «Prima: Nome Cognome, fino al GG/MM/AAAA»: riga a parte (`riga precedente`, alta almeno 44px, senza separatore) sotto il titolare, sotto «Vacante» o sotto «Non trovato». Il tocco apre il pannello Fonte dell'incarico concluso. Nessun colore o etichetta nuovi.
-- In V1 il tocco sulla riga apre il **pannello Fonte**; da V2 aprirà il Profilo persona.
+  - «Prima: Nome Cognome, fino al GG/MM/AAAA»: riga a parte (`riga precedente`, alta almeno 44px, senza separatore) sotto il titolare o sotto «Vacante». Il tocco apre il pannello Fonte dell'incarico concluso. Nessun colore o etichetta nuovi.
+- Il tocco su un **nome** apre il **Profilo persona**; su **Vacante**, **Fonti discordanti** e «Prima: …» apre il **pannello Fonte**. Vale anche nell'elenco del «+N».
+
+### Profilo persona
+- ‹ Indietro, poi nome (22/700, mai tagliato), «Oggi: …» o «Ultimo incarico: …» (15, `text-2`; la stessa frase di Rete e Confronto) e i profili professionali come testo non apribile.
+- Sezioni in blocchi con etichetta maiuscola: Incarico attuale, Storico, Carriera da calciatore, Rete (conteggio e 3 nomi), poi il tasto contorno «Confronta con…» a tutta larghezza. Una sezione senza dati non compare.
+- Ogni voce apre la sua Fonte. I club della demo hanno accanto una **freccia separata** che apre la scheda; gli altri sono solo testo.
+
+### Rete
+- Nome della persona (17/600), controllo a segmenti **Tutti | Oggi con un incarico**, conteggio.
+- Una riga per persona collegata, tutta toccabile (apre il Profilo): nome, incarico di oggi (`text-1`), poi una riga «club stagioni · come» per ogni legame (13, `text-2`). Le stagioni di fila diventano un intervallo.
+
+### Confronto
+- Scelta della persona: campo a 16px minimo, risultati come righe della Rete (l'incarico distingue gli omonimi).
+- In cima le due persone, poi **Club e stagioni in comune** (con i ruoli di ciascuna) e **Conoscenze in comune** (con «Con Nome» sopra i legami di ognuna).
+
+### Novità
+- In cima il **riepilogo** degli ultimi 7 giorni (riquadro `surface-1`), conteggi per tipo con icona.
+- **Filtri** su due colonne, Ruolo a tutta riga: riquadri di almeno 52px con nome del filtro e valore, menu del telefono sopra; bordo `accent` quando il filtro è scelto.
+- **Card del cambio**: tipo con icona e «3 giorni fa», persona (17/600; «Vacante» in `warning`), ruolo, club con stemma, e sotto un divisore la fonte con la data e il tasto contorno **«Chi conosce?»** (apre la Rete). Il colore `warning` segna solo il vacante.
+- Senza risultati: stato vuoto «Nessun cambio con questi filtri». Nessun testo tagliato: tutto va a capo.
 
 ### Etichetta di attendibilità
-Pillola 11/700 maiuscola accanto al nome. **Media**: contorno `border`, testo `text-2`. **Fonti discordanti**: sfondo `warning-soft`, testo `warning`. **Alta**: non compare accanto al nome; nel pannello Fonte si mostra con sfondo `accent-soft` e testo `accent`.
+Pillola 11/700 maiuscola. In riga compare solo **Fonti discordanti** (sfondo `warning-soft`, testo `warning`). Nel pannello Fonte: **Alta** con sfondo `accent-soft` e testo `accent`, **Media** con contorno `border` e testo `text-2`.
 
 ### Pannello Fonte
-Pannello dal basso: chi (persona · ruolo · club, oppure "Ruolo vacante"), nome della fonte con icona, **indirizzo come testo** (non apribile: le fonti della demo sono inventate), "Verificato il 05/12/2026 (3 giorni fa)", attendibilità. Con Fonti discordanti mostra le due fonti una sotto l'altra. Si chiude toccando fuori o con Indietro.
+Pannello dal basso: chi (persona · ruolo · club, oppure "Ruolo vacante"), nome della fonte con icona, "Verificato il 05/12/2026 (3 giorni fa)", attendibilità. Con un indirizzo web vero il link «Apri articolo»; con le fonti inventate della demo «Link disponibile con i dati reali», non cliccabile. Con Fonti discordanti mostra le due fonti una sotto l'altra. Si chiude toccando fuori o con Indietro.
 
 ### Messaggi brevi (toast)
 In basso, sopra la zona sicura, 2,5 secondi.
@@ -172,7 +192,7 @@ Con `prefers-reduced-motion`: solo dissolvenze brevi, niente scorrimenti.
 ### Do
 - Mettere il nome della persona al centro di ogni elemento.
 - Un solo accento verde, per l'elemento scelto e la zona Promozione.
-- Mostrare sempre tutti i ruoli dell'organigramma: un ruolo senza nome si vede come Non trovato o Vacante, non sparisce.
+- Mostrare solo ciò che si sa: un nome o un Vacante con la sua fonte. Niente righe per dire che un dato manca.
 - Aree toccabili ≥ 44×44px, almeno 8px tra due tasti.
 - Icone SVG coerenti (stesso spessore), sempre con testo o etichetta accessibile.
 - Contrasto ≥ 4,5:1 verificato sul tema scuro.
@@ -182,7 +202,7 @@ Con `prefers-reduced-motion`: solo dissolvenze brevi, niente scorrimenti.
 - Nessun nome dell'app a schermo, nessuno splash, nessuna introduzione, nessuna etichetta "DEMO".
 - Nessun logo o elemento grafico ufficiale dei club.
 - Nessun recapito e nessun tasto di contatto (ADR 0002): niente telefoni, email, Chiama, WhatsApp, Aggiungi numero, Recenti.
-- Nessun link apribile tranne la riga di attribuzione della classifica: fonti e profili inventati si mostrano come testo.
+- Nessun link inventato apribile: con i dati demo l'unico link è l'attribuzione della classifica; fonti e profili inventati si mostrano come testo.
 - Nessuna emoji come icona.
 - Niente ombre, sfumature o effetti vetro.
 - Niente testo sotto 11px, niente testo grigio su grigio.

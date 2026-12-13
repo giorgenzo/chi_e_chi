@@ -6,10 +6,10 @@ import { RigaPersona, RigaPrecedente } from '../../components/RigaPersona';
 import { Stemma } from '../../components/Stemma';
 import type { RiferimentoFonte, SchedaClub } from '../../data/DataService';
 import { ETICHETTA_AREA } from '../../domain/etichette';
-import type { PostoOrganigramma } from '../../domain/organigramma';
+import { postiDellaRiga, type PostoOrganigramma } from '../../domain/organigramma';
 import type { Area } from '../../domain/types';
-import { fontiDellaRiga, fonteDelPrecedente, righeDelPosto } from '../../lib/righeOrganigramma';
-import { righeInVista, testoAggiornato, testoClassifica, testoIndicatore } from './logica';
+import { fonteDelPrecedente, righeDelPosto, type ContenutoRiga } from '../../lib/righeOrganigramma';
+import { rigaInVista, testoAggiornato, testoClassifica, testoIndicatore, toccoSullaRiga } from './logica';
 
 /** Dove sta il club nella lista di provenienza (vedi `useSequenzaClub`). */
 export interface Sfoglia {
@@ -67,33 +67,39 @@ export function TabAree({ aree, attiva, onTab }: { aree: Area[]; attiva: Area; o
   );
 }
 
+/** Le due cose che il tocco su una riga può aprire. */
+interface Tocchi {
+  onFonte: (rif: RiferimentoFonte[]) => void;
+  onProfilo: (personaId: string) => void;
+}
+
+/** Cosa fa il tocco su una riga e come lo dice a chi usa il lettore di schermo. */
+function tocco(c: ContenutoRiga, { onFonte, onProfilo }: Tocchi) {
+  const t = toccoSullaRiga(c);
+  return { apre: t.tipo, onApri: () => (t.tipo === 'profilo' ? onProfilo(t.personaId) : onFonte(t.rif)) };
+}
+
 /**
- * I ruoli di un'area, tutti, nei tre stati. Scouting: prime 2 persone, poi "+N".
- * Se qualcuno ha lasciato il ruolo, sotto compare "Prima: …". In V1 il tocco su una riga apre il pannello Fonte.
+ * I ruoli di un'area che hanno dati (un nome o "Vacante"): una riga per ruolo, con l'indicatore se ci sono altre persone.
+ * Se qualcuno ha lasciato il ruolo, sotto compare "Prima: …". Il tocco su un nome apre il Profilo;
+ * "Vacante", Fonti discordanti e "Prima: …" aprono il pannello Fonte.
+ * Un'area senza nessun ruolo con dati ha solo la riga "Nessun dato per questa sezione".
  */
-export function RuoliArea({ area, posti, onFonte, onElenco }: {
+export function RuoliArea({ area, posti, onFonte, onProfilo, onElenco }: Tocchi & {
   area: Area;
   posti: PostoOrganigramma[];
-  onFonte: (rif: RiferimentoFonte[]) => void;
   onElenco: (posto: PostoOrganigramma) => void;
 }) {
   return (
     <section className="blocco" role="tabpanel" id={`area-${area}`} aria-labelledby={`tab-${area}`}>
+      {posti.length === 0 && <p className="riga nessun-dato">Nessun dato per questa sezione</p>}
       {posti.flatMap((posto) => {
-        const { righe, altri, precedente } = righeInVista(posto);
-        const viste = righe.map((c, i) => (
-          <RigaPersona key={`${posto.ruolo.id}-${i}`} ruolo={posto.etichetta} contenuto={c}
-            onApri={c.tipo === 'non-trovato' ? undefined : () => onFonte(fontiDellaRiga(c))} />
-        ));
-        if (altri > 0) {
-          viste.push(
-            <button key={`${posto.ruolo.id}-altri`} type="button" className="riga tocco altri" onClick={() => onElenco(posto)}
-              aria-label={`${posto.etichetta}: altre ${altri} persone. Apri l'elenco completo`}>
-              <span className="corpo"><span className="piu">+{altri} {altri === 1 ? 'altro' : 'altri'}</span></span>
-              <IconaAvanti size={20} />
-            </button>,
-          );
-        }
+        const { riga, altri, precedente } = rigaInVista(posto);
+        const viste = [
+          <RigaPersona key={posto.ruolo.id} ruolo={posto.etichetta} contenuto={riga}
+            {...tocco(riga, { onFonte, onProfilo })}
+            altri={altri > 0 ? { quanti: altri, onApri: () => onElenco(posto) } : undefined} />,
+        ];
         if (precedente) {
           viste.push(
             <RigaPrecedente key={`${posto.ruolo.id}-prima`} ruolo={posto.etichetta} voce={precedente}
@@ -106,19 +112,32 @@ export function RuoliArea({ area, posti, onFonte, onElenco }: {
   );
 }
 
-/** Contenuto del pannello con l'elenco completo di un ruolo multiplo (Scouting). */
-export function ElencoPersone({ posto, onFonte }: { posto: PostoOrganigramma; onFonte: (rif: RiferimentoFonte[]) => void }) {
+/**
+ * Contenuto del pannello con l'elenco completo di una riga: ogni persona con l'etichetta del suo ruolo
+ * ("Presidente", "Patron"…). Il "Prima: …" della riga in vista sta già nella scheda; qui quello degli altri ruoli.
+ */
+export function ElencoPersone({ posto, onFonte, onProfilo }: Tocchi & { posto: PostoOrganigramma }) {
   return (
     <div className="blocco elenco-persone">
-      {righeDelPosto(posto).map((c, i) => (
-        <RigaPersona key={i} ruolo={posto.etichetta} contenuto={c} onApri={() => onFonte(fontiDellaRiga(c))} />
-      ))}
+      {postiDellaRiga(posto).flatMap((p, n) => {
+        const { precedente } = p;
+        const viste = righeDelPosto(p).map((c, i) => (
+          <RigaPersona key={`${p.ruolo.id}-${i}`} ruolo={p.etichetta} contenuto={c} {...tocco(c, { onFonte, onProfilo })} />
+        ));
+        if (n > 0 && precedente) {
+          viste.push(
+            <RigaPrecedente key={`${p.ruolo.id}-prima`} ruolo={p.etichetta} voce={precedente}
+              onApri={() => onFonte(fonteDelPrecedente(precedente))} />,
+          );
+        }
+        return viste;
+      })}
     </div>
   );
 }
 
 /** Il corpo della scheda, che si sfoglia con lo swipe: intestazione, frecce, tab e ruoli. */
-export function CorpoScheda({ scheda, sfoglia, tab, ora, onTab, onPrecedente, onSuccessivo, onFonte, onElenco, className, style, gestori, accenno }: {
+export function CorpoScheda({ scheda, sfoglia, tab, ora, onTab, onPrecedente, onSuccessivo, onFonte, onProfilo, onElenco, className, style, gestori, accenno }: Tocchi & {
   scheda: SchedaClub;
   sfoglia: Sfoglia;
   tab: Area;
@@ -126,7 +145,6 @@ export function CorpoScheda({ scheda, sfoglia, tab, ora, onTab, onPrecedente, on
   onTab: (a: Area) => void;
   onPrecedente: () => void;
   onSuccessivo: () => void;
-  onFonte: (rif: RiferimentoFonte[]) => void;
   onElenco: (posto: PostoOrganigramma) => void;
   className?: string;
   style?: CSSProperties;
@@ -141,7 +159,7 @@ export function CorpoScheda({ scheda, sfoglia, tab, ora, onTab, onPrecedente, on
         <TestaClub scheda={scheda} ora={ora} />
         <BarraSfoglia s={sfoglia} onPrecedente={onPrecedente} onSuccessivo={onSuccessivo} />
         <TabAree aree={scheda.organigramma.map((a) => a.area)} attiva={area.area} onTab={onTab} />
-        <RuoliArea area={area.area} posti={area.posti} onFonte={onFonte} onElenco={onElenco} />
+        <RuoliArea area={area.area} posti={area.posti} onFonte={onFonte} onProfilo={onProfilo} onElenco={onElenco} />
       </div>
     </div>
   );

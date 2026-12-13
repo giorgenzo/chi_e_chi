@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { TIPI_ZONA } from '../domain/etichette';
-import { costruisciOrganigramma } from '../domain/organigramma';
+import { dataRiferimento } from '../domain/novita';
+import { costruisciOrganigramma, postiDellaRiga } from '../domain/organigramma';
 import { inStagione } from '../domain/stagioni';
 import { caricaDatiDemo } from './caricaDemo';
 import { verificaCoerenza } from './coerenza';
 import type { DatiDemo } from './formatoFile';
 
-const ORA = new Date('2026-12-08T12:00:00Z');
+/** «Oggi» dei test è la data dei dati: così restano veri quando classifica e generatore si rilanciano. */
+const RIF = dataRiferimento(caricaDatiDemo().classifiche);
+const ORA = new Date(`${RIF}T12:00:00Z`);
 const dati = () => caricaDatiDemo(ORA);
 
 describe('coerenza dei dati della demo', () => {
@@ -22,7 +25,7 @@ describe('coerenza dei dati della demo', () => {
     for (const c of d.competizioni) expect(d.partecipazioni.some((p) => p.competizioneId === c.id)).toBe(true);
   });
 
-  it('ogni ruolo dell\'organigramma ha un nome, Non trovato o Vacante', () => {
+  it('compaiono solo ruoli con un nome o Vacanti', () => {
     for (const p of d.partecipazioni) {
       const competizione = d.competizioni.find((c) => c.id === p.competizioneId)!;
       const aree = costruisciOrganigramma({
@@ -31,17 +34,15 @@ describe('coerenza dei dati della demo', () => {
         vacanti: d.vacanti.filter((v) => v.clubId === p.clubId),
         persona: (id) => d.persone.find((x) => x.id === id),
       });
-      const posti = aree.flatMap((a) => a.posti);
-      expect(posti.length).toBe(d.ruoli.length);
-      for (const { stato } of posti) {
-        expect(['nome', 'non-trovato', 'vacante']).toContain(stato.tipo);
+      for (const { stato } of aree.flatMap((a) => a.posti).flatMap(postiDellaRiga)) {
+        expect(['nome', 'vacante']).toContain(stato.tipo);
         if (stato.tipo === 'nome') expect(stato.voci.length).toBeGreaterThan(0);
       }
     }
   });
 
   it('nessuna persona ha due incarichi attuali', () => {
-    const attuali = d.incarichi.filter((i) => inStagione(d.stagione, i.dalla, i.alla)).map((i) => i.personaId);
+    const attuali = d.incarichi.filter((i) => !i.fine && inStagione(d.stagione, i.dalla, i.alla)).map((i) => i.personaId);
     expect(new Set(attuali).size).toBe(attuali.length);
   });
 
@@ -61,7 +62,7 @@ describe('coerenza dei dati della demo', () => {
     for (const z of zone) expect(TIPI_ZONA).toContain(z.tipo);
   });
 
-  it('nei dati d\'esempio compaiono tutti e tre gli stati e le Fonti discordanti', () => {
+  it('nei dati d\'esempio compaiono Vacanti, Fonti discordanti e nomi Media', () => {
     expect(d.vacanti.length).toBeGreaterThan(0);
     expect(d.incarichi.some((i) => i.attendibilita === 'fonti-discordanti')).toBe(true);
     expect(d.incarichi.some((i) => i.attendibilita === 'media')).toBe(true);
@@ -70,6 +71,16 @@ describe('coerenza dei dati della demo', () => {
 
 describe('la verifica di coerenza trova gli errori', () => {
   const conModifica = (f: (d: DatiDemo) => void) => { const d = structuredClone(dati()); f(d); return verificaCoerenza(d); };
+
+  it('classifica: posizioni 1…N senza ripetizioni, anche a pari punti', () => {
+    const conRighe = (righe: [posizione: number, punti: number][]) => conModifica((x) => {
+      const k = x.classifiche.find((c) => c.competizioneId === 'serie-a')!;
+      k.righe = righe.map(([posizione, punti], i) => ({ ...k.righe[i], posizione, punti }));
+    });
+    expect(conRighe([[1, 30], [2, 25], [3, 25], [4, 20]])).toEqual([]);
+    expect(conRighe([[1, 30], [2, 25], [2, 25], [4, 20]])).toContain('classifica serie-a: posizioni ripetute');
+    expect(conRighe([[1, 30], [3, 25], [4, 24]])).toContain('classifica serie-a: le posizioni non vanno da 1 a 3');
+  });
 
   it('persona con due incarichi attuali', () => {
     const errori = conModifica((d) => { d.incarichi.push({ ...d.incarichi[0], id: 'doppio', ruoloId: 'presidente', clubId: 'lugano' }); });
@@ -93,6 +104,54 @@ describe('la verifica di coerenza trova gli errori', () => {
       d.vacanti.push({ id: 'v-x', clubId: i.clubId, ruoloId: i.ruoloId, stagione: d.stagione, fonteId: i.fonteId, verificatoIl: i.verificatoIl });
     });
     expect(errori.some((e) => e.includes('ha anche un nome'))).toBe(true);
+  });
+
+  it('ruolo vacante senza "dal", o con una data futura', () => {
+    expect(conModifica((d) => { delete d.vacanti[0].dal; }).some((e) => e.includes('senza la data "dal"'))).toBe(true);
+    expect(conModifica((d) => { d.vacanti[0].dal = '2027-06-01'; }).some((e) => e.includes('dopo la data di riferimento'))).toBe(true);
+    expect(conModifica((d) => { d.vacanti[0].dal = '2025-01-01'; }).some((e) => e.includes('non valida per la stagione'))).toBe(true);
+  });
+
+  it('Storico prima del 2016-17 e carriere prima del 1995-96 o al contrario', () => {
+    expect(conModifica((d) => { d.incarichi[0].dalla = '2015-16'; }).some((e) => e.includes('fuori dallo Storico'))).toBe(true);
+    expect(conModifica((d) => { d.carriere[0].dalla = '1994-95'; }).some((e) => e.includes('stagioni non valide'))).toBe(true);
+    expect(conModifica((d) => { d.carriere[0].dalla = '2010-11'; d.carriere[0].alla = '2009-10'; }).some((e) => e.includes('stagioni non valide'))).toBe(true);
+  });
+
+  describe('patron, co-presidenti e squadra seguita (F3c, F3e)', () => {
+    const titolareDi = (d: DatiDemo, ruoloId: string) => d.incarichi.find((i) => i.ruoloId === ruoloId && !i.fine && !i.qualifica)!;
+
+    it('i dati della demo hanno Patron e Co-presidenti, ruoli propri senza qualifica', () => {
+      const d = dati();
+      const extra = d.incarichi.filter((i) => i.ruoloId === 'patron' || i.ruoloId === 'co-presidente');
+      expect(extra.length).toBeGreaterThanOrEqual(3);
+      expect(extra.every((i) => i.qualifica === undefined)).toBe(true);
+    });
+
+    it('qualifica in un ruolo che non la prevede, o vuota', () => {
+      for (const ruoloId of ['presidente', 'patron', 'co-presidente', 'allenatore']) {
+        expect(conModifica((d) => { titolareDi(d, ruoloId).qualifica = 'U17'; }).some((e) => e.includes('non prevede una qualifica')), ruoloId).toBe(true);
+      }
+      expect(conModifica((d) => { titolareDi(d, 'capo-scouting').qualifica = ' '; }).some((e) => e.includes('qualifica vuota'))).toBe(true);
+    });
+
+    it('un secondo Presidente è un errore; come Patron è valido', () => {
+      const secondo = (ruoloId: string) => (d: DatiDemo) => {
+        const t = titolareDi(d, 'presidente');
+        d.persone.push({ id: 'p-extra', nome: 'Prova', cognome: 'Finto' });
+        // Un club senza Patron: il secondo "patron" nello stesso club sarebbe a sua volta un doppione.
+        d.incarichi.push({ ...t, id: 'inc-extra', personaId: 'p-extra', ruoloId });
+      };
+      expect(conModifica(secondo('presidente')).some((e) => e.includes('più persone in un ruolo singolo'))).toBe(true);
+      expect(conModifica(secondo('patron'))).toEqual([]);
+    });
+
+    it('un ruolo può stare solo nella riga di un ruolo principale della stessa area, che viene prima', () => {
+      const conRiga = (inRigaDi: string) => conModifica((d) => { d.ruoli.find((r) => r.id === 'patron')!.inRigaDi = inRigaDi; });
+      for (const sbagliato of ['nessuno', 'co-presidente', 'responsabile-settore-giovanile', 'allenatore']) {
+        expect(conRiga(sbagliato).some((e) => e.includes('non può stare nella riga')), sbagliato).toBe(true);
+      }
+    });
   });
 
   describe('incarichi conclusi (date inizio e fine)', () => {
@@ -130,8 +189,9 @@ describe('la verifica di coerenza trova gli errori', () => {
       expect(conModifica((d) => { sostituto(d).inizio = '2025-09-01'; }).some((e) => e.includes('fuori dalla prima stagione'))).toBe(true);
     });
 
-    it('date dopo la classifica o dopo la verifica', () => {
-      expect(conModifica((d) => { ex(d).fine = '2026-12-20'; }).some((e) => e.includes('non è prima della data della classifica'))).toBe(true);
+    it('date future o dopo la verifica', () => {
+      const domani = new Date(Date.parse(RIF) + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      expect(conModifica((d) => { ex(d).fine = domani; }).some((e) => e.includes('dopo la data di riferimento'))).toBe(true);
       expect(conModifica((d) => { ex(d).verificatoIl = '2026-01-01T10:30:00.000Z'; }).some((e) => e.includes('verificato'))).toBe(true);
     });
 

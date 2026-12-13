@@ -28,6 +28,15 @@ export interface VoceClassifica {
   clubAttesi: number;
   /** Nome usato da Wikipedia → id del club dell'app. */
   corrispondenze: Record<string, string>;
+  /** Errori noti della voce (nome usato da Wikipedia → punti giusti), dichiarati con il loro motivo. */
+  correzioni?: Record<string, Correzione>;
+}
+
+/** Si applica solo finché la fonte riporta `inTabella`: se quel numero cambia, smette da sola. */
+export interface Correzione {
+  inTabella: number;
+  punti: number;
+  motivo: string;
 }
 
 export class ErroreClassifica extends Error {
@@ -221,20 +230,35 @@ export interface EsitoControlli {
   avvisi: string[];
   /** Penalizzazioni applicate nel controllo dei punti. */
   penalizzazioni: string[];
+  /** Correzioni dichiarate e applicate a questa versione della voce. */
+  correzioni: string[];
 }
 
 /**
  * Controlla la tabella e abbina i nomi ai club dell'app.
  * Si ferma se: numero di club diverso dall'atteso, nome senza corrispondenza o ripetuto, club fuori
  * dalla competizione, posizioni non in ordine, punti ≠ 3 × V + N (meno la penalizzazione indicata nella
- * tabella accanto al nome). Nessuna correzione a mano: se i punti non tornano, lo script si ferma.
- * Posizione nell'app = posizione scritta nella fonte (a pari punti Wikipedia può ripeterla);
- * l'ordine delle righe è quello della tabella.
+ * tabella accanto al nome). Le sole correzioni ammesse sono quelle dichiarate in `voce.correzioni`.
+ * Posizione nell'app = indice della riga + 1, nell'ordine della tabella. La posizione scritta nella
+ * fonte serve solo al controllo dell'ordine (a pari punti Wikipedia può ripeterla).
  */
-export function controllaEAbbina(voce: VoceClassifica, righe: RigaWiki[], clubDellaCompetizione: string[]): EsitoControlli {
+export function controllaEAbbina(voce: VoceClassifica, lette: RigaWiki[], clubDellaCompetizione: string[]): EsitoControlli {
   const v = `Voce «${voce.titolo}»`;
   const avvisi: string[] = [];
   const penalizzazioni: string[] = [];
+  const correzioni: string[] = [];
+
+  // Le correzioni si applicano prima dei controlli: i conti devono tornare anche dopo.
+  const righe = lette.map((r) => {
+    const c = voce.correzioni?.[r.nome];
+    if (!c) return r;
+    if (r.punti !== c.inTabella) {
+      avvisi.push(`«${r.nome}»: la fonte ora dà ${r.punti} punti, la correzione ${c.inTabella} → ${c.punti} non si applica più (toglila da scripts/classifica-voci.json)`);
+      return r;
+    }
+    correzioni.push(`«${r.nome}»: ${c.punti} punti invece dei ${c.inTabella} della voce (${c.motivo})`);
+    return { ...r, punti: c.punti };
+  });
 
   if (righe.length !== voce.clubAttesi) {
     throw new ErroreClassifica(`${v}: la classifica ha ${righe.length} club, ne aspettavo ${voce.clubAttesi}.`);
@@ -253,7 +277,7 @@ export function controllaEAbbina(voce: VoceClassifica, righe: RigaWiki[], clubDe
     if (visti.has(clubId)) throw new ErroreClassifica(`${v}: il club "${clubId}" compare due volte.`);
     visti.add(clubId);
 
-    // Posizioni: 1…N, con le parità ammesse solo a pari punti.
+    // Posizioni della fonte: 1…N, con le parità ammesse solo a pari punti.
     const prima = righe[i - 1];
     const ok = i === 0
       ? r.posizione === 1
@@ -268,7 +292,7 @@ export function controllaEAbbina(voce: VoceClassifica, righe: RigaWiki[], clubDe
       if (r.punti !== attesi) {
         throw new ErroreClassifica(
           `${v}: i punti di «${r.nome}» non tornano: in tabella ${r.punti}, ma 3 × ${r.vinte} + ${r.pareggiate}` +
-          `${penalita ? ` − ${penalita}` : ''} = ${attesi}. Nessuna correzione a mano: va corretta la fonte, poi si rilancia lo script.`,
+          `${penalita ? ` − ${penalita}` : ''} = ${attesi}. Va corretta la fonte, oppure si dichiara la correzione (con il motivo) in scripts/classifica-voci.json.`,
         );
       }
       if (penalita) penalizzazioni.push(`«${r.nome}»: ${penalita} punti di penalizzazione`);
@@ -276,13 +300,13 @@ export function controllaEAbbina(voce: VoceClassifica, righe: RigaWiki[], clubDe
         avvisi.push(`«${r.nome}»: giocate ${r.giocate}, ma V + N + P = ${r.vinte + r.pareggiate + r.perse} (controlla la voce)`);
       }
     }
-    return { clubId, posizione: r.posizione, punti: r.punti, giocate: r.giocate };
+    return { clubId, posizione: i + 1, punti: r.punti, giocate: r.giocate };
   });
 
   for (const id of partecipanti) {
     if (!visti.has(id)) throw new ErroreClassifica(`${v}: il club "${id}" dell'app non compare nella classifica.`);
   }
-  return { righe: uscita, avvisi, penalizzazioni };
+  return { righe: uscita, avvisi, penalizzazioni, correzioni };
 }
 
 // ---------------------------------------------------------------------------
@@ -302,12 +326,15 @@ export function linkVersione(titolo: string, revid: number): string {
 
 export interface Revisione { revid: number; timestamp: string }
 
-export function fileClassifica(voce: VoceClassifica, stagione: string, righe: RigaClassifica[], rev: Revisione): FileClassifica {
+export function fileClassifica(
+  voce: VoceClassifica, stagione: string, righe: RigaClassifica[], rev: Revisione, correzioni: string[] = [],
+): FileClassifica {
   return {
     _nota:
       `Istantanea della classifica dalla voce «${voce.titolo}» di Wikipedia in italiano (versione ${rev.revid}). ` +
       `Questo file è distribuito con licenza ${LICENZA} (${LICENZA_URL}), come la fonte; i dati inventati della demo stanno in altri file. ` +
-      `Dati rielaborati: posizioni come nella fonte (a pari punti possono ripetersi), righe nell'ordine della tabella. ` +
+      `Dati rielaborati: posizioni rinumerate 1..N nell'ordine della tabella; a pari punti la voce può ripeterle. ` +
+      (correzioni.length ? `Correzioni rispetto alla voce: ${correzioni.join('; ')}. ` : '') +
       `Scritto da scripts/classifica.ts (npm run classifica): non modificare a mano.`,
     competizioneId: voce.competizioneId,
     stagione,
@@ -374,7 +401,7 @@ export async function revisioneCorrente(chiedi: Chiedi, titolo: string): Promise
 /** Scarica e controlla una classifica, leggendo sempre la stessa versione (oldid) della voce. */
 export async function scaricaClassifica(
   chiedi: Chiedi, voce: VoceClassifica, stagione: string, clubDellaCompetizione: string[],
-): Promise<{ file: FileClassifica; avvisi: string[]; penalizzazioni: string[]; revisione: Revisione }> {
+): Promise<{ file: FileClassifica; avvisi: string[]; penalizzazioni: string[]; correzioni: string[]; revisione: Revisione }> {
   const revisione = await revisioneCorrente(chiedi, voce.titolo);
   const oldid = String(revisione.revid);
 
@@ -387,5 +414,8 @@ export async function scaricaClassifica(
 
   const righe = leggiTabella(t.parse.text, voce.titolo);
   const esito = controllaEAbbina(voce, righe, clubDellaCompetizione);
-  return { file: fileClassifica(voce, stagione, esito.righe, revisione), avvisi: esito.avvisi, penalizzazioni: esito.penalizzazioni, revisione };
+  return {
+    file: fileClassifica(voce, stagione, esito.righe, revisione, esito.correzioni),
+    avvisi: esito.avvisi, penalizzazioni: esito.penalizzazioni, correzioni: esito.correzioni, revisione,
+  };
 }

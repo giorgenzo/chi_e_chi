@@ -3,13 +3,16 @@
 Per il meeting del **19/12/2026**. Cosa e perché: `docs/REQUISITI-v2.md`. Fasi e tempi: `docs/PIANO-DEMO-2.md`. Termini: `CONTEXT.md`. Stile: `DESIGN.md`. Recapiti: `docs/adr/0002`.
 La demo 1 (rubrica, Chiama, WhatsApp, Recenti) resta nella storia git (commit `3b63cec`); i suoi dettagli di interazione ancora validi sono riportati in fondo.
 
-La Demo 2 si rilascia **a piccoli passi**: ogni versione viene approvata prima della successiva. Questa spec descrive **solo le versioni decise**. Il resto è elencato in "Da decidere dopo il riscontro" e non si costruisce finché non viene approvato.
+La Demo 2 si rilascia **a piccoli passi**: ogni versione viene approvata prima della successiva. Questa spec descrive **solo le versioni decise** (le scelte del committente dell'11/12/2026 sono segnate come tali). Il resto è elencato in "Da decidere dopo il riscontro" e non si costruisce finché non viene approvato.
 Le scelte segnate **IPOTESI** dipendono da decisioni ancora aperte nei requisiti: si confermano o si cambiano con il procuratore.
 
 | Versione | Contenuto | Stato |
 |---|---|---|
-| **V1** | Esplora + scheda club (organigramma, nomi con attendibilità, Non trovato, Vacante, fonte) | Decisa |
-| **V2** | Profilo persona, Rete, Confronto | Decisa; si prepara durante l'attesa del riscontro su V1, si pubblica solo dopo |
+| **V1** | Esplora + scheda club (organigramma, nomi con attendibilità, Vacante, fonte) | Decisa |
+| **F3c** | Scheda club: «Ruoli in più», solo se presenti, e squadra di riferimento nel settore giovanile (si aggiunge a V1 e V2) | Decisa l'11/12/2026 |
+| **F3d** | Scheda club più pulita: indicatore delle persone in più, attendibilità e link nel pannello Fonte | Decisa il 12/12/2026 |
+| **F3e** | Niente «Non trovato»: un ruolo senza dati non compare. Patron e Co-presidente ruoli propri | Decisa il 12/12/2026 |
+| **V2** | Profilo persona, Rete, Confronto, **Novità**, barra in basso (Esplora · Novità) | Decisa; si prepara durante l'attesa del riscontro su V1, si pubblica solo dopo |
 | Dopo | Vedi "Da decidere dopo il riscontro" | Da decidere |
 
 Ancora aperto (non decidere): se il 19/12 la demo sarà un **racconto guidato** o una **prova libera**.
@@ -22,12 +25,12 @@ Ancora aperto (non decidere): se il 19/12 la demo sarà un **racconto guidato** 
 
 ## Dati
 - **Club veri** della stagione 2026-27, composizione verificata sul web e confermata prima dell'uso. Stemmi segnaposto (iniziali nei colori sociali), mai loghi ufficiali.
-- **Classifica reale** (posizione, punti, partite giocate): **istantanea** presa da **Wikipedia in italiano** da uno script, rilanciato prima di ogni versione. Il telefono non chiama mai la fonte. Dettagli e piano B: `docs/F0-RISULTATI.md`.
+- **Classifica reale** (posizione, punti, partite giocate): **istantanea** presa da **Wikipedia in italiano** da uno script, rilanciato prima di ogni versione. Il telefono non chiama mai la fonte. Se la voce ha un errore noto, la correzione si **dichiara** in `scripts/classifica-voci.json` con il suo motivo, vale solo finché la voce riporta quel numero e resta scritta nel file della classifica (deciso il 13/12/2026: Sion, 30 punti invece di 29). Una fonte migliore è da cercare. Dettagli e piano B: `docs/F0-RISULTATI.md`.
 - I file della classifica sono sotto **CC BY-SA 4.0** e stanno **separati** dai dati inventati (persone, incarichi, fonti finte), che non ricadono sotto quella licenza.
-- **Persone inventate**. **Fonti e link inventati**, non apribili: si vedono come testo, non come link. Unica eccezione: il link di attribuzione della classifica, vero e apribile (lo chiede la licenza).
+- **Persone inventate**. **Fonti e link inventati**, non apribili: al loro posto il pannello Fonte dice «Link disponibile con i dati reali». Con i dati demo l'unico link apribile è l'attribuzione della classifica, vera (lo chiede la licenza).
 - Ogni Incarico ha stagioni, **fonte**, **data di verifica** e **attendibilità**, visibili a tutti.
 - **Buchi realistici**: in Serie D molti ruoli restano senza nome, con percentuali vicine all'Excel del procuratore (vedi piano, F2c); in Serie A e Super League i buchi sono meno.
-- Date degli incarichi espresse "giorni fa" rispetto all'apertura, così la demo appare sempre aggiornata. La classifica invece mostra la sua data vera ("Classifica al 07/12").
+- `inizio` e `fine` degli incarichi e `dal` dei ruoli vacanti sono date fisse, **contate dalla data di riferimento dei dati** (`dataRiferimento()`). Solo le date di **verifica** restano «giorni fa» rispetto all'apertura, così la demo appare sempre aggiornata. La classifica mostra la sua data vera ("Classifica al 07/12").
 - **Nessun recapito**.
 
 ### Club per versione
@@ -40,17 +43,18 @@ I gironi non inclusi si vedono come "Girone non incluso".
 Nomi svizzeri in italiano dove la stampa italiana li usa (Basilea, Zurigo, Losanna, Lucerna, San Gallo). Il Vaduz è un club del Liechtenstein: compare sotto Svizzera ▸ Super League. Colori non verificati: grigio neutro.
 
 ## Organigramma
-Uguale per tutti i club, ruoli vuoti compresi.
+Uguale per tutti i club; a schermo compaiono solo i ruoli con un nome o «Vacante» (F3e).
 
 | Prima squadra | Settore giovanile |
 |---|---|
-| Presidente / CEO | Responsabile settore giovanile |
+| Presidente | Responsabile settore giovanile |
 | Direttore sportivo | Scouting (0…N) |
 | Scouting (0…N) | Allenatore {squadra giovanile principale} |
 | Allenatore prima squadra | |
 
 - **Squadra giovanile principale**: *Primavera* (Serie A, B), *Juniores Nazionale U19* (Serie D), *U21* (Svizzera); Serie C *IPOTESI* (D5 aperta, non serve in V1).
-- **Ruoli in più**: si aggiunge un ruolo solo se in F0 risulta che lo hanno **quasi tutti** i club del campione (regola di conteggio nel piano, fase F0b). I casi rari (patron, co-presidenti, direttore operativo, seconde squadre come Milan Futuro…) **non entrano**: diventano domande per il procuratore.
+- **Ruoli in più** (D1 decisa in parte, deciso dal committente l'11/12/2026; sostituisce la regola F0b del «quasi tutti i club»): si mostrano **solo quando la fonte li riporta**, nelle sezioni indicate sotto (fase F3c). Prima squadra: **Direttore generale**, **Amministratore delegato** (se distinto dal presidente), **Direttore operativo**; **Co-presidente** e **Patron**, ruoli propri nella riga del Presidente (F3e). Settore giovanile: **Coordinatore** e **Capo scouting**. Restano **fuori** gli altri ruoli (per esempio Responsabile area tecnica).
+- **Seconde squadre**: fanno parte del settore giovanile del club principale (deciso l'11/12/2026). Nella demo non ce ne sono.
 - Ruoli ed etichette stanno nei dati, per paese e competizione: aggiungerne uno dopo la risposta del procuratore non richiede di cambiare le schermate.
 
 ---
@@ -58,7 +62,7 @@ Uguale per tutti i club, ruoli vuoti compresi.
 ## V1 — Esplora + scheda club
 
 ### Navigazione
-- L'app si apre su **Esplora**. In V1 **non c'è la barra in basso** (avrebbe una sola voce): arriva quando le sezioni sono almeno due.
+- L'app si apre su **Esplora**. In V1 **non c'è la barra in basso** (avrebbe una sola voce): arriva con la V2, quando le sezioni sono due (Esplora e Novità).
 
 ### Esplora
 - Selettori fissi in alto: **Paese ▸ Competizione ▸ Girone** (il girone solo dove esiste). Ricordano l'ultima scelta.
@@ -69,23 +73,53 @@ Uguale per tutti i club, ruoli vuoti compresi.
 ### Scheda club
 - Intestazione: frecce ‹ ›, stemma, nome, competizione e girone, **posizione e punti**, "Aggiornato N giorni fa" (la verifica più recente tra i suoi incarichi).
 - Tab **Prima squadra | Settore giovanile**, cambiabili solo toccandole.
-- **Tutti i ruoli dell'organigramma sempre visibili**, in uno di tre stati — *IPOTESI* su D2 (decisione aperta, da confermare con il procuratore):
-  1. **Nome con attendibilità**: Alta o Media. Caso particolare: **Fonti discordanti**, con i due nominativi in sospeso.
-  2. **Non trovato** (in grigio): le fonti non dicono chi ricopre il ruolo; non sappiamo se è scoperto. È ciò che nell'Excel del procuratore è "Non verificato" senza nome.
-  3. **Vacante**: il ruolo è certamente scoperto (es. esonero o dimissioni senza sostituto), con la sua fonte.
-- **Chi ha lasciato il ruolo** (F3b, solo nella scheda club): se nella stagione corrente c'è un **incarico concluso** (con la data di fine), sotto il ruolo compare la riga secondaria «Prima: Nome Cognome, fino al GG/MM/AAAA». Sta sotto il titolare attuale, sotto «Vacante» o sotto «Non trovato»; toccandola si apre il pannello **Fonte** dell'incarico concluso. Se il titolare attuale è in carica da una data della stagione corrente, sotto il suo nome c'è «In carica dal GG/MM/AAAA». Senza ex titolare e senza data nessuna riga in più. Il profilo persona (storico completo) resta V2.
-- **Scouting**: prime 2 persone, poi "+N" che apre l'elenco completo in un pannello dal basso.
-- **Attendibilità** — *IPOTESI* (D2): etichetta accanto al nome solo se non è Alta (Media, Fonti discordanti). "Non verificato" non compare accanto a un nome: senza nome il ruolo è "Non trovato".
-- Toccando l'etichetta (o la riga, in V1) si apre il pannello **Fonte**: nome della fonte, indirizzo (testo, non apribile), data di verifica, attendibilità.
+- **Solo i ruoli con un dato** (F3e, deciso il 12/12/2026; sostituisce la D2 dell'11/12). Vale per tutti i ruoli, standard e in più, in uno di due stati:
+  1. **Nome**: l'attendibilità (Alta o Media) si legge nel pannello Fonte. Caso particolare: **Fonti discordanti**, con i due nominativi in sospeso e l'etichetta in riga.
+  2. **Vacante**: il ruolo è certamente scoperto (es. esonero o dimissioni senza sostituto), con la sua fonte.
+- Un ruolo senza incarichi in corso e non Vacante **non compare**: «Non trovato» non esiste più. Vale anche se resta solo chi l'ha lasciato (incarico concluso). Le due tab ci sono sempre; una tab senza ruoli mostra la riga grigia «Nessun dato per questa sezione» (deciso il 12/12/2026).
+- **Chi ha lasciato il ruolo** (F3b, solo nella scheda club): se nella stagione corrente c'è un **incarico concluso** (con la data di fine), sotto il ruolo compare la riga secondaria «Prima: Nome Cognome, fino al GG/MM/AAAA». Sta sotto il titolare attuale o sotto «Vacante»; toccandola si apre il pannello **Fonte** dell'incarico concluso. Se il titolare attuale è in carica da una data della stagione corrente, sotto il suo nome c'è «In carica dal GG/MM/AAAA». Senza ex titolare e senza data nessuna riga in più. Il profilo persona (storico completo) resta V2.
+- **Persone in più nella stessa riga** (F3d, F3e: co-presidenti e patron nella riga del Presidente, Scouting, allenatori delle altre squadre giovanili): **una riga sola** con il titolare (o la prima persona) e accanto un **indicatore** con l'icona «persone» e il numero delle altre («+2»), con area di tocco di almeno 44px. Toccando l'indicatore si apre dal basso l'elenco completo, ogni persona con l'etichetta del suo ruolo e l'eventuale squadra seguita; nell'elenco il tocco fa quello che fa nella scheda.
+- **Attendibilità** (D2, rivista con F3d): nessuna etichetta Alta o Media in riga. In riga restano **Vacante** e **Fonti discordanti**. «Non verificato» non compare: senza nome il ruolo non c'è.
+- **Il tocco** (V2): su un **nome** si apre il **Profilo persona** (in V1 apriva la fonte); su **Vacante**, **Fonti discordanti** e «Prima: …» si apre il pannello **Fonte**. Il pannello Fonte ha: nome della fonte, data di verifica, attendibilità con una frase che la spiega e, se la fonte ha un indirizzo web http(s) vero, il link **«Apri articolo»** (nuova scheda, `rel="noopener noreferrer"`). Gli indirizzi dei dati demo sono inventati: «Link disponibile con i dati reali», non cliccabile. Mai recapiti di persone.
 - Swipe orizzontale o frecce ‹ › per il club successivo o precedente **nell'ordine di classifica** del girone di provenienza.
-- Niente "Altri dirigenti" (D1 aperta).
+- **Ruoli in più** (F3c, D1 decisa in parte; ipotesi di schermata confermate l'11/12/2026). Seguono la regola di tutti: senza dato **nessuna riga**; con dato, nome, attendibilità e Fonte come gli altri. Nessun altro ruolo fuori organigramma.
+  1. **Prima squadra**, dopo «Presidente»: «Direttore generale», «Amministratore delegato / CEO», «Direttore operativo». L'etichetta «Presidente / CEO» diventa **«Presidente»** (il CEO ha la sua riga).
+  2. **Co-presidente** e **Patron** sono **ruoli propri** (F3e), con il loro nome come etichetta, e stanno nella parte «+N» del **Presidente**: in riga solo il Presidente, nell'elenco gli altri, ciascuno con la sua etichetta (prima i Co-presidenti, poi il Patron). Se il Presidente manca, la riga mostra il ruolo vero («Co-presidente» o «Patron»), mai «Presidente»; se il Presidente è Vacante, la riga resta «Presidente · Vacante» con gli altri nel «+N». Nei dati: `inRigaDi` sul ruolo.
+  3. **Settore giovanile**, dopo «Responsabile settore giovanile»: «Coordinatore settore giovanile» e «Capo scouting». La riga «Scouting» resta com'è.
+  4. **Squadra di riferimento** nel settore giovanile. Non è la squadra giovanile principale: sono due cose.
+     - Accanto a ogni **scout** del settore giovanile (e al Capo scouting, se ne ha una) compare in testo secondario la **squadra che segue** (per esempio «U17»), in riga per il primo e nell'elenco per gli altri.
+     - Sotto l'allenatore della squadra giovanile principale, solo se presenti, gli **allenatori delle altre squadre giovanili**: una riga con l'indicatore; nell'elenco ciascuno con la sua squadra («U17», «U16»).
+     - L'elenco delle squadre giovanili possibili è un **dato per competizione** in `struttura.json` (Serie A: Primavera, U18, U17, U16, U15; Serie D: Juniores Nazionale U19 e poche categorie regionali; Super League: U21, U19, U18, U17, U16), non scritto nelle schermate.
+  - **Dettagli**: dentro un ruolo viene prima chi non ha una squadra seguita; poi le squadre giovanili nell'ordine di `squadreGiovanili` in `struttura.json` (U18, U17, U16…). La qualifica sull'incarico serve **solo** per la squadra seguita (scout e allenatori giovanili). Un ruolo di cui resta soltanto chi l'ha lasciato (incarico concluso), senza Vacante, non compare.
+  5. I ruoli in più **entrano nel Confronto tra persone** (deciso il 13/12/2026): club e stagioni in comune con i rispettivi ruoli, anche Direttore generale, Amministratore delegato, Direttore operativo, Patron, Co-presidente, Coordinatore e Capo scouting. `REQUISITI-v2.md` §3.2 parla del confronto tra **club** e non cambia. Possono avere «Prima: …, fino al…» come gli altri (nell'elenco, per chi sta nel «+N»).
 
 ### Riga persona
-Ruolo sopra (1 riga, con i puntini se lungo), nome sotto (fino a 2 righe, mai tagliato), etichetta di attendibilità. Nessun tasto di contatto. In V1 il tocco apre il pannello Fonte; da V2 apre il Profilo persona. Sotto la riga possono comparire «In carica dal GG/MM/AAAA» (dentro la riga) e, come riga a parte, «Prima: Nome Cognome, fino al GG/MM/AAAA».
+Ruolo sopra (1 riga, con i puntini se lungo), nome sotto (fino a 2 righe, mai tagliato); l'etichetta solo per «Fonti discordanti». Accanto alla riga, se ci sono altre persone, l'indicatore. Nessun tasto di contatto. Il tocco sul nome apre il Profilo persona (in V1 il pannello Fonte); Vacante, Fonti discordanti e «Prima: …» aprono il pannello Fonte. Accanto al nome può comparire la **squadra seguita**, piccola e secondaria («· U17»). Sotto la riga possono comparire «In carica dal GG/MM/AAAA» (dentro la riga) e, come riga a parte, «Prima: Nome Cognome, fino al GG/MM/AAAA».
 
 ---
 
-## V2 — Profilo persona, Rete, Confronto
+## V2 — Profilo persona, Rete, Confronto, Novità
+
+### Navigazione (V2)
+- **Barra in basso con due voci: Esplora e Novità** — *IPOTESI*, da confermare con il procuratore. **Cerca e Seguiti restano fuori** (vedi "Da decidere dopo il riscontro").
+- Profilo, Rete e Confronto si aprono da Esplora (scheda club) e da Novità, non hanno una voce nella barra.
+- **Dove si vede la barra** (scelto in F4, *IPOTESI*): solo in **Esplora** e **Novità**. Scheda club, Profilo, Rete e Confronto sono schermate interne, con ‹ Indietro e senza barra: più spazio ai nomi (`DESIGN.md`). Voce scelta in `accent`.
+- **Indietro**: da Novità si torna a Esplora; toccare «Esplora» nella barra fa lo stesso passo, senza allungare la cronologia.
+- Rotte: `/novita`, `/persona/:id`, `/persona/:id/rete`, `/confronto/:id` (scelta della seconda persona), `/confronto/:id/:altra`.
+
+### Contratto dati (F4)
+Il servizio dati (`src/data/DataService.ts`) calcola, le schermate chiedono:
+- `dataRiferimento()`: «oggi» della demo è la data dell'istantanea della classifica più recente, non quella del telefono (*IPOTESI*).
+- `novita(filtri)`, `riepilogoSettimana(filtri)`, `opzioniNovita(filtri)`: filtri per paese, competizione, girone, ruolo. Calcolo in `src/domain/novita.ts`.
+- `profilo(id)`, `cercaPersone(testo, {escludi})`, `grafoRete(id)`, `rete(id, 'tutti' | 'oggi')`, `confronto(a, b)`. Rete e confronto in `src/domain/rete.ts` (versione minima, la completa F5a).
+
+Regole dei Cambi (decise il 13/12/2026):
+- I Cambi non si salvano: incarico con `inizio` = nuovo incarico; con `fine` = uscita; ruolo vacante = vacante.
+- Fine di un ruolo e inizio di un altro, stessa persona e stesso club, entro **30 giorni** = un solo **cambio di ruolo**.
+- Data di un vacante: nei dati finti c'è **sempre** `dal` (lo scrive F5b). Come ripiego, se manca: l'ultima uscita da quel ruolo, altrimenti la verifica (non oltre «oggi»).
+- Uscita e vacante dello stesso giorno sono **due** cambi.
+- Solo la **stagione corrente** e nessuna data futura. Il riepilogo conta gli ultimi 7 giorni, con gli stessi filtri (*IPOTESI*).
+- Il paese di un cambio è quello della competizione (il Vaduz sta sotto la Svizzera).
 
 ### Profilo persona
 - Si apre toccando un nome nella scheda club (e nella Rete).
@@ -100,8 +134,11 @@ Ruolo sopra (1 riga, con i puntini se lungo), nome sotto (fino a 2 righe, mai ta
 - I club dello storico che non sono nella demo si vedono come testo, non toccabili.
 
 ### Rete
-- Persone collegate a quella del profilo (stesso club, stessa stagione, qualunque ruolo), **raggruppate per club e stagione**, dalla più recente: "Chievo · 2010-11" → "Luca Bassi · compagni di squadra", "Paolo Neri · lui DS, l'altro allenatore".
-- *IPOTESI*: filtro in alto **Tutti | Oggi con un incarico**.
+Mostrata **per persona** (deciso dal committente l'11/12/2026, **punto di partenza da rivalutare** dopo il riscontro).
+- **Una riga per persona collegata** a quella del profilo (stesso club, stessa stagione, qualunque ruolo).
+- **Ordine**: in cima chi ha un **incarico oggi**; poi chi ha **più stagioni in comune**.
+- Sotto il nome: **club, stagioni e come si sono conosciuti**, per esempio "Chievo 2010-11 · compagni di squadra", "Novara 2022-23 · DS e allenatore".
+- Filtro in alto **Tutti | Oggi con un incarico**.
 - Un tocco su una persona apre il suo profilo.
 
 ### Confronto tra due persone
@@ -113,19 +150,27 @@ Ruolo sopra (1 riga, con i puntini se lungo), nome sotto (fino a 2 righe, mai ta
 ### Dati in più per V2
 - Storico degli incarichi dal 2016-17 e carriere da calciatore dal 1995-96.
 - Carriere costruite apposta per far emergere la rete (le "trame" sono nel piano, fase F5b), compresi due omonimi e collegamenti con la Svizzera.
+- **Cambi finti** per Novità (fase F5b), coerenti con lo storico, con fonte e data: N giorni prima della **data di riferimento dei dati** (`dataRiferimento()`).
+
+### Novità
+Passa da "Da decidere dopo il riscontro" alla V2 (deciso dal committente l'11/12/2026). Seconda voce della barra in basso.
+- **Elenco dei cambi** dal più recente, ognuno con icona, persona, ruolo, club, **fonte e data**. Quattro tipi: **nuovo incarico**, **uscita**, **ruolo vacante**, **cambio di ruolo nello stesso club**.
+- **Riepilogo della settimana** in cima, **per tipo** di cambio (es. "2 nuovi incarichi, 1 uscita, 3 ruoli vacanti"); con il filtro Ruolo i conteggi sono di quel ruolo.
+- **Filtri**: paese, competizione, girone, ruolo. **Niente «solo seguiti»**: Seguiti non c'è. Nel solo filtro Ruolo il ruolo «Allenatore squadra giovanile» si chiama «Allenatore altre squadre giovanili», per non confonderlo con quello della squadra giovanile principale.
+- **«Chi conosce?»** su un cambio apre la **Rete della persona** (vedi sopra).
+- Un tocco sulla persona apre il Profilo; un tocco sul club apre la scheda club (se è nella demo).
 
 ---
 
 ## Da decidere dopo il riscontro del procuratore
 Non si costruiscono finché non vengono approvati.
-- Barra in basso con più sezioni.
+- Barra in basso con più di due voci (Cerca, Seguiti).
 - **Cerca** (club, persone attuali e dello storico, filtri ruolo, paese, competizione, ex calciatore).
-- **Novità** (4 tipi di cambio, riepilogo della settimana, filtri, "Chi conosce?").
 - **Seguiti** e tasto Segui.
 - **Segnala**, coda **Da approvare**, **Utenti**, login simulato (Admin / Collaboratore).
 - Vista **Per ruolo** ("tutti i DS della Serie C") e filtro **ruoli vacanti** in Esplora.
 - Altre competizioni e gironi (Serie B, Serie C, Challenge League…).
-- Ruoli rari emersi in F0.
+- Altri ruoli fuori organigramma oltre a quelli decisi (D1).
 
 ## Dettagli di interazione (dalla demo 1, ancora validi)
 
@@ -146,7 +191,7 @@ Non si costruiscono finché non vengono approvati.
 
 ## Tecnologia (base per l'app vera)
 - React + TypeScript + Vite, HashRouter. Pubblicazione su GitHub Pages da `main`, solo con ok esplicito.
-- **Servizio dati**: le schermate chiedono club, classifica, organigramma (V1), profilo, rete, confronto (V2). Nella demo l'implementazione legge i file JSON e calcola la rete in memoria; nell'app vera chiamerà il backend (stack da decidere, D3) senza toccare le schermate.
+- **Servizio dati**: le schermate chiedono club, classifica, organigramma (V1), profilo, rete, confronto, novità (V2). Nella demo l'implementazione legge i file JSON e calcola la rete in memoria; nell'app vera chiamerà il backend (stack da decidere, D3) senza toccare le schermate.
 - **Dati**: un generatore ripetibile (seme fisso) crea persone e incarichi finti; uno script separato salva l'istantanea della classifica reale. Entrambi producono file JSON dentro l'app.
 
 ## Limiti noti della demo

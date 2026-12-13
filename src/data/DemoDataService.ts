@@ -1,10 +1,22 @@
 import { zonaPer, zoneDi } from '../domain/classifica';
-import { etichettaCompetizione, nomeRuolo } from '../domain/etichette';
+import { etichettaCompetizione, nomeCompleto, nomeRuolo } from '../domain/etichette';
+import { creaIndice, type Indice } from '../domain/indice';
+import {
+  dataRiferimento, filtraCambi, opzioniFiltri, ricavaCambi, riepiloga, type FiltriNovita,
+} from '../domain/novita';
 import { costruisciOrganigramma, ultimaVerifica } from '../domain/organigramma';
+import { carriera, personaDi, situazione } from '../domain/profilo';
+import { confronta, grafoDi, vistaPerPersona, type FiltroRete, type GrafoRete } from '../domain/rete';
 import type { Club, Competizione, Persona } from '../domain/types';
+import { punteggio } from '../lib/ricerca';
 import { caricaDatiDemo } from './caricaDemo';
-import type { ClassificaGirone, DataService, DettaglioFonte, RiferimentoFonte, SchedaClub } from './DataService';
+import type {
+  ClassificaGirone, DataService, DettaglioFonte, PersonaTrovata, ProfiloPersona, RiferimentoFonte, SchedaClub,
+} from './DataService';
 import type { DatiDemo } from './formatoFile';
+
+/** Quante persone al massimo mostra la scelta della persona. */
+const MAX_PERSONE = 20;
 
 /**
  * Servizio dati della demo: legge i file JSON e calcola in memoria.
@@ -14,11 +26,15 @@ export class DemoDataService implements DataService {
   private readonly d: DatiDemo;
   private readonly club: Map<string, Club>;
   private readonly persone: Map<string, Persona>;
+  private readonly indice: Indice;
+  /** I dati della demo non cambiano: un grafo si calcola una volta per persona. */
+  private readonly grafi = new Map<string, GrafoRete>();
 
   constructor(dati: DatiDemo = caricaDatiDemo()) {
     this.d = dati;
     this.club = new Map(dati.club.map((c) => [c.id, c]));
     this.persone = new Map(dati.persone.map((p) => [p.id, p]));
+    this.indice = creaIndice(dati);
   }
 
   async paesi() {
@@ -63,19 +79,90 @@ export class DemoDataService implements DataService {
   }
 
   async fonte(rif: RiferimentoFonte): Promise<DettaglioFonte | undefined> {
-    const dato = rif.tipo === 'incarico'
-      ? this.d.incarichi.find((i) => i.id === rif.id)
-      : this.d.vacanti.find((v) => v.id === rif.id);
+    const dato = rif.tipo === 'incarico' ? this.d.incarichi.find((i) => i.id === rif.id)
+      : rif.tipo === 'vacante' ? this.d.vacanti.find((v) => v.id === rif.id)
+      : this.d.carriere.find((c) => c.id === rif.id);
     if (!dato) return undefined;
     const fonte = this.d.fonti.find((f) => f.id === dato.fonteId);
     const club = this.club.get(dato.clubId);
-    const ruolo = this.d.ruoli.find((r) => r.id === dato.ruoloId);
-    if (!fonte || !club || !ruolo) return undefined;
-    const base = { rif, fonte, club, verificatoIl: dato.verificatoIl, ruolo: nomeRuolo(ruolo, this.competizioneDi(club.id)) };
+    const ruolo = 'ruoloId' in dato ? this.d.ruoli.find((r) => r.id === dato.ruoloId) : undefined;
+    if (!fonte || !club || ('ruoloId' in dato && !ruolo)) return undefined;
+    const base = {
+      rif, fonte, club, verificatoIl: dato.verificatoIl,
+      ruolo: ruolo ? nomeRuolo(ruolo, this.competizioneDi(club.id)) : 'Calciatore',
+    };
     if ('personaId' in dato) {
       return copia({ ...base, attendibilita: dato.attendibilita, persona: this.persone.get(dato.personaId) });
     }
     return copia({ ...base, nota: dato.nota });
+  }
+
+  // --- V2 ---
+
+  async dataRiferimento() {
+    return dataRiferimento(this.d.classifiche);
+  }
+
+  async novita(filtri?: FiltriNovita) {
+    return copia(this.cambi(filtri));
+  }
+
+  async riepilogoSettimana(filtri?: FiltriNovita) {
+    return riepiloga(this.cambi(filtri), dataRiferimento(this.d.classifiche));
+  }
+
+  async opzioniNovita(filtri?: FiltriNovita) {
+    return opzioniFiltri(this.indice, filtri);
+  }
+
+  async profilo(personaId: string): Promise<ProfiloPersona | undefined> {
+    const persona = personaDi(this.indice, personaId);
+    if (!persona) return undefined;
+    const rete = vistaPerPersona(this.grafo(personaId)!);
+    return copia({
+      persona,
+      ...situazione(this.indice, personaId),
+      carriera: carriera(this.indice, personaId),
+      rete: { totale: rete.totale, anteprima: rete.righe.slice(0, 3) },
+    });
+  }
+
+  async cercaPersone(testo: string, opzioni: { escludi?: string } = {}): Promise<PersonaTrovata[]> {
+    const trovate = this.d.persone
+      .flatMap((persona) => {
+        const p = persona.id === opzioni.escludi ? null : punteggio(testo, nomeCompleto(persona));
+        return p === null ? [] : [{ persona, p }];
+      })
+      .sort((a, b) => a.p - b.p || a.persona.cognome.localeCompare(b.persona.cognome, 'it') ||
+        a.persona.nome.localeCompare(b.persona.nome, 'it'))
+      .slice(0, MAX_PERSONE);
+    return copia(trovate.map(({ persona }) => {
+      const { attuale, ultimo } = situazione(this.indice, persona.id);
+      return { persona, incarico: attuale ?? ultimo, oggi: !!attuale };
+    }));
+  }
+
+  async grafoRete(personaId: string) {
+    return copia(this.grafo(personaId));
+  }
+
+  async rete(personaId: string, filtro?: FiltroRete) {
+    const grafo = this.grafo(personaId);
+    return copia(grafo && vistaPerPersona(grafo, filtro));
+  }
+
+  async confronto(aId: string, bId: string) {
+    return copia(confronta(this.indice, aId, bId));
+  }
+
+  private cambi(filtri?: FiltriNovita) {
+    return filtraCambi(ricavaCambi(this.indice, dataRiferimento(this.d.classifiche)), filtri);
+  }
+
+  private grafo(personaId: string): GrafoRete | undefined {
+    const pronto = this.grafi.get(personaId) ?? grafoDi(this.indice, personaId);
+    if (pronto) this.grafi.set(personaId, pronto);
+    return pronto;
   }
 
   private competizioneDi(clubId: string): Competizione | undefined {

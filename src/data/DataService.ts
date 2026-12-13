@@ -1,8 +1,13 @@
+import type { Cambio, FiltriNovita, OpzioniNovita, RiepilogoSettimana } from '../domain/novita';
 import type { AreaOrganigramma } from '../domain/organigramma';
+import type { VoceCarriera, VoceStorico } from '../domain/profilo';
+import type { Collegato, Confronto, FiltroRete, GrafoRete, VistaRete } from '../domain/rete';
 import type {
   Attendibilita, Attribuzione, Club, Competizione, DataIso, Fonte, Girone, Paese, Persona,
-  RigaClassifica, Stagione, Zona,
+  RiferimentoFonte, RigaClassifica, Stagione, Zona,
 } from '../domain/types';
+
+export type { RiferimentoFonte };
 
 /** Una riga di classifica con il suo Club e la zona in cui cade. */
 export interface RigaClassificaClub extends RigaClassifica {
@@ -36,14 +41,11 @@ export interface SchedaClub {
   etichetta: string;
   /** Posizione, punti e zona; assente se la classifica non ha il club. */
   classifica?: RigaClassificaClub;
-  /** Prima squadra, poi Settore giovanile: ogni ruolo è sempre presente, in uno dei tre stati. */
+  /** Prima squadra, poi Settore giovanile: solo i ruoli con un nome o Vacanti (un'area può essere vuota). */
   organigramma: AreaOrganigramma[];
   /** La verifica più recente tra i dati dell'organigramma ("Aggiornato N giorni fa"). */
   ultimaVerifica?: DataIso;
 }
-
-/** Di quale dato si chiede la fonte: un Incarico o un Ruolo vacante. */
-export type RiferimentoFonte = { tipo: 'incarico'; id: string } | { tipo: 'vacante'; id: string };
 
 /** Contenuto del pannello Fonte. */
 export interface DettaglioFonte {
@@ -61,8 +63,31 @@ export interface DettaglioFonte {
   nota?: string;
 }
 
+/** Tutto ciò che serve al Profilo persona. */
+export interface ProfiloPersona {
+  persona: Persona;
+  /** L'Incarico attuale ("Oggi: DS · Novara"). */
+  attuale?: VoceStorico;
+  /** L'ultimo Incarico, solo se non ce n'è uno attuale. */
+  ultimo?: VoceStorico;
+  /** Incarichi passati, dal più recente (compreso `ultimo`). */
+  storico: VoceStorico[];
+  carriera: VoceCarriera[];
+  /** Quante persone sono collegate e le prime tre della Rete. */
+  rete: { totale: number; anteprima: Collegato[] };
+}
+
+/** Un risultato della scelta della persona: con l'incarico si distinguono gli omonimi. */
+export interface PersonaTrovata {
+  persona: Persona;
+  /** L'incarico attuale o, se non c'è, l'ultimo. Assente per chi è stato solo calciatore. */
+  incarico?: VoceStorico;
+  /** Vero se `incarico` è quello attuale. */
+  oggi: boolean;
+}
+
 /**
- * Unico punto da cui le schermate leggono i dati (V1).
+ * Unico punto da cui le schermate leggono i dati (V1 e V2).
  * Le schermate chiedono, non calcolano: zone, organigramma e stati arrivano già pronti.
  * Nella demo l'implementazione legge i file JSON; nell'app vera chiamerà il backend.
  */
@@ -75,6 +100,27 @@ export interface DataService {
   classifica(competizioneId: string, gironeId?: string): Promise<ClassificaGirone | undefined>;
   /** Scheda di un Club della stagione corrente. Assente = club non nella demo. */
   schedaClub(clubId: string): Promise<SchedaClub | undefined>;
-  /** Fonte di un Incarico o di un Ruolo vacante. */
+  /** Fonte di un Incarico, di un Ruolo vacante o di un periodo della Carriera da calciatore. */
   fonte(rif: RiferimentoFonte): Promise<DettaglioFonte | undefined>;
+
+  // --- V2 ---
+
+  /** «Oggi» per la Novità: la data a cui sono fermi i dati, non quella del telefono. */
+  dataRiferimento(): Promise<DataIso>;
+  /** I Cambi della stagione corrente, dal più recente. Nessuno con data futura. */
+  novita(filtri?: FiltriNovita): Promise<Cambio[]>;
+  /** Conteggi per tipo negli ultimi 7 giorni, con gli stessi filtri. */
+  riepilogoSettimana(filtri?: FiltriNovita): Promise<RiepilogoSettimana>;
+  /** Le voci dei filtri della Novità, coerenti con la scelta fatta. */
+  opzioniNovita(filtri?: FiltriNovita): Promise<OpzioniNovita>;
+  /** Profilo di una Persona. Assente = persona sconosciuta. */
+  profilo(personaId: string): Promise<ProfiloPersona | undefined>;
+  /** Scelta della persona: solo persone, per nome e cognome, con un errore di battitura tollerato. */
+  cercaPersone(testo: string, opzioni?: { escludi?: string }): Promise<PersonaTrovata[]>;
+  /** La Rete di una Persona come grafo (persone, club, stagioni e legami). */
+  grafoRete(personaId: string): Promise<GrafoRete | undefined>;
+  /** La Rete per persona, una riga per collegato, ricavata dal grafo. */
+  rete(personaId: string, filtro?: FiltroRete): Promise<VistaRete | undefined>;
+  /** Confronto tra due Persone diverse. Assente = una delle due è sconosciuta, o è la stessa. */
+  confronto(aId: string, bId: string): Promise<Confronto | undefined>;
 }

@@ -34,9 +34,10 @@ try {
     const partecipanti = club.partecipazioni
       .filter((p) => p.stagione === stagione && p.competizioneId === voce.competizioneId && p.gironeId === voce.gironeId)
       .map((p) => p.clubId);
-    const { file, avvisi, penalizzazioni, revisione } = await scaricaClassifica(chiedi, voce, stagione, partecipanti);
+    const { file, avvisi, penalizzazioni, correzioni, revisione } = await scaricaClassifica(chiedi, voce, stagione, partecipanti);
     console.log(`✓ «${voce.titolo}» · revid ${revisione.revid} · versione del ${file.attribuzione.dataVersione} · ${file.righe.length} club`);
     for (const p of penalizzazioni) console.log(`    penalizzazione: ${p}`);
+    for (const c of correzioni) console.log(`    correzione: ${c}`);
     for (const a of avvisi) console.log(`    da controllare: ${a}`);
     pronti.push({ percorso: join(radice, 'src/data/demo/classifiche', voce.file), contenuto: JSON.stringify(file, null, 2) + '\n' });
   }

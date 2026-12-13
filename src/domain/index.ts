@@ -4,3 +4,7 @@ export * from './etichette';
 export * from './stagioni';
 export * from './classifica';
 export * from './organigramma';
+export * from './indice';
+export * from './profilo';
+export * from './rete';
+export * from './novita';

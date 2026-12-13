@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
+import type { FiltroRete } from '../domain/rete';
 import type { DataService, RiferimentoFonte } from './DataService';
 
 const DataContext = createContext<DataService | null>(null);
@@ -73,6 +74,9 @@ export const chiavi = {
   classifica: (competizioneId: string, gironeId?: string) => `classifica:${competizioneId}|${gironeId ?? ''}`,
   scheda: (clubId: string) => `scheda:${clubId}`,
   fonte: (rif: RiferimentoFonte) => `fonte:${rif.tipo}:${rif.id}`,
+  profilo: (personaId: string) => `profilo:${personaId}`,
+  rete: (personaId: string, filtro: FiltroRete) => `rete:${personaId}:${filtro}`,
+  confronto: (aId: string, bId: string) => `confronto:${aId}:${bId}`,
 };
 
 export const usePaesi = () => useDati(chiavi.paesi(), (s) => s.paesi());

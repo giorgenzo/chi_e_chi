@@ -1,9 +1,24 @@
+import type { TipoCambio } from './novita';
 import type { Area, Attendibilita, Club, Competizione, Girone, Persona, Ruolo, TipoZona, Zona } from './types';
 
 export const ETICHETTA_ATTENDIBILITA: Record<Attendibilita, string> = {
   alta: 'Alta',
   media: 'Media',
   'fonti-discordanti': 'Fonti discordanti',
+};
+
+/** La frase che spiega l'etichetta, nel pannello Fonte. */
+export const SPIEGAZIONE_ATTENDIBILITA: Record<Attendibilita, string> = {
+  alta: 'Confermata da una fonte ufficiale o da un comunicato.',
+  media: 'Riportata da una fonte secondaria identificabile.',
+  'fonti-discordanti': 'Le fonti sono in contrasto: il nome resta in sospeso.',
+};
+
+export const ETICHETTA_CAMBIO: Record<TipoCambio, string> = {
+  'nuovo-incarico': 'Nuovo incarico',
+  uscita: 'Uscita',
+  'ruolo-vacante': 'Ruolo vacante',
+  'cambio-ruolo': 'Cambio di ruolo',
 };
 
 export const ETICHETTA_AREA: Record<Area, string> = {

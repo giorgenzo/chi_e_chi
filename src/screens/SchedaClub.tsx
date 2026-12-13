@@ -1,5 +1,6 @@
 // Scheda club (V1, fase F2b): intestazione, frecce ‹ › e swipe nell'ordine di classifica,
-// tab Prima squadra | Settore giovanile, tutti i ruoli nei tre stati, Scouting "+N", pannello Fonte.
+// tab Prima squadra | Settore giovanile, i ruoli con un nome o Vacanti, indicatore delle persone in più,
+// pannello Fonte e, toccando un nome, il Profilo persona.
 // Le parti disegnate dai soli dati stanno in scheda/VistaScheda.tsx, la logica in scheda/logica.ts.
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -9,10 +10,10 @@ import { StatoVuoto } from '../components/StatoVuoto';
 import type { RiferimentoFonte } from '../data/DataService';
 import { chiavi, datiPronti, useSchedaClub } from '../data/dati';
 import { ETICHETTA_AREA } from '../domain/etichette';
-import type { PostoOrganigramma } from '../domain/organigramma';
+import { postiDellaRiga, type PostoOrganigramma } from '../domain/organigramma';
 import type { Area } from '../domain/types';
 import { useSequenzaClub } from '../lib/listaScheda';
-import { useIndietro, usePannello, useStatoNav, type StatoNav } from '../lib/navigazione';
+import { ROTTE, useIndietro, usePannello, useStatoNav, type StatoNav } from '../lib/navigazione';
 import { useSwipe } from '../lib/swipe';
 import { leggi, scrivi } from '../store/archivio';
 import { pannelloElenco, passoIndietro, postoDelPannello, tabAttiva } from './scheda/logica';
@@ -80,6 +81,7 @@ export function SchedaClub() {
     navigate(location.pathname + location.search, { replace: true, state: { ...stato, tab } satisfies StatoNav });
   };
   const apriFonte = (rif: RiferimentoFonte[]) => { if (rif.length > 0) apri({ tipo: 'fonte', rif }); };
+  const apriProfilo = (personaId: string) => navigate(ROTTE.persona(personaId));
   const apriElenco = (posto: PostoOrganigramma) => apri(pannelloElenco(id, posto.ruolo.id));
 
   const testata = (
@@ -112,6 +114,7 @@ export function SchedaClub() {
         onPrecedente={precedente}
         onSuccessivo={successivo}
         onFonte={apriFonte}
+        onProfilo={apriProfilo}
         onElenco={apriElenco}
         className={animazione}
         style={swipe.stile}
@@ -122,7 +125,7 @@ export function SchedaClub() {
       {elenco && (
         <Foglio titolo={elenco.posto.etichetta} onChiudi={chiudi}
           sottotitolo={`${ETICHETTA_AREA[elenco.area]} · ${scheda.club.nome} · ${persone(elenco.posto)}`}>
-          <ElencoPersone posto={elenco.posto} onFonte={apriFonte} />
+          <ElencoPersone posto={elenco.posto} onFonte={apriFonte} onProfilo={apriProfilo} />
         </Foglio>
       )}
     </main>
@@ -130,6 +133,6 @@ export function SchedaClub() {
 }
 
 function persone(posto: PostoOrganigramma): string {
-  const n = posto.stato.tipo === 'nome' ? posto.stato.voci.length : 0;
+  const n = postiDellaRiga(posto).reduce((somma, p) => somma + (p.stato.tipo === 'nome' ? p.stato.voci.length : 0), 0);
   return n === 1 ? '1 persona' : `${n} persone`;
 }
