@@ -84,14 +84,18 @@ describe('sezioni della voce', () => {
 describe('controlli e corrispondenza dei nomi', () => {
   const righe = () => leggiTabella(serieA, 'Serie A 2026-2027');
 
-  it('abbina i nomi, tiene l\'ordine della tabella e la posizione scritta nella fonte (pari merito compresi)', () => {
-    const fonte = righe();
-    const { righe: r, avvisi } = controllaEAbbina(voceA, fonte, clubA);
-    expect(r.map((x) => x.posizione)).toEqual(fonte.map((x) => x.posizione));
+  it('abbina i nomi, tiene l\'ordine della tabella e rinumera le posizioni 1…N', () => {
+    const { righe: r, avvisi } = controllaEAbbina(voceA, righe(), clubA);
     expect(r.map((x) => [x.clubId, x.posizione, x.punti, x.giocate])).toEqual([
-      ['lazio', 1, 36, 14], ['roma', 2, 33, 14], ['inter', 2, 33, 14], ['milan', 2, 33, 14], ['como', 5, 29, 14],
+      ['lazio', 1, 36, 14], ['roma', 2, 33, 14], ['inter', 3, 33, 14], ['milan', 4, 33, 14], ['como', 5, 29, 14],
     ]);
     expect(avvisi).toEqual([]);
+  });
+
+  it('tre club a pari punti con la stessa posizione nella fonte escono 2, 3, 4', () => {
+    const fonte = righe();
+    expect(fonte.slice(1, 4).map((x) => [x.posizione, x.punti])).toEqual([[2, 33], [2, 33], [2, 33]]);
+    expect(controllaEAbbina(voceA, fonte, clubA).righe.slice(1, 4).map((x) => x.posizione)).toEqual([2, 3, 4]);
   });
 
   it('si ferma se un nome non è nella tabella di corrispondenza', () => {
@@ -221,16 +225,12 @@ describe('istantanee salvate nel repository', () => {
     }
   });
 
-  it('numero di club atteso, posizioni della fonte (parità solo a pari punti), tutti i club della competizione', () => {
+  it('numero di club atteso, posizioni 1…N, tutti i club della competizione', () => {
     for (const voce of VOCI) {
       const k = file[`../../src/data/demo/classifiche/${voce.file}`];
       expect(k.attribuzione.titolo).toBe(voce.titolo);
       expect(k.righe).toHaveLength(voce.clubAttesi);
-      k.righe.forEach((r, i) => {
-        const prima = k.righe[i - 1];
-        const ok = i === 0 ? r.posizione === 1 : r.posizione === i + 1 || (r.posizione === prima.posizione && r.punti === prima.punti);
-        expect(ok, `${voce.file}: riga ${i + 1}`).toBe(true);
-      });
+      expect(k.righe.map((r) => r.posizione), voce.file).toEqual(k.righe.map((_, i) => i + 1));
       const attesi = CLUB.partecipazioni.filter((p) => p.competizioneId === voce.competizioneId && p.gironeId === voce.gironeId).map((p) => p.clubId);
       expect(new Set(k.righe.map((r) => r.clubId))).toEqual(new Set(attesi));
     }

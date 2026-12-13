@@ -1,13 +1,7 @@
-# Resoconto F6: integrazione V2 in `demo2/v2` (13/12/2026) — completata
+# Resoconto: posizioni a pari punti rinumerate 1..N (13/12/2026), su `demo2/v2`
 
-**Merge**: i 5 rami F5 uniti senza conflitti (344 test verdi, build ok). Rifiniture «Per F6» (`e6f4e34`) e documenti (`997cfda`).
-**Classifica**: le tre passano. Sion a 30 punti (la voce dice 29) con correzione dichiarata in `scripts/classifica-voci.json`, decisa da Giorgio.
-**Corretto in più**: la verifica di coerenza rifiutava i pari posizione (oggi Inter e Milan); ora li ammette a pari punti.
-**Dati**: data di riferimento **13/12**, **11 cambi** negli ultimi 7 giorni, 0 coincidenze di nomi. **347 test verdi**, build ok (avviso sui 500 kB).
-**Telefono**: provato da Giorgio con i dati dell'8/12; l'anteprima è chiusa. `main` non toccato.
-**Commit finale di `demo2/v2`**: quello che contiene questo resoconto.
-
-**Dubbi**
-1. Trovare una fonte migliore per la Super League (Sion).
-2. Serie D: avviso non bloccante su Alessandria, 15 giocate ma V+N+P = 16.
-3. Super League a turno in corso (16 o 17 partite): rilanciare classifica e generatore il giorno della pubblicazione.
+**Serie A, prima → dopo**: Roma, Inter, Milan 2, 2, 2 → 2, 3, 4. Stesso criterio per gli altri pari posizione: Atalanta 9 → 10, Cagliari 11 → 12, Lecce 14 → 15, Sassuolo 16 → 17. Serie D e Super League: posizioni invariate.
+**Zone**: identiche a prima nelle tre classifiche. Dati inventati invariati (0 differenze in `generati.json`).
+**Revisioni di Wikipedia** (le stesse già salvate, rilette per `oldid`): Serie A 153800679, Serie D 153785507, Super League 153798208.
+**Test**: 348 verdi; `npm run build` ok (resta l'avviso sui 500 kB). Avviso invariato su Alessandria (15 giocate, V+N+P = 16).
+**Commit**: quello che contiene questo resoconto. `main` non toccato, nulla pubblicato.

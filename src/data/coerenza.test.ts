@@ -72,13 +72,13 @@ describe('coerenza dei dati della demo', () => {
 describe('la verifica di coerenza trova gli errori', () => {
   const conModifica = (f: (d: DatiDemo) => void) => { const d = structuredClone(dati()); f(d); return verificaCoerenza(d); };
 
-  it('classifica: stessa posizione solo a pari punti, e nessun buco', () => {
+  it('classifica: posizioni 1…N senza ripetizioni, anche a pari punti', () => {
     const conRighe = (righe: [posizione: number, punti: number][]) => conModifica((x) => {
       const k = x.classifiche.find((c) => c.competizioneId === 'serie-a')!;
       k.righe = righe.map(([posizione, punti], i) => ({ ...k.righe[i], posizione, punti }));
     });
-    expect(conRighe([[1, 30], [2, 25], [2, 25], [4, 20]])).toEqual([]);
-    expect(conRighe([[1, 30], [2, 25], [2, 24], [4, 20]])).toContain('classifica serie-a: posizione ripetuta a punti diversi');
+    expect(conRighe([[1, 30], [2, 25], [3, 25], [4, 20]])).toEqual([]);
+    expect(conRighe([[1, 30], [2, 25], [2, 25], [4, 20]])).toContain('classifica serie-a: posizioni ripetute');
     expect(conRighe([[1, 30], [3, 25], [4, 24]])).toContain('classifica serie-a: le posizioni non vanno da 1 a 3');
   });
 

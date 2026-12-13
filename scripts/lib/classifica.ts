@@ -239,8 +239,8 @@ export interface EsitoControlli {
  * Si ferma se: numero di club diverso dall'atteso, nome senza corrispondenza o ripetuto, club fuori
  * dalla competizione, posizioni non in ordine, punti ≠ 3 × V + N (meno la penalizzazione indicata nella
  * tabella accanto al nome). Le sole correzioni ammesse sono quelle dichiarate in `voce.correzioni`.
- * Posizione nell'app = posizione scritta nella fonte (a pari punti Wikipedia può ripeterla);
- * l'ordine delle righe è quello della tabella.
+ * Posizione nell'app = indice della riga + 1, nell'ordine della tabella. La posizione scritta nella
+ * fonte serve solo al controllo dell'ordine (a pari punti Wikipedia può ripeterla).
  */
 export function controllaEAbbina(voce: VoceClassifica, lette: RigaWiki[], clubDellaCompetizione: string[]): EsitoControlli {
   const v = `Voce «${voce.titolo}»`;
@@ -277,7 +277,7 @@ export function controllaEAbbina(voce: VoceClassifica, lette: RigaWiki[], clubDe
     if (visti.has(clubId)) throw new ErroreClassifica(`${v}: il club "${clubId}" compare due volte.`);
     visti.add(clubId);
 
-    // Posizioni: 1…N, con le parità ammesse solo a pari punti.
+    // Posizioni della fonte: 1…N, con le parità ammesse solo a pari punti.
     const prima = righe[i - 1];
     const ok = i === 0
       ? r.posizione === 1
@@ -300,7 +300,7 @@ export function controllaEAbbina(voce: VoceClassifica, lette: RigaWiki[], clubDe
         avvisi.push(`«${r.nome}»: giocate ${r.giocate}, ma V + N + P = ${r.vinte + r.pareggiate + r.perse} (controlla la voce)`);
       }
     }
-    return { clubId, posizione: r.posizione, punti: r.punti, giocate: r.giocate };
+    return { clubId, posizione: i + 1, punti: r.punti, giocate: r.giocate };
   });
 
   for (const id of partecipanti) {
@@ -333,7 +333,7 @@ export function fileClassifica(
     _nota:
       `Istantanea della classifica dalla voce «${voce.titolo}» di Wikipedia in italiano (versione ${rev.revid}). ` +
       `Questo file è distribuito con licenza ${LICENZA} (${LICENZA_URL}), come la fonte; i dati inventati della demo stanno in altri file. ` +
-      `Dati rielaborati: posizioni come nella fonte (a pari punti possono ripetersi), righe nell'ordine della tabella. ` +
+      `Dati rielaborati: posizioni rinumerate 1..N nell'ordine della tabella; a pari punti la voce può ripeterle. ` +
       (correzioni.length ? `Correzioni rispetto alla voce: ${correzioni.join('; ')}. ` : '') +
       `Scritto da scripts/classifica.ts (npm run classifica): non modificare a mano.`,
     competizioneId: voce.competizioneId,

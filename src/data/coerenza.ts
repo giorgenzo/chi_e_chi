@@ -85,11 +85,9 @@ export function verificaCoerenza(d: DatiDemo): string[] {
     const g = c.gironi.find((x) => x.id === k.gironeId);
     if (c.gironi.length > 0 && !g) err(`${dove}: girone inesistente`);
     if (g && !g.incluso) err(`${dove}: il girone è segnato come non incluso`);
-    // Posizioni come nella fonte: a pari punti possono ripetersi (1, 2, 2, 4).
-    const inOrdine = [...k.righe].sort((a, b) => a.posizione - b.posizione);
-    const pari = (i: number) => i > 0 && inOrdine[i].posizione === inOrdine[i - 1].posizione;
-    if (inOrdine.some((r, i) => pari(i) && r.punti !== inOrdine[i - 1].punti)) err(`${dove}: posizione ripetuta a punti diversi`);
-    if (!k.attribuzione.segnaposto && inOrdine.some((r, i) => r.posizione !== i + 1 && !pari(i))) err(`${dove}: le posizioni non vanno da 1 a ${inOrdine.length}`);
+    const posizioni = k.righe.map((r) => r.posizione).sort((a, b) => a - b);
+    if (new Set(posizioni).size !== posizioni.length) err(`${dove}: posizioni ripetute`);
+    if (!k.attribuzione.segnaposto && posizioni.some((p, i) => p !== i + 1)) err(`${dove}: le posizioni non vanno da 1 a ${posizioni.length}`);
     for (const r of k.righe) {
       const p = partecipazione.get(`${r.clubId}|${k.stagione}`);
       if (!p || p.competizioneId !== k.competizioneId || p.gironeId !== k.gironeId) err(`${dove}: ${r.clubId} non partecipa a questa competizione o girone`);

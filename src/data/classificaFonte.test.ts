@@ -4,7 +4,7 @@ import { DemoDataService } from './DemoDataService';
 
 /**
  * La classifica dell'app è quella della fonte (istantanea di Wikipedia in src/data/demo/classifiche/):
- * stesso ordine, stessa posizione (anche a pari punti), zone decise dalla posizione della fonte.
+ * stesso ordine, posizioni rinumerate 1…N (anche a pari punti), zone decise dalla posizione.
  * Le zone attese sono quelle verificate in docs/F0-RISULTATI.md §2.
  */
 const ZONE_VERIFICATE: Record<string, { tipo: string; da: number; a: number; etichetta?: string }[]> = {
@@ -44,7 +44,7 @@ describe('classifica come la fonte', () => {
       expect(app.righe.map((r) => r.punti)).toEqual(fonte.righe.map((r) => r.punti));
     });
 
-    it(`${chiave}: le zone sono quelle verificate e seguono la posizione della fonte`, async () => {
+    it(`${chiave}: le zone sono quelle verificate e seguono la posizione`, async () => {
       const fonte = dati.classifiche.find((k) => k.competizioneId === competizioneId && k.gironeId === gironeId)!;
       const app = (await servizio.classifica(competizioneId, gironeId))!;
       app.righe.forEach((r, i) => {
