@@ -1,10 +1,10 @@
 // Logica della Scheda club (F2b), senza React: si prova nei test senza disegnare la schermata.
-import type { RigaClassificaClub, SchedaClub } from '../../data/DataService';
+import type { RiferimentoFonte, RigaClassificaClub, SchedaClub } from '../../data/DataService';
 import { postiDellaRiga, type PostoOrganigramma, type VoceIncarico } from '../../domain/organigramma';
 import type { Area } from '../../domain/types';
 import { tempoFa } from '../../lib/date';
 import type { Pannello } from '../../lib/navigazione';
-import { righeDelPosto, type ContenutoRiga } from '../../lib/righeOrganigramma';
+import { fontiDellaRiga, righeDelPosto, type ContenutoRiga } from '../../lib/righeOrganigramma';
 
 /** La riga di un ruolo da mostrare nella scheda e quante persone restano nell'elenco completo. */
 export interface RigaInVista {
@@ -24,6 +24,21 @@ export interface RigaInVista {
 export function rigaInVista(posto: PostoOrganigramma): RigaInVista {
   const [riga, ...resto] = postiDellaRiga(posto).flatMap(righeDelPosto);
   return { riga, altri: resto.length, precedente: posto.precedente };
+}
+
+/** Cosa apre il tocco su una riga persona. */
+export type Tocco =
+  | { tipo: 'profilo'; personaId: string }
+  | { tipo: 'fonte'; rif: RiferimentoFonte[] };
+
+/**
+ * Un nome apre il Profilo (V2). "Vacante" apre la sua fonte; con Fonti discordanti i nomi sono in sospeso,
+ * quindi si aprono le due fonti e non un profilo.
+ */
+export function toccoSullaRiga(c: ContenutoRiga): Tocco {
+  return c.tipo === 'nome'
+    ? { tipo: 'profilo', personaId: c.voce.persona.id }
+    : { tipo: 'fonte', rif: fontiDellaRiga(c) };
 }
 
 /** Il pannello con l'elenco completo di un ruolo con più persone. La chiave lega club e ruolo. */
