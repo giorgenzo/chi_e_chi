@@ -1,9 +1,12 @@
-# Resoconto: F4 unita in `demo2/v2` e decisione n. 54 (13/12/2026)
+# Resoconto F6: integrazione V2 in `demo2/v2` (13/12/2026) — fermata al punto 5
 
-**Merge**: `--ff-only` riuscito, da `10cdb07` a `7a46b76`. **Test e build**: 236 verdi, build ok. `main` non toccato.
-**Commit finale di `demo2/v2`**: quello che contiene questo resoconto (solo documenti, sopra `7a46b76`).
-**Spec**: «Ruoli in più» punto 5; «Regole dei Cambi» (decise; data del vacante con `dal`; riepilogo con filtri resta *IPOTESI*, non era tra le conferme); «Dati in più per V2» (date relative alla data di riferimento). **Piano**: F4 unita, note in F5a e F5b.
+**Merge**: i 5 rami F5 uniti senza conflitti. Test e build prima dei punti 3-4: 344 verdi, build ok; dopo: 345 verdi, build ok (solo l'avviso sui 500 kB).
+**Fatto**: rifiniture «Per F6» (`e6f4e34`) e documenti (`997cfda`). Profilo e Rete dall'inizio: controllato nel codice, nessuna modifica; da provare sul telefono.
+**Fermata**: `npm run classifica` rifiuta la Super League (revid 153798208): Sion ha 29 punti, ma con 9 V e 3 N sarebbero 30. Nessun file scritto.
+**Dati**: invariati, data di riferimento 8/12, 11 cambi negli ultimi 7 giorni (conteggio di F5b). Generatore non rilanciato.
+**Non fatto**: push di `demo2/v2`, anteprima per il telefono. `main` non toccato.
+**Commit finale di `demo2/v2`** (solo in locale): quello che contiene questo resoconto.
 
 **Dubbi**
-1. Il codice esclude ancora i ruoli in più dal Confronto (`rete.ts` e il suo test, di F5a; commenti in `types.ts` e `DemoDataService.test`, condivisi). Raccomando: F5a corregge i primi due, F6 i commenti.
-2. «Dati» nella spec dice ancora che le date degli incarichi sono «giorni fa» dall'apertura; `inizio` e `fine` sono invece date fisse. Raccomando: F5b le scrive relative alla data di riferimento e si corregge quella riga.
+1. Raccomando di provare ora con l'istantanea dell'8/12 e rilanciare lo script quando la voce è corretta.
+2. Serie D: lo script segnala (senza bloccarsi) Alessandria, 15 giocate ma V+N+P = 16.
