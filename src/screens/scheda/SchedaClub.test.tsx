@@ -439,9 +439,14 @@ describe('testi della scheda', () => {
 
 describe('con i dati della demo (Atalanta, Biellese, Lugano)', () => {
   const servizio = new DemoDataService(caricaDatiDemo(ORA));
+  /** I club con una scheda: quelli con una Partecipazione nella stagione (altri possono stare solo nello Storico). */
+  const clubConScheda = () => {
+    const d = caricaDatiDemo(ORA);
+    return d.partecipazioni.filter((p) => p.stagione === d.stagione).map((p) => p.clubId);
+  };
 
   it('nei 50 club: almeno 3 club con "Prima: …", almeno uno con ex titolare e Vacante, "In carica dal" dove c\'è un sostituto', async () => {
-    const club = caricaDatiDemo(ORA).club.map((c) => c.id);
+    const club = clubConScheda();
     const conPrima: string[] = [];
     let exEVacante = 0, exConSostituto = 0;
     for (const id of club) {
@@ -502,7 +507,7 @@ describe('con i dati della demo (Atalanta, Biellese, Lugano)', () => {
 
   it('nei 50 club della demo: mai "Non trovato" né l\'etichetta Alta o Media, né nella scheda né negli elenchi', async () => {
     const pagine: string[] = [];
-    for (const id of caricaDatiDemo(ORA).club.map((c) => c.id)) {
+    for (const id of clubConScheda()) {
       const scheda = (await servizio.schedaClub(id))!;
       for (const { area, posti } of scheda.organigramma) {
         pagine.push(corpo(area, { indice: 0, totale: 1, etichetta: '' }, scheda));
