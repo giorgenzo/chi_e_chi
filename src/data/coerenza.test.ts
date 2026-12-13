@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { TIPI_ZONA } from '../domain/etichette';
+import { dataRiferimento } from '../domain/novita';
 import { costruisciOrganigramma, postiDellaRiga } from '../domain/organigramma';
 import { inStagione } from '../domain/stagioni';
 import { caricaDatiDemo } from './caricaDemo';
 import { verificaCoerenza } from './coerenza';
 import type { DatiDemo } from './formatoFile';
 
-const ORA = new Date('2026-12-08T12:00:00Z');
+/** «Oggi» dei test è la data dei dati: così restano veri quando classifica e generatore si rilanciano. */
+const RIF = dataRiferimento(caricaDatiDemo().classifiche);
+const ORA = new Date(`${RIF}T12:00:00Z`);
 const dati = () => caricaDatiDemo(ORA);
 
 describe('coerenza dei dati della demo', () => {
@@ -39,7 +42,7 @@ describe('coerenza dei dati della demo', () => {
   });
 
   it('nessuna persona ha due incarichi attuali', () => {
-    const attuali = d.incarichi.filter((i) => inStagione(d.stagione, i.dalla, i.alla)).map((i) => i.personaId);
+    const attuali = d.incarichi.filter((i) => !i.fine && inStagione(d.stagione, i.dalla, i.alla)).map((i) => i.personaId);
     expect(new Set(attuali).size).toBe(attuali.length);
   });
 
@@ -91,6 +94,18 @@ describe('la verifica di coerenza trova gli errori', () => {
       d.vacanti.push({ id: 'v-x', clubId: i.clubId, ruoloId: i.ruoloId, stagione: d.stagione, fonteId: i.fonteId, verificatoIl: i.verificatoIl });
     });
     expect(errori.some((e) => e.includes('ha anche un nome'))).toBe(true);
+  });
+
+  it('ruolo vacante senza "dal", o con una data futura', () => {
+    expect(conModifica((d) => { delete d.vacanti[0].dal; }).some((e) => e.includes('senza la data "dal"'))).toBe(true);
+    expect(conModifica((d) => { d.vacanti[0].dal = '2027-06-01'; }).some((e) => e.includes('dopo la data di riferimento'))).toBe(true);
+    expect(conModifica((d) => { d.vacanti[0].dal = '2025-01-01'; }).some((e) => e.includes('non valida per la stagione'))).toBe(true);
+  });
+
+  it('Storico prima del 2016-17 e carriere prima del 1995-96 o al contrario', () => {
+    expect(conModifica((d) => { d.incarichi[0].dalla = '2015-16'; }).some((e) => e.includes('fuori dallo Storico'))).toBe(true);
+    expect(conModifica((d) => { d.carriere[0].dalla = '1994-95'; }).some((e) => e.includes('stagioni non valide'))).toBe(true);
+    expect(conModifica((d) => { d.carriere[0].dalla = '2010-11'; d.carriere[0].alla = '2009-10'; }).some((e) => e.includes('stagioni non valide'))).toBe(true);
   });
 
   describe('patron, co-presidenti e squadra seguita (F3c, F3e)', () => {
@@ -164,8 +179,9 @@ describe('la verifica di coerenza trova gli errori', () => {
       expect(conModifica((d) => { sostituto(d).inizio = '2025-09-01'; }).some((e) => e.includes('fuori dalla prima stagione'))).toBe(true);
     });
 
-    it('date dopo la classifica o dopo la verifica', () => {
-      expect(conModifica((d) => { ex(d).fine = '2026-12-20'; }).some((e) => e.includes('non è prima della data della classifica'))).toBe(true);
+    it('date future o dopo la verifica', () => {
+      const domani = new Date(Date.parse(RIF) + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      expect(conModifica((d) => { ex(d).fine = domani; }).some((e) => e.includes('dopo la data di riferimento'))).toBe(true);
       expect(conModifica((d) => { ex(d).verificatoIl = '2026-01-01T10:30:00.000Z'; }).some((e) => e.includes('verificato'))).toBe(true);
     });
 

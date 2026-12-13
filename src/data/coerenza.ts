@@ -6,6 +6,9 @@ import type { DatiDemo } from './formatoFile';
 
 const ATTENDIBILITA: Attendibilita[] = ['alta', 'media', 'fonti-discordanti'];
 const SOLO_DATA = /^\d{4}-\d{2}-\d{2}$/;
+/** Lo Storico degli incarichi parte dal 2016-17, le carriere da calciatore dal 1995-96. */
+const PRIMA_STAGIONE_INCARICHI = '2016-17';
+const PRIMA_STAGIONE_CARRIERE = '1995-96';
 
 /**
  * Controlla che i dati della demo stiano in piedi. Restituisce l'elenco dei problemi (vuoto = tutto ok).
@@ -93,14 +96,15 @@ export function verificaCoerenza(d: DatiDemo): string[] {
     if (!a.fonte || !a.titolo || !a.url.startsWith('https://') || !a.licenza || !a.dataVersione) err(`${dove}: attribuzione incompleta`);
   }
 
-  // Date esatte degli incarichi (`inizio`, `fine`): formato, ordine, stagione e rapporto con la classifica.
-  const primaClassifica = d.classifiche.map((k) => k.attribuzione.dataVersione.slice(0, 10)).sort()[0];
+  // Date esatte degli incarichi (`inizio`, `fine`): formato, ordine, stagione, nessuna data futura.
+  // «Oggi» dei dati è l'istantanea più recente (come `dataRiferimento()` del servizio dati).
+  const riferimento = d.classifiche.map((k) => k.attribuzione.dataVersione.slice(0, 10)).sort().at(-1);
   const controllaDate = (i: DatiDemo['incarichi'][number]) => {
     const dove = `incarico ${i.id}`;
     for (const [nome, data] of [['inizio', i.inizio], ['fine', i.fine]] as const) {
       if (data === undefined) continue;
       if (!SOLO_DATA.test(data) || stagioneDellaData(data) === undefined) { err(`${dove}: ${nome} non è una data valida ("${data}")`); continue; }
-      if (primaClassifica && data >= primaClassifica) err(`${dove}: ${nome} (${data}) non è prima della data della classifica (${primaClassifica})`);
+      if (riferimento && data > riferimento) err(`${dove}: ${nome} (${data}) è dopo la data di riferimento dei dati (${riferimento})`);
       if (i.verificatoIl.slice(0, 10) < data) err(`${dove}: verificato (${i.verificatoIl.slice(0, 10)}) prima di ${nome} (${data})`);
     }
     if (i.inizio && i.fine && i.fine < i.inizio) err(`${dove}: fine prima di inizio`);
@@ -124,6 +128,7 @@ export function verificaCoerenza(d: DatiDemo): string[] {
     }
     if (!i.verificatoIl) err(`${dove}: senza data di verifica`);
     if (!stagioneValida(i.dalla) || (i.alla !== undefined && (!stagioneValida(i.alla) || i.alla < i.dalla))) err(`${dove}: stagioni non valide`);
+    if (i.dalla < PRIMA_STAGIONE_INCARICHI || i.dalla > d.stagione) err(`${dove}: prima stagione ${i.dalla} fuori dallo Storico`);
     controllaDate(i);
     // Chi ha lasciato nella stagione (con `fine`) non è più in carica: può essere già altrove.
     if (!i.fine && inStagione(d.stagione, i.dalla, i.alla)) attuali.set(i.personaId, [...(attuali.get(i.personaId) ?? []), i.id]);
@@ -145,6 +150,10 @@ export function verificaCoerenza(d: DatiDemo): string[] {
     if (!club.has(v.clubId)) err(`vacante ${v.id}: club inesistente`);
     if (!ruoli.has(v.ruoloId)) err(`vacante ${v.id}: ruolo inesistente`);
     if (!fonti.has(v.fonteId)) err(`vacante ${v.id}: senza fonte`);
+    // Nei dati della demo un ruolo vacante dice sempre da quando.
+    if (v.dal === undefined) err(`vacante ${v.id}: senza la data "dal"`);
+    else if (!SOLO_DATA.test(v.dal) || stagioneDellaData(v.dal) !== v.stagione) err(`vacante ${v.id}: "dal" non valida per la stagione ${v.stagione} ("${v.dal}")`);
+    else if (riferimento && v.dal > riferimento) err(`vacante ${v.id}: "dal" (${v.dal}) è dopo la data di riferimento dei dati (${riferimento})`);
     // Un incarico concluso (con `fine`) non occupa il ruolo: è proprio chi l'ha lasciato scoperto.
     const occupato = d.incarichi.some((i) =>
       i.clubId === v.clubId && i.ruoloId === v.ruoloId && !i.fine && inStagione(v.stagione, i.dalla, i.alla));
@@ -155,6 +164,9 @@ export function verificaCoerenza(d: DatiDemo): string[] {
     if (!persone.has(c.personaId)) err(`carriera ${c.id}: persona inesistente`);
     if (!club.has(c.clubId)) err(`carriera ${c.id}: club inesistente`);
     if (!fonti.has(c.fonteId)) err(`carriera ${c.id}: senza fonte`);
+    if (!ATTENDIBILITA.includes(c.attendibilita)) err(`carriera ${c.id}: senza attendibilità valida`);
+    if (!stagioneValida(c.dalla) || !stagioneValida(c.alla) || c.alla < c.dalla ||
+      c.dalla < PRIMA_STAGIONE_CARRIERE || c.alla > d.stagione) err(`carriera ${c.id}: stagioni non valide (${c.dalla} - ${c.alla})`);
   }
 
   // Organigramma di ogni club della stagione: ogni ruolo che compare ha persone sensate.

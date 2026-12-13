@@ -7,7 +7,7 @@
 // I dati inventati non ricadono sotto la licenza della classifica: per questo stanno in file diversi.
 
 import type {
-  Classifica, Club, Competizione, Fonte, Incarico, Paese, Partecipazione, PeriodoDaCalciatore,
+  Classifica, Club, Competizione, DataIso, Fonte, Incarico, Paese, Partecipazione, PeriodoDaCalciatore,
   Persona, Ruolo, RuoloVacante, Stagione,
 } from '../domain/types';
 
@@ -30,10 +30,34 @@ export type IncaricoNelFile = Omit<Incarico, 'verificatoIl'> & { verificatoGiorn
 export type VacanteNelFile = Omit<RuoloVacante, 'verificatoIl'> & { verificatoGiorniFa: number };
 export type PeriodoNelFile = Omit<PeriodoDaCalciatore, 'verificatoIl'> & { verificatoGiorniFa: number };
 
+/**
+ * Chi sono i protagonisti delle trame scritte a mano (id di Persona). L'app non lo legge:
+ * serve ai test e a chi prova la demo per ritrovare i casi.
+ */
+export interface TrameDemo {
+  /** DS e allenatore dello stesso club, un tempo compagni di squadra. */
+  exCompagni: [string, string];
+  /** A-B insieme, B-C insieme, A e C mai. */
+  catena: [string, string, string];
+  omonimi: [string, string];
+  /** DS italiano in Svizzera, ex compagno di `allenatoreCompagno` (Serie A o D). */
+  dsItaliano: string;
+  allenatoreCompagno: string;
+  /** Allenatore U21 che ha giocato in Italia. */
+  allenatoreU21: string;
+  /** Senza incarico oggi: l'ultimo è del 2024-25. */
+  libero: string;
+  /** Ha cambiato ruolo nello stesso club, nello Storico. */
+  cambioRuolo: string;
+}
+
 export interface FileGenerati {
   _nota?: string;
   seme: number;
   stagione: Stagione;
+  /** «Oggi» dei dati quando sono stati generati: le date esatte si contano da qui. */
+  dataRiferimento?: DataIso;
+  trame?: TrameDemo;
   persone: Persona[];
   fonti: Fonte[];
   incarichi: IncaricoNelFile[];
