@@ -5,7 +5,7 @@ import { nomeCompleto } from '../../domain/etichette';
 import type { VoceStorico } from '../../domain/profilo';
 import type { ComuneRete, Confronto } from '../../domain/rete';
 import { ROTTE } from '../../lib/navigazione';
-import { nomiDelConfronto, raggruppaClubInComune, raggruppaComune, testoIncarico } from './testi';
+import { nomiDelConfronto, raggruppaClubInComune, raggruppaComune, testoIncaricoRete } from './testi';
 import { VocePersona } from './VocePersona';
 
 /** L'incarico con cui presentare una delle due persone (serve a distinguere gli omonimi). */
@@ -28,7 +28,7 @@ export function CorpoConfronto({ confronto, presentaA, presentaB }: {
       <ul className="blocco rete-lista">
         {due.map(([persona, nome, p]) => (
           <VocePersona key={persona.id} a={ROTTE.persona(persona.id)} nome={nome}
-            incarico={p && testoIncarico(p.incarico, p.oggi)} attendibilita={p?.incarico?.attendibilita} />
+            incarico={p && testoIncaricoRete(p.incarico, p.oggi)} attendibilita={p?.incarico?.attendibilita} />
         ))}
       </ul>
 
@@ -56,7 +56,7 @@ export function CorpoConfronto({ confronto, presentaA, presentaB }: {
             <ul className="blocco rete-lista">
               {conoscenze.map((k) => (
                 <VocePersona key={k.persona.id} a={ROTTE.persona(k.persona.id)} nome={nomeCompleto(k.persona)}
-                  incarico={k.incaricoOggi && testoIncarico(k.incaricoOggi, true)}
+                  incarico={k.incaricoOggi && testoIncaricoRete(k.incaricoOggi, true)}
                   attendibilita={k.incaricoOggi?.attendibilita}>
                   <Legame con={nomeA} comune={k.conA} />
                   <Legame con={nomeB} comune={k.conB} />

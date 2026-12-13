@@ -90,18 +90,13 @@ export interface Confronto {
   conoscenze: Conoscenza[];
 }
 
-export interface OpzioniGrafo {
-  /** Solo i ruoli dell'Organigramma standard. Il Confronto non la usa: comprende i ruoli in più. */
-  soloStandard?: boolean;
-}
-
 const chiaveDi = (l: Pick<LegameRete, 'clubId' | 'stagione'>) => `${l.clubId}|${l.stagione}`;
 
 /** Un legame per ogni stagione di ogni Incarico. */
-function legamiDagliIncarichi(indice: Indice, o: OpzioniGrafo): LegameRete[] {
+function legamiDagliIncarichi(indice: Indice): LegameRete[] {
   return indice.incarichi.flatMap((i) => {
     const ruolo = indice.ruoloPerId.get(i.ruoloId);
-    if (!ruolo || !indice.clubPerId.has(i.clubId) || (o.soloStandard && ruolo.fuoriStandard)) return [];
+    if (!ruolo || !indice.clubPerId.has(i.clubId)) return [];
     const ultima = i.alla ?? (i.fine ? stagioneDellaData(i.fine) : undefined) ?? indice.stagione;
     const collocazione = indice.collocazione(i.clubId);
     const come: Come = { tipo: 'incarico', ruoloId: ruolo.id, ruolo: nomeRuolo(ruolo, collocazione?.competizione) };
@@ -115,9 +110,9 @@ function legamiDaCalciatore(indice: Indice): LegameRete[] {
     .map((stagione): LegameRete => ({ personaId: c.personaId, clubId: c.clubId, stagione, come: { tipo: 'calciatore' } })));
 }
 
-export function grafoDi(indice: Indice, personaId: string, opzioni: OpzioniGrafo = {}): GrafoRete | undefined {
+export function grafoDi(indice: Indice, personaId: string): GrafoRete | undefined {
   if (!indice.personaPerId.has(personaId)) return undefined;
-  const tutti = [...legamiDagliIncarichi(indice, opzioni), ...legamiDaCalciatore(indice)];
+  const tutti = [...legamiDagliIncarichi(indice), ...legamiDaCalciatore(indice)];
   const mie = new Set(tutti.filter((l) => l.personaId === personaId).map(chiaveDi));
   const legami = tutti.filter((l) => mie.has(chiaveDi(l)) && indice.personaPerId.has(l.personaId));
 

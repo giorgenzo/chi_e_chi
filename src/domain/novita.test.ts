@@ -107,6 +107,15 @@ describe('Novità', () => {
     expect(opzioniFiltri(indice, { paeseId: 'ch' }).competizioni).toEqual([]);
   });
 
+  it('nel filtro le altre squadre giovanili hanno un nome che non si confonde con la principale', () => {
+    const indice = indiceDiProva();
+    indice.ruoli = [...indice.ruoli, {
+      id: 'allenatore-altra-squadra-giovanile', nome: 'Allenatore squadra giovanile',
+      area: 'settore-giovanile', multiplo: true, ordine: 9,
+    }];
+    expect(opzioniFiltri(indice).ruoli.at(-1)!.nome).toBe('Allenatore altre squadre giovanili');
+  });
+
   it('filtri paese, competizione e girone, anche insieme', () => {
     const cambi = ricavaCambi(indiceDiProva({ incarichi: [incarico('a', 'x', 'allenatore', { inizio: '2026-12-01' })] }), OGGI);
     expect(filtraCambi(cambi, { paeseId: 'it', competizioneId: 'prova', gironeId: 'A' })).toHaveLength(1);

@@ -136,8 +136,8 @@ export interface Ruolo {
   /** Solo per queste Competizioni. Assente = tutte. */
   competizioni?: string[];
   /**
-   * Ruolo fuori dall'Organigramma standard (F3c): il generatore non gli dà una quota di compilazione e
-   * (in V2) non entra nel Confronto. A schermo vale la regola di tutti: senza dati non compare. Assente = falso.
+   * Ruolo fuori dall'Organigramma standard (F3c): il generatore non gli dà una quota di compilazione.
+   * Per il resto vale la regola di tutti: senza dati non compare, e conta in Rete e Confronto. Assente = falso.
    */
   fuoriStandard?: boolean;
   /**

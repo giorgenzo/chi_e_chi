@@ -2,7 +2,7 @@
 // Le parti disegnate dai soli dati stanno in rete/VistaRete.tsx.
 import { useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { StatoVuoto } from '../components/StatoVuoto';
-import { datiPronti, useDati } from '../data/dati';
+import { chiavi, datiPronti, useDati } from '../data/dati';
 import { nomeCompleto } from '../domain/etichette';
 import type { FiltroRete } from '../domain/rete';
 import { usePosizione } from '../lib/navigazione';
@@ -16,9 +16,9 @@ export function Rete() {
   const [query, setQuery] = useSearchParams();
   const filtro: FiltroRete = query.get('filtro') === 'oggi' ? 'oggi' : 'tutti';
 
-  const chiave = `rete:${id}:${filtro}`;
+  const chiave = chiavi.rete(id, filtro);
   const vista = useDati(chiave, (s) => s.rete(id, filtro));
-  const profilo = useDati(`f5d:profilo:${id}`, (s) => s.profilo(id));
+  const profilo = useDati(chiavi.profilo(id), (s) => s.profilo(id));
   // Tornando da un Profilo si ritrova il punto della lista.
   usePosizione(`rete:${id}:${key}`, !!vista);
 

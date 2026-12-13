@@ -2,8 +2,9 @@
 import { nomeCompleto } from '../../domain/etichette';
 import type { VoceStorico } from '../../domain/profilo';
 import type { ClubInComune, Come, ComuneRete } from '../../domain/rete';
-import { stagioneDellaData, stagioneSuccessiva } from '../../domain/stagioni';
+import { stagioneSuccessiva } from '../../domain/stagioni';
 import type { Club, Persona, Stagione } from '../../domain/types';
+import { testoIncarico } from '../../lib/incarico';
 
 /** Le stagioni di fila diventano un intervallo: "2019-20 – 2021-22, 2024-25". */
 export function testoStagioni(stagioni: Stagione[]): string {
@@ -61,13 +62,9 @@ export function raggruppaClubInComune(inComune: ClubInComune[]): VoceClubInComun
     }));
 }
 
-/** "Oggi: Direttore sportivo · Novara" o "Ultimo incarico: Allenatore · Trento (2024-25)". Distingue gli omonimi. */
-export function testoIncarico(voce: VoceStorico | undefined, oggi: boolean): string {
-  if (!voce) return 'Nessun incarico da dirigente o allenatore';
-  const chiCosa = `${voce.ruolo} · ${voce.club.nome}`;
-  if (oggi) return `Oggi: ${chiCosa}`;
-  const stagione = voce.alla ?? (voce.fine && stagioneDellaData(voce.fine)) ?? voce.dalla;
-  return `Ultimo incarico: ${chiCosa} (${stagione})`;
+/** La riga sotto il nome in Rete e Confronto; c'è sempre, anche senza incarichi. Distingue gli omonimi. */
+export function testoIncaricoRete(voce: VoceStorico | undefined, oggi: boolean): string {
+  return voce ? testoIncarico(voce, oggi) : 'Nessun incarico da dirigente o allenatore';
 }
 
 /** Come chiamare le due persone del confronto: se sono omonime, con un numero. */

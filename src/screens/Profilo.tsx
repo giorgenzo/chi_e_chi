@@ -4,14 +4,14 @@ import { useState } from 'react';
 import { useNavigate, useNavigationType, useParams } from 'react-router-dom';
 import { IconaIndietro } from '../components/Icone';
 import { StatoVuoto } from '../components/StatoVuoto';
-import { datiPronti, useDati } from '../data/dati';
+import { chiavi, datiPronti, useDati } from '../data/dati';
 import { azzeraPosizione, ROTTE, useIndietro, usePannello, usePosizione } from '../lib/navigazione';
 import { CorpoProfilo } from './profilo/VistaProfilo';
 import './profilo/Profilo.css';
 
 export function Profilo() {
   const { id = '' } = useParams();
-  const chiave = `profilo:${id}`;
+  const chiave = chiavi.profilo(id);
   const p = useDati(chiave, (s) => s.profilo(id));
   const navigate = useNavigate();
   const indietroSchermata = useIndietro();

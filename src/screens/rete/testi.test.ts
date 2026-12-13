@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { VoceStorico } from '../../domain/profilo';
 import type { ClubInComune, ComuneRete } from '../../domain/rete';
-import { nomiDelConfronto, raggruppaClubInComune, raggruppaComune, testoIncarico, testoStagioni } from './testi';
+import { nomiDelConfronto, raggruppaClubInComune, raggruppaComune, testoIncaricoRete, testoStagioni } from './testi';
 
 const ics = { id: 'x', nome: 'Ics', citta: 'Ics', paeseId: 'it' };
 
@@ -31,9 +31,9 @@ describe('come si scrivono Rete e Confronto', () => {
 
   it('incarico di oggi, ultimo incarico e nessun incarico', () => {
     const voce = { ruolo: 'Allenatore', club: ics, dalla: '2022-23', alla: '2024-25' } as VoceStorico;
-    expect(testoIncarico(voce, true)).toBe('Oggi: Allenatore · Ics');
-    expect(testoIncarico(voce, false)).toBe('Ultimo incarico: Allenatore · Ics (2024-25)');
-    expect(testoIncarico(undefined, false)).toBe('Nessun incarico da dirigente o allenatore');
+    expect(testoIncaricoRete(voce, true)).toBe('Oggi: Allenatore · Ics');
+    expect(testoIncaricoRete(voce, false)).toBe('Ultimo incarico: Allenatore · Ics (2024-25)');
+    expect(testoIncaricoRete(undefined, false)).toBe('Nessun incarico da dirigente o allenatore');
   });
 
   it('due omonimi a confronto hanno un numero', () => {

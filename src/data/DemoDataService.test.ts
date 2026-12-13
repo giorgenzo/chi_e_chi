@@ -242,7 +242,7 @@ describe('servizio dati della demo (V2): Profilo, scelta della persona, Rete, Co
 
   it('confronto tra due persone dello stesso club', async () => {
     const d = datiAl();
-    // Due ruoli standard di oggi: i ruoli in più non entrano nel Confronto.
+    // Due persone che oggi hanno un incarico nello stesso club.
     const [a, b] = d.incarichi.filter((i) => i.clubId === 'lugano' && !i.fine && !i.alla &&
       ['presidente', 'direttore-sportivo', 'allenatore'].includes(i.ruoloId));
     const c = (await s().confronto(a.personaId, b.personaId))!;

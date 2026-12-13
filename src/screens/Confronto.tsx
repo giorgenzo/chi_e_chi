@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import { StatoVuoto } from '../components/StatoVuoto';
 import type { PersonaTrovata, ProfiloPersona } from '../data/DataService';
-import { datiPronti, useDataService, useDati } from '../data/dati';
+import { chiavi, datiPronti, useDataService, useDati } from '../data/dati';
 import { nomeCompleto } from '../domain/etichette';
 import { usePosizione } from '../lib/navigazione';
 import { memoria } from '../store/archivio';
@@ -23,15 +23,13 @@ export function Confronto() {
   );
 }
 
-const chiaveProfilo = (id: string) => `f5d:profilo:${id}`;
-
 const presenta = (p: ProfiloPersona | undefined): Presentazione | undefined =>
   p && { incarico: p.attuale ?? p.ultimo, oggi: !!p.attuale };
 
 /** Il campo che trova solo persone, per nome e cognome. */
 function SceltaPersona({ id }: { id: string }) {
   const servizio = useDataService();
-  const profilo = useDati(chiaveProfilo(id), (s) => s.profilo(id));
+  const profilo = useDati(chiavi.profilo(id), (s) => s.profilo(id));
   // Il testo scritto si ritrova tornando indietro dal confronto.
   const chiaveTesto = `scelta:${id}:${useLocation().key}`;
   const [testo, setTesto] = useState(() => (memoria.get(chiaveTesto) as string | undefined) ?? '');
@@ -45,7 +43,7 @@ function SceltaPersona({ id }: { id: string }) {
     return () => { vivo = false; };
   }, [servizio, testo, id]);
 
-  if (!profilo && datiPronti(chiaveProfilo(id))) return <StatoVuoto testo="Persona non trovata." conTasto />;
+  if (!profilo && datiPronti(chiavi.profilo(id))) return <StatoVuoto testo="Persona non trovata." conTasto />;
 
   const scrivi = (v: string) => { memoria.set(chiaveTesto, v); setTesto(v); };
 
@@ -60,10 +58,10 @@ function SceltaPersona({ id }: { id: string }) {
 }
 
 function DuePersone({ aId, bId }: { aId: string; bId: string }) {
-  const chiave = `f5d:confronto:${aId}:${bId}`;
+  const chiave = chiavi.confronto(aId, bId);
   const confronto = useDati(chiave, (s) => s.confronto(aId, bId));
-  const a = useDati(chiaveProfilo(aId), (s) => s.profilo(aId));
-  const b = useDati(chiaveProfilo(bId), (s) => s.profilo(bId));
+  const a = useDati(chiavi.profilo(aId), (s) => s.profilo(aId));
+  const b = useDati(chiavi.profilo(bId), (s) => s.profilo(bId));
   const { key } = useLocation();
   usePosizione(`confronto:${aId}:${bId}:${key}`, !!confronto);
 

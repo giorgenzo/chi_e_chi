@@ -199,6 +199,11 @@ export function riepiloga(cambi: Cambio[], oggi: DataIso): RiepilogoSettimana {
   return { dal, al, totale: settimana.length, perTipo };
 }
 
+/** Solo nel filtro: senza competizione scelta il nome del ruolo si confonde con quello della squadra principale. */
+const NOMI_NEL_FILTRO: Record<string, string> = {
+  'allenatore-altra-squadra-giovanile': 'Allenatore altre squadre giovanili',
+};
+
 export function opzioniFiltri(indice: Indice, f: FiltriNovita = {}): OpzioniNovita {
   const paesi = indice.paesi
     .filter((p) => indice.competizioni.some((c) => c.paeseId === p.id))
@@ -211,7 +216,7 @@ export function opzioniFiltri(indice: Indice, f: FiltriNovita = {}): OpzioniNovi
   const ruoli = scelta
     ? ruoliPer(indice.ruoli, scelta.id)
     : [...indice.ruoli].sort((a, b) => AREE.indexOf(a.area) - AREE.indexOf(b.area) || a.ordine - b.ordine);
-  const nomi = ruoli.map((r) => nomeRuolo(r, scelta));
+  const nomi = ruoli.map((r) => NOMI_NEL_FILTRO[r.id] ?? nomeRuolo(r, scelta));
   const voce = (x: OpzioneFiltro) => ({ id: x.id, nome: x.nome });
   return {
     paesi: paesi.map(voce),
