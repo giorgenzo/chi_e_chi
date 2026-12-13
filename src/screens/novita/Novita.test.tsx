@@ -84,6 +84,12 @@ describe('Novità: elenco', () => {
     expect(vacante).not.toContain('/persona/');
   });
 
+  it('«Chi conosce?» apre la Rete, solo nei cambi con una persona', () => {
+    const h = html(dati());
+    expect(h).toContain('href="/persona/c/rete"');
+    expect(h.match(/>Chi conosce\?<\/a>/g)).toHaveLength(tutti.filter((c) => c.persona).length);
+  });
+
   it('in riga l\'attendibilità si vede solo con Fonti discordanti', () => {
     expect(testo(html(dati({ paeseId: 'it' }))).match(/Fonti discordanti/g)).toHaveLength(1);
     expect(testo(html(dati({ paeseId: 'ch' })))).not.toMatch(/Alta|Fonti discordanti/);

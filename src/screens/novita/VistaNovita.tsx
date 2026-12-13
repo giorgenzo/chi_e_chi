@@ -129,6 +129,12 @@ function VoceCambio({ c, oggi, onFonte }: { c: Cambio; oggi: DataIso; onFonte: (
           <IconaFonte size={18} />
           <span>{c.fonte.nome} · {dataEstesa(c.data)}</span>
         </button>
+        {c.persona && (
+          <Link className="tasto-contorno tocco" to={ROTTE.rete(c.persona.id)}
+            aria-label={`Chi conosce? La rete di ${nomeCompleto(c.persona)}`}>
+            Chi conosce?
+          </Link>
+        )}
       </div>
     </li>
   );
