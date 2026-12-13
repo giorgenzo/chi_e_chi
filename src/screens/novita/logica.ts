@@ -1,5 +1,7 @@
 // Le scelte della schermata Novità che non dipendono dal disegno: filtri, date e testo del riepilogo.
-import { TIPI_CAMBIO, type FiltriNovita, type RiepilogoSettimana, type TipoCambio } from '../../domain/novita';
+import {
+  TIPI_CAMBIO, type FiltriNovita, type OpzioniNovita, type RiepilogoSettimana, type TipoCambio,
+} from '../../domain/novita';
 import type { DataIso } from '../../domain/types';
 import { tempoFa } from '../../lib/date';
 import { memoria } from '../../store/archivio';
@@ -22,6 +24,11 @@ export function conFiltro(f: FiltriNovita, campo: keyof FiltriNovita, id: string
   if (campo === 'competizioneId') delete nuovo.gironeId;
   if (!id) delete nuovo[campo];
   return nuovo;
+}
+
+/** Falso se il ruolo scelto non esiste nella competizione scelta: il filtro va tolto. */
+export function ruoloValido(f: FiltriNovita, o: OpzioniNovita): boolean {
+  return !f.ruoloId || o.ruoli.some((r) => r.id === f.ruoloId);
 }
 
 /** Per le chiavi di cache del servizio dati. */

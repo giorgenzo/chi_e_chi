@@ -19,6 +19,7 @@
   min-height: 52px; padding: 6px 10px 6px 12px;
   background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px;
 }
+.novita-filtro.largo { grid-column: 1 / -1; }
 .novita-filtro.attivo { border-color: var(--accent); }
 .novita-filtro .testo { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .novita-filtro .nome-filtro { font-size: var(--fs-13); color: var(--text-2); }

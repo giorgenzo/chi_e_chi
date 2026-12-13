@@ -37,6 +37,8 @@ export function VistaNovita({ oggi, cambi, settimana, opzioni, filtri, onFiltro,
           <Filtro nome="Girone" tutti="Tutti" valore={filtri.gironeId} opzioni={opzioni.gironi}
             onScegli={(id) => onFiltro('gironeId', id)} />
         )}
+        <Filtro nome="Ruolo" tutti="Tutti" valore={filtri.ruoloId} opzioni={opzioni.ruoli} largo
+          onScegli={(id) => onFiltro('ruoloId', id)} />
       </div>
       {cambi.length === 0 ? (
         <StatoVuoto icona={<IconaNessunCambio />} testo="Nessun cambio con questi filtri" />
@@ -69,17 +71,19 @@ function Riepilogo({ r }: { r: RiepilogoSettimana }) {
 /**
  * Un filtro: si vede il valore scelto (va a capo, mai tagliato) e sopra c'è il menu del telefono, trasparente.
  */
-export function Filtro({ nome, tutti, valore, opzioni, onScegli }: {
+export function Filtro({ nome, tutti, valore, opzioni, onScegli, largo = false }: {
   nome: string;
   /** Voce che toglie il filtro. */
   tutti: string;
   valore: string | undefined;
   opzioni: OpzioneFiltro[];
   onScegli: (id: string | undefined) => void;
+  /** Prende tutta la riga (i nomi dei ruoli sono lunghi). */
+  largo?: boolean;
 }) {
   const scelta = opzioni.find((o) => o.id === valore);
   return (
-    <label className={scelta ? 'novita-filtro attivo' : 'novita-filtro'}>
+    <label className={`novita-filtro${largo ? ' largo' : ''}${scelta ? ' attivo' : ''}`}>
       <span className="testo">
         <span className="nome-filtro" aria-hidden="true">{nome}</span>
         <span className="valore" aria-hidden="true">{scelta?.nome ?? tutti}</span>

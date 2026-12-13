@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { DemoDataService } from '../../data/DemoDataService';
 import { incarico, indiceDiProva } from '../../domain/baseDiProva';
 import { filtraCambi, opzioniFiltri, ricavaCambi, riepiloga, type FiltriNovita } from '../../domain/novita';
-import { conFiltro, chiaveFiltri, leggiFiltri, quando, salvaFiltri, vociRiepilogo } from './logica';
+import { conFiltro, chiaveFiltri, leggiFiltri, quando, ruoloValido, salvaFiltri, vociRiepilogo } from './logica';
 import { VistaNovita, type DatiNovita } from './VistaNovita';
 
 const OGGI = '2026-12-08';
@@ -138,7 +138,27 @@ describe('Novità: filtri', () => {
       onFiltro: (campo, id) => scelte.push([campo, id]),
     });
     for (const f of elementi(albero, (p) => 'onScegli' in p)) (f.props.onScegli as (id: string) => void)(String(f.props.nome));
-    expect(scelte).toEqual([['paeseId', 'Paese'], ['competizioneId', 'Competizione'], ['gironeId', 'Girone']]);
+    expect(scelte).toEqual([
+      ['paeseId', 'Paese'], ['competizioneId', 'Competizione'], ['gironeId', 'Girone'], ['ruoloId', 'Ruolo'],
+    ]);
+  });
+
+  it('per ruolo: trova il cambio di ruolo sia con quello nuovo sia con quello lasciato', () => {
+    const f = { ruoloId: 'direttore-sportivo' };
+    const t = testo(html(dati(f), f));
+    expect(t).toContain('Ruolo Direttore sportivo');
+    expect(t).toContain('Aldo Alfa Direttore generale Prima: Direttore sportivo');
+    expect(t).not.toContain('Gamma');
+    expect(voci(html(dati(f), f))).toBe(2);
+    const nessuno = { paeseId: 'ch', ...f };
+    expect(testo(html(dati(nessuno), nessuno))).toContain('Nessun cambio con questi filtri');
+  });
+
+  it('un ruolo che la competizione scelta non ha non resta come filtro nascosto', () => {
+    const opzioni = opzioniFiltri(indice);
+    expect(ruoloValido({ ruoloId: 'allenatore' }, opzioni)).toBe(true);
+    expect(ruoloValido({}, opzioni)).toBe(true);
+    expect(ruoloValido({ ruoloId: 'sparito' }, opzioni)).toBe(false);
   });
 
   it('cambiando paese o competizione cadono le scelte che ne dipendono', () => {
