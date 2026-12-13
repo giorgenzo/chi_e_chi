@@ -2,7 +2,7 @@
 
 > Formato ispirato a awesome-design-md; regole prese da ui-ux-pro-max (profilo "CRM & anagrafica" + "Squadra/club sportivo", checklist mobile "pro").
 > Nome del progetto: **Chi è Chi**. L'app non mostra il nome a schermo: si riconosce dal logo.
-> Aggiornato all'08/12/2026 per la V1 della Demo 2 (Esplora + scheda club). Le parti della demo 1 legate ai recapiti sono state tolte (ADR 0002).
+> Aggiornato al 13/12/2026 per la V2 della Demo 2 (Profilo, Rete, Confronto, Novità). Le parti della demo 1 legate ai recapiti sono state tolte (ADR 0002).
 
 ## Overview
 
@@ -106,7 +106,7 @@ Componenti condivisi (fase F1): `RigaPersona`, `EtichettaAttendibilita`, `Pannel
 Simbolo astratto originale (niente testo, niente elementi di club reali): monogramma geometrico in `accent` su `bg`. Usato in alto a sinistra in Esplora e come icona dell'app sulla schermata Home del telefono.
 
 ### Barra in basso
-**Non c'è in V1** (avrebbe una sola voce): arriva quando le sezioni sono almeno due. La vecchia barra Squadre · Novità · Preferiti · Recenti non esiste più.
+Due voci, **Esplora** e **Novità** (V2, *IPOTESI*; in V1 non c'era). Fissa in basso, sfondo `bg` con un divisore `border` sopra, rispetta la zona sicura. Ogni voce: icona 24px sopra il testo (13/600); scelta in `accent`, l'altra in `text-2`. Si vede **solo nelle due sezioni**: scheda club, Profilo, Rete e Confronto hanno ‹ Indietro e niente barra. Il contenuto e i messaggi brevi stanno sopra la barra, i pannelli dal basso la coprono. La vecchia barra Squadre · Novità · Preferiti · Recenti non esiste più.
 
 ### Selettori di Esplora
 Fissi in alto: **Paese ▸ Competizione ▸ Girone** (il girone solo dove esiste), controlli a segmenti. Ricordano l'ultima scelta. Un girone che esiste ma non è nella demo si vede come "Girone non incluso".
@@ -136,7 +136,26 @@ Riga su `surface-1`, altezza ~72px: striscia della zona a sinistra · posizione 
 - **Riga secondaria** (F3b, solo scheda club), in testo secondario (13, `text-2`, come la nota del Vacante), sempre per intero: va a capo, non usa i puntini e non taglia i nomi lunghi (a 375px e con testo +30%).
   - «In carica dal GG/MM/AAAA»: dentro la riga del titolare, sotto il nome, solo se la fonte riporta la data di inizio nella stagione corrente.
   - «Prima: Nome Cognome, fino al GG/MM/AAAA»: riga a parte (`riga precedente`, alta almeno 44px, senza separatore) sotto il titolare o sotto «Vacante». Il tocco apre il pannello Fonte dell'incarico concluso. Nessun colore o etichetta nuovi.
-- In V1 il tocco sulla riga apre il **pannello Fonte**; da V2 aprirà il Profilo persona.
+- Il tocco su un **nome** apre il **Profilo persona**; su **Vacante**, **Fonti discordanti** e «Prima: …» apre il **pannello Fonte**. Vale anche nell'elenco del «+N».
+
+### Profilo persona
+- ‹ Indietro, poi nome (22/700, mai tagliato), «Oggi: …» o «Ultimo incarico: …» (15, `text-2`; la stessa frase di Rete e Confronto) e i profili professionali come testo non apribile.
+- Sezioni in blocchi con etichetta maiuscola: Incarico attuale, Storico, Carriera da calciatore, Rete (conteggio e 3 nomi), poi il tasto contorno «Confronta con…» a tutta larghezza. Una sezione senza dati non compare.
+- Ogni voce apre la sua Fonte. I club della demo hanno accanto una **freccia separata** che apre la scheda; gli altri sono solo testo.
+
+### Rete
+- Nome della persona (17/600), controllo a segmenti **Tutti | Oggi con un incarico**, conteggio.
+- Una riga per persona collegata, tutta toccabile (apre il Profilo): nome, incarico di oggi (`text-1`), poi una riga «club stagioni · come» per ogni legame (13, `text-2`). Le stagioni di fila diventano un intervallo.
+
+### Confronto
+- Scelta della persona: campo a 16px minimo, risultati come righe della Rete (l'incarico distingue gli omonimi).
+- In cima le due persone, poi **Club e stagioni in comune** (con i ruoli di ciascuna) e **Conoscenze in comune** (con «Con Nome» sopra i legami di ognuna).
+
+### Novità
+- In cima il **riepilogo** degli ultimi 7 giorni (riquadro `surface-1`), conteggi per tipo con icona.
+- **Filtri** su due colonne, Ruolo a tutta riga: riquadri di almeno 52px con nome del filtro e valore, menu del telefono sopra; bordo `accent` quando il filtro è scelto.
+- **Card del cambio**: tipo con icona e «3 giorni fa», persona (17/600; «Vacante» in `warning`), ruolo, club con stemma, e sotto un divisore la fonte con la data e il tasto contorno **«Chi conosce?»** (apre la Rete). Il colore `warning` segna solo il vacante.
+- Senza risultati: stato vuoto «Nessun cambio con questi filtri». Nessun testo tagliato: tutto va a capo.
 
 ### Etichetta di attendibilità
 Pillola 11/700 maiuscola. In riga compare solo **Fonti discordanti** (sfondo `warning-soft`, testo `warning`). Nel pannello Fonte: **Alta** con sfondo `accent-soft` e testo `accent`, **Media** con contorno `border` e testo `text-2`.

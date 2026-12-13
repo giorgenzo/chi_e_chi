@@ -25,7 +25,7 @@ Le ore degli agenti sono **stime dedotte**, non misurate: vanno riviste dopo F1.
 | mer 9/12 | F2a, F2b, F2c in parallelo | — |
 | gio 10/12 | F3 integrazione V1 → provo sul telefono → ok al merge su `main`: **V1 pubblicata** | me |
 | ven 11/12 | **V1 al procuratore**, con le 5 domande di `docs/F0-RISULTATI.md`; ✅ **R1 ricevuto l'11/12** (decisioni sopra). Parte A: ramo `demo2/v2` e documenti | procuratore, me |
-| 11 – 14/12 | ✅ F3c, F3d, F3e fatte e unite in `demo2/v2` il 12/12; ✅ F4 fatta e unita in `demo2/v2` il 13/12. **Prossima: F5a-e**, su rami non pubblicati (nessun merge su `main` prima del mio ok) | — |
+| 11 – 14/12 | ✅ F3c, F3d, F3e fatte e unite in `demo2/v2` il 12/12; ✅ F4 fatta e unita in `demo2/v2` il 13/12; ✅ F5a-e e F6 fatte il 13/12, tutto in `demo2/v2` (nessun merge su `main` prima del mio ok). **Prossima: la mia prova sul telefono** | — |
 | lun 14/12 pomeriggio | correzioni da R1, F6 integrazione V2 → provo → ok | me |
 | **mar 15/12** | **V2 al procuratore** | me |
 | 15 – 17/12 | 🔒 R2 riscontro su V2, **scadenza gio 17/12 sera** | procuratore |
@@ -164,7 +164,7 @@ Prima di F4, perché cambia la scheda club e il modello dei ruoli.
 - Tipi per Cambio (4 tipi, fonte, data): nuovi in questa fase; niente tipi per Proposte, Seguiti o Utenti.
 - Fatto: build verde; le firme sono descritte in poche righe nel resoconto.
 
-### F5 — In parallelo (5 agenti) · ~mezza giornata ciascuno
+### F5 — In parallelo (5 agenti) · ~mezza giornata ciascuno · ✅ fatte, unite in `demo2/v2` il 13/12 (resoconti in `docs/resoconti/`)
 Partono da `demo2/v2` dopo l'unione di F4. Ogni fase tocca solo i suoi file (con i loro test):
 
 | Fase | File suoi |
@@ -206,7 +206,7 @@ Tutto il resto è condiviso e lo tocca solo F6 (tra gli altri `DataService.ts`, 
 - Schermata Novità: elenco dei cambi con icona, fonte e data; riepilogo della settimana in cima; filtri paese, competizione, girone, ruolo (**senza «solo seguiti»**); «Chi conosce?» che apre la Rete della persona; stati vuoti (filtri senza risultati).
 - Fatto: test su filtri, riepilogo e stato vuoto; su 360px nessun testo tagliato; indietro un passo alla volta; funziona con l'implementazione di prova di F4.
 
-### F6 — Integrazione V2 (`demo2/v2`) · ~1-2 ore
+### F6 — Integrazione V2 (`demo2/v2`) · ~1-2 ore · ✅ fatta il 13/12, resta la prova sul telefono
 - Come F3, includendo F3c e F5e. ➡ **Io**: provo sul telefono (~30 minuti), ok al merge e alla pubblicazione, link al procuratore.
 
 ### 🔒 R2 — Riscontro del procuratore su V2
