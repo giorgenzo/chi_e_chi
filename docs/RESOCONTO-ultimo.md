@@ -4,9 +4,9 @@
 **Fatto**: rifiniture «Per F6» (`e6f4e34`) e documenti (`997cfda`). Profilo e Rete dall'inizio: controllato nel codice, nessuna modifica; da provare sul telefono.
 **Fermata**: `npm run classifica` rifiuta la Super League (revid 153798208): Sion ha 29 punti, ma con 9 V e 3 N sarebbero 30. Nessun file scritto.
 **Dati**: invariati, data di riferimento 8/12, 11 cambi negli ultimi 7 giorni (conteggio di F5b). Generatore non rilanciato.
-**Non fatto**: push di `demo2/v2`, anteprima per il telefono. `main` non toccato.
-**Commit finale di `demo2/v2`** (solo in locale): quello che contiene questo resoconto.
+**Poi, con l'ok di Giorgio**: push di `demo2/v2` e anteprima in rete locale con i dati dell'8/12. `main` non toccato.
+**Commit finale di `demo2/v2`**: quello che contiene questo resoconto.
 
 **Dubbi**
-1. Raccomando di provare ora con l'istantanea dell'8/12 e rilanciare lo script quando la voce è corretta.
+1. Classifica da rilanciare (con `genera-dati`) quando la voce della Super League è corretta.
 2. Serie D: lo script segnala (senza bloccarsi) Alessandria, 15 giocate ma V+N+P = 16.
