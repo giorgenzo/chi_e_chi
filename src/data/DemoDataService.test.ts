@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { caricaDatiDemo } from './caricaDemo';
 import type { SchedaClub } from './DataService';
+import generati from './demo/generati.json';
 import { DemoDataService } from './DemoDataService';
 import type { DatiDemo } from './formatoFile';
 
@@ -118,23 +119,26 @@ function datiAl(data?: string): DatiDemo {
 
 describe('servizio dati della demo (V2): Novità', () => {
   const F3B = ['millesimo', 'imperia', 'celle-varazze', 'lecce', 'inter', 'roma'];
-  const novita = (data = '2026-12-08') => new DemoDataService(datiAl(data));
+  /** Le date dei dati generati sono «N giorni prima» di quella con cui sono stati generati. */
+  const prima = (giorni: number) =>
+    new Date(Date.parse(generati.dataRiferimento) - giorni * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const novita = (data = prima(0)) => new DemoDataService(datiAl(data));
 
   it('ritrova i cambi dei 6 club di F3b', async () => {
     const cambi = (await novita().novita()).filter((c) => F3B.includes(c.club.id));
     expect(cambi.map((c) => `${c.club.id} ${c.tipo} ${c.ruoloId} ${c.data}`)).toEqual(expect.arrayContaining([
-      'millesimo uscita direttore-sportivo 2026-08-15',
-      'millesimo ruolo-vacante direttore-sportivo 2026-08-15',
-      'imperia uscita direttore-sportivo 2026-11-04',
-      'imperia ruolo-vacante direttore-sportivo 2026-11-04',
-      'celle-varazze uscita direttore-sportivo 2026-08-21',
-      'celle-varazze ruolo-vacante direttore-sportivo 2026-08-21',
-      'lecce uscita allenatore 2026-09-24',
-      'lecce nuovo-incarico allenatore 2026-10-08',
-      'inter uscita allenatore 2026-10-19',
-      'inter nuovo-incarico allenatore 2026-10-26',
-      'roma uscita allenatore 2026-08-14',
-      'roma nuovo-incarico allenatore 2026-08-18',
+      `millesimo uscita direttore-sportivo ${prima(115)}`,
+      `millesimo ruolo-vacante direttore-sportivo ${prima(115)}`,
+      `imperia uscita direttore-sportivo ${prima(34)}`,
+      `imperia ruolo-vacante direttore-sportivo ${prima(34)}`,
+      `celle-varazze uscita direttore-sportivo ${prima(109)}`,
+      `celle-varazze ruolo-vacante direttore-sportivo ${prima(109)}`,
+      `lecce uscita allenatore ${prima(75)}`,
+      `lecce nuovo-incarico allenatore ${prima(61)}`,
+      `inter uscita allenatore ${prima(50)}`,
+      `inter nuovo-incarico allenatore ${prima(43)}`,
+      `roma uscita allenatore ${prima(116)}`,
+      `roma nuovo-incarico allenatore ${prima(112)}`,
     ]));
   });
 
@@ -165,19 +169,19 @@ describe('servizio dati della demo (V2): Novità', () => {
   });
 
   it('«oggi» è la data dei dati e nessun cambio la supera', async () => {
-    const s = novita('2026-10-01');
-    expect(await s.dataRiferimento()).toBe('2026-10-01');
+    const s = novita(prima(68));
+    expect(await s.dataRiferimento()).toBe(prima(68));
     const cambi = await s.novita();
-    expect(cambi.every((c) => c.data <= '2026-10-01')).toBe(true);
+    expect(cambi.every((c) => c.data <= prima(68))).toBe(true);
     expect(cambi.map((c) => c.club.id)).toContain('roma');
     expect(cambi.map((c) => c.club.id)).not.toContain('imperia');
   });
 
   it('il riepilogo conta i cambi degli ultimi 7 giorni, con gli stessi filtri', async () => {
-    const s = novita('2026-11-05');
+    const s = novita(prima(33));
     const f = { competizioneId: 'serie-d' };
     const r = await s.riepilogoSettimana(f);
-    expect(r).toMatchObject({ dal: '2026-10-30', al: '2026-11-05' });
+    expect(r).toMatchObject({ dal: prima(39), al: prima(33) });
     expect(r.totale).toBe((await s.novita(f)).filter((c) => c.data >= r.dal).length);
     expect(r.perTipo.uscita).toBeGreaterThan(0);
     expect(r.perTipo['ruolo-vacante']).toBeGreaterThan(0);

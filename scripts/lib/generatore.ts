@@ -3,15 +3,19 @@
  * Funzione pura e ripetibile: stesso ingresso e stesso seme → stessi dati.
  * Le percentuali di compilazione per competizione e ruolo sono un dato di ingresso
  * (scripts/obiettivi-compilazione.json), non stanno nel codice.
+ * Le date esatte (inizio, fine, «dal» dei vacanti) si contano in giorni prima della data di riferimento.
  *
  * Nota: si esegue anche con `node` senza compilazione, quindi gli import hanno l'estensione .ts
  * e da src/ si importano solo tipi o file senza import di valori.
  */
 import type { FileClub, FileGenerati, FileStruttura, IncaricoNelFile, VacanteNelFile } from '../../src/data/formatoFile.ts';
-import type { Competizione, Fonte, Persona, Ruolo, Stagione } from '../../src/domain/types.ts';
+import type { Competizione, DataIso, Fonte, Persona, Ruolo, Stagione } from '../../src/domain/types.ts';
 import { stagionePrecedente } from '../../src/domain/stagioni.ts';
+import { aggiungiCambi } from './cambi.ts';
 import { creaCasuale, type Casuale } from './casuale.ts';
+import { giorniTra, idIncarico, idVacante, notaVacante, piuGiorni, type Contesto } from './contesto.ts';
 import { elenchiPer, testatePer } from './nomi.ts';
+import { aggiungiStorico } from './storico.ts';
 
 /**
  * Incarichi conclusi nella stagione (decisione n. 34, F3b): chi ha lasciato un ruolo e da quando.
@@ -24,11 +28,8 @@ export interface ObiettiviCessati {
   conSostituto: number;
   /** Ruoli in cui si generano gli ex titolari (id): Direttore sportivo e Allenatore prima squadra. */
   ruoli: string[];
-  /** Giorno in cui i dati si considerano scritti (AAAA-MM-GG): le verifiche non possono essere precedenti alle date. */
-  dataRiferimento: string;
-  /** Finestra [dal, al] in cui cade la `fine` dell'ex; deve stare dentro la stagione e prima della classifica. */
-  fineDal: string;
-  fineAl: string;
+  /** Quanti giorni prima della data di riferimento cade la `fine` dell'ex: [min, max], dentro la stagione. */
+  fineGiorniFa: [number, number];
   /** Giorni tra la `fine` dell'ex e l'`inizio` del sostituto: [min, max]. */
   giorniAlSostituto: [number, number];
 }
@@ -102,6 +103,10 @@ export interface IngressoGeneratore {
   struttura: FileStruttura;
   club: FileClub;
   obiettivi: Obiettivi;
+  /** «Oggi» dei dati: la data dell'istantanea della classifica (vedi `dataDiRiferimento`). */
+  dataRiferimento: DataIso;
+  /** Vero: solo i dati di V1 e F3, senza cambi recenti, Storico, carriere e trame (F5b). Per i test. */
+  senzaStorico?: boolean;
   /** Nomi completi da non generare mai (dirigenti e allenatori noti). Normalmente fuori dal repository. */
   escludiNomi?: string[];
   /** Per provare semi diversi; se assente vale quello degli obiettivi. */
@@ -124,13 +129,20 @@ const ruoliDi = (ruoli: Ruolo[], competizioneId: string) =>
     .filter((r) => !r.competizioni || r.competizioni.includes(competizioneId))
     .sort((a, b) => (a.area === b.area ? a.ordine - b.ordine : a.area === 'prima-squadra' ? -1 : 1));
 
+/** La data dell'istantanea più recente: la stessa regola di `dataRiferimento()` dell'app. */
+export function dataDiRiferimento(classifiche: { attribuzione: { dataVersione: string } }[]): DataIso {
+  const date = classifiche.map((c) => c.attribuzione.dataVersione.slice(0, 10)).sort();
+  if (date.length === 0) throw new Error('Nessuna classifica: manca la data di riferimento dei dati (npm run classifica)');
+  return date[date.length - 1];
+}
+
 export function genera(ingresso: IngressoGeneratore): FileGenerati {
   return generaConConteggi(ingresso).dati;
 }
 
 /** Come `genera`, più quanti nomi diversi estratti sono stati scartati perché nell'elenco di esclusione. */
 export function generaConConteggi(ingresso: IngressoGeneratore): { dati: FileGenerati; scartatiPerEsclusione: number } {
-  const { struttura, obiettivi } = ingresso;
+  const { struttura, obiettivi, dataRiferimento } = ingresso;
   const seme = ingresso.seme ?? obiettivi.seme;
   const rnd = creaCasuale(seme);
   const stagione = struttura.stagioneCorrente;
@@ -235,7 +247,7 @@ export function generaConConteggi(ingresso: IngressoGeneratore): { dati: FileGen
       const attendibilita = discorde ? 'fonti-discordanti' : rnd.numero() < obiettivi.quotaMedia ? 'media' : 'alta';
       const fonteId = attendibilita === 'alta' ? fonteUfficiale(clubId) : nuovoArticolo(posto, testate[i % testate.length]);
       incarichi.push({
-        id: `inc-${String(incarichi.length + 1).padStart(4, '0')}`,
+        id: idIncarico(incarichi),
         personaId: persona.id,
         clubId,
         ruoloId: ruolo.id,
@@ -247,18 +259,18 @@ export function generaConConteggi(ingresso: IngressoGeneratore): { dati: FileGen
     }
   }
 
-  // 6. Ruoli vacanti, ciascuno con il suo comunicato.
+  // 6. Ruoli vacanti, ciascuno con il suo comunicato e la data da cui è scoperto (`dal`, da un casuale a parte).
+  const rv = creaCasuale((seme ^ 0x52dce729) >>> 0);
   for (const posto of daVacanti) {
     vacanti.push({
-      id: `vac-${String(vacanti.length + 1).padStart(2, '0')}`,
+      id: idVacante(vacanti),
+      dal: piuGiorni(dataRiferimento, -rv.intero(30, 90)),
       clubId: posto.clubId,
       ruoloId: posto.ruolo.id,
       stagione,
       fonteId: nuovoComunicato(posto.clubId),
       verificatoGiorniFa: rnd.intero(1, 10),
-      nota: posto.ruolo.id.startsWith('allenatore')
-        ? 'Esonero, sostituto non ancora annunciato'
-        : 'Dimissioni, nessun sostituto annunciato',
+      nota: notaVacante(posto.ruolo.id),
     });
   }
 
@@ -267,16 +279,14 @@ export function generaConConteggi(ingresso: IngressoGeneratore): { dati: FileGen
   if (obiettivi.cessati) {
     const c = obiettivi.cessati;
     const rc = creaCasuale((seme ^ 0x9e3779b9) >>> 0);
-    const GIORNO = 24 * 60 * 60 * 1000;
-    const giorniTra = (da: string, a: string) => Math.round((Date.parse(a) - Date.parse(da)) / GIORNO);
-    const piu = (iso: string, n: number) => new Date(Date.parse(iso) + n * GIORNO).toISOString().slice(0, 10);
+    const [fineMin, fineMax] = c.fineGiorniFa;
     const clubConEx = new Set<string>();
 
     /** L'ex titolare di un posto: ruolo in `stagione` fino al giorno `fine`, con il comunicato della società. */
     const aggiungiEx = (posto: Posto, fine: string) => {
       const persona = nuovaPersona(posto.competizione.paeseId, rc);
       incarichi.push({
-        id: `inc-${String(incarichi.length + 1).padStart(4, '0')}`,
+        id: idIncarico(incarichi),
         personaId: persona.id,
         clubId: posto.clubId,
         ruoloId: posto.ruolo.id,
@@ -284,19 +294,20 @@ export function generaConConteggi(ingresso: IngressoGeneratore): { dati: FileGen
         alla: stagione,
         fine,
         fonteId: nuovoComunicato(posto.clubId),
-        verificatoGiorniFa: rc.intero(1, Math.max(1, giorniTra(fine, c.dataRiferimento))),
+        verificatoGiorniFa: rc.intero(1, Math.max(1, giorniTra(fine, dataRiferimento))),
         attendibilita: 'alta',
       });
       clubConEx.add(posto.clubId);
     };
-    const giornoDiFine = () => piu(c.fineDal, rc.intero(0, giorniTra(c.fineDal, c.fineAl)));
+    const giornoDiFine = () => piuGiorni(dataRiferimento, rc.intero(0, fineMax - fineMin) - fineMax);
 
     // Senza sostituto: i Vacanti dei ruoli indicati. Il ruolo resta scoperto e ha la sua fonte.
     daVacanti.forEach((posto, i) => {
       if (!ruoliCessati.has(posto.ruolo.id)) return;
       const fine = giornoDiFine();
       aggiungiEx(posto, fine);
-      vacanti[i].verificatoGiorniFa = rc.intero(1, Math.min(10, Math.max(1, giorniTra(fine, c.dataRiferimento))));
+      vacanti[i].dal = fine;
+      vacanti[i].verificatoGiorniFa = rc.intero(1, Math.min(10, Math.max(1, giorniTra(fine, dataRiferimento))));
     });
 
     // Con sostituto: un titolare già generato diventa chi è subentrato, l'ex viene aggiunto.
@@ -309,12 +320,12 @@ export function generaConConteggi(ingresso: IngressoGeneratore): { dati: FileGen
       const attuale = incarichi.find((i) => i.clubId === posto.clubId && i.ruoloId === posto.ruolo.id && !i.fine);
       if (!attuale) continue;
       const fine = giornoDiFine();
-      const inizio = piu(fine, rc.intero(c.giorniAlSostituto[0], c.giorniAlSostituto[1]));
+      const inizio = piuGiorni(fine, rc.intero(c.giorniAlSostituto[0], c.giorniAlSostituto[1]));
       aggiungiEx(posto, fine);
       attuale.dalla = stagione;
       attuale.inizio = inizio;
       // La verifica non può essere precedente all'inizio dell'incarico.
-      attuale.verificatoGiorniFa = Math.max(1, Math.min(attuale.verificatoGiorniFa, giorniTra(inizio, c.dataRiferimento)));
+      attuale.verificatoGiorniFa = Math.max(1, Math.min(attuale.verificatoGiorniFa, giorniTra(inizio, dataRiferimento)));
       fatti++;
     }
   }
@@ -335,7 +346,7 @@ export function generaConConteggi(ingresso: IngressoGeneratore): { dati: FileGen
         ? fonteUfficiale(clubId)
         : nuovoArticolo({ clubId, competizione, ruolo }, rp.scegli(testatePer(competizione.paeseId)));
       incarichi.push({
-        id: `inc-${String(incarichi.length + 1).padStart(4, '0')}`,
+        id: idIncarico(incarichi),
         personaId: persona.id,
         clubId,
         ruoloId: ruolo.id,
@@ -386,15 +397,32 @@ export function generaConConteggi(ingresso: IngressoGeneratore): { dati: FileGen
     }
   }
 
+  // 9. F5b: cambi recenti (per Novità), trame, Storico e carriere. Passaggi a parte, con casuali propri:
+  //    le persone e i casi dei passi 1-8 restano; i cambi aggiungono solo date ad alcuni incarichi.
+  const carriere: FileGenerati['carriere'] = [];
+  let trame: FileGenerati['trame'];
+  if (!ingresso.senzaStorico) {
+    const ctx: Contesto = {
+      struttura, club: ingresso.club.club, partecipazioni, stagione, dataRiferimento,
+      persone, fonti, incarichi, vacanti, carriere,
+      nuovaPersona, fonteUfficiale, comunicato: nuovoComunicato,
+    };
+    const exPrecedenti = new Set(incarichi.filter((i) => i.fine).map((i) => i.personaId));
+    const cambi = aggiungiCambi(ctx, seme);
+    trame = aggiungiStorico(ctx, seme, { dsItaliano: cambi.dsItaliano, cambiati: cambi.persone, exPrecedenti });
+  }
+
   const dati: FileGenerati = {
-    _nota: 'File generato da scripts/genera-dati.ts: non modificare a mano. Persone, fonti e incarichi sono INVENTATI.',
+    _nota: 'File generato da scripts/genera-dati.ts: non modificare a mano. Persone, fonti, incarichi e carriere sono INVENTATI.',
     seme,
     stagione,
+    dataRiferimento,
+    trame,
     persone,
     fonti,
     incarichi,
     vacanti,
-    carriere: [],
+    carriere,
   };
   return { dati, scartatiPerEsclusione: scartati.size };
 }
