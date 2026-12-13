@@ -1,33 +1,48 @@
-// SEGNAPOSTO (F4): mostra i dati del servizio, senza design. La schermata vera è di F5c.
-import { Link, useParams } from 'react-router-dom';
+// Profilo persona (V2, fase F5c): chi è, dove è oggi (o dove è stato l'ultima volta), Storico,
+// Carriera da calciatore, anteprima della Rete e "Confronta con…". Il disegno sta in profilo/VistaProfilo.tsx.
+import { useState } from 'react';
+import { useNavigate, useNavigationType, useParams } from 'react-router-dom';
+import { IconaIndietro } from '../components/Icone';
+import { StatoVuoto } from '../components/StatoVuoto';
 import { datiPronti, useDati } from '../data/dati';
-import { nomeCompleto } from '../domain/etichette';
-import type { VoceStorico } from '../domain/profilo';
-import { ROTTE, useIndietro } from '../lib/navigazione';
+import { azzeraPosizione, ROTTE, useIndietro, usePannello, usePosizione } from '../lib/navigazione';
+import { CorpoProfilo } from './profilo/VistaProfilo';
+import './profilo/Profilo.css';
 
 export function Profilo() {
   const { id = '' } = useParams();
   const chiave = `profilo:${id}`;
   const p = useDati(chiave, (s) => s.profilo(id));
-  const indietro = useIndietro();
-  const riga = (v: VoceStorico) => `${v.ruolo} · ${v.club.nome} · ${v.dalla}${v.alla ? `, fino al ${v.alla}` : ''}`;
+  const navigate = useNavigate();
+  const indietroSchermata = useIndietro();
+  const { aperto, apri, chiudi } = usePannello();
+
+  // Una visita nuova parte dall'inizio; tornando indietro (da Rete, Confronto o un club) si ritrova il punto.
+  const comeArrivo = useNavigationType();
+  useState(() => { if (comeArrivo !== 'POP') azzeraPosizione(chiave); });
+  usePosizione(chiave, !!p);
 
   return (
-    <main className="schermata">
+    <main className="schermata profilo">
       <header className="testata">
-        <button type="button" className="tasto-contorno tocco" onClick={indietro}>Indietro</button>
-        <h1 className="titolo">{p ? nomeCompleto(p.persona) : 'Profilo'}</h1>
+        {/* Un passo alla volta: prima chiude il pannello, poi torna alla schermata precedente. */}
+        <button type="button" className="tasto-icona" aria-label="Indietro"
+          onClick={() => (aperto ? chiudi() : indietroSchermata())}>
+          <IconaIndietro />
+        </button>
+        {!p && <h1 className="titolo">Profilo</h1>}
       </header>
-      {!p && datiPronti(chiave) && <p>Persona non trovata.</p>}
+      {!p && datiPronti(chiave) && <StatoVuoto testo="Questa persona non è nei dati." conTasto />}
       {p && (
-        <>
-          <p>{p.attuale ? `Oggi: ${riga(p.attuale)}` : p.ultimo ? `Ultimo incarico: ${riga(p.ultimo)}` : 'Nessun incarico'}</p>
-          <ul>{p.storico.map((v) => <li key={v.rif.id}>{riga(v)}</li>)}</ul>
-          <ul>{p.carriera.map((v) => <li key={v.rif.id}>{v.club.nome} · {v.dalla} – {v.alla}</li>)}</ul>
-          <p><Link to={ROTTE.rete(id)}>{p.rete.totale} persone collegate</Link></p>
-          <ul>{p.rete.anteprima.map((r) => <li key={r.persona.id}>{nomeCompleto(r.persona)}</li>)}</ul>
-          <p><Link to={ROTTE.confronto(id)}>Confronta con…</Link></p>
-        </>
+        <div className="entra">
+          <CorpoProfilo
+            p={p}
+            onFonte={(rif) => apri({ tipo: 'fonte', rif })}
+            onClub={(clubId) => navigate(ROTTE.club(clubId))}
+            onRete={() => navigate(ROTTE.rete(id))}
+            onConfronta={() => navigate(ROTTE.confronto(id))}
+          />
+        </div>
       )}
     </main>
   );

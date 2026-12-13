@@ -76,7 +76,7 @@ const nulla = () => {};
 const html = (el: ReactElement) => renderToStaticMarkup(el);
 const corpo = (tab: Area, s: Sfoglia = SFOGLIA, scheda = schedaProva) => html(
   <CorpoScheda scheda={scheda} sfoglia={s} tab={tab} ora={ORA}
-    onTab={nulla} onPrecedente={nulla} onSuccessivo={nulla} onFonte={nulla} onElenco={nulla} />,
+    onTab={nulla} onPrecedente={nulla} onSuccessivo={nulla} onFonte={nulla} onProfilo={nulla} onElenco={nulla} />,
 );
 /** Testo visibile, senza tag. */
 const testo = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -111,7 +111,7 @@ describe('scheda club: patron, co-presidenti e squadra seguita (F3c, F3e)', () =
     ...schedaProva, organigramma: [{ area: 'prima-squadra', posti: prima }, { area: 'settore-giovanile', posti: giovanile }],
   }) as unknown as SchedaClub;
 
-  const elenco = (p: PostoOrganigramma) => testo(html(<ElencoPersone posto={p} onFonte={nulla} />));
+  const elenco = (p: PostoOrganigramma) => testo(html(<ElencoPersone posto={p} onFonte={nulla} onProfilo={nulla} />));
   const uno = (r: Ruolo, nome: string, cognome: string) => posto(r, conNome([voce(nome, cognome)]));
 
   it('co-presidente e patron: in riga solo il Presidente con l\'indicatore; nell\'elenco ciascuno con la sua etichetta', () => {
@@ -135,14 +135,14 @@ describe('scheda club: patron, co-presidenti e squadra seguita (F3c, F3e)', () =
     expect(testo(due)).not.toContain('Patron');
   });
 
-  it('indicatore e nome sono due tasti affiancati: uno apre l\'elenco, l\'altro la fonte', () => {
+  it('indicatore e nome sono due tasti affiancati: uno apre l\'elenco, l\'altro il profilo', () => {
     const p = { ...uno(presidente, 'Aldo', 'Esempio'), inPiu: [uno(patron, 'Cino', 'Prova')] };
     const h = corpo('prima-squadra', SFOGLIA, scheda([p], []));
-    expect(h).toMatch(/<div class="riga con-altri nome"><button type="button" class="apri" aria-label="Presidente: Aldo Esempio\. Apri la fonte">/);
+    expect(h).toMatch(/<div class="riga con-altri nome"><button type="button" class="apri" aria-label="Presidente: Aldo Esempio\. Apri il profilo">/);
     expect(h).toContain('aria-label="Presidente: un&#x27;altra persona. Apri l&#x27;elenco completo"');
-    const aperte: RiferimentoFonte[][] = [];
+    const aperte: string[] = [];
     const elenchi: PostoOrganigramma[] = [];
-    const [riga] = elementi(RuoliArea({ area: 'prima-squadra', posti: [p], onFonte: (r) => aperte.push(r), onElenco: (x) => elenchi.push(x) }),
+    const [riga] = elementi(RuoliArea({ area: 'prima-squadra', posti: [p], onFonte: nulla, onProfilo: (x) => aperte.push(x), onElenco: (x) => elenchi.push(x) }),
       (x) => !!x.altri);
     (riga.props.onApri as () => void)();
     expect(aperte).toHaveLength(1);
@@ -234,20 +234,45 @@ describe('scheda club: gli stati dei ruoli', () => {
     expect(testo(prima)).toContain('Società Sportiva Dilettantistica Esempio Serie D Girone A 3° posto · 26 punti Aggiornato 3 giorni fa');
   });
 
-  it('il tocco su una riga apre la fonte giusta (una, due con Fonti discordanti, quella del vacante)', () => {
+  it('il tocco su un nome apre il profilo; Vacante e Fonti discordanti il pannello Fonte', () => {
     const aperte: RiferimentoFonte[][] = [];
+    const profili: string[] = [];
     const righe = (posti: PostoOrganigramma[], area: Area) => elementi(
-      RuoliArea({ area, posti, onFonte: (r) => aperte.push(r), onElenco: nulla }),
+      RuoliArea({ area, posti, onFonte: (r) => aperte.push(r), onProfilo: (id) => profili.push(id), onElenco: nulla }),
       (p) => typeof p.onApri === 'function',
     );
     righe(primaSquadra, 'prima-squadra').forEach((r) => (r.props.onApri as () => void)());
     righe(settoreGiovanile, 'settore-giovanile').forEach((r) => (r.props.onApri as () => void)());
+    const primi = (posti: PostoOrganigramma[]) => posti.flatMap((p) =>
+      p.stato.tipo === 'nome' && !p.stato.discordanti ? [p.stato.voci[0].persona.id] : []);
+    expect(profili).toEqual([...primi(primaSquadra), ...primi(settoreGiovanile)]);
     const allenatore = primaSquadra[3].stato as Extract<StatoRuolo, { tipo: 'nome' }>;
-    expect(aperte).toContainEqual(allenatore.voci.map((v) => ({ tipo: 'incarico', id: v.incarico.id })));
-    expect(aperte).toContainEqual([{ tipo: 'vacante', id: 'vac-prova' }]);
-    // Ogni riga mostrata ha un dato, quindi una fonte.
-    expect(aperte).toHaveLength(7);
-    expect(aperte.every((r) => r.length > 0)).toBe(true);
+    // Fonti discordanti (nessun profilo: i nomi sono in sospeso) e Vacante: le sole due righe con la fonte.
+    expect(aperte).toEqual([
+      allenatore.voci.map((v) => ({ tipo: 'incarico', id: v.incarico.id })),
+      [{ tipo: 'vacante', id: 'vac-prova' }],
+    ]);
+  });
+
+  it('nell\'elenco del "+N" ogni nome apre il suo profilo', () => {
+    const aperte: RiferimentoFonte[][] = [];
+    const profili: string[] = [];
+    const righe = elementi(
+      ElencoPersone({ posto: primaSquadra[2], onFonte: (r) => aperte.push(r), onProfilo: (id) => profili.push(id) }),
+      (p) => typeof p.onApri === 'function',
+    );
+    righe.forEach((r) => (r.props.onApri as () => void)());
+    const stato = primaSquadra[2].stato as Extract<StatoRuolo, { tipo: 'nome' }>;
+    expect(profili).toEqual(stato.voci.map((v) => v.persona.id));
+    expect(aperte).toEqual([]);
+    expect(html(<ElencoPersone posto={primaSquadra[2]} onFonte={nulla} onProfilo={nulla} />))
+      .toContain('aria-label="Scouting: Carlo Primo. Apri il profilo"');
+  });
+
+  it('il testo accessibile dice cosa si apre', () => {
+    expect(corpo('prima-squadra')).toContain('aria-label="Direttore sportivo: Bruno Fittizio. Apri il profilo"');
+    expect(corpo('prima-squadra')).toContain('Ivo Contrasto e Leo Disaccordo. Apri la fonte');
+    expect(corpo('settore-giovanile')).toContain('aria-label="Allenatore Juniores Nazionale U19: vacante. Apri la fonte"');
   });
 });
 
@@ -262,7 +287,7 @@ describe('incarichi conclusi: "In carica dal" e "Prima: …" (F3b)', () => {
     return { ...v, incarico: { ...v.incarico, inizio: inCaricoDal } as Incarico, inCaricoDal };
   };
   const htmlPosti = (posti: PostoOrganigramma[], aperte: RiferimentoFonte[][] = []) =>
-    html(RuoliArea({ area: 'prima-squadra', posti, onFonte: (r) => aperte.push(r), onElenco: nulla }) as ReactElement);
+    html(RuoliArea({ area: 'prima-squadra', posti, onFonte: (r) => aperte.push(r), onProfilo: nulla, onElenco: nulla }) as ReactElement);
 
   it('ex con sostituto: "In carica dal" sotto il titolare e "Prima: …" sotto di lui', () => {
     const ex = exVoce('Ugo', 'Uscente');
@@ -286,17 +311,19 @@ describe('incarichi conclusi: "In carica dal" e "Prima: …" (F3b)', () => {
     expect(htmlPosti([posto(ds, conNome([voce('Nino', 'Nuovo')]))])).not.toContain('Prima:');
   });
 
-  it('il tocco su "Prima: …" apre la fonte dell\'incarico concluso, non quella del titolare', () => {
+  it('il tocco su "Prima: …" apre la fonte dell\'incarico concluso; il titolare apre il suo profilo', () => {
     const ex = exVoce('Ugo', 'Uscente');
     const nuovo = subentrato('Nino', 'Nuovo', '2026-10-14');
     const aperte: RiferimentoFonte[][] = [];
-    const albero = RuoliArea({ area: 'prima-squadra', posti: [{ ...posto(ds, conNome([nuovo])), precedente: ex }], onFonte: (r) => aperte.push(r), onElenco: nulla });
+    const profili: string[] = [];
+    const albero = RuoliArea({ area: 'prima-squadra', posti: [{ ...posto(ds, conNome([nuovo])), precedente: ex }], onFonte: (r) => aperte.push(r), onProfilo: (id) => profili.push(id), onElenco: nulla });
     const righe = elementi(albero, (p) => typeof p.onApri === 'function');
     expect(righe).toHaveLength(2);
     (righe[1].props.onApri as () => void)();
     expect(aperte).toEqual([[{ tipo: 'incarico', id: ex.incarico.id }]]);
     (righe[0].props.onApri as () => void)();
-    expect(aperte[1]).toEqual([{ tipo: 'incarico', id: nuovo.incarico.id }]);
+    expect(profili).toEqual([nuovo.persona.id]);
+    expect(aperte).toHaveLength(1);
   });
 
   it('nomi lunghi: il testo c\'è per intero, in testo secondario e non nella riga del ruolo (che ha i puntini)', () => {
@@ -336,7 +363,7 @@ describe('persone in più: una riga e l\'indicatore', () => {
 
   it('l\'indicatore apre il pannello con l\'elenco completo di quel ruolo', () => {
     const elenchi: PostoOrganigramma[] = [];
-    const [riga] = elementi(RuoliArea({ area: 'prima-squadra', posti: primaSquadra, onFonte: nulla, onElenco: (p) => elenchi.push(p) }),
+    const [riga] = elementi(RuoliArea({ area: 'prima-squadra', posti: primaSquadra, onFonte: nulla, onProfilo: nulla, onElenco: (p) => elenchi.push(p) }),
       (p) => !!p.altri);
     (riga.props.altri as { onApri: () => void }).onApri();
     expect(elenchi).toEqual([primaSquadra[2]]);
@@ -348,8 +375,8 @@ describe('persone in più: una riga e l\'indicatore', () => {
     expect(postoDelPannello(schedaProva, { tipo: 'fonte', rif: [] })).toBeUndefined();
   });
 
-  it('l\'elenco completo mostra tutte le persone, ognuna con la sua fonte', () => {
-    const h = html(<ElencoPersone posto={primaSquadra[2]} onFonte={nulla} />);
+  it('l\'elenco completo mostra tutte le persone, ognuna toccabile', () => {
+    const h = html(<ElencoPersone posto={primaSquadra[2]} onFonte={nulla} onProfilo={nulla} />);
     for (const c of ['Primo', 'Secondo', 'Terzo', 'Quarto', 'Quinto']) expect(h).toContain(c);
     expect(h.match(/class="riga tocco nome"/g)).toHaveLength(5);
   });
@@ -480,7 +507,7 @@ describe('con i dati della demo (Atalanta, Biellese, Lugano)', () => {
       const h = corpo('prima-squadra', SFOGLIA, scheda);
       expect(h).toContain('aria-label="Presidente: un&#x27;altra persona.');
       expect(testo(h)).not.toContain(etichetta);
-      const elenco = testo(html(<ElencoPersone posto={presidente} onFonte={nulla} />));
+      const elenco = testo(html(<ElencoPersone posto={presidente} onFonte={nulla} onProfilo={nulla} />));
       expect(elenco).toContain(`${etichetta} ${presidente.inPiu![0].stato.tipo === 'nome' ? presidente.inPiu![0].stato.voci[0].persona.nome : ''}`);
       expect(elenco).not.toContain('·');
     });
@@ -511,7 +538,7 @@ describe('con i dati della demo (Atalanta, Biellese, Lugano)', () => {
       const scheda = (await servizio.schedaClub(id))!;
       for (const { area, posti } of scheda.organigramma) {
         pagine.push(corpo(area, { indice: 0, totale: 1, etichetta: '' }, scheda));
-        for (const posto of posti) pagine.push(html(<ElencoPersone posto={posto} onFonte={nulla} />));
+        for (const posto of posti) pagine.push(html(<ElencoPersone posto={posto} onFonte={nulla} onProfilo={nulla} />));
       }
     }
     const tutto = pagine.join('');

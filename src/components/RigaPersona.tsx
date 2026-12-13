@@ -13,14 +13,16 @@ import { IndicatorePersone } from './IndicatorePersone';
  * Con altre persone nello stesso ruolo, accanto alla riga c'è l'indicatore che apre l'elenco (`altri`).
  * Accanto al nome, in testo secondario, l'eventuale squadra seguita ("U17").
  * Sotto il nome, se la fonte riporta la data di inizio nella stagione: "In carica dal GG/MM/AAAA".
- * In V1 il tocco apre il pannello Fonte; da V2 aprirà il Profilo persona.
+ * Cosa apre il tocco lo decide chi la usa (Profilo o pannello Fonte): `apre` serve al testo accessibile.
  */
-export function RigaPersona({ ruolo, contenuto, onApri, id, altri }: {
+export function RigaPersona({ ruolo, contenuto, onApri, apre = 'fonte', id, altri }: {
   /** Nome del ruolo a schermo: "Allenatore Primavera". */
   ruolo: string;
   contenuto: ContenutoRiga;
   /** Tocco sulla riga. */
   onApri?: () => void;
+  /** Cosa apre `onApri`. */
+  apre?: 'fonte' | 'profilo';
   /** Id dell'elemento (per portarlo in vista). */
   id?: string;
   /** Persone in più nello stesso ruolo: quante sono e come aprire l'elenco completo. */
@@ -36,9 +38,9 @@ export function RigaPersona({ ruolo, contenuto, onApri, id, altri }: {
   if (!onApri) {
     return <div className={`riga ${contenuto.tipo}`} id={id}>{corpo}</div>;
   }
-  const etichetta = `${ruolo}: ${testoAccessibile(contenuto)}. Apri la fonte`;
+  const etichetta = `${ruolo}: ${testoAccessibile(contenuto)}. ${apre === 'profilo' ? 'Apri il profilo' : 'Apri la fonte'}`;
   if (altri) {
-    // Due tasti affiancati (mai uno dentro l'altro): il nome apre la fonte, l'indicatore l'elenco.
+    // Due tasti affiancati (mai uno dentro l'altro): il nome apre il profilo (o la fonte), l'indicatore l'elenco.
     return (
       <div className={`riga con-altri ${contenuto.tipo}`} id={id}>
         <button type="button" className="apri" onClick={onApri} aria-label={etichetta}>{corpo}</button>
