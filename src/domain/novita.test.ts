@@ -106,4 +106,12 @@ describe('Novità', () => {
     ]);
     expect(opzioniFiltri(indice, { paeseId: 'ch' }).competizioni).toEqual([]);
   });
+
+  it('filtri paese, competizione e girone, anche insieme', () => {
+    const cambi = ricavaCambi(indiceDiProva({ incarichi: [incarico('a', 'x', 'allenatore', { inizio: '2026-12-01' })] }), OGGI);
+    expect(filtraCambi(cambi, { paeseId: 'it', competizioneId: 'prova', gironeId: 'A' })).toHaveLength(1);
+    for (const f of [{ paeseId: 'ch' }, { competizioneId: 'altra' }, { gironeId: 'B' }, { paeseId: 'it', gironeId: 'B' }]) {
+      expect(filtraCambi(cambi, f)).toEqual([]);
+    }
+  });
 });
