@@ -221,6 +221,8 @@ export interface RuoloVacante {
   verificatoIl: DataIso;
   /** Es. "Esonero, sostituto non ancora annunciato". */
   nota?: string;
+  /** Da quando il ruolo è scoperto, solo se la fonte lo riporta. Senza, Novità ricava la data (vedi novita.ts). */
+  dal?: DataIso;
 }
 
 /** Un periodo della Carriera da calciatore (V2). */
@@ -231,3 +233,11 @@ export interface PeriodoDaCalciatore extends DatoVerificato {
   dalla: Stagione;
   alla: Stagione;
 }
+
+/**
+ * Di quale dato si chiede la fonte: un Incarico, un Ruolo vacante o un periodo della Carriera da calciatore.
+ */
+export type RiferimentoFonte =
+  | { tipo: 'incarico'; id: string }
+  | { tipo: 'vacante'; id: string }
+  | { tipo: 'carriera'; id: string };

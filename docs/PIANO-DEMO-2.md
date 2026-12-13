@@ -25,7 +25,7 @@ Le ore degli agenti sono **stime dedotte**, non misurate: vanno riviste dopo F1.
 | mer 9/12 | F2a, F2b, F2c in parallelo | — |
 | gio 10/12 | F3 integrazione V1 → provo sul telefono → ok al merge su `main`: **V1 pubblicata** | me |
 | ven 11/12 | **V1 al procuratore**, con le 5 domande di `docs/F0-RISULTATI.md`; ✅ **R1 ricevuto l'11/12** (decisioni sopra). Parte A: ramo `demo2/v2` e documenti | procuratore, me |
-| 11 – 14/12 | ✅ F3c, F3d, F3e fatte e unite in `demo2/v2` il 12/12. **Prossima: F4** (con Novità), poi F5a-e su rami non pubblicati (nessun merge su `main` prima del mio ok) | — |
+| 11 – 14/12 | ✅ F3c, F3d, F3e fatte e unite in `demo2/v2` il 12/12; ✅ F4 fatta il 13/12 su `demo2/f4-contratto-v2` (da unire). **Prossima: F5a-e**, su rami non pubblicati (nessun merge su `main` prima del mio ok) | — |
 | lun 14/12 pomeriggio | correzioni da R1, F6 integrazione V2 → provo → ok | me |
 | **mar 15/12** | **V2 al procuratore** | me |
 | 15 – 17/12 | 🔒 R2 riscontro su V2, **scadenza gio 17/12 sera** | procuratore |
@@ -159,12 +159,23 @@ Prima di F4, perché cambia la scheda club e il modello dei ruoli.
 
 **Deciso il 03/12**: gli agenti la preparano durante l'attesa di R1, su rami non pubblicati. **Nessun merge su `main` prima di R1 e del mio ok.** Rischio accettato: se R1 cambia il modello, qualcosa va rifatto.
 
-### F4 — Contratto V2 (1 agente, `demo2/f4-contratto-v2`) · ~1 ora · ⏭ prossima fase
+### F4 — Contratto V2 (1 agente, `demo2/f4-contratto-v2`) · ~1 ora · ✅ fatta, da unire in `demo2/v2`
 - Interfaccia del servizio dati estesa (profilo, rete, confronto, persone per la scelta della persona, **elenco dei cambi per Novità** con filtri e riepilogo della settimana), con un'implementazione di prova; rotte Profilo, Rete, Confronto e **Novità** con schermate segnaposto; barra in basso a due voci (Esplora, Novità), *IPOTESI*.
 - Tipi per Cambio (4 tipi, fonte, data): nuovi in questa fase; niente tipi per Proposte, Seguiti o Utenti.
 - Fatto: build verde; le firme sono descritte in poche righe nel resoconto.
 
-### F5 — In parallelo (4 agenti) · ~mezza giornata ciascuno
+### F5 — In parallelo (5 agenti) · ~mezza giornata ciascuno
+Partono da `demo2/v2` dopo l'unione di F4. Ogni fase tocca solo i suoi file (con i loro test):
+
+| Fase | File suoi |
+|---|---|
+| F5a | `src/domain/rete.ts` |
+| F5b | `scripts/`, `src/data/demo/*.json`, `src/data/caricaDemo.ts`, `src/data/formatoFile.ts`, `src/data/coerenza.ts` |
+| F5c | `src/screens/Profilo.tsx` (e `screens/profilo/`), `src/domain/profilo.ts`; per aprire il Profilo dalla scheda: `src/screens/SchedaClub.tsx`, `src/screens/scheda/`, `src/components/RigaPersona.tsx` |
+| F5d | `src/screens/Rete.tsx`, `src/screens/Confronto.tsx` (e `screens/rete/`) |
+| F5e | `src/screens/Novita.tsx` (e `screens/novita/`), `src/domain/novita.ts` |
+
+Tutto il resto è condiviso e lo tocca solo F6 (tra gli altri `DataService.ts`, `DemoDataService.ts`, `types.ts`, `App.tsx`, `navigazione.ts`, la barra, `global.css`, `dati.tsx`, `package.json`).
 **F5a Calcolo rete e confronto** (`demo2/f5a-rete`)
 - Collegamenti per club e stagione, con il "come" (compagni di squadra, DS e allenatore…); **Rete per persona** (una riga per persona, con club, stagioni e come; ordine: incarico oggi in cima, poi più stagioni in comune; filtro Oggi con un incarico); club e stagioni in comune; conoscenze in comune.
 - Fatto: test scritti prima del codice su casi piccoli (catena A-B-C, omonimi distinti, persona senza collegamenti, ordine della Rete); risposta sotto 100 ms su 50 club.

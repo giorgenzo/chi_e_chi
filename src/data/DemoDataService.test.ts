@@ -108,3 +108,153 @@ describe('servizio dati della demo (V1)', () => {
     expect((await s.schedaClub('lugano'))!.club.nome).toBe('Lugano');
   });
 });
+
+/** Dati di prova con le classifiche (quindi «oggi») ferme a una data scelta. */
+function datiAl(data?: string): DatiDemo {
+  const d = datiProva();
+  if (data) d.classifiche = d.classifiche.map((k) => ({ ...k, attribuzione: { ...k.attribuzione, dataVersione: data } }));
+  return d;
+}
+
+describe('servizio dati della demo (V2): Novità', () => {
+  const F3B = ['millesimo', 'imperia', 'celle-varazze', 'lecce', 'inter', 'roma'];
+  const novita = (data = '2026-12-08') => new DemoDataService(datiAl(data));
+
+  it('ritrova i cambi dei 6 club di F3b', async () => {
+    const cambi = (await novita().novita()).filter((c) => F3B.includes(c.club.id));
+    expect(cambi.map((c) => `${c.club.id} ${c.tipo} ${c.ruoloId} ${c.data}`)).toEqual(expect.arrayContaining([
+      'millesimo uscita direttore-sportivo 2026-08-15',
+      'millesimo ruolo-vacante direttore-sportivo 2026-08-15',
+      'imperia uscita direttore-sportivo 2026-11-04',
+      'imperia ruolo-vacante direttore-sportivo 2026-11-04',
+      'celle-varazze uscita direttore-sportivo 2026-08-21',
+      'celle-varazze ruolo-vacante direttore-sportivo 2026-08-21',
+      'lecce uscita allenatore 2026-09-24',
+      'lecce nuovo-incarico allenatore 2026-10-08',
+      'inter uscita allenatore 2026-10-19',
+      'inter nuovo-incarico allenatore 2026-10-26',
+      'roma uscita allenatore 2026-08-14',
+      'roma nuovo-incarico allenatore 2026-08-18',
+    ]));
+  });
+
+  it('ogni cambio ha ruolo, club, paese, competizione, data e fonte; dal più recente', async () => {
+    const cambi = await novita().novita();
+    for (const c of cambi) {
+      expect([c.ruolo, c.club.id, c.paese.id, c.competizione.id, c.data, c.fonte.id].every(Boolean), c.id).toBe(true);
+      expect(!!c.persona).toBe(c.tipo !== 'ruolo-vacante');
+    }
+    expect(cambi.map((c) => c.data)).toEqual(cambi.map((c) => c.data).sort().reverse());
+  });
+
+  it('filtri per paese, competizione, girone e ruolo', async () => {
+    const s = novita();
+    const inD = await s.novita({ paeseId: 'it', competizioneId: 'serie-d', gironeId: 'A' });
+    expect(inD.length).toBeGreaterThan(0);
+    expect(inD.every((c) => c.competizione.id === 'serie-d' && c.girone?.id === 'A')).toBe(true);
+    const ds = await s.novita({ ruoloId: 'direttore-sportivo' });
+    expect(ds.every((c) => c.ruoloId === 'direttore-sportivo' || c.ruoloPrecedenteId === 'direttore-sportivo')).toBe(true);
+    expect(ds.map((c) => c.club.id)).toEqual(expect.arrayContaining(['millesimo', 'imperia', 'celle-varazze']));
+  });
+
+  it('nessun cambio con questi filtri: elenco vuoto e riepilogo a zero', async () => {
+    const s = novita();
+    const f = { paeseId: 'ch', competizioneId: 'serie-a' };
+    expect(await s.novita(f)).toEqual([]);
+    expect(await s.riepilogoSettimana(f)).toMatchObject({ totale: 0 });
+  });
+
+  it('«oggi» è la data dei dati e nessun cambio la supera', async () => {
+    const s = novita('2026-10-01');
+    expect(await s.dataRiferimento()).toBe('2026-10-01');
+    const cambi = await s.novita();
+    expect(cambi.every((c) => c.data <= '2026-10-01')).toBe(true);
+    expect(cambi.map((c) => c.club.id)).toContain('roma');
+    expect(cambi.map((c) => c.club.id)).not.toContain('imperia');
+  });
+
+  it('il riepilogo conta i cambi degli ultimi 7 giorni, con gli stessi filtri', async () => {
+    const s = novita('2026-11-05');
+    const f = { competizioneId: 'serie-d' };
+    const r = await s.riepilogoSettimana(f);
+    expect(r).toMatchObject({ dal: '2026-10-30', al: '2026-11-05' });
+    expect(r.totale).toBe((await s.novita(f)).filter((c) => c.data >= r.dal).length);
+    expect(r.perTipo.uscita).toBeGreaterThan(0);
+    expect(r.perTipo['ruolo-vacante']).toBeGreaterThan(0);
+  });
+
+  it('le opzioni dei filtri seguono la scelta', async () => {
+    const o = await novita().opzioniNovita({ paeseId: 'it', competizioneId: 'serie-d' });
+    expect(o.paesi.map((p) => p.id)).toEqual(['it', 'ch']);
+    expect(o.competizioni.map((c) => c.id)).toEqual(['serie-a', 'serie-d']);
+    expect(o.gironi.map((g) => g.id)).toEqual(['A']);
+    expect(o.ruoli.map((r) => r.nome)).toContain('Allenatore Juniores Nazionale U19');
+  });
+});
+
+describe('servizio dati della demo (V2): Profilo, scelta della persona, Rete, Confronto', () => {
+  const s = () => new DemoDataService(datiAl());
+
+  it('profilo di chi ha un incarico oggi e di chi ha lasciato', async () => {
+    const d = datiAl();
+    const lasciato = d.incarichi.find((i) => i.clubId === 'millesimo' && i.fine &&
+      !d.incarichi.some((x) => x.personaId === i.personaId && !x.fine))!;
+    const attivo = d.incarichi.find((i) => i.clubId === 'millesimo' && !i.fine)!;
+    const servizio = new DemoDataService(d);
+    const a = (await servizio.profilo(attivo.personaId))!;
+    expect(a.attuale?.club.id).toBe('millesimo');
+    expect(a.ultimo).toBeUndefined();
+    expect(a.rete.totale).toBeGreaterThan(0);
+    expect(a.rete.anteprima.length).toBeLessThanOrEqual(3);
+    const l = (await servizio.profilo(lasciato.personaId))!;
+    expect(l.attuale).toBeUndefined();
+    expect(l.ultimo?.fine).toBe(lasciato.fine);
+    expect(await servizio.profilo('nessuno')).toBeUndefined();
+  });
+
+  it('scelta della persona: tollera un errore di battitura ed esclude la prima', async () => {
+    const d = datiAl();
+    const p = d.persone.find((x) => x.cognome.length >= 6)!;
+    const sbagliato = p.cognome.slice(0, 2) + p.cognome.slice(3); // una lettera in meno
+    const servizio = new DemoDataService(d);
+    const trovate = await servizio.cercaPersone(`${p.nome} ${sbagliato}`);
+    expect(trovate.map((t) => t.persona.id)).toContain(p.id);
+    expect(trovate.find((t) => t.persona.id === p.id)!.incarico).toBeDefined();
+    expect((await servizio.cercaPersone(`${p.nome} ${sbagliato}`, { escludi: p.id })).map((t) => t.persona.id)).not.toContain(p.id);
+    expect(await servizio.cercaPersone('  ')).toEqual([]);
+  });
+
+  it('rete e grafo; cambiando filtro il grafo non si ricalcola', async () => {
+    const d = datiAl();
+    const id = d.incarichi.find((i) => i.clubId === 'lugano')!.personaId;
+    const servizio = new DemoDataService(d);
+    const grafo = (await servizio.grafoRete(id))!;
+    const tutti = (await servizio.rete(id))!;
+    expect(tutti.totale).toBe(grafo.nodi.filter((n) => n.tipo === 'persona').length - 1);
+    d.incarichi.length = 0; // se ricalcolasse, ora la rete sarebbe vuota
+    expect((await servizio.rete(id, 'oggi'))!.totale).toBe(tutti.totale);
+    expect(await servizio.rete('nessuno')).toBeUndefined();
+  });
+
+  it('confronto tra due persone dello stesso club', async () => {
+    const d = datiAl();
+    // Due ruoli standard di oggi: i ruoli in più non entrano nel Confronto.
+    const [a, b] = d.incarichi.filter((i) => i.clubId === 'lugano' && !i.fine && !i.alla &&
+      ['presidente', 'direttore-sportivo', 'allenatore'].includes(i.ruoloId));
+    const c = (await s().confronto(a.personaId, b.personaId))!;
+    expect(c.inComune.length).toBeGreaterThan(0);
+    expect(await s().confronto(a.personaId, a.personaId)).toBeUndefined();
+  });
+
+  it('fonte di un periodo della Carriera da calciatore', async () => {
+    const d = datiAl();
+    const p = d.persone[0];
+    d.carriere = [{
+      id: 'car-prova', personaId: p.id, clubId: 'lugano', dalla: '2001-02', alla: '2003-04',
+      fonteId: d.fonti[0].id, verificatoIl: '2026-12-01', attendibilita: 'media',
+    }];
+    const servizio = new DemoDataService(d);
+    expect((await servizio.profilo(p.id))!.carriera).toMatchObject([{ club: { id: 'lugano' }, inDemo: true }]);
+    expect(await servizio.fonte({ tipo: 'carriera', id: 'car-prova' })).toMatchObject({ ruolo: 'Calciatore', persona: { id: p.id } });
+  });
+});

@@ -18,6 +18,24 @@ export function stagionePrecedente(s: Stagione): Stagione {
   return `${anno}-${String((anno + 1) % 100).padStart(2, '0')}`;
 }
 
+/** La stagione successiva: "2025-26" → "2026-27". */
+export function stagioneSuccessiva(s: Stagione): Stagione {
+  const anno = Number(s.slice(0, 4)) + 1;
+  return `${anno}-${String((anno + 1) % 100).padStart(2, '0')}`;
+}
+
+/** Le stagioni da `dalla` ad `alla`, comprese. Vuoto se `alla` viene prima. */
+export function stagioniTra(dalla: Stagione, alla: Stagione): Stagione[] {
+  const tutte: Stagione[] = [];
+  for (let s = dalla; s <= alla; s = stagioneSuccessiva(s)) tutte.push(s);
+  return tutte;
+}
+
+/** Un incarico è in corso se copre la stagione `s` e non ha la data di fine. */
+export function inCorso(i: { dalla: Stagione; alla?: Stagione; fine?: string }, s: Stagione): boolean {
+  return !i.fine && inStagione(s, i.dalla, i.alla);
+}
+
 /**
  * La stagione a cui appartiene una data: dal 1 luglio al 30 giugno.
  * "2026-10-14" → "2026-27"; "2027-03-02" → "2026-27". Ritorna undefined se la data non è valida.

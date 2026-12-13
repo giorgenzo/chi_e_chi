@@ -103,6 +103,23 @@ Ruolo sopra (1 riga, con i puntini se lungo), nome sotto (fino a 2 righe, mai ta
 ### Navigazione (V2)
 - **Barra in basso con due voci: Esplora e Novità** — *IPOTESI*, da confermare con il procuratore. **Cerca e Seguiti restano fuori** (vedi "Da decidere dopo il riscontro").
 - Profilo, Rete e Confronto si aprono da Esplora (scheda club) e da Novità, non hanno una voce nella barra.
+- **Dove si vede la barra** (scelto in F4, *IPOTESI*): solo in **Esplora** e **Novità**. Scheda club, Profilo, Rete e Confronto sono schermate interne, con ‹ Indietro e senza barra: più spazio ai nomi (`DESIGN.md`). Voce scelta in `accent`.
+- **Indietro**: da Novità si torna a Esplora; toccare «Esplora» nella barra fa lo stesso passo, senza allungare la cronologia.
+- Rotte: `/novita`, `/persona/:id`, `/persona/:id/rete`, `/confronto/:id` (scelta della seconda persona), `/confronto/:id/:altra`.
+
+### Contratto dati (F4)
+Il servizio dati (`src/data/DataService.ts`) calcola, le schermate chiedono:
+- `dataRiferimento()`: «oggi» della demo è la data dell'istantanea della classifica più recente, non quella del telefono (*IPOTESI*).
+- `novita(filtri)`, `riepilogoSettimana(filtri)`, `opzioniNovita(filtri)`: filtri per paese, competizione, girone, ruolo. Calcolo in `src/domain/novita.ts`.
+- `profilo(id)`, `cercaPersone(testo, {escludi})`, `grafoRete(id)`, `rete(id, 'tutti' | 'oggi')`, `confronto(a, b)`. Rete e confronto in `src/domain/rete.ts` (versione minima, la completa F5a).
+
+Regole dei Cambi (*IPOTESI*, da confermare):
+- I Cambi non si salvano: incarico con `inizio` = nuovo incarico; con `fine` = uscita; ruolo vacante = vacante.
+- Fine di un ruolo e inizio di un altro, stessa persona e stesso club, entro **30 giorni** = un solo **cambio di ruolo**.
+- Data di un vacante: il suo campo `dal`, altrimenti l'ultima uscita da quel ruolo, altrimenti la verifica (non oltre «oggi»).
+- Uscita e vacante dello stesso giorno sono **due** cambi.
+- Solo la **stagione corrente** e nessuna data futura. Il riepilogo conta gli ultimi 7 giorni, con gli stessi filtri.
+- Il paese di un cambio è quello della competizione (il Vaduz sta sotto la Svizzera).
 
 ### Profilo persona
 - Si apre toccando un nome nella scheda club (e nella Rete).

@@ -103,7 +103,7 @@ svg { display: block; flex-shrink: 0; }
   max-width: var(--col);
 }
 
-/* Nessuna barra in basso in V1: sotto resta solo la zona sicura. */
+/* Sotto resta la zona sicura; dove c'è la barra in basso, anche la sua altezza (vedi in fondo). */
 .schermata {
   padding: calc(var(--safe-top) + 8px) 16px calc(var(--safe-bottom) + 24px);
 }
@@ -343,3 +343,22 @@ button.riga:active { background: var(--surface-2); transform: none; }
   min-height: 44px; padding: 0 10px; color: var(--accent);
   font-size: var(--fs-11); font-weight: 700; letter-spacing: 0.04em;
 }
+
+/* ==========================================================================
+   Barra in basso (Esplora · Novità), solo nelle due sezioni
+   ========================================================================== */
+:root { --altezza-barra: 56px; }
+.barra-nav {
+  bottom: 0; z-index: 30; /* sotto i pannelli dal basso (50) */
+  display: flex;
+  background: var(--bg); border-top: 1px solid var(--border);
+  padding-bottom: var(--safe-bottom);
+}
+.barra-nav button {
+  flex: 1; min-height: var(--altezza-barra);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font-size: var(--fs-13); font-weight: 600; color: var(--text-2);
+}
+.barra-nav button[aria-current='page'] { color: var(--accent); }
+body:has(.barra-nav) .schermata { padding-bottom: calc(var(--safe-bottom) + var(--altezza-barra) + 24px); }
+body:has(.barra-nav) .toast-wrap { bottom: calc(var(--safe-bottom) + var(--altezza-barra) + 16px); }
