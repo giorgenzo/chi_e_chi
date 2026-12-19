@@ -145,7 +145,7 @@ Riga su `surface-1`, altezza ~72px: striscia della zona a sinistra · posizione 
 
 ### Rete
 - Nome della persona (17/600), controllo a segmenti **Tutti | Oggi con un incarico**, conteggio.
-- Una riga per persona collegata, tutta toccabile (apre il Profilo): nome, incarico di oggi (`text-1`), poi una riga «club stagioni · come» per ogni legame (13, `text-2`). Le stagioni di fila diventano un intervallo.
+- Una riga per persona collegata, tutta toccabile (apre il Profilo): nome, incarico di oggi (`text-1`), poi, per ogni club condiviso, «Club» (13/600, `text-1`) con le stagioni accanto (`text-2`) e sotto la frase del legame (13, `text-2`): «Compagni di squadra», «Entrambi: Ruolo», oppure «Cognome: Ruolo» per ciascuno, con il cognome in `text-1`/600 (nome intero se i cognomi coincidono). Le stagioni di fila diventano un intervallo. Con «Tutti», chi ha un incarico oggi sta nella sezione «Oggi con un incarico · N» in cima, poi «Senza incarico oggi · N» (solo se ci sono entrambe).
 
 ### Confronto
 - Scelta della persona: campo a 16px minimo, risultati come righe della Rete (l'incarico distingue gli omonimi).

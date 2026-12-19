@@ -137,7 +137,7 @@ Regole dei Cambi (decise il 13/12/2026):
 Mostrata **per persona** (deciso dal committente l'11/12/2026, **punto di partenza da rivalutare** dopo il riscontro).
 - **Una riga per persona collegata** a quella del profilo (stesso club, stessa stagione, qualunque ruolo).
 - **Ordine**: in cima chi ha un **incarico oggi**; poi chi ha **più stagioni in comune**.
-- Sotto il nome: **club, stagioni e come si sono conosciuti**, per esempio "Chievo 2010-11 · compagni di squadra", "Novara 2022-23 · DS e allenatore".
+- Sotto il nome: **club, stagioni e come si sono conosciuti**, un club per riga: «Chievo 2010-11» e sotto «Compagni di squadra»; «Novara 2022-23» e sotto «Entrambi: Scouting» oppure, se i ruoli sono diversi, ogni ruolo accanto al cognome di chi lo aveva («Rossi: Direttore sportivo», «Bianchi: Allenatore prima squadra»; nome intero se i cognomi coincidono). Mai «lui / l'altro».
 - Filtro in alto **Tutti | Oggi con un incarico**.
 - Un tocco su una persona apre il suo profilo.
 
@@ -145,7 +145,7 @@ Mostrata **per persona** (deciso dal committente l'11/12/2026, **punto di parten
 - La seconda persona si indica con la **scelta della persona**: un campo che trova **solo persone** per nome e cognome (tollera un errore di battitura). Non è la Cerca: niente club, niente filtri, nessuna voce nella navigazione.
 - **Club e stagioni in comune**, con i rispettivi ruoli.
 - **Conoscenze in comune**: persone collegate a entrambe, con come conoscono l'una e l'altra.
-- Se non c'è nulla: "Nessun club in comune e nessuna conoscenza in comune".
+- Se non c'è nulla: "Nessun punto in comune: nessun club e nessuna conoscenza in comune."
 
 ### Dati in più per V2
 - Storico degli incarichi dal 2016-17 e carriere da calciatore dal 1995-96.
