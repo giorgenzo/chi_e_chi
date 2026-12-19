@@ -25,6 +25,8 @@ export function CorpoConfronto({ confronto, presentaA, presentaB }: {
   const [nomeA, nomeB] = nomiDelConfronto(a, b);
   const due = [[a, nomeA, presentaA], [b, nomeB, presentaB]] as const;
   const clubInComune = raggruppaClubInComune(inComune);
+  // Se le due persone hanno lo stesso cognome, nelle frasi serve il nome intero (non si capirebbe chi è chi).
+  const interi = nomiBrevi(a, b)[0] === nomeCompleto(a);
 
   return (
     <>
@@ -64,8 +66,8 @@ export function CorpoConfronto({ confronto, presentaA, presentaB }: {
                 <VocePersona key={k.persona.id} a={ROTTE.persona(k.persona.id)} nome={nomeCompleto(k.persona)}
                   incarico={k.incaricoOggi && testoIncaricoRete(k.incaricoOggi, true)}
                   attendibilita={k.incaricoOggi?.attendibilita}>
-                  <Legame di={a} nome={nomeA} conoscenza={k.persona} comune={k.conA} />
-                  <Legame di={b} nome={nomeB} conoscenza={k.persona} comune={k.conB} />
+                  <Legame interi={interi} di={a} nome={nomeA} conoscenza={k.persona} comune={k.conA} />
+                  <Legame interi={interi} di={b} nome={nomeB} conoscenza={k.persona} comune={k.conB} />
                 </VocePersona>
               ))}
             </ul>
@@ -77,8 +79,8 @@ export function CorpoConfronto({ confronto, presentaA, presentaB }: {
 }
 
 /** Come la conoscenza è legata a una delle due persone: «Con Nome», poi un club per riga. */
-function Legame({ di, nome, conoscenza, comune }: { di: Persona; nome: string; conoscenza: Persona; comune: ComuneRete[] }) {
-  const [nomeMio, nomeSuo] = nomiBrevi(di, conoscenza, [nome, nomeCompleto(conoscenza)]);
+function Legame({ interi, di, nome, conoscenza, comune }: { interi: boolean; di: Persona; nome: string; conoscenza: Persona; comune: ComuneRete[] }) {
+  const [nomeMio, nomeSuo] = interi ? [nome, nomeCompleto(conoscenza)] : nomiBrevi(di, conoscenza, [nome, nomeCompleto(conoscenza)]);
   return (
     <span className="rete-legame">
       <span className="dettaglio rete-con">Con {nome}</span>

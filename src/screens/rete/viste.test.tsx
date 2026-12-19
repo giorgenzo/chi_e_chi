@@ -164,4 +164,20 @@ describe('Confronto', () => {
     expect(h).toContain('Ics <span class="rete-stagioni">2010-11</span>');
     expect(h).toContain('Compagni di squadra');
   });
+
+  it('due persone con lo stesso cognome: nelle frasi dei legami, nomi interi', () => {
+    const ds = [{ tipo: 'incarico', ruoloId: 'direttore-sportivo', ruolo: 'Direttore sportivo' }];
+    const conoscenza = {
+      persona: persona('k', 'Kevin', 'Kappa'),
+      conA: [{ club: { id: 'x', nome: 'Ics' }, stagione: '2020-21', mio: ds, suo: [{ tipo: 'calciatore' }] }],
+      conB: [{ club: { id: 'x', nome: 'Ics' }, stagione: '2021-22', mio: ds, suo: [{ tipo: 'calciatore' }] }],
+    };
+    const confronto = {
+      a: persona('a', 'Aldo', 'Alfa'), b: persona('b', 'Bruno', 'Alfa'), inComune: [], conoscenze: [conoscenza],
+    } as unknown as Confronto;
+    const h = html(<CorpoConfronto confronto={confronto} />);
+    expect(h).toContain('<span class="rete-chi">Aldo Alfa</span>: Direttore sportivo');
+    expect(h).toContain('<span class="rete-chi">Bruno Alfa</span>: Direttore sportivo');
+    expect(h).toContain('<span class="rete-chi">Kevin Kappa</span>: Calciatore');
+  });
 });
