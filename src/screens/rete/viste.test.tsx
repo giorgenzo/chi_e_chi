@@ -36,6 +36,7 @@ const servizio = new DemoDataService({
   classifiche: [],
 });
 
+const alfa = persona('a', 'Aldo', 'Alfa');
 const html = (el: ReactElement) => renderToStaticMarkup(<MemoryRouter>{el}</MemoryRouter>);
 /** I nomi delle righe, nell'ordine in cui si vedono. */
 const nomi = (h: string) => [...h.matchAll(/<span class="nome">([^<]*)/g)].map((m) => m[1].trim());
@@ -43,20 +44,44 @@ const link = (h: string) => [...h.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
 
 describe('Rete', () => {
   it('prima chi ha un incarico oggi, poi chi ha più stagioni in comune', async () => {
-    const h = html(<ElencoRete vista={(await servizio.rete('a'))!} />);
+    const h = html(<ElencoRete vista={(await servizio.rete('a'))!} di={alfa} />);
     expect(nomi(h)).toEqual(['Elio Epsilon', 'Bruno Beta', 'Carlo Gamma', 'Dario Delta']);
     expect(h).toContain('4 persone collegate');
     expect(h).toContain('Oggi: Direttore sportivo · Ipsilon');
-    expect(h).toContain('Ics 2019-20 – 2021-22 · ');
+    expect(h).toContain('2019-20 – 2021-22');
+    // Ogni ruolo sta accanto al nome di chi lo aveva.
+    expect(h).toContain('<span class="rete-chi">Alfa</span>: Direttore sportivo');
+    expect(h).toContain('<span class="rete-chi">Gamma</span>: Allenatore prima squadra');
+  });
+
+  it('chi ha un incarico oggi sta in una sezione sua, sopra le altre', async () => {
+    const h = html(<ElencoRete vista={(await servizio.rete('a'))!} di={alfa} />);
+    const titoli = [...h.matchAll(/<h2[^>]*>([^<]*)/g)].map((m) => m[1]);
+    expect(titoli).toEqual(['Oggi con un incarico · 2', 'Senza incarico oggi · 2']);
+    expect(h.indexOf('Elio Epsilon')).toBeLessThan(h.indexOf('Senza incarico oggi'));
+    expect(h.indexOf('Senza incarico oggi')).toBeLessThan(h.indexOf('Carlo Gamma'));
+  });
+
+  it('con il filtro «Oggi» non ci sono sezioni', async () => {
+    const h = html(<ElencoRete vista={(await servizio.rete('a', 'oggi'))!} di={alfa} />);
+    expect(h).not.toContain('<h2');
+  });
+
+  it('i nomi nelle frasi sono cognomi; con lo stesso cognome, nome e cognome', async () => {
+    const h = html(<ElencoRete vista={(await servizio.rete('a'))!} di={alfa} />);
+    expect(h).toContain('<span class="rete-chi">Epsilon</span>: Scouting');
+    const stessi = html(<ElencoRete vista={(await servizio.rete('a'))!} di={persona('a', 'Aldo', 'Gamma')} />);
+    expect(stessi).toContain('<span class="rete-chi">Aldo Gamma</span>: Direttore sportivo');
+    expect(stessi).toContain('<span class="rete-chi">Carlo Gamma</span>: Allenatore prima squadra');
   });
 
   it('un tocco su una persona apre il suo Profilo', async () => {
-    const h = html(<ElencoRete vista={(await servizio.rete('a'))!} />);
+    const h = html(<ElencoRete vista={(await servizio.rete('a'))!} di={alfa} />);
     expect(link(h)).toEqual(['/persona/e', '/persona/b', '/persona/c', '/persona/d']);
   });
 
   it('filtro «Oggi con un incarico»', async () => {
-    const h = html(<ElencoRete vista={(await servizio.rete('a', 'oggi'))!} />);
+    const h = html(<ElencoRete vista={(await servizio.rete('a', 'oggi'))!} di={alfa} />);
     expect(nomi(h)).toEqual(['Elio Epsilon', 'Bruno Beta']);
     expect(h).toContain('2 di 4 persone collegate');
   });
@@ -69,8 +94,8 @@ describe('Rete', () => {
 
   it('nessun collegamento, o nessuno oggi', async () => {
     const vuota = (await servizio.rete('z'))!;
-    expect(html(<ElencoRete vista={{ ...vuota, totale: 0, righe: [] }} />)).toContain('Nessuna persona collegata');
-    expect(html(<ElencoRete vista={{ filtro: 'oggi', totale: 2, righe: [] }} />))
+    expect(html(<ElencoRete vista={{ ...vuota, totale: 0, righe: [] }} di={alfa} />)).toContain('Nessuna persona collegata:');
+    expect(html(<ElencoRete vista={{ filtro: 'oggi', totale: 2, righe: [] }} di={alfa} />))
       .toContain('Nessuna persona collegata ha un incarico oggi');
   });
 });
@@ -96,25 +121,39 @@ describe('scelta della persona', () => {
 describe('Confronto', () => {
   it('nessun punto in comune', async () => {
     const h = html(<CorpoConfronto confronto={(await servizio.confronto('a', 'z'))!} />);
-    expect(h).toContain('Nessun club in comune e nessuna conoscenza in comune');
+    expect(h).toContain('Nessun punto in comune');
     expect(h).not.toContain('Club e stagioni in comune');
     expect(nomi(h)).toEqual(['Aldo Alfa', 'Zeno Solo']);
   });
 
   it('club in comune con i ruoli e conoscenze in comune', async () => {
     const h = html(<CorpoConfronto confronto={(await servizio.confronto('a', 'c'))!} />);
-    expect(h).toContain('Aldo Alfa: Direttore sportivo');
-    expect(h).toContain('Carlo Gamma: Allenatore prima squadra');
+    expect(h).toContain('<span class="rete-chi">Aldo Alfa</span>: Direttore sportivo');
+    expect(h).toContain('<span class="rete-chi">Carlo Gamma</span>: Allenatore prima squadra');
     expect(h).toContain('2019-20 – 2021-22');
     expect(h).toContain('Con Aldo Alfa');
     expect(h).toContain('Con Carlo Gamma');
     expect(link(h)).toContain('/persona/e');
   });
 
+  it('club e conoscenze sono due sezioni distinte, con il conteggio', async () => {
+    const h = html(<CorpoConfronto confronto={(await servizio.confronto('a', 'c'))!} />);
+    const titoli = [...h.matchAll(/<h2[^>]*>([^<]*)/g)].map((m) => m[1]);
+    expect(titoli).toEqual(['Club e stagioni in comune · 1', 'Conoscenze in comune · 2']);
+  });
+
+  it('una conoscenza dice chi aveva quale ruolo, col cognome, e «Entrambi» se il ruolo è lo stesso', async () => {
+    const h = html(<CorpoConfronto confronto={(await servizio.confronto('a', 'c'))!} />);
+    expect(h).toContain('<span class="rete-chi">Alfa</span>: Direttore sportivo');
+    expect(h).toContain('<span class="rete-chi">Epsilon</span>: Scouting');
+    expect(h).toContain('Entrambi: Allenatore prima squadra');
+    expect(h).not.toMatch(/\blui\b|l’altro|l'altro/i);
+  });
+
   it('solo conoscenze, e legami da calciatore', () => {
     const conoscenza = {
       persona: persona('k', 'Kevin', 'Kappa'),
-      conA: [{ club: { id: 'x', nome: 'Ics' }, stagione: '2010-11', come: 'compagni di squadra' }],
+      conA: [{ club: { id: 'x', nome: 'Ics' }, stagione: '2010-11', mio: [{ tipo: 'calciatore' }], suo: [{ tipo: 'calciatore' }] }],
       conB: [],
     };
     const confronto = {
@@ -122,6 +161,23 @@ describe('Confronto', () => {
     } as unknown as Confronto;
     const h = html(<CorpoConfronto confronto={confronto} />);
     expect(h).toContain('Nessun club in comune</p>');
-    expect(h).toContain('Ics 2010-11 · compagni di squadra');
+    expect(h).toContain('Ics <span class="rete-stagioni">2010-11</span>');
+    expect(h).toContain('Compagni di squadra');
+  });
+
+  it('due persone con lo stesso cognome: nelle frasi dei legami, nomi interi', () => {
+    const ds = [{ tipo: 'incarico', ruoloId: 'direttore-sportivo', ruolo: 'Direttore sportivo' }];
+    const conoscenza = {
+      persona: persona('k', 'Kevin', 'Kappa'),
+      conA: [{ club: { id: 'x', nome: 'Ics' }, stagione: '2020-21', mio: ds, suo: [{ tipo: 'calciatore' }] }],
+      conB: [{ club: { id: 'x', nome: 'Ics' }, stagione: '2021-22', mio: ds, suo: [{ tipo: 'calciatore' }] }],
+    };
+    const confronto = {
+      a: persona('a', 'Aldo', 'Alfa'), b: persona('b', 'Bruno', 'Alfa'), inComune: [], conoscenze: [conoscenza],
+    } as unknown as Confronto;
+    const h = html(<CorpoConfronto confronto={confronto} />);
+    expect(h).toContain('<span class="rete-chi">Aldo Alfa</span>: Direttore sportivo');
+    expect(h).toContain('<span class="rete-chi">Bruno Alfa</span>: Direttore sportivo');
+    expect(h).toContain('<span class="rete-chi">Kevin Kappa</span>: Calciatore');
   });
 });

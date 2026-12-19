@@ -33,8 +33,9 @@ export function Rete() {
       ) : (
         <>
           {profilo && <p className="rete-di">{nomeCompleto(profilo.persona)}</p>}
-          <SceltaFiltro filtro={filtro} onFiltro={cambiaFiltro} />
-          {vista && <ElencoRete vista={vista} />}
+          {/* Senza persone collegate il filtro non serve. */}
+          {vista?.totale !== 0 && <SceltaFiltro filtro={filtro} onFiltro={cambiaFiltro} />}
+          {vista && profilo && <ElencoRete vista={vista} di={profilo.persona} />}
         </>
       )}
     </main>

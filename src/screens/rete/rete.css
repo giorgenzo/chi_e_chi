@@ -1,6 +1,6 @@
 /* Stili di Rete, scelta della persona e Confronto (F5d). */
 .rete-filtro { margin-bottom: 12px; }
-.rete-filtro button { padding: 4px 8px; }
+.rete-filtro button { padding: 4px 8px; line-height: 1.2; }
 .rete-conteggio { margin: 0 0 8px; }
 .rete-di { margin: 0 0 12px; font-size: var(--fs-17); font-weight: 600; overflow-wrap: anywhere; }
 
@@ -11,12 +11,25 @@
 .rete-lista .dettaglio { overflow-wrap: anywhere; }
 .rete-lista .rete-incarico { color: var(--text-1); }
 
-.rete-club { padding: 10px 14px; }
-.rete-club .nome { display: block; font-size: var(--fs-17); font-weight: 600; overflow-wrap: anywhere; }
+/* Un club condiviso: nome e stagioni, sotto chi era in quale ruolo. Il testo va a capo, non si taglia. */
+.rete-tratto { display: block; margin-top: 8px; }
+.rete-tratto-club { display: block; font-size: var(--fs-13); font-weight: 600; color: var(--text-1); overflow-wrap: anywhere; }
 .rete-stagioni { font-size: var(--fs-13); font-weight: 500; color: var(--text-2); }
+/* Le due metà della frase («Alfa: DS» «Epsilon: Allenatore») vanno a capo intere, non a metà. */
+.rete-parte { display: inline-block; max-width: 100%; margin-right: 12px; }
+.rete-chi { font-weight: 600; color: var(--text-1); }
 
-.rete-legame { display: block; margin-top: 6px; }
-.rete-lista .rete-con { font-weight: 700; }
+.rete-club { padding: 12px 14px; }
+.rete-club .rete-tratto-club { font-size: var(--fs-17); margin-bottom: 2px; }
+.rete-club .rete-stagioni { font-size: var(--fs-15); }
+
+/* Dentro una conoscenza: «Con Nome» apre un gruppo, i gruppi sono separati da uno spazio. */
+.rete-legame { display: block; margin-top: 12px; }
+.rete-legame + .rete-legame { padding-top: 12px; border-top: 1px dashed var(--border); }
+.rete-lista .rete-con { font-weight: 700; color: var(--text-1); overflow-wrap: anywhere; }
+.rete-legame .rete-tratto { margin-top: 6px; }
+
+.rete-sezione { margin-top: 24px; }
 
 /* 16px minimo: sotto, iPhone ingrandisce la pagina quando si tocca il campo. */
 .rete-campo {

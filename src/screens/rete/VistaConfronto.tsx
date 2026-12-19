@@ -4,8 +4,10 @@ import { StatoVuoto } from '../../components/StatoVuoto';
 import { nomeCompleto } from '../../domain/etichette';
 import type { VoceStorico } from '../../domain/profilo';
 import type { ComuneRete, Confronto } from '../../domain/rete';
+import type { Persona } from '../../domain/types';
 import { ROTTE } from '../../lib/navigazione';
-import { nomiDelConfronto, raggruppaClubInComune, raggruppaComune, testoIncaricoRete } from './testi';
+import { nomiBrevi, nomiDelConfronto, raggruppaClubInComune, raggruppaComune, testoIncaricoRete } from './testi';
+import { Tratto } from './Tratto';
 import { VocePersona } from './VocePersona';
 
 /** L'incarico con cui presentare una delle due persone (serve a distinguere gli omonimi). */
@@ -22,6 +24,9 @@ export function CorpoConfronto({ confronto, presentaA, presentaB }: {
   const { a, b, inComune, conoscenze } = confronto;
   const [nomeA, nomeB] = nomiDelConfronto(a, b);
   const due = [[a, nomeA, presentaA], [b, nomeB, presentaB]] as const;
+  const clubInComune = raggruppaClubInComune(inComune);
+  // Se le due persone hanno lo stesso cognome, nelle frasi serve il nome intero (non si capirebbe chi è chi).
+  const interi = nomiBrevi(a, b)[0] === nomeCompleto(a);
 
   return (
     <>
@@ -33,23 +38,26 @@ export function CorpoConfronto({ confronto, presentaA, presentaB }: {
       </ul>
 
       {inComune.length === 0 && conoscenze.length === 0 ? (
-        <StatoVuoto icona={<IconaPersone size={40} />} testo="Nessun club in comune e nessuna conoscenza in comune" />
+        <StatoVuoto icona={<IconaPersone size={40} />}
+          testo="Nessun punto in comune: nessun club e nessuna conoscenza in comune." />
       ) : (
         <>
-          <h2 className="etichetta sezione">Club e stagioni in comune</h2>
-          {inComune.length === 0 ? <p className="meta">Nessun club in comune</p> : (
+          <h2 className="etichetta sezione rete-sezione">
+            Club e stagioni in comune{clubInComune.length > 0 && ` · ${clubInComune.length}`}
+          </h2>
+          {clubInComune.length === 0 ? <p className="meta">Nessun club in comune</p> : (
             <ul className="blocco rete-lista">
-              {raggruppaClubInComune(inComune).map((c) => (
+              {clubInComune.map((c) => (
                 <li key={c.chiave} className="rete-club">
-                  <span className="nome">{c.club.nome} <span className="rete-stagioni">{c.stagioni}</span></span>
-                  <span className="dettaglio">{nomeA}: {c.a}</span>
-                  <span className="dettaglio">{nomeB}: {c.b}</span>
+                  <span className="rete-tratto-club">{c.club.nome} <span className="rete-stagioni">{c.stagioni}</span></span>
+                  <span className="dettaglio"><span className="rete-chi">{nomeA}</span>: {c.a}</span>
+                  <span className="dettaglio"><span className="rete-chi">{nomeB}</span>: {c.b}</span>
                 </li>
               ))}
             </ul>
           )}
 
-          <h2 className="etichetta sezione">
+          <h2 className="etichetta sezione rete-sezione">
             Conoscenze in comune{conoscenze.length > 0 && ` · ${conoscenze.length}`}
           </h2>
           {conoscenze.length === 0 ? <p className="meta">Nessuna conoscenza in comune</p> : (
@@ -58,8 +66,8 @@ export function CorpoConfronto({ confronto, presentaA, presentaB }: {
                 <VocePersona key={k.persona.id} a={ROTTE.persona(k.persona.id)} nome={nomeCompleto(k.persona)}
                   incarico={k.incaricoOggi && testoIncaricoRete(k.incaricoOggi, true)}
                   attendibilita={k.incaricoOggi?.attendibilita}>
-                  <Legame con={nomeA} comune={k.conA} />
-                  <Legame con={nomeB} comune={k.conB} />
+                  <Legame interi={interi} di={a} nome={nomeA} conoscenza={k.persona} comune={k.conA} />
+                  <Legame interi={interi} di={b} nome={nomeB} conoscenza={k.persona} comune={k.conB} />
                 </VocePersona>
               ))}
             </ul>
@@ -70,14 +78,13 @@ export function CorpoConfronto({ confronto, presentaA, presentaB }: {
   );
 }
 
-/** Come la conoscenza è legata a una delle due persone. */
-function Legame({ con, comune }: { con: string; comune: ComuneRete[] }) {
+/** Come la conoscenza è legata a una delle due persone: «Con Nome», poi un club per riga. */
+function Legame({ interi, di, nome, conoscenza, comune }: { interi: boolean; di: Persona; nome: string; conoscenza: Persona; comune: ComuneRete[] }) {
+  const [nomeMio, nomeSuo] = interi ? [nome, nomeCompleto(conoscenza)] : nomiBrevi(di, conoscenza, [nome, nomeCompleto(conoscenza)]);
   return (
     <span className="rete-legame">
-      <span className="dettaglio rete-con">Con {con}</span>
-      {raggruppaComune(comune).map((c) => (
-        <span key={c.chiave} className="dettaglio">{c.club.nome} {c.stagioni} · {c.come}</span>
-      ))}
+      <span className="dettaglio rete-con">Con {nome}</span>
+      {raggruppaComune(comune).map((c) => <Tratto key={c.chiave} voce={c} nomeMio={nomeMio} nomeSuo={nomeSuo} />)}
     </span>
   );
 }

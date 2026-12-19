@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { VoceStorico } from '../../domain/profilo';
-import type { ClubInComune, ComuneRete } from '../../domain/rete';
-import { nomiDelConfronto, raggruppaClubInComune, raggruppaComune, testoIncaricoRete, testoStagioni } from './testi';
+import type { ClubInComune, ComuneRete, Come } from '../../domain/rete';
+import { fraseCome, nomiBrevi, nomiDelConfronto, raggruppaClubInComune, raggruppaComune, testoIncaricoRete, testoStagioni } from './testi';
 
 const ics = { id: 'x', nome: 'Ics', citta: 'Ics', paeseId: 'it' };
 
@@ -10,13 +10,30 @@ describe('come si scrivono Rete e Confronto', () => {
     expect(testoStagioni(['2021-22', '2019-20', '2020-21', '2024-25', '2024-25'])).toBe('2019-20 – 2021-22, 2024-25');
   });
 
-  it('stesso club e stesso "come" in più stagioni: una riga sola, nell’ordine di arrivo', () => {
-    const voce = (stagione: string, come: string) => ({ club: ics, stagione, come, mio: [], suo: [] }) as ComuneRete;
-    expect(raggruppaComune([voce('2021-22', 'compagni di squadra'), voce('2020-21', 'DS e allenatore'), voce('2019-20', 'compagni di squadra')]))
+  it('stesso club e stessi ruoli in più stagioni: una riga sola, nell’ordine di arrivo', () => {
+    const calc: Come = { tipo: 'calciatore' };
+    const ds: Come = { tipo: 'incarico', ruoloId: 'direttore-sportivo', ruolo: 'Direttore sportivo' };
+    const voce = (stagione: string, mio: Come[], suo: Come[]) => ({ club: ics, stagione, come: '', mio, suo }) as ComuneRete;
+    expect(raggruppaComune([voce('2021-22', [calc], [calc]), voce('2020-21', [ds], [calc]), voce('2019-20', [calc], [calc])]))
       .toMatchObject([
-        { come: 'compagni di squadra', stagioni: '2019-20, 2021-22' },
-        { come: 'DS e allenatore', stagioni: '2020-21' },
+        { mio: 'Calciatore', suo: 'Calciatore', stagioni: '2019-20, 2021-22' },
+        { mio: 'Direttore sportivo', suo: 'Calciatore', stagioni: '2020-21' },
       ]);
+  });
+
+  it('la frase del «come»: compagni, stesso ruolo, oppure ogni ruolo col suo nome', () => {
+    expect(fraseCome({ mio: 'Calciatore', suo: 'Calciatore' }, 'Alfa', 'Beta')).toEqual({ tipo: 'insieme', testo: 'Compagni di squadra' });
+    expect(fraseCome({ mio: 'Scouting', suo: 'Scouting' }, 'Alfa', 'Beta')).toEqual({ tipo: 'insieme', testo: 'Entrambi: Scouting' });
+    expect(fraseCome({ mio: 'Direttore sportivo', suo: 'Calciatore' }, 'Alfa', 'Beta')).toEqual({
+      tipo: 'distinti', mio: { nome: 'Alfa', ruoli: 'Direttore sportivo' }, suo: { nome: 'Beta', ruoli: 'Calciatore' },
+    });
+  });
+
+  it('nomi nelle frasi: il cognome, o il nome intero se i cognomi sono uguali (anche con nomi lunghi)', () => {
+    expect(nomiBrevi({ nome: 'Aldo', cognome: 'Alfa' }, { nome: 'Bruno', cognome: 'Beta' })).toEqual(['Alfa', 'Beta']);
+    expect(nomiBrevi({ nome: 'Marco', cognome: 'Prova' }, { nome: 'Luca', cognome: 'prova' })).toEqual(['Marco Prova', 'Luca prova']);
+    expect(nomiBrevi({ nome: 'Marco', cognome: 'Prova' }, { nome: 'Marco', cognome: 'Prova' }, ['Marco Prova (1)', 'Marco Prova (2)']))
+      .toEqual(['Marco Prova (1)', 'Marco Prova (2)']);
   });
 
   it('club in comune: si vedono i ruoli di ciascuna, anche da calciatore', () => {

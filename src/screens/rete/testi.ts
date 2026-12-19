@@ -27,22 +27,47 @@ function raggruppa<T extends { stagione: Stagione }>(voci: T[], chiaveDi: (v: T)
   return [...gruppi].map(([chiave, g]) => ({ chiave, prima: g[0], stagioni: testoStagioni(g.map((v) => v.stagione)) }));
 }
 
+/** "Direttore sportivo, Calciatore". */
+export function ruoliDi(come: Come[]): string {
+  return [...new Set(come.map((c) => (c.tipo === 'incarico' ? c.ruolo : 'Calciatore')))].join(', ');
+}
+
+/** Come si chiamano le due persone in una frase: il cognome, o il nome intero se i cognomi sono uguali. */
+export function nomiBrevi(
+  a: Pick<Persona, 'nome' | 'cognome'>, b: Pick<Persona, 'nome' | 'cognome'>, completi?: [string, string],
+): [string, string] {
+  if (a.cognome.trim().toLowerCase() !== b.cognome.trim().toLowerCase()) return [a.cognome, b.cognome];
+  return completi ?? [nomeCompleto(a), nomeCompleto(b)];
+}
+
 export interface VoceComune {
   chiave: string;
   club: Club;
   stagioni: string;
-  come: string;
+  /** Ruoli della persona di partenza e dell'altra nel club (es. "Direttore sportivo"). */
+  mio: string;
+  suo: string;
 }
 
-/** Stesso club e stesso "come" in più stagioni = una riga sola. */
+/** Stesso club e stessi ruoli di entrambe in più stagioni = una riga sola. */
 export function raggruppaComune(comune: ComuneRete[]): VoceComune[] {
-  return raggruppa(comune, (c) => `${c.club.id}|${c.come}`)
-    .map(({ chiave, prima, stagioni }) => ({ chiave, club: prima.club, come: prima.come, stagioni }));
+  return raggruppa(comune, (c) => `${c.club.id}|${ruoliDi(c.mio)}|${ruoliDi(c.suo)}`)
+    .map(({ chiave, prima, stagioni }) => ({
+      chiave, club: prima.club, stagioni, mio: ruoliDi(prima.mio), suo: ruoliDi(prima.suo),
+    }));
 }
 
-/** "Direttore sportivo, Calciatore". */
-export function ruoliDi(come: Come[]): string {
-  return [...new Set(come.map((c) => (c.tipo === 'incarico' ? c.ruolo : 'Calciatore')))].join(', ');
+export type FraseCome =
+  | { tipo: 'insieme'; testo: string }
+  | { tipo: 'distinti'; mio: { nome: string; ruoli: string }; suo: { nome: string; ruoli: string } };
+
+/**
+ * Come le due persone erano nel club, senza «lui / l'altro»: «Compagni di squadra», «Entrambi: Allenatore»,
+ * oppure ogni ruolo accanto al nome di chi lo aveva («Alfa: Direttore sportivo», «Epsilon: Allenatore»).
+ */
+export function fraseCome(v: Pick<VoceComune, 'mio' | 'suo'>, nomeMio: string, nomeSuo: string): FraseCome {
+  if (v.mio === v.suo) return { tipo: 'insieme', testo: v.mio === 'Calciatore' ? 'Compagni di squadra' : `Entrambi: ${v.mio}` };
+  return { tipo: 'distinti', mio: { nome: nomeMio, ruoli: v.mio }, suo: { nome: nomeSuo, ruoli: v.suo } };
 }
 
 export interface VoceClubInComune {
