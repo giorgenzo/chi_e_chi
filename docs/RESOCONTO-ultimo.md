@@ -1,7 +1,7 @@
-# Resoconto: posizioni a pari punti rinumerate 1..N (13/12/2026), su `demo2/v2`
-
-**Serie A, prima → dopo**: Roma, Inter, Milan 2, 2, 2 → 2, 3, 4. Stesso criterio per gli altri pari posizione: Atalanta 9 → 10, Cagliari 11 → 12, Lecce 14 → 15, Sassuolo 16 → 17. Serie D e Super League: posizioni invariate.
-**Zone**: identiche a prima nelle tre classifiche. Dati inventati invariati (0 differenze in `generati.json`).
-**Revisioni di Wikipedia** (le stesse già salvate, rilette per `oldid`): Serie A 153800679, Serie D 153785507, Super League 153798208.
-**Test**: 348 verdi; `npm run build` ok (resta l'avviso sui 500 kB). Avviso invariato su Alessandria (15 giocate, V+N+P = 16).
-**Commit**: quello che contiene questo resoconto. `main` non toccato, nulla pubblicato.
+# Resoconto: rifinitura Rete e Confronto (19/12/2026), ramo `demo2/rifinitura-rete-confronto` da `main` (e81ea22)
+**Cambiato**: il «come» non è più «DS e allenatore» ma «Cognome: ruolo» per ciascuno («Alfa: Direttore sportivo · Epsilon: Allenatore»), «Compagni di squadra» o «Entrambi: …»; nome intero se i cognomi coincidono. Ogni club è una coppia «club · stagioni» + frase, con a capo pulito per i nomi lunghi.
+**Rete**: con «Tutti» le persone con incarico oggi hanno la loro sezione in cima («Oggi con un incarico · N», poi «Senza incarico oggi · N»); stati vuoti più chiari (nessun collegamento / nessuno con incarico oggi); il filtro si nasconde se non c'è nessuno.
+**Confronto**: «Club e stagioni in comune · N» e «Conoscenze in comune · N» ben staccati; ogni conoscenza ha «Con Nome» e un club per riga; vuoto: «Nessun punto in comune: nessun club e nessuna conoscenza in comune.»
+**Test**: 355 verdi; `npm run build` ok (resta l'avviso sui 500 kB). Nessun dato, contratto, barra, Novità o workflow toccati; nessuna dipendenza nuova.
+**Non verificato**: a 390 px e con testo +30% ho controllato solo markup e CSS (nessun browser: Playwright non è nel progetto e non ho aggiunto dipendenze); da guardare a occhio sul telefono.
+**Dubbi**: (1) `docs/DEMO-SPEC.md` e `DESIGN.md` descrivono ancora «club stagioni · come» e il vuoto «Nessun club in comune e nessuna conoscenza in comune»: da allineare. (2) I ruoli sono per esteso («Direttore sportivo», non «DS»), più chiari ma più lunghi. (3) Il testo `come` del dominio (`domain/rete.ts`) non è più mostrato: resta nel contratto, non toccato.
