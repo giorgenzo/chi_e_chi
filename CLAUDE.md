@@ -5,9 +5,14 @@ Web app mobile per **il team di un procuratore sportivo**: un "Transfermarkt dei
 Si parte dall'Italia (Serie A, B, C, D) con una struttura che accoglie i campionati esteri senza riprogettare: la Svizzera è l'esempio.
 L'app **non contiene recapiti** ed è pensata **multi-utente** su invito, con Admin e Collaboratori (ADR 0002).
 
-**Ora: Demo 2**, per il meeting del **19/12/2026**, rilasciata **a piccoli passi**: ogni versione viene approvata da me e poi dal procuratore prima della successiva. Piano, fasi e stato: `docs/PIANO-DEMO-2.md`.
-**Non anticipare funzioni non approvate**: si costruisce solo ciò che è nella versione in corso del piano.
-Dopo la Demo 2: v0.3 con backend, login vero e dati reali (stack da decidere, D3).
+**Demo 2 chiusa**: accettata al meeting del 19/12/2026 (piano e storia: `docs/PIANO-DEMO-2.md`).
+**Ora: v0.3 in preparazione** (backend, login vero, dati reali; stack da decidere, D3). Il piano di v0.3 non è ancora scritto: finché non c'è, niente codice nuovo senza una mia istruzione.
+Ogni versione viene approvata da me e poi dal procuratore prima della successiva. **Non anticipare funzioni non approvate**: si costruisce solo ciò che è nella versione in corso del piano.
+
+## Comandi per verificare
+- Test: `npm test` · Tipi: `npm run typecheck` · Build: `npm run build` · Sviluppo: `npm run dev`
+- Dati finti: `npm run genera-dati` · Classifica: `npm run classifica`
+- Prima di dire che un lavoro è finito: test e build, e riporta l'esito (numero di test, errori).
 
 ## Documenti da leggere prima di scrivere codice
 1. `docs/PIANO-DEMO-2.md`: versioni, fasi, chi lavora su cosa, criteri di "fatto".
