@@ -71,6 +71,34 @@ def cartella_dopo_opzioni(cartella, opzioni):
     return cartella
 
 
+class ListaNomi:
+    """Cerca i nomi della lista come sequenze di parole, senza badare a maiuscole
+    e separatori (spazio, _, -, . valgono uguale). Tempo lineare nel testo anche
+    con migliaia di nomi."""
+
+    def __init__(self, nomi):
+        self.per_lunghezza = {}
+        for n in nomi:
+            parole = tuple(self.parole(n))
+            if parole:
+                self.per_lunghezza.setdefault(len(parole), set()).add(parole)
+        self.prime = {p[0] for insieme in self.per_lunghezza.values() for p in insieme}
+
+    @staticmethod
+    def parole(testo):
+        return re.findall(r"[^\W_]+", testo.lower())
+
+    def search(self, testo):
+        parole = self.parole(testo)
+        for i, parola in enumerate(parole):
+            if parola not in self.prime:
+                continue
+            for n, insieme in self.per_lunghezza.items():
+                if tuple(parole[i:i + n]) in insieme:
+                    return True
+        return None
+
+
 def carica_nomi(cartella):
     candidati = [os.environ.get("CLAUDE_PROJECT_DIR"), cartella]
     try:  # in un worktree la lista sta nella cartella del repository principale
@@ -84,9 +112,7 @@ def carica_nomi(cartella):
             with open(percorso, encoding="utf-8") as f:
                 nomi = [r.strip() for r in f if r.strip() and not r.lstrip().startswith("#")]
             if nomi:
-                # lo spazio dentro un nome vale anche _ - . (cosi' si trova "nome_cognome.txt")
-                forme = ["[\\s_.-]+".join(re.escape(parte) for parte in n.split()) for n in nomi]
-                return re.compile(r"(?<!\w)(?:" + "|".join(forme) + r")(?!\w)", re.IGNORECASE)
+                return ListaNomi(nomi)
             return None
     return None
 
