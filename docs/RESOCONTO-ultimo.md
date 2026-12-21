@@ -1,8 +1,8 @@
-# Resoconto: rifinitura Rete e Confronto (19/12/2026), ramo `demo2/rifinitura-rete-confronto` da `main` (e81ea22)
-**Cambiato**: il «come» non è più «DS e allenatore» ma «Cognome: ruolo» per ciascuno («Alfa: Direttore sportivo · Epsilon: Allenatore»), «Compagni di squadra» o «Entrambi: …»; nome intero se i cognomi coincidono. Ogni club è una coppia «club · stagioni» + frase, con a capo pulito per i nomi lunghi.
-**Rete**: con «Tutti» le persone con incarico oggi hanno la loro sezione in cima («Oggi con un incarico · N», poi «Senza incarico oggi · N»); stati vuoti più chiari (nessun collegamento / nessuno con incarico oggi); il filtro si nasconde se non c'è nessuno.
-**Confronto**: «Club e stagioni in comune · N» e «Conoscenze in comune · N» ben staccati; ogni conoscenza ha «Con Nome» e un club per riga; vuoto: «Nessun punto in comune: nessun club e nessuna conoscenza in comune.»
-**Test**: 356 verdi; `npm run build` ok (resta l'avviso sui 500 kB). Nessun dato, contratto, barra, Novità o workflow toccati; nessuna dipendenza nuova.
-**Provato in Chrome** (preview, riquadri da 390 px, testo 100% e +30%, nomi lunghi, omonimi, stesso cognome): nessun overflow orizzontale, nomi e ruoli vanno a capo interi. Trovato e corretto: con due persone dello stesso cognome il Confronto scriveva solo il cognome nelle frasi dei legami; ora nomi interi.
-**Non visto nell'app**: gli stati vuoti della Rete (nessun collegato / nessuno con incarico oggi), perché nessuna persona dei dati demo li produce; coperti solo dai test. Il testo +30% è simulato (rem ×1,3 nel riquadro), non dalle impostazioni di iOS.
-**Dubbi**: (1) Ruoli per esteso («Direttore sportivo», non «DS»): più chiari, più lunghi. (2) Il testo `come` di `domain/rete.ts` non è più mostrato: resta nel contratto, non toccato. `DEMO-SPEC.md` e `DESIGN.md` sono già allineati.
+# Resoconto: ascolto siti, prova girone E (21/12/2026), ramo `ascolto/girone-e`
+**Fatto**: `npm run ascolto` (con `-- --dal`), fonti in `scripts/ascolto-fonti.json`, avvisi fuori dal repository. 10 club letti, 8 spenti, 0 saltati, 0 non raggiunti.
+**Prova dal 01/11**: 277 notizie, 5 avvisi: Rondinella 2 e Terranuova 1 (cambi veri, i 3 noti); Ternana 1 (nomina vera, ma ruolo fuori organigramma); Siena 1 (falso allarme).
+**Due lanci normali**: il primo legge 313 notizie (tutto ciò che i siti mostrano, anche di mesi prima); il secondo 0, nessun avviso ripetuto. Il primo ha scoperto un falso allarme (arrivo di giocatrici), poi corretto.
+**Test**: 380 verdi, tipi e build ok (resta l'avviso sui 500 kB). Nessuna dipendenza nuova; `src/`, dati, workflow e hook intatti.
+**Aggiunte mie**: sigle DS/DG; campo `ignora` per club con «Nuova» nel nome; date di Montevarchi dai dati nascosti nella pagina; `avvisi.md` conserva i lanci precedenti (il più recente in cima).
+**Dubbi**: (1) Montevarchi dà solo i titoli: un cambio scritto solo nel testo si perde. (2) Ternana pubblica tanto: con `--dal` 8 pagine forse non arrivano al 01/11.
+(3) Cambi persi: controllati solo i titoli della prima pagina di ogni sito (nessuno), non tutto il periodo. (4) Ruolo e «nuovo» nella stessa frase ma slegati danno ancora falsi allarmi.

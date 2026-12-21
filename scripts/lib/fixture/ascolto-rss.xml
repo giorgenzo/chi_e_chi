@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>Borgo Finto (esempio inventato)</title>
+  <link>https://borgofinto.example.org</link>
+  <item>
+    <title>Mario Esempio &#232; il nuovo allenatore dell&#8217;Under 19</title>
+    <link>https://borgofinto.example.org/nuovo-allenatore-u19/</link>
+    <pubDate>Tue, 17 Nov 2026 09:35:12 +0000</pubDate>
+    <description><![CDATA[La societ&agrave; comunica la scelta.]]></description>
+    <content:encoded><![CDATA[<p>La societ&agrave; comunica la scelta.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title><![CDATA[Comunicato della società]]></title>
+    <link>https://borgofinto.example.org/comunicato/</link>
+    <pubDate>Mon, 23 Nov 2026 23:30:00 +0000</pubDate>
+    <description><![CDATA[Comunicato.]]></description>
+    <content:encoded><![CDATA[<p>Il club informa i tifosi.</p><p>Il sig. Luca Prova non &egrave; pi&ugrave; il D.S. della prima squadra.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>Borgo Finto-Villa Inventata 2-1</title>
+    <link>https://borgofinto.example.org/cronaca/</link>
+    <pubDate>Sun, 29 Nov 2026 17:00:00 +0000</pubDate>
+    <description>&lt;p&gt;Il nuovo allenatore ospite lascia il campo nel finale.&lt;/p&gt;</description>
+  </item>
+</channel>
+</rss>

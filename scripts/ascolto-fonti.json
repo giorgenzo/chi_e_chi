@@ -1,0 +1,38 @@
+{
+  "_nota": "Fonti dell'ascolto. tipo: rss | pagina | spenta. pagine: true = WordPress, con --dal legge anche ?paged=2 e seguenti. ignora: nomi del club che contengono parole del filtro. Per le pagine: link è un'espressione sul percorso della notizia; le classi dicono dove stanno blocco, titolo, data e testo.",
+  "fonti": [
+    { "club": "Follonica Gavorrano", "tipo": "rss", "indirizzo": "https://usfg.it/feed/", "pagine": true },
+    { "club": "Ternana", "tipo": "rss", "indirizzo": "https://www.tc1925.it/feed/", "pagine": true, "ignora": ["Nuova Ternana"] },
+    { "club": "Scandicci", "tipo": "rss", "indirizzo": "https://scandiccicalcio.it/feed/", "pagine": true },
+    { "club": "Lucchese", "tipo": "rss", "indirizzo": "https://www.lucchesecalcio.com/feed/", "pagine": false },
+    { "club": "Rondinella Marzocco", "tipo": "rss", "indirizzo": "https://rondinellacalcio.it/feed/", "pagine": true },
+    { "club": "Siena", "tipo": "rss", "indirizzo": "https://www.sienafootball.com/feed/rss2", "pagine": false },
+    { "club": "Terranuova Traiana", "tipo": "rss", "indirizzo": "https://www.terranuovatraiana.it/feed/", "pagine": true },
+    { "club": "Tau Altopascio", "tipo": "rss", "indirizzo": "https://www.taucalcioaltopascio.it/feed/", "pagine": true },
+    {
+      "club": "Aquila Montevarchi",
+      "tipo": "pagina",
+      "indirizzo": "https://www.aquilamontevarchi.it/news/",
+      "link": "^/news/[^/]+-\\d+$",
+      "classeTitolo": "title"
+    },
+    {
+      "club": "Mezzolara",
+      "tipo": "pagina",
+      "indirizzo": "https://www.mezzolaracalcio.com/news-Prima-Squadra.htm",
+      "link": "^/(?!news-)[^/]+\\.htm$",
+      "classeBlocco": "pag02",
+      "classeTitolo": "titolo",
+      "classeData": "sottotitolo-data",
+      "classeTesto": "descrizione"
+    },
+    { "club": "Prato", "tipo": "spenta", "motivo": "RSS fermo o lento" },
+    { "club": "Ghiviborgo", "tipo": "spenta", "motivo": "RSS fermo o lento" },
+    { "club": "Flaminia", "tipo": "spenta", "motivo": "RSS fermo o lento" },
+    { "club": "San Donato", "tipo": "spenta", "motivo": "il robots.txt elenca /feed/ tra i percorsi vietati" },
+    { "club": "Grassina", "tipo": "spenta", "motivo": "quasi nessuna notizia" },
+    { "club": "Sasso Marconi", "tipo": "spenta", "motivo": "sito quasi vuoto" },
+    { "club": "Progresso", "tipo": "spenta", "motivo": "sito in errore" },
+    { "club": "Seravezza", "tipo": "spenta", "motivo": "sito non trovato" }
+  ]
+}

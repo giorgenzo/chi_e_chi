@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "genera-dati": "node scripts/genera-dati.ts",
-    "classifica": "node scripts/classifica.ts"
+    "classifica": "node scripts/classifica.ts",
+    "ascolto": "node scripts/ascolto.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

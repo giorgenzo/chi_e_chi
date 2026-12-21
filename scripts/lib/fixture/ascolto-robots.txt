@@ -1,0 +1,14 @@
+# esempio inventato
+User-agent: *               # tutti
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /*?*
+Sitemap: https://borgofinto.example.org/sitemap.xml
+Disallow: /riservato/
+Crawl-delay: 5
+
+User-agent: ChiEChiDemo
+Disallow: /feed/
+
+User-agent: AltroProgramma
+Disallow: /
