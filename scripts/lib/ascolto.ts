@@ -67,7 +67,7 @@ export interface Fonte {
   tipo: 'rss' | 'pagina' | 'spenta';
   indirizzo?: string;
   motivo?: string;
-  /** RSS di WordPress: con --dal si leggono anche ?paged=2 e seguenti. */
+  /** RSS di WordPress: si leggono anche ?paged=2 e seguenti (fino al già visto, o con --dal fino alla data). */
   pagine?: boolean;
   /** Nomi del club che contengono parole del filtro (es. «Nuova …»): non contano come cambio. */
   ignora?: string[];
@@ -420,6 +420,8 @@ export const accessoVero: Accesso = {
   },
 };
 
+const sito = (indirizzo: string) => new URL(indirizzo).hostname.replace(/^www\./, '');
+
 /** Il sito non ha risposto (connessione, tempo scaduto, errore del server). */
 export class NonRaggiunto extends Error {}
 /** La richiesta non si fa: robots, fonte vietata, troppi rimandi. */
@@ -429,7 +431,6 @@ export function creaRete(accesso: Accesso = accessoVero) {
   const ultima = new Map<string, number>();
   const pause = new Map<string, number>();
   const robots = new Map<string, RegoleRobots>();
-  const sito = (indirizzo: string) => new URL(indirizzo).hostname.replace(/^www\./, '');
 
   /** Una GET rispettando la pausa del sito; se la connessione fallisce riprova una volta. */
   async function richiesta(indirizzo: string): Promise<Risposta> {
@@ -524,6 +525,7 @@ export async function ascolta(
   const stati: StatoFonte[] = [];
   const nuoviVisti: Visti = { ...visti };
   let lette = 0;
+  const sitiVisti = new Set(Object.keys(visti).map(sito));
 
   for (const fonte of fonti) {
     const { club } = fonte;
@@ -533,8 +535,13 @@ export async function ascolta(
     }
     const notizie = new Map<string, Notizia>();
     let nota = '';
+    // Lancio normale di un club già letto in passato: in memoria c'è almeno una notizia del suo sito.
+    const giaLetto = !dal && sitiVisti.has(sito(fonte.indirizzo!));
+    const aPagine = fonte.tipo === 'rss' && !!fonte.pagine;
+    let arrivati = false; // a una notizia già vista, o in fondo a quello che il sito pubblica
+    let rimandato = false; // una pagina non ha risposto: il club si riprova tutto al prossimo lancio
     try {
-      const ultimaPagina = dal && fonte.tipo === 'rss' && fonte.pagine ? MAX_PAGINE : 1;
+      const ultimaPagina = aPagine && (dal || giaLetto) ? MAX_PAGINE : 1;
       for (let pagina = 1; pagina <= ultimaPagina; pagina++) {
         const indirizzo = new URL(fonte.indirizzo!);
         if (pagina > 1) indirizzo.searchParams.set('paged', String(pagina));
@@ -542,16 +549,24 @@ export async function ascolta(
         try {
           const r = await rete.leggi(indirizzo.href);
           // Oltre l'ultima pagina WordPress risponde 404.
-          if (pagina > 1 && r.stato === 404) break;
+          if (pagina > 1 && r.stato === 404) {
+            arrivati = true;
+            break;
+          }
           if (r.stato !== 200) throw new Saltato(`errore HTTP ${r.stato}`);
           trovate = fonte.tipo === 'rss' ? leggiRss(r.testo, fonte.indirizzo!) : leggiPagina(r.testo, fonte);
         } catch (e) {
           if (pagina === 1 || !(e instanceof Saltato || e instanceof NonRaggiunto)) throw e;
-          nota = `; lette solo ${pagina - 1} pagine (${e.message})`;
+          nota = `; pagina ${pagina} non letta (${e.message})`;
+          rimandato = !dal && e instanceof NonRaggiunto;
           break;
         }
         const nuove = trovate.filter((n) => !notizie.has(n.link));
         for (const n of nuove) notizie.set(n.link, n);
+        if (!dal && (trovate.some((n) => n.link in visti) || (pagina > 1 && !trovate.length))) {
+          arrivati = true;
+          break;
+        }
         // Ci si ferma se la pagina non aggiunge nulla o è già tutta prima della data chiesta.
         if (!nuove.length || (dal && nuove.every((n) => n.data !== null && n.data < dal))) break;
         if (pagina === MAX_PAGINE && dal) nota = `; raggiunte ${MAX_PAGINE} pagine, forse non si arriva a ${dal}`;
@@ -572,9 +587,10 @@ export async function ascolta(
       const parole = cercaCambio(senzaNomi(n, fonte.ignora));
       if (parole) avvisi.push({ club, data: n.data, titolo: senzaRecapiti(n.titolo), link: n.link, parole });
       // La rilettura da una data non cambia la memoria.
-      if (!dal) nuoviVisti[n.link] = oggi;
+      if (!dal && !rimandato) nuoviVisti[n.link] = oggi;
     }
     lette += daEsaminare.length;
+    if (giaLetto && !arrivati) nota += `; possibili notizie perse${rimandato ? ', si riprova al prossimo lancio' : ''}`;
     stati.push({ club, esito: 'letto', dettaglio: `${daEsaminare.length} notizie ${dal ? `dal ${dal}` : 'nuove'}${nota}` });
   }
 

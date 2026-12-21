@@ -246,6 +246,94 @@ describe('memoria e rilettura', () => {
   });
 });
 
+describe('lancio normale: pagine successive e notizie perse', () => {
+  const ALTRO = 'https://villa.example.org';
+  const indirizzo = (n: number) => (n === 1 ? `${BASE}/feed/` : `${BASE}/feed/?paged=${n}`);
+  const link = (id: number) => `${BASE}/n/${id}`;
+  const feed = (...id: number[]) => ({
+    testo: `<rss>${id.map((i) => `<item><title>Nuovo allenatore ${i}</title><link>${link(i)}</link></item>`).join('')}</rss>`,
+  });
+  const giaViste = (...id: number[]) => Object.fromEntries(id.map((i) => [link(i), '2026-11-01']));
+  const lancia = async (pagine: Record<string, Partial<Risposta> | Error>, visti: Record<string, string>, fonte = fonteRss) => {
+    const finta = reteFinta(pagine);
+    const esito = await ascolta([fonte], finta.rete, { visti });
+    return { ...esito, dettaglio: esito.stati[0].dettaglio, chieste: finta.indirizzi().filter((u) => !u.endsWith('robots.txt')) };
+  };
+  const PERSE = 'possibili notizie perse';
+
+  it('al primo lancio di un club legge solo la prima pagina, senza segnalare perdite', async () => {
+    // La memoria di un altro sito non conta: questo club è nuovo.
+    const e = await lancia({ [indirizzo(1)]: feed(3, 2), [indirizzo(2)]: feed(1) }, { [`${ALTRO}/x`]: '2026-11-01' });
+    expect(e.chieste).toEqual([indirizzo(1)]);
+    expect(e.dettaglio).not.toContain(PERSE);
+  });
+
+  it('legge le pagine successive finché trova una notizia già vista', async () => {
+    const e = await lancia({ [indirizzo(1)]: feed(6, 5), [indirizzo(2)]: feed(4, 3), [indirizzo(3)]: feed(2, 1) }, giaViste(3));
+    expect(e.chieste).toEqual([indirizzo(1), indirizzo(2)]);
+    expect(e.avvisi.map((a) => a.link)).toEqual([link(6), link(5), link(4)]);
+    expect(e.dettaglio).toBe('3 notizie nuove');
+  });
+
+  it('se la prima pagina ne contiene già una vista, si ferma lì', async () => {
+    const e = await lancia({ [indirizzo(1)]: feed(3, 2) }, giaViste(2));
+    expect(e.chieste).toEqual([indirizzo(1)]);
+    expect(e.dettaglio).toBe('1 notizie nuove');
+  });
+
+  it('al limite di 8 pagine si ferma e segnala possibili notizie perse', async () => {
+    const pagine = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [indirizzo(i + 1), feed(100 - i)]));
+    const e = await lancia(pagine, giaViste(1));
+    expect(e.chieste).toHaveLength(8);
+    expect(e.dettaglio).toBe(`8 notizie nuove; ${PERSE}`);
+  });
+
+  it('se il sito non ha altre pagine (404) non si è perso nulla', async () => {
+    const e = await lancia({ [indirizzo(1)]: feed(3, 2) }, giaViste(1));
+    expect(e.chieste).toEqual([indirizzo(1), indirizzo(2)]);
+    expect(e.dettaglio).toBe('2 notizie nuove');
+  });
+
+  it('se il sito ripete la stessa pagina, segnala', async () => {
+    const e = await lancia({ [indirizzo(1)]: feed(3, 2), [indirizzo(2)]: feed(3, 2) }, giaViste(1));
+    expect(e.chieste).toHaveLength(2);
+    expect(e.dettaglio).toContain(PERSE);
+  });
+
+  it('fonte senza pagine: segnala solo se il club è già noto e sono tutte nuove', async () => {
+    const fonte = { ...fonteRss, pagine: false };
+    const pagine = { [indirizzo(1)]: feed(3, 2) };
+    expect((await lancia(pagine, giaViste(1), fonte)).dettaglio).toBe(`2 notizie nuove; ${PERSE}`);
+    expect((await lancia(pagine, giaViste(2), fonte)).dettaglio).toBe('1 notizie nuove');
+    expect((await lancia(pagine, {}, fonte)).dettaglio).toBe('2 notizie nuove');
+  });
+
+  it('vale anche per le pagine HTML', async () => {
+    const e = await lancia({ [fonteElenco.indirizzo!]: { testo: elenco } }, giaViste(1), fonteElenco);
+    expect(e.dettaglio).toContain(PERSE);
+  });
+
+  it('pagina successiva non raggiunta: non ricorda nulla del club, così al lancio dopo le recupera', async () => {
+    const primo = await lancia({ [indirizzo(1)]: feed(4, 3), [indirizzo(2)]: new Error('fetch failed') }, giaViste(1));
+    expect(primo.dettaglio).toContain(`${PERSE}, si riprova al prossimo lancio`);
+    expect(primo.avvisi).toHaveLength(2);
+    expect(primo.visti).toEqual(giaViste(1));
+    const secondo = await lancia({ [indirizzo(1)]: feed(4, 3), [indirizzo(2)]: feed(2, 1) }, primo.visti);
+    expect(secondo.avvisi.map((a) => a.link)).toEqual([link(4), link(3), link(2)]);
+    expect(secondo.dettaglio).toBe('3 notizie nuove');
+  });
+
+  it('pagina successiva vietata dal robots: segnala, e ricorda quelle lette', async () => {
+    const e = await lancia(
+      { [`${BASE}/robots.txt`]: { testo: 'User-agent: *\nDisallow: /*?*' }, [indirizzo(1)]: feed(3, 2) },
+      giaViste(1),
+    );
+    expect(e.chieste).toEqual([indirizzo(1)]);
+    expect(e.dettaglio).toContain(PERSE);
+    expect(Object.keys(e.visti)).toHaveLength(3);
+  });
+});
+
 describe('avvisi.md', () => {
   // Composto qui: nel repository non si scrivono indirizzi, nemmeno finti (vedi nessunRecapito.test.ts).
   const recapito = ['info', 'example.org'].join('@');

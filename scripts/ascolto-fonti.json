@@ -1,5 +1,5 @@
 {
-  "_nota": "Fonti dell'ascolto. tipo: rss | pagina | spenta. pagine: true = WordPress, con --dal legge anche ?paged=2 e seguenti. ignora: nomi del club che contengono parole del filtro. Per le pagine: link è un'espressione sul percorso della notizia; le classi dicono dove stanno blocco, titolo, data e testo.",
+  "_nota": "Fonti dell'ascolto. tipo: rss | pagina | spenta. pagine: true = WordPress, si leggono anche ?paged=2 e seguenti (fino a una notizia già vista, o con --dal fino alla data; al massimo 8 pagine). ignora: nomi del club che contengono parole del filtro. Per le pagine: link è un'espressione sul percorso della notizia; le classi dicono dove stanno blocco, titolo, data e testo.",
   "fonti": [
     { "club": "Follonica Gavorrano", "tipo": "rss", "indirizzo": "https://usfg.it/feed/", "pagine": true },
     { "club": "Ternana", "tipo": "rss", "indirizzo": "https://www.tc1925.it/feed/", "pagine": true, "ignora": ["Nuova Ternana"] },
