@@ -1,7 +1,7 @@
 # Glossario — Chi è Chi
 
 Glossario del dominio. Solo termini e significati: niente scelte tecniche.
-Aggiornato all'11/12/2026 (requisiti v2). I termini della demo 1 non più validi sono in fondo.
+Aggiornato al 21/12/2026 (v0.3a; le funzioni di v0.3a non sono ancora approvate dal committente). I termini della demo 1 non più validi sono in fondo.
 
 ## Utenti
 
@@ -16,6 +16,13 @@ Utente che approva i Cambi proposti e gestisce gli altri utenti.
 
 **Collaboratore**
 Utente del team che consulta, segue e segnala. Non modifica i dati direttamente.
+
+**Organizzazione**
+Il team cliente a cui appartengono i dati e gli Utenti. Oggi ce n'è una sola.
+
+**Membro**
+Un Utente dentro un'Organizzazione: ha un ruolo (Admin o Collaboratore) e uno stato (invitato, attivo, revocato). Solo un Membro attivo vede i dati.
+_Da non confondere con_: il Ruolo di una Persona in un Club.
 
 ## Geografia e competizioni
 
@@ -89,7 +96,10 @@ Tutti gli Incarichi passati di una Persona.
 I Club e le Stagioni in cui una Persona ha giocato.
 
 **Fonte**
-Da dove arriva un dato (link a sito ufficiale, comunicato, articolo).
+Da dove arriva un dato (link a sito ufficiale, comunicato, articolo, oppure Conferma interna).
+
+**Conferma interna**
+Fonte di un dato che il team conosce direttamente e per cui non c'è un link pubblico. È visibile al team.
 
 **Data di verifica**
 Ultimo giorno in cui un dato è stato confermato su una Fonte.
@@ -118,7 +128,11 @@ Persona collegata a entrambe le Persone di un confronto.
 Variazione di un Incarico: nuovo incarico, uscita, ruolo vacante, cambio di ruolo nello stesso Club.
 
 **Proposta di cambio**
-Cambio trovato dall'AI o segnalato da un Collaboratore, non ancora approvato. Sta nella coda **Da approvare**.
+Cambio proposto e non ancora approvato, da qualsiasi origine: trovato dall'AI, segnalato da un Collaboratore, importato da un file o inserito a mano. Sta nella coda **Da approvare**.
+
+**Da verificare**
+Dato con un nome ma ancora senza conferma sufficiente. Esiste solo nella coda **Da approvare**: nell'app non entra.
+_Da non confondere con_: **Non verificato**, il ruolo per cui non si è trovato nessun nome.
 
 **Segnalazione**
 Proposta di cambio inviata da un Collaboratore, con una Fonte.
