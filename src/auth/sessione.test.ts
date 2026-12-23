@@ -286,3 +286,47 @@ describe('uscita e cambio di utente', () => {
     expect(visti).toEqual(['accesso', 'attiva-2fa']);
   });
 });
+
+describe('preparazione della 2FA', () => {
+  async function inAttivazione() {
+    const p = prepara();
+    await p.sessione.avvia();
+    await p.sessione.accedi(SENZA_2FA.email, SENZA_2FA.password);
+    const enroll = vi.spyOn(p.client.auth.mfa, 'enroll');
+    return { ...p, enroll };
+  }
+
+  it('due chiamate insieme (StrictMode) fanno un solo `enroll` e danno lo stesso fattore', async () => {
+    const { client, sessione, enroll } = await inAttivazione();
+    const [a, b] = await Promise.all([sessione.preparaAttivazione(), sessione.preparaAttivazione()]);
+    expect(enroll).toHaveBeenCalledTimes(1);
+    expect(a).toBe(b);
+    expect(a).toMatchObject({ fattoreId: client.stato.fattori[0].id });
+    expect(client.chiamate).not.toContain('unenroll');
+  });
+
+  it('dopo un fallimento una nuova chiamata riparte', async () => {
+    const { client, sessione, enroll } = await inAttivazione();
+    client.rete = false;
+    expect(await sessione.preparaAttivazione()).toEqual({ errore: MESSAGGI.rete });
+    client.rete = true;
+    expect(await sessione.preparaAttivazione()).toHaveProperty('fattoreId');
+    expect(enroll).toHaveBeenCalledTimes(1); // senza rete si era fermata all'elenco dei fattori
+  });
+
+  it('ogni fattore creato ha un nome diverso, con data e ora', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      const { sessione, enroll } = await inAttivazione();
+      vi.setSystemTime(new Date('2026-12-23T10:00:00.000Z'));
+      await sessione.preparaAttivazione();
+      vi.setSystemTime(new Date('2026-12-23T10:00:01.000Z'));
+      await sessione.preparaAttivazione();
+      expect(enroll.mock.calls.map(([p]) => p.friendlyName)).toEqual([
+        'totp 2026-12-23T10:00:00.000Z', 'totp 2026-12-23T10:00:01.000Z',
+      ]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

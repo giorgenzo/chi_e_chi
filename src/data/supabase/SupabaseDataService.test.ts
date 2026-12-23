@@ -67,4 +67,67 @@ describe('servizio dati su Supabase', () => {
     guasto = false;
     expect((await s.paesi()).map((p) => p.id)).toEqual(['it', 'ch']);
   });
+
+  /** Il database finto con un incarico che si può aggiungere dopo, come fa un'approvazione. */
+  function catalogoCheCambia(opzioni?: Parameters<typeof clientFinto>[1]) {
+    const tabelle = structuredClone(righe);
+    const client = clientFinto(tabelle, opzioni);
+    const approva = () => {
+      const modello = tabelle.incarichi.find((i) => i.fine === null)!;
+      tabelle.incarichi.push({
+        ...modello, id: 'incarico-approvato', inizio: tabelle.organizzazioni[0].data_riferimento, alla: null,
+      });
+    };
+    return { client, approva };
+  }
+
+  const approvato = async (s: DataService) => (await s.novita()).some((c) => c.rif.id === 'incarico-approvato');
+
+  it('dopo `ricarica()` Novità mostra il cambio; senza, restano i dati letti', async () => {
+    const { client, approva } = catalogoCheCambia();
+    const s = new SupabaseDataService(() => client);
+    expect(await approvato(s)).toBe(false);
+    approva();
+    expect(await approvato(s)).toBe(false);
+    s.ricarica();
+    expect(await approvato(s)).toBe(true);
+  });
+
+  /** Ferma la prima apertura del client: la lettura resta in corso finché il test non la libera. */
+  function primaLetturaFerma(client: ReturnType<typeof clientFinto>) {
+    let libera!: (errore?: Error) => void;
+    const ferma = new Promise<typeof client>((ok, no) => { libera = (e) => (e ? no(e) : ok(client)); });
+    let aperture = 0;
+    const apri = () => (aperture++ === 0 ? ferma : client);
+    return { apri, libera: (e?: Error) => libera(e), aperture: () => aperture };
+  }
+
+  it('una lettura partita prima di `ricarica()` non sovrascrive i dati nuovi', async () => {
+    const vecchio = catalogoCheCambia();
+    const nuovo = catalogoCheCambia();
+    nuovo.approva();
+    const prima = primaLetturaFerma(vecchio.client);
+    let aperture = 0;
+    const s = new SupabaseDataService(() => (aperture++ === 0 ? prima.apri() : nuovo.client));
+    const inCorso = approvato(s);
+    s.ricarica();
+    expect(await approvato(s)).toBe(true);
+    prima.libera();
+    expect(await inCorso).toBe(false); // chi aveva chiesto prima riceve i dati di prima
+    expect(await approvato(s)).toBe(true);
+    expect(aperture).toBe(2);
+  });
+
+  it('una lettura superata che fallisce non butta via quella nuova', async () => {
+    const { client } = catalogoCheCambia();
+    const prima = primaLetturaFerma(client);
+    const s = new SupabaseDataService(prima.apri);
+    const inCorso = s.paesi();
+    s.ricarica();
+    await s.paesi();
+    prima.libera(new Error('rete caduta'));
+    await expect(inCorso).rejects.toThrow('rete caduta');
+    await s.paesi();
+    expect(prima.aperture()).toBe(2);
+  });
 });

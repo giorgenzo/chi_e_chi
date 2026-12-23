@@ -9,6 +9,7 @@ import { componiDaRighe } from './mappe';
  * Servizio dati su Supabase: legge tutto una volta, ricompone la forma della demo e lascia il calcolo
  * (Novità, Rete, Confronto…) a `DemoDataService`. Portare i calcoli nel database è una scelta di v0.3b.
  * Se la lettura fallisce ogni richiesta riceve l'errore, e la successiva riprova da capo.
+ * Dopo una modifica al catalogo si chiama `ricarica()`.
  */
 export class SupabaseDataService implements DataService {
   private readonly apriClient: () => ClientLettura | Promise<ClientLettura>;
@@ -18,11 +19,23 @@ export class SupabaseDataService implements DataService {
     this.apriClient = apriClient;
   }
 
+  /**
+   * Scarta ciò che è stato letto: la richiesta successiva rilegge il database da capo. Le richieste già partite
+   * ricevono i dati di prima (la cache delle schermate li scarta con `invalidaDati`).
+   */
+  ricarica(): void {
+    this.pronto = undefined;
+  }
+
   private servizio(): Promise<DemoDataService> {
-    this.pronto ??= this.carica().catch((errore: unknown) => {
-      this.pronto = undefined;
-      throw errore;
-    });
+    if (!this.pronto) {
+      const mia: Promise<DemoDataService> = this.carica().catch((errore: unknown) => {
+        // Una lettura superata da `ricarica()` che fallisce non butta via quella nuova.
+        if (this.pronto === mia) this.pronto = undefined;
+        throw errore;
+      });
+      this.pronto = mia;
+    }
     return this.pronto;
   }
 

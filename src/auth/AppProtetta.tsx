@@ -1,9 +1,12 @@
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { HashRouter } from 'react-router-dom';
 import { App } from '../App';
-import { CodaConAccesso } from '../coda/contesto';
+import { CodaSupabase, type ClienteCoda } from '../coda/codaSupabase';
+import { CodaProvider } from '../coda/contesto';
 import { DataProvider, invalidaDati } from '../data/dati';
+import type { DataService } from '../data/DataService';
 import { creaServizioSupabase } from '../data/supabase/scegliServizio';
+import { SupabaseDataService } from '../data/supabase/SupabaseDataService';
 import { Accesso } from './Accesso';
 import { Attiva2FA } from './Attiva2FA';
 import { AccountContext, ruoloDaRighe, type DatiAccount } from './contestoAccount';
@@ -80,11 +83,29 @@ function Cancello({ sessione, client }: { sessione: Sessione; client: ClienteSup
       return servizio && (
         <DataProvider service={servizio} onEsci={esci}>
           <AccountContext.Provider value={account}>
-            <CodaConAccesso client={client}>
+            <CodaCheRicarica client={client} dati={servizio}>
               <HashRouter><App /></HashRouter>
-            </CodaConAccesso>
+            </CodaCheRicarica>
           </AccountContext.Provider>
         </DataProvider>
       );
   }
+}
+
+/**
+ * La coda su Supabase, sul client dell'accesso. Dopo un'approvazione riuscita il servizio dati scarta ciò che ha
+ * letto, *prima* che la coda chiami `invalidaDati`: così le schermate rileggono dal database. Lo scarto non ricarica.
+ */
+function CodaCheRicarica({ client, dati, children }: { client: unknown; dati: DataService; children: ReactNode }) {
+  const coda = useMemo(() => {
+    // Il client della libreria ha tipi molto più larghi di ciò che la coda usa (come in data/supabase/client.ts).
+    const servizio = new CodaSupabase(client as ClienteCoda);
+    const approva = servizio.approva.bind(servizio);
+    servizio.approva = async (id, nota) => {
+      await approva(id, nota);
+      if (dati instanceof SupabaseDataService) dati.ricarica();
+    };
+    return servizio;
+  }, [client, dati]);
+  return <CodaProvider servizio={coda}>{children}</CodaProvider>;
 }

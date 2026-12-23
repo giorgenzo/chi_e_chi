@@ -95,6 +95,7 @@ export class Sessione {
   private servizioDi?: string;
   private iscrizione?: { unsubscribe(): void };
   private generazione = 0;
+  private preparazione?: Promise<AttivazioneInCorso | { errore: string }>;
 
   constructor(
     private readonly client: ClienteAuth,
@@ -199,8 +200,15 @@ export class Sessione {
   /**
    * Prepara l'attivazione: toglie le attivazioni lasciate a metà (fattori non verificati) e ne crea una nuova.
    * Restituisce i dati da mostrare, oppure il messaggio d'errore.
+   * Ne gira una sola alla volta: chi chiama mentre è in corso (StrictMode) riceve lo stesso risultato. Due in
+   * parallelo si cancellerebbero i fattori a vicenda.
    */
-  async preparaAttivazione(): Promise<AttivazioneInCorso | { errore: string }> {
+  preparaAttivazione(): Promise<AttivazioneInCorso | { errore: string }> {
+    this.preparazione ??= this.nuovaAttivazione().finally(() => { this.preparazione = undefined; });
+    return this.preparazione;
+  }
+
+  private async nuovaAttivazione(): Promise<AttivazioneInCorso | { errore: string }> {
     try {
       const elenco = await this.client.auth.mfa.listFactors();
       if (elenco.error || !elenco.data) return { errore: elenco.error ? messaggioPasso(elenco.error) : MESSAGGI.generico };
@@ -209,7 +217,10 @@ export class Sessione {
           await this.client.auth.mfa.unenroll({ factorId: f.id });
         }
       }
-      const { data, error } = await this.client.auth.mfa.enroll({ factorType: 'totp' });
+      // Un nome diverso ogni volta: il servizio rifiuta un secondo fattore con un nome già usato (anche vuoto).
+      const { data, error } = await this.client.auth.mfa.enroll({
+        factorType: 'totp', friendlyName: `totp ${new Date().toISOString()}`,
+      });
       if (error || !data) return { errore: error ? messaggioPasso(error) : MESSAGGI.generico };
       return { fattoreId: data.id, qr: data.totp.qr_code, chiave: data.totp.secret };
     } catch {
