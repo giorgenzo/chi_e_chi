@@ -53,6 +53,14 @@ export type ContenutoProposta =
   }
   | { tipo: 'cambio-ruolo'; prima: { incaricoId: string }; dopo: { ruoloId: string; dalla: Stagione; inizio?: DataIso } };
 
+/** Una proposta da scrivere in coda: nasce «in attesa», con chi la crea e quando messi dal database. */
+export interface PropostaNuova {
+  contenuto: ContenutoProposta;
+  fonte: FonteProposta;
+  attendibilita: AttendibilitaProposta;
+  nota?: string;
+}
+
 /** Una riga di `proposte` come la dà PostgREST. */
 export interface RigaProposta {
   id: string;

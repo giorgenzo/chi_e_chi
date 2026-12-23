@@ -1,10 +1,11 @@
 // La coda in memoria: serve ai test (e a chi vuole provare la schermata senza rete). Dietro ha lo stesso gemello
 // dell'approvazione di `applica.ts`, quindi un'approvazione cambia il catalogo come la funzione SQL.
+import type { Tabelle } from '../data/supabase/righe';
 import type { Attendibilita, DataIso } from '../domain/types';
 import { applicaProposta, type Catalogo, type GeneraId } from './applica';
 import { ErroreCoda } from './errori';
 import { creaRiferimenti, type DatiCoda, type ServizioCoda } from './servizio';
-import type { Proposta } from './tipi';
+import type { Proposta, PropostaNuova } from './tipi';
 
 export interface OpzioniCodaInMemoria {
   catalogo: Catalogo;
@@ -15,6 +16,8 @@ export interface OpzioniCodaInMemoria {
   oggi?: DataIso;
   /** Falso: come un Collaboratore, ogni decisione è rifiutata. */
   puoDecidere?: boolean;
+  /** Il catalogo come righe del database: serve solo a chi prova l'import. */
+  tabelle?: Tabelle;
 }
 
 export class CodaInMemoria implements ServizioCoda {
@@ -27,10 +30,12 @@ export class CodaInMemoria implements ServizioCoda {
   private readonly utenteId?: string;
   private readonly oggi: DataIso;
   private readonly puoDecidere: boolean;
+  private readonly tabelle?: Tabelle;
   private contatore = 0;
   private readonly genera: GeneraId = (prefisso) => `${prefisso}-nuovo-${++this.contatore}`;
 
-  constructor({ catalogo, proposte, utenteId, oggi, puoDecidere = true }: OpzioniCodaInMemoria) {
+  constructor({ catalogo, proposte, utenteId, oggi, puoDecidere = true, tabelle }: OpzioniCodaInMemoria) {
+    this.tabelle = tabelle;
     this.catalogo = catalogo;
     this.proposte = proposte;
     this.utenteId = utenteId;
@@ -97,5 +102,21 @@ export class CodaInMemoria implements ServizioCoda {
     this.chiamate.push(`conferma:${id}`);
     this.controlla();
     this.sostituisci({ ...this.inAttesaPerId(id), attendibilita });
+  }
+
+  async inserisci(proposte: PropostaNuova[]): Promise<void> {
+    this.chiamate.push(`inserisci:${proposte.length}`);
+    this.controlla();
+    if (!this.puoDecidere) throw new ErroreCoda('non-autorizzato');
+    this.proposte = [...this.proposte, ...proposte.map((p): Proposta => ({
+      ...p, id: `importata-${++this.contatore}`, tipo: p.contenuto.tipo, stato: 'in-attesa', problemi: [],
+      creataDa: this.utenteId ?? '', creataIl: `${this.oggi}T00:00:00.000Z`,
+    }))];
+  }
+
+  async perImport() {
+    this.controlla();
+    if (!this.tabelle) throw new ErroreCoda('sconosciuto');
+    return { tabelle: this.tabelle, proposte: this.proposte };
   }
 }

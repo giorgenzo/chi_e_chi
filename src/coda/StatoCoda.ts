@@ -38,7 +38,7 @@ export class StatoCoda {
    * `dopoModifica` è `invalidaDati` dell'app: dopo un'approvazione il catalogo è cambiato e le schermate rileggono
    * (Novità mostra il Cambio).
    */
-  constructor(private readonly servizio: ServizioCoda, private readonly dopoModifica: () => void = () => {}) {}
+  constructor(readonly servizio: ServizioCoda, private readonly dopoModifica: () => void = () => {}) {}
 
   iscrivi = (f: () => void) => {
     this.ascoltatori.add(f);
@@ -64,6 +64,12 @@ export class StatoCoda {
     } catch {
       // Il numero è un di più: se non arriva, l'ingresso resta senza.
     }
+  }
+
+  /** Dopo un import la coda è cambiata: si aggiorna il numero sull'ingresso (l'elenco si rilegge quando si apre). */
+  async dopoImport() {
+    this.dopoModifica();
+    await this.aggiornaConteggio();
   }
 
   scegliFiltro(filtro: FiltroCoda) {
