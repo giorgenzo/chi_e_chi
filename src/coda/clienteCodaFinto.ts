@@ -14,6 +14,10 @@ export interface ClienteCodaFinto extends ClienteCoda {
   chiamateRpc: { nome: string; argomenti: Record<string, unknown> }[];
   /** Cosa risponde `rpc`; senza, va a buon fine. */
   rispostaRpc?: (nome: string, argomenti: Record<string, unknown>) => Risposta;
+  /** Le righe di ogni `insert`, un elenco per richiesta. */
+  inserimenti: { tabella: string; righe: Riga[] }[];
+  /** Cosa risponde `insert` alla richiesta numero `n` (dalla 1); senza, scrive e va a buon fine. */
+  rispostaInsert?: (n: number) => { error: Risposta['error']; scriveLoStesso?: boolean } | undefined;
   /** Un errore da dare a ogni lettura di una tabella. */
   erroreLettura?: (tabella: string) => { message: string; code?: string } | undefined;
 }
@@ -24,6 +28,7 @@ export function clienteCodaFinto(tabelle: Record<string, Riga[]> & { proposte: (
     letture: [],
     aggiornamenti: [],
     chiamateRpc: [],
+    inserimenti: [],
     from(tabella) {
       return {
         select: () => {
@@ -40,6 +45,19 @@ export function clienteCodaFinto(tabelle: Record<string, Riga[]> & { proposte: (
             },
           };
           return interrogazione;
+        },
+        insert: async (righe) => {
+          finto.inserimenti.push({ tabella, righe: structuredClone(righe) });
+          const risposta = finto.rispostaInsert?.(finto.inserimenti.length);
+          // Come il database: la richiesta entra tutta o niente (con `scriveLoStesso` entra ma si perde la risposta).
+          if (!risposta || risposta.scriveLoStesso) {
+            const n = (finto.tabelle[tabella] ??= []).length;
+            finto.tabelle[tabella].push(...structuredClone(righe).map((r, i) => ({
+              id: `nuova-${n + i}`, stato: 'in-attesa', creata_da: 'utente-1', creata_il: '2026-12-23T10:00:00.000Z',
+              decisa_da: null, decisa_il: null, ...r,
+            })));
+          }
+          return { error: risposta?.error ?? null };
         },
         update: (valori) => {
           const filtri: [string, string][] = [];

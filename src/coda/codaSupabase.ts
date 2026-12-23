@@ -4,9 +4,9 @@ import type { Attendibilita } from '../domain/types';
 import { daErrorePostgrest, ErroreCoda } from './errori';
 import { leggiProposta } from './contenuto';
 import type { Interrogazione } from '../data/supabase/lettura';
-import { leggiTabella, type ClientLettura } from '../data/supabase/lettura';
+import { leggiTabella, leggiTutto, type ClientLettura } from '../data/supabase/lettura';
 import { creaRiferimenti, type DatiCoda, type ServizioCoda } from './servizio';
-import type { RigaProposta } from './tipi';
+import type { PropostaNuova, RigaProposta } from './tipi';
 
 interface ErroreRisposta {
   message: string;
@@ -34,6 +34,7 @@ export interface ClienteCoda extends ClientLettura {
   from(tabella: string): {
     select(colonne: '*', opzioni: { count: 'exact' }): InterrogazioneCoda;
     update(valori: Record<string, unknown>): Aggiornamento;
+    insert(righe: Record<string, unknown>[]): PromiseLike<{ error: ErroreRisposta | null }>;
   };
   rpc(nome: string, argomenti: Record<string, unknown>): PromiseLike<{ data: unknown; error: ErroreRisposta | null }>;
   auth: { getSession(): PromiseLike<{ data: { session: { user: { id: string } } | null } | null }> };
@@ -134,5 +135,29 @@ export class CodaSupabase implements ServizioCoda {
 
   async confermaAttendibilita(id: string, attendibilita: Attendibilita): Promise<void> {
     await this.aggiorna(id, { attendibilita });
+  }
+
+  /** Un solo `insert`: il database lo esegue per intero o per niente. Chi e quando li mette il database. */
+  async inserisci(proposte: PropostaNuova[]): Promise<void> {
+    const organizzazione = await this.org();
+    const { error } = await this.client.from('proposte').insert(proposte.map((p) => ({
+      organizzazione_id: organizzazione,
+      tipo: p.contenuto.tipo,
+      contenuto: p.contenuto,
+      fonte: p.fonte,
+      attendibilita: p.attendibilita,
+      nota: p.nota?.trim() || null,
+    })));
+    if (error) throw daErrorePostgrest(error);
+  }
+
+  async perImport() {
+    try {
+      await this.org();
+      const [tabelle, righe] = await Promise.all([leggiTutto(this.client), this.righeProposte()]);
+      return { tabelle, proposte: righe.map(leggiProposta) };
+    } catch (errore) {
+      throw errore instanceof ErroreCoda ? errore : daErrorePostgrest({ message: String((errore as Error)?.message ?? errore) });
+    }
   }
 }

@@ -148,12 +148,14 @@ function SchedaProposta({ proposta: p, riferimenti, utenteId, ora, occupata, err
   );
 }
 
-export function VistaCoda({ stato, ora = new Date(), onIndietro, onFiltro, onRiprova, ...azioni }: {
+export function VistaCoda({ stato, ora = new Date(), onIndietro, onFiltro, onRiprova, onImporta, ...azioni }: {
   stato: StatoVista;
   ora?: Date;
   onIndietro: () => void;
   onFiltro: (f: FiltroCoda) => void;
   onRiprova: () => void;
+  /** «Importa da file»: la schermata è già solo per gli Admin. */
+  onImporta?: () => void;
 } & AzioniCoda) {
   const { dati, filtro } = stato;
   const attesa = dati?.proposte.filter((p) => p.stato === 'in-attesa') ?? [];
@@ -165,6 +167,12 @@ export function VistaCoda({ stato, ora = new Date(), onIndietro, onFiltro, onRip
       <header className="testata">
         <button type="button" className="tasto-icona" aria-label="Indietro" onClick={onIndietro}><IconaIndietro /></button>
         <h1 className="titolo">Da approvare</h1>
+        {onImporta && (
+          <>
+            <span className="spazio" />
+            <button type="button" className="tasto-contorno tocco coda-importa" onClick={onImporta}>Importa da file</button>
+          </>
+        )}
       </header>
 
       <div className="segmenti" role="group" aria-label="Filtro">

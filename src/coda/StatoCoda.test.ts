@@ -92,6 +92,7 @@ describe('elenco e filtro', () => {
       ...base.servizio,
       leggi: () => new Promise<DatiCoda>((ok) => { risposte.push(ok); }),
       inAttesa: async () => 0, approva: async () => {}, scarta: async () => {}, confermaAttendibilita: async () => {},
+      inserisci: async () => {}, perImport: () => base.servizio.perImport(),
     };
     const stato = new StatoCoda(lento);
     const prima = stato.carica();

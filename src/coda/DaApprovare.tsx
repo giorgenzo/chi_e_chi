@@ -1,7 +1,8 @@
 // La schermata «Da approvare» (rotta /da-approvare): solo per gli Admin. Un Collaboratore che apre l'indirizzo a mano
 // vede «Non hai accesso» e la coda non viene nemmeno chiesta.
 import { useEffect } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
+import { ROTTA_IMPORTA, type StatoImporta } from '../importazione/rotta';
 import { useIndietro } from '../lib/navigazione';
 import { useCoda } from './contesto';
 import { VistaCoda, VistaNonAbilitato } from './VistaCoda';
@@ -11,6 +12,7 @@ export const ROTTA_DA_APPROVARE = '/da-approvare';
 export function DaApprovare() {
   const c = useCoda();
   const indietro = useIndietro();
+  const navigate = useNavigate();
   const coda = c?.coda;
   const ruolo = c?.stato.ruolo;
 
@@ -24,6 +26,7 @@ export function DaApprovare() {
   if (ruolo !== 'admin') return <VistaNonAbilitato onIndietro={indietro} />;
   return (
     <VistaCoda stato={c.stato} onIndietro={indietro}
+      onImporta={() => navigate(ROTTA_IMPORTA, { state: { daCoda: true } satisfies StatoImporta })}
       onFiltro={(f) => c.coda.scegliFiltro(f)} onRiprova={() => { void c.coda.carica(); }}
       onApprova={(id, nota) => { void c.coda.approva(id, nota); }}
       onScarta={(id, nota) => { void c.coda.scarta(id, nota); }}

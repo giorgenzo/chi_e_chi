@@ -1,6 +1,7 @@
 // Il servizio della coda: ciò che la schermata chiede, senza sapere se i dati stanno in memoria (test) o su Supabase.
+import type { Tabelle } from '../data/supabase/righe';
 import type { Attendibilita, Persona } from '../domain/types';
-import type { Proposta } from './tipi';
+import type { Proposta, PropostaNuova } from './tipi';
 
 /** Nomi di persone, club e ruoli, e gli incarichi che le proposte citano: la schermata mostra nomi, non id. */
 export interface Riferimenti {
@@ -29,6 +30,10 @@ export interface ServizioCoda {
   scarta(id: string, nota?: string): Promise<void>;
   /** L'Admin sceglie l'attendibilità di una proposta «Da verificare». */
   confermaAttendibilita(id: string, attendibilita: Attendibilita): Promise<void>;
+  /** Scrive Proposte in attesa con una sola richiesta: entrano tutte o nessuna. Nel catalogo non entra niente. */
+  inserisci(proposte: PropostaNuova[]): Promise<void>;
+  /** Il catalogo e la coda come sono adesso: servono all'anteprima dell'import. */
+  perImport(): Promise<{ tabelle: Tabelle; proposte: Proposta[] }>;
 }
 
 /** Riferimenti da elenchi in memoria. */

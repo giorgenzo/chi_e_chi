@@ -1,0 +1,13 @@
+stagione;competizione;girone;club;ruolo;stato;nome;cognome;attendibilita;fonte_url;tipo_fonte;data_verifica;qualifica;incarico_originale;dal;al;nazionalita;linkedin;note
+2026-27;Serie D;F;Polisportiva Valle Verde;Direttore sportivo;Nome;Marco;Fittizi;Alta;https://www.valleverde-esempio.it/organigramma;Sito ufficiale;2026-12-14;;;2026-07-01;;Italia;;
+2026-27;Serie D;F;Polisportiva Valle Verde;Allenatore prima squadra;Vacante;;;;https://www.giornale-esempio.it/valleverde-esonero;Articolo;2026-12-15;;;2026-12-12;;;;Esonero, sostituto non annunciato
+2026-27;Serie D;F;Polisportiva Valle Verde;Allenatore prima squadra;Nome;Paolo;Immaginari;Alta;https://www.giornale-esempio.it/valleverde-esonero;Articolo;2026-12-15;;;2025-07-01;2026-12-12;Italia;;Incarico finito: va nello Storico
+2026-27;Serie D;F;Polisportiva Valle Verde;Responsabile scouting;Non trovato;;;;;;2026-12-14;;;;;;;Cercato su sito e stampa locale
+2026-27;Serie D;G;US Borgo Esempio;Patron;Nome;Giulio;Prototipo;Da verificare;https://www.borgoesempio-esempio.it/societa;Sito ufficiale;2026-12-14;;;;;Italia;;
+2026-27;Serie C;B;Atletico Monteprova;Co-presidente;Nome;Anna;Esempi;Alta;https://www.monteprova-esempio.it/societa;Sito ufficiale;2026-12-13;;;;;Italia;;
+2026-27;Serie C;B;Atletico Monteprova;Co-presidente;Nome;Sergio;Campione;Alta;https://www.monteprova-esempio.it/societa;Sito ufficiale;2026-12-13;;;;;Italia;;
+2026-27;Serie C;B;Atletico Monteprova;Direttore generale;Nome;Elena;Modello;Media;https://www.giornale-esempio.it/monteprova-dg;Articolo;2026-12-13;;;;;Spagna;https://www.linkedin.com/in/esempio-modello;
+2026-27;Serie A;;Sporting Lagofinto;Responsabile settore giovanile;Nome;Carla;Simulata;Alta;https://www.lagofinto-esempio.it/settore-giovanile;Sito ufficiale;2026-12-14;;;;;Italia;;
+2026-27;Serie A;;Sporting Lagofinto;Vice responsabile SG;Nome;Luca;De Inventis;Alta;;Conferma interna;2026-12-14;;;;;Italia;;Indicato dal procuratore
+2026-27;Serie A;;Sporting Lagofinto;Scout U16/U15;Nome;Davide;Ipotetici;Media;https://www.lagofinto-esempio.it/settore-giovanile;Sito ufficiale;2026-12-14;U16;Scout U16/U15;;;Italia;;
+2026-27;Serie A;;Sporting Lagofinto;Allenatore Primavera / U19;Nome;Franco;Bozza;Alta;https://www.lagofinto-esempio.it/primavera;Sito ufficiale;2026-12-14;Primavera;;;;Italia;;
