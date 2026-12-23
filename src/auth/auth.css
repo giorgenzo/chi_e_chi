@@ -1,0 +1,81 @@
+/* Stili di accesso, 2FA, Account e messaggi d'errore dei dati. Token e componenti condivisi: styles/global.css. */
+
+/* Il punto d'ingresso all'Account si posiziona sulla colonna dell'app, come l'intestazione che scorre. */
+body:has(.ingresso-account) #root { position: relative; }
+
+.auth {
+  display: flex; flex-direction: column; gap: 16px;
+  padding-top: calc(var(--safe-top) + 32px);
+}
+.auth .logo { margin-bottom: 8px; }
+.auth h1 { margin: 0; }
+.auth p { margin: 0; }
+.auth .testo { font-size: var(--fs-15); color: var(--text-2); }
+.auth form { display: flex; flex-direction: column; gap: 16px; }
+
+.auth-campo { display: flex; flex-direction: column; gap: 6px; }
+.auth-campo label { font-size: var(--fs-13); font-weight: 500; color: var(--text-2); }
+.auth-campo input {
+  width: 100%; min-height: 52px; padding: 0 14px;
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px;
+  /* 16px minimo: sotto, iPhone ingrandisce la pagina da solo. */
+  font-size: max(16px, var(--fs-17)); color: var(--text-1);
+}
+.auth-campo input::placeholder { color: var(--text-3); }
+.auth-campo input:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+.auth-campo input[aria-invalid='true'] { border-color: var(--zona-retrocessione); }
+
+/* Il codice a 6 cifre: grande, centrato, cifre a larghezza fissa. */
+.auth-campo input.codice {
+  text-align: center; letter-spacing: 0.35em; padding-left: calc(14px + 0.35em);
+  font-variant-numeric: tabular-nums; font-weight: 600;
+}
+
+.auth-tasto {
+  width: 100%; min-height: 52px; padding: 0 16px; border-radius: 12px;
+  background: var(--accent); color: var(--on-accent);
+  font-size: var(--fs-17); font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.auth-tasto:disabled { opacity: 0.4; cursor: default; }
+.auth-tasto:disabled:active { transform: none; }
+.auth .tasto-contorno { width: 100%; min-height: 48px; font-size: var(--fs-15); }
+
+/* Errore: testo rosso (zona retrocessione, contrasto > 4,5:1 su nero), mai solo il colore: c'è sempre la frase. */
+.auth-errore { color: var(--zona-retrocessione); font-size: var(--fs-15); font-weight: 500; }
+
+/* Attivazione 2FA */
+.auth-passi { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: var(--text-2); font-size: var(--fs-15); }
+.auth-qr {
+  align-self: center; width: 200px; height: 200px; padding: 10px;
+  background: #fff; border-radius: 14px; /* il codice QR si legge solo su sfondo chiaro */
+}
+.auth-qr img { display: block; width: 100%; height: 100%; }
+.auth-chiave {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface-1); border-radius: 12px; padding: 8px 8px 8px 14px;
+}
+.auth-chiave code {
+  flex: 1; min-width: 0; overflow-wrap: anywhere; user-select: all;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: var(--fs-15); letter-spacing: 0.04em;
+}
+.auth-chiave .tasto-contorno { width: auto; min-width: 88px; }
+
+/* Messaggi a tutta pagina (errore dei dati, account non abilitato) */
+.auth-messaggio { align-items: stretch; text-align: left; }
+.auth-messaggio svg { color: var(--text-3); }
+
+/* Account */
+.account-dati { background: var(--surface-1); border-radius: 14px; margin: 0; padding: 0 14px; }
+.account-dati div { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; min-height: 56px; }
+.account-dati div + div { border-top: 1px solid var(--border); }
+.account-dati dt { font-size: var(--fs-13); font-weight: 500; color: var(--text-2); }
+.account-dati dd { margin: 0; font-size: var(--fs-17); font-weight: 600; overflow-wrap: anywhere; }
+.account { gap: 16px; }
+.account .testata { margin-bottom: 0; }
+
+/* Punto d'ingresso discreto all'Account: in alto a destra, sulle due sezioni. */
+.ingresso-account {
+  position: absolute; z-index: 5; right: 8px; top: calc(var(--safe-top) + 8px);
+  color: var(--text-2);
+}

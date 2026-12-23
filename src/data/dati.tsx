@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { StatoProblemaDati, type ProblemaDati } from '../auth/StatoProblemaDati';
 import type { FiltroRete } from '../domain/rete';
 import type { DataService, RiferimentoFonte } from './DataService';
+import { ErroreNonAbilitato } from './supabase/errori';
 
 const DataContext = createContext<DataService | null>(null);
 
@@ -10,24 +12,73 @@ const DataContext = createContext<DataService | null>(null);
  */
 const cache = new Map<string, unknown>();
 let versione = 0;
+/** Cresce a ogni `invalidaDati`: una lettura partita prima non scrive più nella cache (dati di un altro utente). */
+let generazione = 0;
+/** Perché i dati non si vedono, se una lettura è fallita. */
+let problema: ProblemaDati | undefined;
 const ascoltatori = new Set<() => void>();
+const avvisa = () => ascoltatori.forEach((f) => f());
 
-/** Da chiamare se i dati cambiano: le schermate li rileggono. */
+/**
+ * Da chiamare se i dati cambiano (anche uscita e cambio di utente): svuota la cache, toglie l'eventuale
+ * messaggio d'errore e le schermate rileggono.
+ */
 export function invalidaDati() {
   cache.clear();
   versione++;
-  ascoltatori.forEach((f) => f());
+  generazione++;
+  problema = undefined;
+  avvisa();
 }
 
-function useVersione() {
-  return useSyncExternalStore(
-    (f) => { ascoltatori.add(f); return () => ascoltatori.delete(f); },
-    () => versione,
+/** Chi non è Membro di nessuna organizzazione non ha dati: è un caso a parte dal guasto. */
+export function classificaErrore(errore: unknown): ProblemaDati {
+  return errore instanceof ErroreNonAbilitato ? 'non-abilitato' : 'errore';
+}
+
+/**
+ * Tiene il risultato di una lettura nella cache, oppure ne segnala il fallimento (le schermate lasciano il posto
+ * al messaggio d'errore). Se nel frattempo i dati sono stati invalidati, il risultato si scarta.
+ */
+export function registraLettura<T>(chiave: string, lettura: Promise<T>, alRisultato: () => void = () => {}): void {
+  const mia = generazione;
+  lettura.then(
+    (r) => {
+      if (mia !== generazione) return;
+      cache.set(chiave, r);
+      alRisultato();
+    },
+    (errore: unknown) => {
+      if (mia !== generazione) return;
+      problema = classificaErrore(errore);
+      avvisa();
+    },
   );
 }
 
-export function DataProvider({ service, children }: { service: DataService; children: ReactNode }) {
-  return <DataContext.Provider value={service}>{children}</DataContext.Provider>;
+/** Per i test: il problema in corso. */
+export const problemaDati = () => problema;
+
+const iscrivi = (f: () => void) => {
+  ascoltatori.add(f);
+  return () => { ascoltatori.delete(f); };
+};
+
+function useVersione() {
+  return useSyncExternalStore(iscrivi, () => versione);
+}
+
+/**
+ * Dà il servizio dati alle schermate. Se una lettura fallisce, al posto delle schermate c'è il messaggio
+ * («Non riesco a caricare i dati» con Riprova, oppure «Account non abilitato»), con Esci se c'è un accesso.
+ */
+export function DataProvider({ service, onEsci, children }: { service: DataService; onEsci?: () => void; children: ReactNode }) {
+  const guasto = useSyncExternalStore(iscrivi, () => problema);
+  return (
+    <DataContext.Provider value={service}>
+      {guasto ? <StatoProblemaDati problema={guasto} onRiprova={invalidaDati} onEsci={onEsci} /> : children}
+    </DataContext.Provider>
+  );
 }
 
 export function useDataService(): DataService {
@@ -50,8 +101,8 @@ export function useDati<T>(chiave: string | null, leggi: (s: DataService) => Pro
   useEffect(() => {
     if (chiave === null || cache.has(chiave)) return;
     let vivo = true;
-    leggi(service).then((r) => {
-      cache.set(chiave, r);
+    // `new Promise` cattura anche un errore lanciato subito, non solo uno arrivato dopo.
+    registraLettura(chiave, new Promise<T>((ok) => ok(leggi(service))), () => {
       if (vivo) setTick((t) => t + 1);
     });
     return () => { vivo = false; };

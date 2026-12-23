@@ -2,6 +2,8 @@
 -- Crea dati di prova in due organizzazioni, finisce con rollback e non lascia niente.
 -- Se una regola è sbagliata si ferma con un errore «RLS …»; se va tutto bene l'ultima riga lo dice.
 -- Funziona con o senza la semina.
+-- Le sessioni di prova hanno `aal2` (password e 2FA), salvo dove il caso dice altro: con `aal1` o senza `aal`
+-- nel JWT (solo password) il database non deve dare né accettare niente (0003_aal2.sql, casi 8 e 9).
 
 begin;
 
@@ -81,7 +83,16 @@ create function pg_temp.di_organizzazione() returns text[] language sql as $$
     'partecipazioni', 'classifiche', 'righe_classifica']
 $$;
 
-create function pg_temp.accedi(utente text) returns void language plpgsql as $$
+-- `livello` come nel JWT di Supabase: 'aal1' (solo password) o 'aal2' (password e 2FA).
+create function pg_temp.accedi(utente text, livello text default 'aal2') returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims',
+    json_build_object('sub', utente, 'role', 'authenticated', 'aal', livello)::text, true);
+end
+$$;
+
+-- Un JWT senza la claim `aal` (per esempio un token vecchio): vale come non verificato.
+create function pg_temp.accedi_senza_aal(utente text) returns void language plpgsql as $$
 begin
   perform set_config('request.jwt.claims', json_build_object('sub', utente, 'role', 'authenticated')::text, true);
 end
@@ -217,6 +228,17 @@ begin
   if has_schema_privilege('anon', 'privato', 'usage') then
     raise exception 'RLS struttura: anon usa lo schema privato';
   end if;
+
+  -- Le funzioni da cui passano tutte le regole pretendono `aal2` (0003).
+  for nome in values ('organizzazioni_da_membro'), ('organizzazioni_da_admin') loop
+    if not exists (
+      select 1 from pg_catalog.pg_proc p
+      join pg_catalog.pg_namespace n on n.oid = p.pronamespace
+      where n.nspname = 'privato' and p.proname = nome and p.prosrc like '%aal2%'
+    ) then
+      raise exception 'RLS struttura: privato.% non controlla aal2', nome;
+    end if;
+  end loop;
 end
 $$;
 
@@ -407,6 +429,80 @@ begin
     values ('prova-a', 'uscita', '{"prima": {}, "dopo": {}}')$q$);
   perform pg_temp.vietato(caso, $q$update public.proposte set nota = 'x' where organizzazione_id = 'prova-a'$q$);
   perform pg_temp.vietato(caso, $q$update public.membri set ruolo = 'collaboratore' where organizzazione_id = 'prova-a'$q$);
+end
+$$;
+reset role;
+
+-- ---------------------------------------------------------------------------
+-- 8. Sessione `aal1` (solo password): Admin e Collaboratore attivi non leggono e non scrivono niente.
+--    Con `aal2` leggono come prima (casi 3, 4, 6 e 7); qui si prova anche il passaggio da aal1 ad aal2.
+-- ---------------------------------------------------------------------------
+
+-- Il Collaboratore revocato nel caso 6 torna attivo (come postgres): senza, il caso non proverebbe l'`aal`.
+update public.membri set stato = 'attivo' where utente_id = '00000000-0000-4000-8000-00000000000c';
+
+set local role authenticated;
+do $$
+declare
+  nome text;
+  caso text;
+  utente text;
+begin
+  for caso, utente in values
+    ('8 (Collaboratore aal1)', '00000000-0000-4000-8000-00000000000c'),
+    ('8 (Admin aal1)', '00000000-0000-4000-8000-00000000000a'),
+    ('8 (Admin B aal1)', '00000000-0000-4000-8000-00000000000b')
+  loop
+    perform pg_temp.accedi(utente, 'aal1');
+    -- Nemmeno la propria riga di `membri`: l'app non ha niente da leggere prima della seconda verifica.
+    for nome in select * from pg_temp.tabelle_pubbliche() loop
+      perform pg_temp.niente(caso, nome);
+    end loop;
+    perform pg_temp.nessuna_scrittura(caso);
+    perform pg_temp.vietato(caso, $q$update public.membri set ruolo = 'collaboratore'$q$);
+    perform pg_temp.vietato(caso, $q$update public.membri set stato = 'revocato'$q$);
+    perform pg_temp.vietato(caso, $q$insert into public.proposte (organizzazione_id, tipo, contenuto)
+      values ('prova-a', 'uscita', '{"prima": {}, "dopo": {}}')$q$);
+    perform pg_temp.vietato(caso, $q$update public.proposte set nota = 'x'$q$);
+  end loop;
+
+  -- Gli stessi utenti, con aal2, vedono la loro organizzazione: è l'`aal` a fare la differenza.
+  perform pg_temp.accedi('00000000-0000-4000-8000-00000000000c', 'aal2');
+  perform pg_temp.attese('8 (Collaboratore aal2)', 'select * from public.club', 1);
+  perform pg_temp.attese('8 (Collaboratore aal2)', 'select * from public.membri', 1);
+  perform pg_temp.accedi('00000000-0000-4000-8000-00000000000a', 'aal2');
+  perform pg_temp.attese('8 (Admin aal2)', 'select * from public.club', 1);
+  perform pg_temp.attese('8 (Admin aal2)', 'select * from public.membri', 4);
+  perform pg_temp.attese('8 (Admin aal2)', 'select * from public.proposte', 2);
+end
+$$;
+reset role;
+
+-- ---------------------------------------------------------------------------
+-- 9. JWT senza la claim `aal` o con un valore strano: vale come non verificato
+-- ---------------------------------------------------------------------------
+
+set local role authenticated;
+do $$
+declare
+  nome text;
+  caso text := '9 (senza aal)';
+  livello text;
+  utente text := '00000000-0000-4000-8000-00000000000a';
+begin
+  perform pg_temp.accedi_senza_aal(utente);
+  for nome in select * from pg_temp.tabelle_pubbliche() loop
+    perform pg_temp.niente(caso, nome);
+  end loop;
+  perform pg_temp.nessuna_scrittura(caso);
+
+  foreach livello in array array['AAL2', 'aal 2', '', 'aal3'] loop
+    perform pg_temp.accedi(utente, livello);
+    for nome in select * from pg_temp.tabelle_pubbliche() loop
+      perform pg_temp.niente('9 (aal «' || livello || '»)', nome);
+    end loop;
+    perform pg_temp.nessuna_scrittura('9 (aal «' || livello || '»)');
+  end loop;
 end
 $$;
 reset role;

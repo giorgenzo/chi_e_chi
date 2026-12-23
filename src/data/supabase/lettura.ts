@@ -1,6 +1,6 @@
 // Lettura completa delle tabelle. PostgREST dà al massimo 1000 righe per richiesta (il limite si può
 // anche abbassare dal pannello): si legge a pagine e si confronta con il conteggio totale.
-import { ErroreDati } from './errori';
+import { ErroreDati, ErroreNonAbilitato } from './errori';
 import { CHIAVI, type NomeTabella, type RigheTabelle, type Tabelle } from './righe';
 
 /** Quante righe si chiedono per volta. */
@@ -52,7 +52,7 @@ export async function leggiTabella<T extends NomeTabella>(client: ClientLettura,
 export async function leggiTutto(client: ClientLettura): Promise<Tabelle> {
   const organizzazioni = await leggiTabella(client, 'organizzazioni');
   if (organizzazioni.length === 0) {
-    throw new ErroreDati('Accesso negato: questo utente non è Membro di nessuna organizzazione.');
+    throw new ErroreNonAbilitato();
   }
   if (organizzazioni.length > 1) {
     throw new ErroreDati('L’utente è Membro di più organizzazioni: l’app ne gestisce una sola.');

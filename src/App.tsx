@@ -1,4 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
+import { Account } from './auth/Account';
+import { useAccount } from './auth/contestoAccount';
+import { IngressoAccount, ROTTA_ACCOUNT } from './auth/IngressoAccount';
 import { BarraNavigazione } from './components/BarraNavigazione';
 import { PannelloFonteHost } from './components/PannelloFonte';
 import { ToastProvider } from './components/Toast';
@@ -11,8 +14,10 @@ import { SchedaClub } from './screens/SchedaClub';
 
 /**
  * Rotte (HashRouter). La barra in basso (Esplora · Novità) si vede solo nelle due sezioni.
+ * L'Account (rotta e punto d'ingresso) c'è solo con l'accesso, cioè in modalità Supabase.
  */
 export function App() {
+  const conAccesso = useAccount() !== null;
   return (
     <ToastProvider>
       <div className="copri-notch fisso" aria-hidden="true" />
@@ -23,9 +28,11 @@ export function App() {
         <Route path="/persona/:id" element={<Profilo />} />
         <Route path="/persona/:id/rete" element={<Rete />} />
         <Route path="/confronto/:id/:altra?" element={<Confronto />} />
+        {conAccesso && <Route path={ROTTA_ACCOUNT} element={<Account />} />}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <BarraNavigazione />
+      {conAccesso && <IngressoAccount />}
       <PannelloFonteHost />
     </ToastProvider>
   );

@@ -5,3 +5,11 @@ export class ErroreDati extends Error {
     this.name = 'ErroreDati';
   }
 }
+
+/** L'utente ha fatto l'accesso ma non è Membro attivo di nessuna organizzazione: il database non gli dà niente. */
+export class ErroreNonAbilitato extends ErroreDati {
+  constructor() {
+    super('Accesso negato: questo utente non è Membro di nessuna organizzazione.');
+    this.name = 'ErroreNonAbilitato';
+  }
+}
