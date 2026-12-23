@@ -29,8 +29,8 @@ export function VistaAttivazione({ attivazione, codice, errore, occupato, copiat
     <Cornice titolo="Attiva la verifica in due passaggi" logo={<Logo size={40} />}
       testo="Serve a ogni accesso, per proteggere i dati. Ci vuole un minuto.">
       <ol className="auth-passi">
-        <li>Apri una app di autenticazione sul telefono e aggiungi un nuovo account.</li>
-        <li>Inquadra il codice QR qui sotto, oppure scrivi a mano la chiave.</li>
+        <li>Apri un’app di autenticazione sul telefono e aggiungi un nuovo account.</li>
+        <li>Copia la chiave qui sotto e incollala nell’app. Se l’app è su un altro telefono, inquadra il codice QR.</li>
         <li>Scrivi qui il codice di 6 cifre che l’app ti mostra.</li>
       </ol>
       {attivazione ? (
