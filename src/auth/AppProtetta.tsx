@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { HashRouter } from 'react-router-dom';
 import { App } from '../App';
+import { CodaConAccesso } from '../coda/contesto';
 import { DataProvider, invalidaDati } from '../data/dati';
 import { creaServizioSupabase } from '../data/supabase/scegliServizio';
 import { Accesso } from './Accesso';
@@ -79,7 +80,9 @@ function Cancello({ sessione, client }: { sessione: Sessione; client: ClienteSup
       return servizio && (
         <DataProvider service={servizio} onEsci={esci}>
           <AccountContext.Provider value={account}>
-            <HashRouter><App /></HashRouter>
+            <CodaConAccesso client={client}>
+              <HashRouter><App /></HashRouter>
+            </CodaConAccesso>
           </AccountContext.Provider>
         </DataProvider>
       );

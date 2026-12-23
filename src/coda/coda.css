@@ -1,0 +1,74 @@
+/* «Da approvare»: ingresso, elenco, schede. Token e componenti condivisi: styles/global.css. */
+
+/* L'ingresso sta accanto a quello dell'Account (a sinistra), sulla colonna dell'app. */
+body:has(.ingresso-coda) #root { position: relative; }
+.ingresso-coda {
+  position: absolute; z-index: 5; right: 56px; top: calc(var(--safe-top) + 8px);
+  color: var(--text-2);
+}
+.ingresso-coda-numero {
+  position: absolute; top: 3px; right: 1px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--text-1); color: var(--bg); font-size: var(--fs-11); font-weight: 700; line-height: 1;
+}
+
+.coda { display: flex; flex-direction: column; gap: 12px; }
+.coda .testata { margin-bottom: 0; }
+.coda .vuoto { padding: 48px 24px; }
+.coda-carico { margin: 8px 0; text-align: center; }
+
+.coda-elenco { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.coda-scheda { background: var(--surface-1); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+
+.coda-testa { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.coda-tipo { font-size: var(--fs-11); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-2); }
+/* «Da verificare» esiste solo qui: contorno e testo `warning`, come i dati in sospeso. */
+.attendibilita.da-verificare { border: 1px solid var(--warning); color: var(--warning); }
+
+/* Prima → dopo: due blocchi uno sotto l'altro con una freccia in mezzo (il telefono è stretto). */
+.coda-lato { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.coda-principale { font-size: var(--fs-17); font-weight: 600; overflow-wrap: anywhere; }
+.coda-riga { overflow-wrap: anywhere; }
+.coda-freccia { color: var(--text-3); }
+
+.coda-fonte {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  border-top: 1px solid var(--border); padding-top: 10px; color: var(--text-2);
+}
+.coda-fonte svg { flex-shrink: 0; }
+.coda-fonte-testo { font-size: var(--fs-13); font-weight: 500; overflow-wrap: anywhere; }
+.coda-indirizzo { overflow-wrap: anywhere; }
+/* La Conferma interna si deve vedere subito: pillola con contorno chiaro. */
+.coda-conferma {
+  padding: 2px 8px; border-radius: 999px; border: 1px solid var(--text-2); color: var(--text-1);
+  font-size: var(--fs-11); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+}
+.coda-meta { overflow-wrap: anywhere; }
+
+.coda-avviso, .coda-errore, .coda-errore-lettura p { margin: 0; font-size: var(--fs-15); overflow-wrap: anywhere; }
+.coda-avviso { color: var(--warning); font-weight: 500; }
+.coda-errore, .coda-errore-lettura p { color: var(--zona-retrocessione); font-weight: 500; }
+.coda-errore-lettura { display: flex; flex-direction: column; gap: 8px; }
+
+.coda-esito { display: flex; flex-direction: column; gap: 2px; }
+.coda-esito-testo { font-size: var(--fs-15); font-weight: 600; }
+
+/* Azioni: tasti da 48px, due affiancati. */
+.coda-azioni { display: flex; gap: 8px; }
+.coda-tasto { flex: 1; min-height: 48px; font-size: var(--fs-15); }
+.coda-tasto:disabled { opacity: 0.4; cursor: default; }
+.coda-tasto:disabled:active { transform: none; }
+.coda-primario {
+  border-radius: 12px; background: var(--accent); color: var(--on-accent); font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center; padding: 0 12px;
+}
+.coda-decisione, .coda-conferma-come { display: flex; flex-direction: column; gap: 8px; }
+.coda-conferma-come .segmenti button { font-size: var(--fs-13); padding: 0 4px; }
+.coda-conferma-come .segmenti button:disabled { opacity: 0.4; }
+.coda-nota {
+  width: 100%; min-height: 48px; padding: 0 12px; border-radius: 12px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text-1);
+  /* 16px minimo: sotto, iPhone ingrandisce la pagina da solo. */
+  font-size: max(16px, var(--fs-15));
+}
+.coda-nota:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
