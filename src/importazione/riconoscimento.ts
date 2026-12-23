@@ -39,7 +39,7 @@ const ETICHETTE_RUOLO: Record<string, string[]> = {
 };
 
 /** Le squadre seguite ammesse, dalla più alta. */
-const QUALIFICHE = [
+export const QUALIFICHE = [
   'Primavera', 'U19', 'U18', 'U17', 'U16', 'U15', 'U14', 'U13', 'Attività di base', 'Territoriale',
 ];
 

@@ -148,7 +148,7 @@ function SchedaProposta({ proposta: p, riferimenti, utenteId, ora, occupata, err
   );
 }
 
-export function VistaCoda({ stato, ora = new Date(), onIndietro, onFiltro, onRiprova, onImporta, ...azioni }: {
+export function VistaCoda({ stato, ora = new Date(), onIndietro, onFiltro, onRiprova, onImporta, onAggiungi, ...azioni }: {
   stato: StatoVista;
   ora?: Date;
   onIndietro: () => void;
@@ -156,6 +156,8 @@ export function VistaCoda({ stato, ora = new Date(), onIndietro, onFiltro, onRip
   onRiprova: () => void;
   /** «Importa da file»: la schermata è già solo per gli Admin. */
   onImporta?: () => void;
+  /** «Aggiungi a mano», accanto all'import. */
+  onAggiungi?: () => void;
 } & AzioniCoda) {
   const { dati, filtro } = stato;
   const attesa = dati?.proposte.filter((p) => p.stato === 'in-attesa') ?? [];
@@ -167,13 +169,14 @@ export function VistaCoda({ stato, ora = new Date(), onIndietro, onFiltro, onRip
       <header className="testata">
         <button type="button" className="tasto-icona" aria-label="Indietro" onClick={onIndietro}><IconaIndietro /></button>
         <h1 className="titolo">Da approvare</h1>
-        {onImporta && (
-          <>
-            <span className="spazio" />
-            <button type="button" className="tasto-contorno tocco coda-importa" onClick={onImporta}>Importa da file</button>
-          </>
-        )}
       </header>
+
+      {(onAggiungi || onImporta) && (
+        <div className="coda-ingressi">
+          {onAggiungi && <button type="button" className="tasto-contorno tocco" onClick={onAggiungi}>Aggiungi a mano</button>}
+          {onImporta && <button type="button" className="tasto-contorno tocco" onClick={onImporta}>Importa da file</button>}
+        </div>
+      )}
 
       <div className="segmenti" role="group" aria-label="Filtro">
         <button type="button" aria-pressed={filtro === 'in-attesa'} onClick={() => onFiltro('in-attesa')}>
