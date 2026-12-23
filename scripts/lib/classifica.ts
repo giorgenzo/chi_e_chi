@@ -37,6 +37,8 @@ export interface Correzione {
   inTabella: number;
   punti: number;
   motivo: string;
+  /** Link delle fonti lette a mano che confermano il valore giusto. */
+  fonti?: string[];
 }
 
 export class ErroreClassifica extends Error {
@@ -418,4 +420,33 @@ export async function scaricaClassifica(
     file: fileClassifica(voce, stagione, esito.righe, revisione, esito.correzioni),
     avvisi: esito.avvisi, penalizzazioni: esito.penalizzazioni, correzioni: esito.correzioni, revisione,
   };
+}
+
+// ---------------------------------------------------------------------------
+// Tutte le voci
+// ---------------------------------------------------------------------------
+
+export type ClassificaScaricata = Awaited<ReturnType<typeof scaricaClassifica>>;
+export interface VoceSaltata { voce: VoceClassifica; motivo: string }
+
+/**
+ * Scarica tutte le voci, in sequenza. Di norma è tutto o niente: al primo ErroreClassifica si lancia.
+ * Con `saltaErrori` la voce che non supera i controlli finisce tra le `saltate` e le altre proseguono.
+ * Gli errori di altro tipo (di programma) si lanciano sempre.
+ */
+export async function scaricaTutte(
+  chiedi: Chiedi, voci: VoceClassifica[], stagione: string,
+  clubDi: (voce: VoceClassifica) => string[], opzioni: { saltaErrori?: boolean } = {},
+): Promise<{ pronte: (ClassificaScaricata & { voce: VoceClassifica })[]; saltate: VoceSaltata[] }> {
+  const pronte: (ClassificaScaricata & { voce: VoceClassifica })[] = [];
+  const saltate: VoceSaltata[] = [];
+  for (const voce of voci) {
+    try {
+      pronte.push({ voce, ...(await scaricaClassifica(chiedi, voce, stagione, clubDi(voce))) });
+    } catch (e) {
+      if (!opzioni.saltaErrori || !(e instanceof ErroreClassifica)) throw e;
+      saltate.push({ voce, motivo: e.message });
+    }
+  }
+  return { pronte, saltate };
 }

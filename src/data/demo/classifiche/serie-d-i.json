@@ -1,0 +1,125 @@
+{
+  "_nota": "Istantanea della classifica dalla voce «Serie D 2026-2027 (gironi G-H-I)» di Wikipedia in italiano (versione 153924040). Questo file è distribuito con licenza CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it), come la fonte; i dati inventati della demo stanno in altri file. Dati rielaborati: posizioni rinumerate 1..N nell'ordine della tabella; a pari punti la voce può ripeterle. Scritto da scripts/classifica.ts (npm run classifica): non modificare a mano.",
+  "competizioneId": "serie-d",
+  "stagione": "2026-27",
+  "gironeId": "I",
+  "righe": [
+    {
+      "clubId": "vibonese",
+      "posizione": 1,
+      "punti": 37,
+      "giocate": 16
+    },
+    {
+      "clubId": "reggina",
+      "posizione": 2,
+      "punti": 36,
+      "giocate": 16
+    },
+    {
+      "clubId": "sambiase",
+      "posizione": 3,
+      "punti": 33,
+      "giocate": 16
+    },
+    {
+      "clubId": "avola",
+      "posizione": 4,
+      "punti": 26,
+      "giocate": 16
+    },
+    {
+      "clubId": "igea-virtus",
+      "posizione": 5,
+      "punti": 24,
+      "giocate": 16
+    },
+    {
+      "clubId": "siracusa",
+      "posizione": 6,
+      "punti": 23,
+      "giocate": 16
+    },
+    {
+      "clubId": "nissa",
+      "posizione": 7,
+      "punti": 23,
+      "giocate": 16
+    },
+    {
+      "clubId": "milazzo",
+      "posizione": 8,
+      "punti": 23,
+      "giocate": 16
+    },
+    {
+      "clubId": "athletic-club-palermo",
+      "posizione": 9,
+      "punti": 22,
+      "giocate": 16
+    },
+    {
+      "clubId": "licata",
+      "posizione": 10,
+      "punti": 22,
+      "giocate": 16
+    },
+    {
+      "clubId": "gela",
+      "posizione": 11,
+      "punti": 21,
+      "giocate": 16
+    },
+    {
+      "clubId": "praiatortora",
+      "posizione": 12,
+      "punti": 20,
+      "giocate": 16
+    },
+    {
+      "clubId": "modica",
+      "posizione": 13,
+      "punti": 17,
+      "giocate": 16
+    },
+    {
+      "clubId": "trapani",
+      "posizione": 14,
+      "punti": 15,
+      "giocate": 16
+    },
+    {
+      "clubId": "vigor-lamezia",
+      "posizione": 15,
+      "punti": 13,
+      "giocate": 16
+    },
+    {
+      "clubId": "castrumfavara",
+      "posizione": 16,
+      "punti": 11,
+      "giocate": 16
+    },
+    {
+      "clubId": "ragusa",
+      "posizione": 17,
+      "punti": 9,
+      "giocate": 16
+    },
+    {
+      "clubId": "enna",
+      "posizione": 18,
+      "punti": 7,
+      "giocate": 16
+    }
+  ],
+  "attribuzione": {
+    "fonte": "Wikipedia in italiano",
+    "titolo": "Serie D 2026-2027 (gironi G-H-I)",
+    "url": "https://it.wikipedia.org/w/index.php?title=Serie_D_2026-2027_(gironi_G-H-I)&oldid=153924040",
+    "revid": 153924040,
+    "dataVersione": "2026-12-21",
+    "licenza": "CC BY-SA 4.0",
+    "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.it"
+  }
+}

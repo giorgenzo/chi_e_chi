@@ -69,7 +69,7 @@ I ruoli uguali per tutti i Club:
 Ruolo che può avere da 0 a più Persone, sia in Prima squadra sia nel Settore giovanile.
 
 **Squadra giovanile principale**
-La squadra giovanile più alta del Club. Il nome dipende dalla Competizione: Primavera (Serie A, B), Juniores Nazionale U19 (Serie D), U21 (Svizzera).
+La squadra giovanile più alta del Club. Il nome dipende dalla Competizione: Primavera (Serie A, B; in Serie C è un'**ipotesi**, D5 aperta), Juniores Nazionale U19 (Serie D), U21 (Svizzera).
 
 **Altri dirigenti**
 Ruoli fuori dall'Organigramma standard, mostrati **solo quando la Fonte li riporta**: Direttore generale, Amministratore delegato (distinto dal presidente), Direttore operativo, Co-presidente, Patron (questi ultimi due nella riga del Presidente); nel Settore giovanile Coordinatore e Capo scouting. Gli altri ruoli (per esempio Responsabile area tecnica) restano fuori. _Deciso in parte dal committente l'11/12/2026 (D1); il termine resta provvisorio._

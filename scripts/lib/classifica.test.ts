@@ -1,16 +1,24 @@
 import { describe, expect, it } from 'vitest';
 import type { FileClassifica, FileClub } from '../../src/data/formatoFile';
-import club from '../../src/data/demo/club.json';
+import { unisciClub } from '../../src/data/caricaDemo';
+import clubBase from '../../src/data/demo/club.json';
+import clubReali from '../../src/data/demo/club-reali.json';
 import vociFile from '../classifica-voci.json';
 import {
-  controllaEAbbina, dataVersione, ErroreClassifica, leggiTabella, linkVersione, scaricaClassifica, testo, trovaSezione,
+  controllaEAbbina, dataVersione, ErroreClassifica, leggiTabella, linkVersione, scaricaClassifica, scaricaTutte, testo, trovaSezione,
   type Chiedi, type RigaWiki, type Sezione, type VoceClassifica,
 } from './classifica';
 import serieA from './fixture/serie-a-porzione.html?raw';
 import serieD from './fixture/serie-d-porzione.html?raw';
 
 const VOCI = (vociFile as unknown as { voci: VoceClassifica[] }).voci;
-const CLUB = club as FileClub;
+const CLUB = unisciClub(clubBase as FileClub, clubReali as FileClub);
+/**
+ * Voci senza istantanea: il 23/12/2026 la fonte non superava i controlli (`--salta-errori`).
+ * Quando lo script riesce a scriverle, vanno tolte da qui.
+ */
+const SENZA_ISTANTANEA = ['serie-c-b.json', 'serie-d-c.json', 'serie-d-f.json'];
+const CON_ISTANTANEA = VOCI.filter((v) => !SENZA_ISTANTANEA.includes(v.file));
 
 /** Voce di prova sulla porzione di Serie A salvata (5 club, con tre squadre a pari merito al 2° posto). */
 const voceA: VoceClassifica = {
@@ -210,11 +218,39 @@ describe('scaricamento con API finta (nessuna rete)', () => {
   });
 });
 
+describe('tutte le voci', () => {
+  /** La voce «rotta» ha un nome senza corrispondenza: non supera i controlli. */
+  const rotta: VoceClassifica = { ...voceA, file: 'rotta.json', corrispondenze: {} };
+  const api: Chiedi = async (p) => {
+    if (p.action === 'query') return { query: { pages: [{ title: p.titles, revisions: [{ revid: 1, timestamp: '2026-12-07T12:00:00Z' }] }] } };
+    if (p.prop === 'sections') return { parse: { sections: [{ index: '1', level: '2', line: 'Classifica' }] } };
+    return { parse: { text: serieA } };
+  };
+
+  it('di norma è tutto o niente: al primo errore si ferma', async () => {
+    await expect(scaricaTutte(api, [voceA, rotta, voceA], '2026-27', () => clubA)).rejects.toThrow(/corrispondenza/);
+  });
+
+  it('con saltaErrori salta e segnala la voce che non torna, e scarica le altre', async () => {
+    const dopo = { ...voceA, file: 'dopo.json' };
+    const { pronte, saltate } = await scaricaTutte(api, [voceA, rotta, dopo], '2026-27', () => clubA, { saltaErrori: true });
+    expect(pronte.map((p) => p.voce.file)).toEqual(['prova.json', 'dopo.json']);
+    expect(saltate).toHaveLength(1);
+    expect(saltate[0].voce.file).toBe('rotta.json');
+    expect(saltate[0].motivo).toMatch(/«Lazio» non è nella tabella di corrispondenza/);
+  });
+
+  it('con saltaErrori un errore di programma si lancia lo stesso', async () => {
+    const guasta: Chiedi = async () => { throw new TypeError('guasto'); };
+    await expect(scaricaTutte(guasta, [voceA], '2026-27', () => clubA, { saltaErrori: true })).rejects.toThrow(TypeError);
+  });
+});
+
 describe('istantanee salvate nel repository', () => {
   const file = import.meta.glob<FileClassifica>('../../src/data/demo/classifiche/*.json', { eager: true, import: 'default' });
 
   it('una per voce, nessuna con segnaposto, con revid, link alla versione e licenza', () => {
-    expect(Object.keys(file).map((k) => k.split('/').pop()).sort()).toEqual(VOCI.map((v) => v.file).sort());
+    expect(Object.keys(file).map((k) => k.split('/').pop()).sort()).toEqual(CON_ISTANTANEA.map((v) => v.file).sort());
     for (const k of Object.values(file)) {
       const a = k.attribuzione;
       expect(a.segnaposto, k.competizioneId).toBeUndefined();
@@ -226,7 +262,7 @@ describe('istantanee salvate nel repository', () => {
   });
 
   it('numero di club atteso, posizioni 1…N, tutti i club della competizione', () => {
-    for (const voce of VOCI) {
+    for (const voce of CON_ISTANTANEA) {
       const k = file[`../../src/data/demo/classifiche/${voce.file}`];
       expect(k.attribuzione.titolo).toBe(voce.titolo);
       expect(k.righe).toHaveLength(voce.clubAttesi);

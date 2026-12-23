@@ -1,0 +1,125 @@
+{
+  "_nota": "Istantanea della classifica dalla voce «Serie D 2026-2027 (gironi A-B-C)» di Wikipedia in italiano (versione 153944214). Questo file è distribuito con licenza CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it), come la fonte; i dati inventati della demo stanno in altri file. Dati rielaborati: posizioni rinumerate 1..N nell'ordine della tabella; a pari punti la voce può ripeterle. Scritto da scripts/classifica.ts (npm run classifica): non modificare a mano.",
+  "competizioneId": "serie-d",
+  "stagione": "2026-27",
+  "gironeId": "B",
+  "righe": [
+    {
+      "clubId": "piacenza",
+      "posizione": 1,
+      "punti": 37,
+      "giocate": 17
+    },
+    {
+      "clubId": "nibbiano-valtidone",
+      "posizione": 2,
+      "punti": 36,
+      "giocate": 17
+    },
+    {
+      "clubId": "chievo",
+      "posizione": 3,
+      "punti": 34,
+      "giocate": 17
+    },
+    {
+      "clubId": "caldiero-terme",
+      "posizione": 4,
+      "punti": 28,
+      "giocate": 17
+    },
+    {
+      "clubId": "scanzorosciate",
+      "posizione": 5,
+      "punti": 27,
+      "giocate": 17
+    },
+    {
+      "clubId": "leon",
+      "posizione": 6,
+      "punti": 27,
+      "giocate": 17
+    },
+    {
+      "clubId": "milan-futuro",
+      "posizione": 7,
+      "punti": 26,
+      "giocate": 17
+    },
+    {
+      "clubId": "virtus-verona",
+      "posizione": 8,
+      "punti": 24,
+      "giocate": 17
+    },
+    {
+      "clubId": "real-calepina",
+      "posizione": 9,
+      "punti": 24,
+      "giocate": 17
+    },
+    {
+      "clubId": "villa-valle",
+      "posizione": 10,
+      "punti": 23,
+      "giocate": 17
+    },
+    {
+      "clubId": "rovato",
+      "posizione": 11,
+      "punti": 20,
+      "giocate": 17
+    },
+    {
+      "clubId": "pro-palazzolo",
+      "posizione": 12,
+      "punti": 20,
+      "giocate": 17
+    },
+    {
+      "clubId": "pavonese",
+      "posizione": 13,
+      "punti": 19,
+      "giocate": 17
+    },
+    {
+      "clubId": "fiorenzuola",
+      "posizione": 14,
+      "punti": 16,
+      "giocate": 17
+    },
+    {
+      "clubId": "club-milano",
+      "posizione": 15,
+      "punti": 16,
+      "giocate": 17
+    },
+    {
+      "clubId": "tritium",
+      "posizione": 16,
+      "punti": 14,
+      "giocate": 17
+    },
+    {
+      "clubId": "virtus-ciserano-bergamo",
+      "posizione": 17,
+      "punti": 14,
+      "giocate": 17
+    },
+    {
+      "clubId": "brusaporto",
+      "posizione": 18,
+      "punti": 11,
+      "giocate": 17
+    }
+  ],
+  "attribuzione": {
+    "fonte": "Wikipedia in italiano",
+    "titolo": "Serie D 2026-2027 (gironi A-B-C)",
+    "url": "https://it.wikipedia.org/w/index.php?title=Serie_D_2026-2027_(gironi_A-B-C)&oldid=153944214",
+    "revid": 153944214,
+    "dataVersione": "2026-12-22",
+    "licenza": "CC BY-SA 4.0",
+    "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.it"
+  }
+}

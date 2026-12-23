@@ -137,3 +137,24 @@ Limiti: 3 club per campionato sono pochi; 4 siti svizzeri non erano leggibili ("
 3. **Patron e co-presidenti**: vuoi vederli? Se sì, come (accanto al presidente o in una riga a parte)?
 4. **Seconde squadre** (es. Juventus Next Gen, Atalanta U23): club a sé o parte del settore giovanile del club madre?
 5. **Se non troviamo il nome** di chi ricopre un ruolo, preferisci vedere "Non trovato" in grigio, "Vacante" oppure la riga nascosta?
+
+## 6. v0.3b: club reali di Serie B, C e D (23/12/2026)
+
+Composizione 2026-27 (Wikipedia e stampa sportiva; per Serie C e D due fonti), **confermata** il 23/12: Serie B 20, Serie C 3 × 20, Serie D 9 × 18. I club nuovi (214) stanno in `src/data/demo/club-reali.json`, senza persone e con stemma grigio neutro (colori non verificati). Dieci club già presenti nello Storico sono riusati con lo stesso id.
+
+- **Union Brescia**: club a sé, distinto da `brescia` (Storico). La stampa lo descrive come la continuazione della FeralpiSalò, non del Brescia Calcio.
+- **Seconde squadre** (Juventus Next Gen, Atalanta U23, Inter U23, Milan Futuro): club a sé, senza persone (**ipotesi**).
+- **Squadra giovanile principale**: Primavera in Serie B; Primavera anche in Serie C (**ipotesi**, D5 aperta).
+
+Zone, confermate come **ipotesi** (comunicati di Lega B e LND non letti):
+
+| Competizione | Promozione | Playoff | Salvezza (playout) | Retrocessione |
+|---|---|---|---|---|
+| Serie B | 1°-2° | 3°-8° | 16°-17° | 18°-20° |
+| Serie C, gironi A-C | 1° | 2°-10° | 16°-19° | 20° |
+| Serie D, gironi A-I | 1° | 2°-5° | 13°-16° | 17°-18° |
+
+Restano escluse le regole del distacco di punti e la vincitrice della Coppa di Serie C nei playoff.
+
+**Classifiche**: una voce per girone in `scripts/classifica-voci.json`. Il 23/12 Serie C girone B e Serie D gironi C e F non superavano i controlli dello script e non hanno un'istantanea: si riprendono con `npm run classifica -- --salta-errori` quando la fonte è corretta. Senza istantanea il girone mostra «Classifica non disponibile» e i suoi club non compaiono in Esplora.
+

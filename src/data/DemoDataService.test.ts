@@ -49,8 +49,9 @@ describe.each(SERVIZI)('servizio dati %s (V1)', (_nome, crea) => {
 
   it('competizioni di un paese, dalla più alta, con i gironi', async () => {
     const c = await servizio().competizioni('it');
-    expect(c.map((x) => x.id)).toEqual(['serie-a', 'serie-d']);
-    expect(c[1].gironi.filter((g) => g.incluso).map((g) => g.id)).toEqual(['A']);
+    expect(c.map((x) => x.id)).toEqual(['serie-a', 'serie-b', 'serie-c', 'serie-d']);
+    expect(c[2].gironi.filter((g) => g.incluso).map((g) => g.id)).toEqual(['A', 'B', 'C']);
+    expect(c[3].gironi.filter((g) => g.incluso).map((g) => g.id)).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I']);
   });
 
   it('classifica di un girone con zone, etichetta e attribuzione', async () => {
@@ -204,8 +205,8 @@ describe.each(SERVIZI)('servizio dati %s (V2): Novità', (_nome, crea) => {
   it('le opzioni dei filtri seguono la scelta', async () => {
     const o = await novita().opzioniNovita({ paeseId: 'it', competizioneId: 'serie-d' });
     expect(o.paesi.map((p) => p.id)).toEqual(['it', 'ch']);
-    expect(o.competizioni.map((c) => c.id)).toEqual(['serie-a', 'serie-d']);
-    expect(o.gironi.map((g) => g.id)).toEqual(['A']);
+    expect(o.competizioni.map((c) => c.id)).toEqual(['serie-a', 'serie-b', 'serie-c', 'serie-d']);
+    expect(o.gironi.map((g) => g.id)).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I']);
     expect(o.ruoli.map((r) => r.nome)).toContain('Allenatore Juniores Nazionale U19');
   });
 });

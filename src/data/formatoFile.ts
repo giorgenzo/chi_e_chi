@@ -2,6 +2,7 @@
 // Tre famiglie di file, tenute separate:
 // - struttura.json   paesi, competizioni (zone, gironi), ruoli dell'organigramma   (scritto a mano)
 // - club.json        club veri e loro partecipazioni                               (scritto a mano)
+// - club-reali.json  club veri senza persone (Serie B, C, D), stessa forma         (scritto a mano)
 // - classifiche/*.json  classifiche reali, con fonte e licenza (CC BY-SA 4.0)      (scritte dallo script, F2c)
 // - generati.json    persone, fonti, incarichi, vacanti INVENTATI                  (scritto dal generatore)
 // I dati inventati non ricadono sotto la licenza della classifica: per questo stanno in file diversi.

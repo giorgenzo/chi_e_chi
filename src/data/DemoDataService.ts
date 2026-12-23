@@ -9,7 +9,7 @@ import { carriera, personaDi, situazione } from '../domain/profilo';
 import { confronta, grafoDi, vistaPerPersona, type FiltroRete, type GrafoRete } from '../domain/rete';
 import type { Club, Competizione, DataIso, Persona } from '../domain/types';
 import { punteggio } from '../lib/ricerca';
-import { caricaDatiDemo } from './caricaDemo';
+import { caricaDatiDemo, DATA_DATI_DEMO } from './caricaDemo';
 import type {
   ClassificaGirone, DataService, DettaglioFonte, PersonaTrovata, ProfiloPersona, RiferimentoFonte, SchedaClub,
 } from './DataService';
@@ -33,10 +33,14 @@ export class DemoDataService implements DataService {
   /** «Oggi» di Novità, chiesto a ogni calcolo. */
   private readonly oggi: () => DataIso;
 
-  /** Senza `oggi` è la data dei dati (l'istantanea della classifica più recente), come nella demo. */
-  constructor(dati: DatiDemo = caricaDatiDemo(), oggi?: () => DataIso) {
+  /**
+   * Senza argomenti è la demo dell'app: «oggi» è la data dei dati inventati.
+   * Con dati passati da fuori e senza `oggi`, è l'istantanea della classifica più recente.
+   */
+  constructor(passati?: DatiDemo, oggi?: () => DataIso) {
+    const dati = passati ?? caricaDatiDemo();
     this.d = dati;
-    this.oggi = oggi ?? (() => dataRiferimento(dati.classifiche));
+    this.oggi = oggi ?? (passati ? () => dataRiferimento(dati.classifiche) : () => DATA_DATI_DEMO);
     this.club = new Map(dati.club.map((c) => [c.id, c]));
     this.persone = new Map(dati.persone.map((p) => [p.id, p]));
     this.indice = creaIndice(dati);

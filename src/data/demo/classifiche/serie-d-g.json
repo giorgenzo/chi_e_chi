@@ -1,0 +1,125 @@
+{
+  "_nota": "Istantanea della classifica dalla voce «Serie D 2026-2027 (gironi G-H-I)» di Wikipedia in italiano (versione 153924040). Questo file è distribuito con licenza CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it), come la fonte; i dati inventati della demo stanno in altri file. Dati rielaborati: posizioni rinumerate 1..N nell'ordine della tabella; a pari punti la voce può ripeterle. Scritto da scripts/classifica.ts (npm run classifica): non modificare a mano.",
+  "competizioneId": "serie-d",
+  "stagione": "2026-27",
+  "gironeId": "G",
+  "righe": [
+    {
+      "clubId": "sarnese",
+      "posizione": 1,
+      "punti": 33,
+      "giocate": 16
+    },
+    {
+      "clubId": "monastir",
+      "posizione": 2,
+      "punti": 30,
+      "giocate": 16
+    },
+    {
+      "clubId": "trastevere",
+      "posizione": 3,
+      "punti": 28,
+      "giocate": 16
+    },
+    {
+      "clubId": "ossese",
+      "posizione": 4,
+      "punti": 26,
+      "giocate": 16
+    },
+    {
+      "clubId": "albalonga",
+      "posizione": 5,
+      "punti": 25,
+      "giocate": 16
+    },
+    {
+      "clubId": "vigor-campagnano",
+      "posizione": 6,
+      "punti": 25,
+      "giocate": 16
+    },
+    {
+      "clubId": "unipomezia",
+      "posizione": 7,
+      "punti": 24,
+      "giocate": 16
+    },
+    {
+      "clubId": "latte-dolce",
+      "posizione": 8,
+      "punti": 23,
+      "giocate": 16
+    },
+    {
+      "clubId": "paganese",
+      "posizione": 9,
+      "punti": 22,
+      "giocate": 16
+    },
+    {
+      "clubId": "afragolese",
+      "posizione": 10,
+      "punti": 20,
+      "giocate": 16
+    },
+    {
+      "clubId": "venafro",
+      "posizione": 11,
+      "punti": 20,
+      "giocate": 16
+    },
+    {
+      "clubId": "citta-di-anagni",
+      "posizione": 12,
+      "punti": 19,
+      "giocate": 16
+    },
+    {
+      "clubId": "cos-sarrabus-ogliastra",
+      "posizione": 13,
+      "punti": 18,
+      "giocate": 16
+    },
+    {
+      "clubId": "aranova",
+      "posizione": 14,
+      "punti": 18,
+      "giocate": 16
+    },
+    {
+      "clubId": "budoni",
+      "posizione": 15,
+      "punti": 18,
+      "giocate": 16
+    },
+    {
+      "clubId": "anzio",
+      "posizione": 16,
+      "punti": 17,
+      "giocate": 16
+    },
+    {
+      "clubId": "gelbison",
+      "posizione": 17,
+      "punti": 14,
+      "giocate": 16
+    },
+    {
+      "clubId": "atletico-lodigiani",
+      "posizione": 18,
+      "punti": 12,
+      "giocate": 16
+    }
+  ],
+  "attribuzione": {
+    "fonte": "Wikipedia in italiano",
+    "titolo": "Serie D 2026-2027 (gironi G-H-I)",
+    "url": "https://it.wikipedia.org/w/index.php?title=Serie_D_2026-2027_(gironi_G-H-I)&oldid=153924040",
+    "revid": 153924040,
+    "dataVersione": "2026-12-21",
+    "licenza": "CC BY-SA 4.0",
+    "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.it"
+  }
+}

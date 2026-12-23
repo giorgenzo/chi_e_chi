@@ -116,7 +116,10 @@ describe('Esplora: stato della lista', () => {
   });
 
   it('girone non incluso con i dati della demo: il servizio non ha la classifica', async () => {
-    const s = new DemoDataService(caricaDatiDemo(ORA));
+    // Dal v0.3b i gironi di Serie D ci sono tutti: se ne toglie uno per provare lo stato.
+    const d = structuredClone(caricaDatiDemo(ORA));
+    d.competizioni.find((x) => x.id === 'serie-d')!.gironi.find((g) => g.id === 'B')!.incluso = false;
+    const s = new DemoDataService(d);
     const c = (await s.competizioni('it')).find((x) => x.id === 'serie-d')!;
     const b = c.gironi.find((g) => g.id === 'B')!;
     expect(b.incluso).toBe(false);

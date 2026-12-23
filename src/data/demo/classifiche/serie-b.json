@@ -1,0 +1,136 @@
+{
+  "_nota": "Istantanea della classifica dalla voce «Serie B 2026-2027» di Wikipedia in italiano (versione 153917994). Questo file è distribuito con licenza CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it), come la fonte; i dati inventati della demo stanno in altri file. Dati rielaborati: posizioni rinumerate 1..N nell'ordine della tabella; a pari punti la voce può ripeterle. Scritto da scripts/classifica.ts (npm run classifica): non modificare a mano.",
+  "competizioneId": "serie-b",
+  "stagione": "2026-27",
+  "righe": [
+    {
+      "clubId": "palermo",
+      "posizione": 1,
+      "punti": 41,
+      "giocate": 18
+    },
+    {
+      "clubId": "modena",
+      "posizione": 2,
+      "punti": 39,
+      "giocate": 18
+    },
+    {
+      "clubId": "mantova",
+      "posizione": 3,
+      "punti": 33,
+      "giocate": 18
+    },
+    {
+      "clubId": "sudtirol",
+      "posizione": 4,
+      "punti": 28,
+      "giocate": 18
+    },
+    {
+      "clubId": "avellino",
+      "posizione": 5,
+      "punti": 27,
+      "giocate": 18
+    },
+    {
+      "clubId": "ascoli",
+      "posizione": 6,
+      "punti": 27,
+      "giocate": 18
+    },
+    {
+      "clubId": "carrarese",
+      "posizione": 7,
+      "punti": 27,
+      "giocate": 18
+    },
+    {
+      "clubId": "benevento",
+      "posizione": 8,
+      "punti": 26,
+      "giocate": 18
+    },
+    {
+      "clubId": "pisa",
+      "posizione": 9,
+      "punti": 24,
+      "giocate": 18
+    },
+    {
+      "clubId": "sampdoria",
+      "posizione": 10,
+      "punti": 23,
+      "giocate": 18
+    },
+    {
+      "clubId": "hellas-verona",
+      "posizione": 11,
+      "punti": 22,
+      "giocate": 18
+    },
+    {
+      "clubId": "cremonese",
+      "posizione": 12,
+      "punti": 22,
+      "giocate": 18
+    },
+    {
+      "clubId": "cesena",
+      "posizione": 13,
+      "punti": 22,
+      "giocate": 18
+    },
+    {
+      "clubId": "arezzo",
+      "posizione": 14,
+      "punti": 22,
+      "giocate": 18
+    },
+    {
+      "clubId": "catanzaro",
+      "posizione": 15,
+      "punti": 20,
+      "giocate": 18
+    },
+    {
+      "clubId": "padova",
+      "posizione": 16,
+      "punti": 20,
+      "giocate": 18
+    },
+    {
+      "clubId": "juve-stabia",
+      "posizione": 17,
+      "punti": 19,
+      "giocate": 18
+    },
+    {
+      "clubId": "virtus-entella",
+      "posizione": 18,
+      "punti": 14,
+      "giocate": 18
+    },
+    {
+      "clubId": "empoli",
+      "posizione": 19,
+      "punti": 14,
+      "giocate": 18
+    },
+    {
+      "clubId": "vicenza",
+      "posizione": 20,
+      "punti": 12,
+      "giocate": 18
+    }
+  ],
+  "attribuzione": {
+    "fonte": "Wikipedia in italiano",
+    "titolo": "Serie B 2026-2027",
+    "url": "https://it.wikipedia.org/w/index.php?title=Serie_B_2026-2027&oldid=153917994",
+    "revid": 153917994,
+    "dataVersione": "2026-12-21",
+    "licenza": "CC BY-SA 4.0",
+    "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.it"
+  }
+}
