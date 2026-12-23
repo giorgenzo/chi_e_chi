@@ -15,7 +15,7 @@ export interface Descrizione {
   dopo: Lato;
 }
 
-const NON_TROVATO = 'Dato non più nel catalogo';
+const NON_TROVATO = 'Dato non più presente nell’app';
 
 const nomePersona = (r: Riferimenti, id: string) => {
   const p = r.persona(id);

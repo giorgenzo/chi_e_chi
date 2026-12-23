@@ -4,7 +4,7 @@ import { useIndietro } from '../lib/navigazione';
 import './auth.css';
 import { ETICHETTA_RUOLO, useAccount, type RuoloMembro } from './contestoAccount';
 
-export const TESTO_SESSIONE_UNICA = 'Sessione unica: si attiva con il piano a pagamento, non ancora attiva.';
+export const TESTO_SESSIONE_UNICA = 'Sessione unica: non ancora disponibile in questa versione.';
 
 /** Il disegno, senza accesso ai dati: email, ruolo, Esci e la riga sulla sessione unica. */
 export function VistaAccount({ email, ruolo, onEsci, onIndietro }: {

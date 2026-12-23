@@ -67,10 +67,10 @@ function leggiPersona(v: unknown, r: Raccolta): PersonaProposta {
 export function leggiContenuto(tipo: TipoProposta, grezzo: unknown): { contenuto?: ContenutoProposta; problemi: string[] } {
   const r = new Raccolta();
   if (!èOggetto(grezzo) || !('prima' in grezzo) || !('dopo' in grezzo)) {
-    return { problemi: ['Il contenuto non ha «prima» e «dopo».'] };
+    return { problemi: ['La proposta è incompleta: non si capisce che cosa cambia.'] };
   }
   const { prima, dopo } = grezzo;
-  if (!èOggetto(dopo)) return { problemi: ['La proposta non ha il «dopo» che serve.'] };
+  if (!èOggetto(dopo)) return { problemi: ['La proposta è incompleta: manca il dato nuovo.'] };
   let contenuto: ContenutoProposta | undefined;
 
   if (tipo === 'nuovo-incarico') {

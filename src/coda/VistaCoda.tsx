@@ -129,7 +129,7 @@ function SchedaProposta({ proposta: p, riferimenti, utenteId, ora, occupata, err
           <label className="meta" htmlFor={`nota-${p.id}`}>Nota (facoltativa)</label>
           <input id={`nota-${p.id}`} className="coda-nota" type="text" autoComplete="off" value={nota}
             onChange={(e) => setNota(e.target.value)} />
-          {aperta === 'approva' && <span className="meta">Approvando, il dato entra nel catalogo.</span>}
+          {aperta === 'approva' && <span className="meta">Approvando, il dato entra nell’app.</span>}
           <div className="coda-azioni">
             <button type="button" className="tasto-contorno tocco coda-tasto" disabled={occupata} onClick={chiudi}>Annulla</button>
             <button type="button" disabled={occupata}

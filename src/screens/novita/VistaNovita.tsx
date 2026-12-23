@@ -41,7 +41,8 @@ export function VistaNovita({ oggi, cambi, settimana, opzioni, filtri, onFiltro,
           onScegli={(id) => onFiltro('ruoloId', id)} />
       </div>
       {cambi.length === 0 ? (
-        <StatoVuoto icona={<IconaNessunCambio />} testo="Nessun cambio con questi filtri" />
+        <StatoVuoto icona={<IconaNessunCambio />}
+          testo={Object.values(filtri).some(Boolean) ? 'Nessun cambio con questi filtri.' : 'Nessun cambio in questo periodo.'} />
       ) : (
         <ul className="lista" aria-label="Cambi, dal più recente">
           {cambi.map((c) => <VoceCambio key={c.id} c={c} oggi={oggi} onFonte={onFonte} />)}

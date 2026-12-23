@@ -157,7 +157,7 @@ describe('Novità: filtri', () => {
     expect(t).not.toContain('Gamma');
     expect(voci(html(dati(f), f))).toBe(2);
     const nessuno = { paeseId: 'ch', ...f };
-    expect(testo(html(dati(nessuno), nessuno))).toContain('Nessun cambio con questi filtri');
+    expect(testo(html(dati(nessuno), nessuno))).toContain('Nessun cambio con questi filtri.');
   });
 
   it('un ruolo che la competizione scelta non ha non resta come filtro nascosto', () => {
@@ -183,9 +183,18 @@ describe('Novità: filtri', () => {
 });
 
 describe('Novità: stato vuoto', () => {
-  it('senza risultati lo dice, e i filtri restano per tornare indietro', () => {
+  it('senza filtri parla del periodo, non di filtri', () => {
     const h = html({ ...dati(), cambi: [] });
-    expect(testo(h)).toContain('Nessun cambio con questi filtri');
+    expect(testo(h)).toContain('Nessun cambio in questo periodo.');
+    expect(testo(h)).not.toContain('con questi filtri');
+    expect(voci(h)).toBe(0);
+  });
+
+  it('con un filtro attivo lo dice, e i filtri restano per tornare indietro', () => {
+    const f = { paeseId: 'ch' };
+    const h = html({ ...dati(f), cambi: [] }, f);
+    expect(testo(h)).toContain('Nessun cambio con questi filtri.');
+    expect(testo(h)).not.toContain('in questo periodo');
     expect(h).toContain('aria-label="Paese"');
     expect(voci(h)).toBe(0);
   });

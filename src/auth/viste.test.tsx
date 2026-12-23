@@ -107,7 +107,7 @@ describe('Account', () => {
     expect(h).toContain('Collaboratore');
     expect(h).toContain('>Esci<');
     expect(h).toContain(TESTO_SESSIONE_UNICA);
-    expect(TESTO_SESSIONE_UNICA).toBe('Sessione unica: si attiva con il piano a pagamento, non ancora attiva.');
+    expect(TESTO_SESSIONE_UNICA).toBe('Sessione unica: non ancora disponibile in questa versione.');
     expect(h).not.toMatch(/cambia password|elimina|registro|utenti/i);
   });
 
