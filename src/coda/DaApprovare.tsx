@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { ROTTA_IMPORTA, type StatoImporta } from '../importazione/rotta';
 import { useIndietro } from '../lib/navigazione';
+import { ROTTA_AGGIUNGI, type StatoAggiungi } from '../manuale/rotta';
 import { useCoda } from './contesto';
 import { VistaCoda, VistaNonAbilitato } from './VistaCoda';
 
@@ -26,6 +27,7 @@ export function DaApprovare() {
   if (ruolo !== 'admin') return <VistaNonAbilitato onIndietro={indietro} />;
   return (
     <VistaCoda stato={c.stato} onIndietro={indietro}
+      onAggiungi={() => navigate(ROTTA_AGGIUNGI, { state: { daCoda: true } satisfies StatoAggiungi })}
       onImporta={() => navigate(ROTTA_IMPORTA, { state: { daCoda: true } satisfies StatoImporta })}
       onFiltro={(f) => c.coda.scegliFiltro(f)} onRiprova={() => { void c.coda.carica(); }}
       onApprova={(id, nota) => { void c.coda.approva(id, nota); }}

@@ -9,6 +9,8 @@ import { PannelloFonteHost } from './components/PannelloFonte';
 import { ToastProvider } from './components/Toast';
 import { Importa } from './importazione/Importa';
 import { ROTTA_IMPORTA } from './importazione/rotta';
+import { Aggiungi } from './manuale/Aggiungi';
+import { ROTTA_AGGIUNGI } from './manuale/rotta';
 import { Confronto } from './screens/Confronto';
 import { Esplora } from './screens/Esplora';
 import { Novita } from './screens/Novita';
@@ -20,7 +22,7 @@ import { SchedaClub } from './screens/SchedaClub';
  * Rotte (HashRouter). La barra in basso (Esplora · Novità) si vede solo nelle due sezioni.
  * L'Account e la coda «Da approvare» (rotta e punto d'ingresso) ci sono solo con l'accesso, cioè in modalità Supabase;
  * la coda la vede solo un Admin (l'ingresso non c'è per un Collaboratore, la rotta dice «Non hai accesso»).
- * Lo stesso per l'import da file, che scrive solo in coda.
+ * Lo stesso per l'import da file e l'inserimento a mano, che scrivono solo in coda.
  */
 export function App() {
   const conAccesso = useAccount() !== null;
@@ -37,6 +39,7 @@ export function App() {
         {conAccesso && <Route path={ROTTA_ACCOUNT} element={<Account />} />}
         {conAccesso && <Route path={ROTTA_DA_APPROVARE} element={<DaApprovare />} />}
         {conAccesso && <Route path={ROTTA_IMPORTA} element={<Importa />} />}
+        {conAccesso && <Route path={ROTTA_AGGIUNGI} element={<Aggiungi />} />}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <BarraNavigazione />

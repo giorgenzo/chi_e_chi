@@ -13,9 +13,10 @@ body:has(.ingresso-coda) #root { position: relative; }
 }
 
 .coda { display: flex; flex-direction: column; gap: 12px; }
-/* Con il testo grande il tasto «Importa da file» va a capo invece di uscire dallo schermo. */
-.coda .testata { margin-bottom: 0; flex-wrap: wrap; }
-.coda-importa { margin-left: auto; }
+.coda .testata { margin-bottom: 0; }
+/* «Aggiungi a mano» e «Importa da file»: affiancati, con il testo grande uno sotto l'altro. */
+.coda-ingressi { display: flex; flex-wrap: wrap; gap: 8px; }
+.coda-ingressi .tasto-contorno { flex: 1 1 140px; }
 .coda .vuoto { padding: 48px 24px; }
 .coda-carico { margin: 8px 0; text-align: center; }
 

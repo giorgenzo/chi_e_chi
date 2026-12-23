@@ -3,13 +3,17 @@
 import type { ContenutoProposta, FonteProposta, PersonaProposta, Proposta, PropostaNuova } from '../coda/tipi';
 import { stagioneCorrente } from '../data/supabase/mappe';
 import type { RigheTabelle, Tabelle } from '../data/supabase/righe';
-import { nomeRuolo } from '../domain/etichette';
-import { stagioneDellaData, stagioneValida } from '../domain/stagioni';
+import { stagioneValida } from '../domain/stagioni';
 import { ErroreFile, type Colonna, type FileLetto, type RigaFile } from './lettura';
 import {
   chiaveNome, indicePersone, leggiData, leggiNazionalita, leggiQualifica, riconosciRuolo, riconoscitoreClub,
 } from './riconoscimento';
-import { chiave, haRecapito, indirizzoDiContatto } from './testo';
+import {
+  contenutiInAttesa, contesoInCoda, GIA_IN_CODA, haGiaUnUscita, inCarica, indirizzo, nomeRuoloNelClub, nomiNuoviInCoda,
+  occupante, piuNomi, PIU_NOMI, posto, POSTO_CONTESO_IN_CODA, preparaFonte, problemaDataVacante, siContendono,
+  stagioneDiInizio, stessaProposta, USCITA_CON_ALTRA_DATA, uscitaCheChiude, vaDAccordoConIncarico,
+} from './regole';
+import { chiave, haRecapito } from './testo';
 
 /** Una riga come si vede nell'anteprima. */
 export interface Voce {
@@ -38,45 +42,6 @@ export interface Anteprima {
 type Incarico = RigheTabelle['incarichi'];
 type Ruolo = RigheTabelle['ruoli'];
 type CategoriaSenzaProposta = 'presenti' | 'inCoda' | 'dubbi' | 'scartate' | 'ignorate';
-
-// ---------------------------------------------------------------------------
-// Confronto tra proposte
-// ---------------------------------------------------------------------------
-
-type Nomi = (id: string) => { nome: string; cognome: string } | undefined;
-
-function nomeDi(p: PersonaProposta, nomi: Nomi): string {
-  const persona = 'id' in p ? nomi(p.id) : p;
-  return persona ? chiaveNome(persona) : '';
-}
-
-/** La stessa persona: per id se entrambe lo hanno, altrimenti per nome e cognome. */
-function stessaPersona(a: PersonaProposta, b: PersonaProposta, nomi: Nomi): boolean {
-  return 'id' in a && 'id' in b ? a.id === b.id : nomeDi(a, nomi) === nomeDi(b, nomi);
-}
-
-/** La stessa proposta, qualunque sia la fonte o l'attendibilità. */
-function stessaProposta(a: ContenutoProposta, b: ContenutoProposta, nomi: Nomi): boolean {
-  if (a.tipo === 'nuovo-incarico' && b.tipo === 'nuovo-incarico') {
-    return a.dopo.clubId === b.dopo.clubId && a.dopo.ruoloId === b.dopo.ruoloId &&
-      (a.dopo.qualifica ?? '') === (b.dopo.qualifica ?? '') && stessaPersona(a.dopo.persona, b.dopo.persona, nomi);
-  }
-  if (a.tipo === 'uscita' && b.tipo === 'uscita') return a.prima.incaricoId === b.prima.incaricoId && a.dopo.fine === b.dopo.fine;
-  if (a.tipo === 'ruolo-vacante' && b.tipo === 'ruolo-vacante') {
-    return a.dopo.clubId === b.dopo.clubId && a.dopo.ruoloId === b.dopo.ruoloId && a.dopo.stagione === b.dopo.stagione;
-  }
-  return false;
-}
-
-/** Il posto che una proposta riempie (un nome o un Vacante in un ruolo di un club). */
-function posto(c: ContenutoProposta, incarico: (id: string) => Incarico | undefined): string | undefined {
-  if (c.tipo === 'nuovo-incarico' || c.tipo === 'ruolo-vacante') return `${c.dopo.clubId}|${c.dopo.ruoloId}`;
-  if (c.tipo === 'cambio-ruolo') {
-    const i = incarico(c.prima.incaricoId);
-    return i && `${i.club_id}|${c.dopo.ruoloId}`;
-  }
-  return undefined;
-}
 
 // ---------------------------------------------------------------------------
 // Una riga
@@ -113,19 +78,8 @@ const TIPI_FONTE = new Map<string, FonteProposta['tipo']>([
   ['sito ufficiale', 'sito-ufficiale'], ['comunicato', 'comunicato'], ['articolo', 'articolo'],
   ['conferma interna', 'conferma-interna'],
 ]);
-export const NOME_CONFERMA_INTERNA = 'Conferma interna del team';
 
 const giorno = (iso: string) => iso.split('-').reverse().join('/');
-
-/** `https://…` con un dominio; senza nome utente o password. */
-function indirizzo(testo: string): URL | undefined {
-  try {
-    const url = new URL(testo);
-    return /^https?:$/.test(url.protocol) && url.hostname.includes('.') && !url.username && !url.password ? url : undefined;
-  } catch {
-    return undefined;
-  }
-}
 
 /** Solo il profilo di una persona, senza ciò che si accoda copiando il link (`?utm…`). */
 function profiloLinkedIn(testo: string): string | undefined {
@@ -140,7 +94,6 @@ function preparaContesto(t: Tabelle) {
   const persone = new Map(t.persone.map((p) => [p.id, p]));
   const incarichi = new Map(t.incarichi.map((i) => [i.id, i]));
   const ruoli = new Map(t.ruoli.map((r) => [r.id, r]));
-  const competizioni = new Map(t.competizioni.map((c) => [c.id, c]));
   return {
     t,
     stagione,
@@ -149,11 +102,7 @@ function preparaContesto(t: Tabelle) {
     persona: (id: string) => persone.get(id),
     incarico: (id: string) => incarichi.get(id),
     ruolo: (id: string) => ruoli.get(id),
-    nomeRuolo(ruolo: Ruolo, clubId: string) {
-      const p = t.partecipazioni.find((x) => x.club_id === clubId && x.stagione === stagione);
-      const c = p && competizioni.get(p.competizione_id);
-      return nomeRuolo(ruolo, c && { squadraGiovanilePrincipale: c.squadra_giovanile_principale });
-    },
+    nomeRuolo: (ruolo: Ruolo, clubId: string) => nomeRuoloNelClub(t, stagione, ruolo, clubId),
   };
 }
 type Contesto = ReturnType<typeof preparaContesto>;
@@ -216,16 +165,12 @@ function esaminaRiga(riga: RigaFile, x: Contesto, scartaCella: () => void): Esit
   if (!tipoFonte) {
     return fuori('dubbi', testo, 'Il tipo di fonte deve essere Sito ufficiale, Comunicato, Articolo o Conferma interna.');
   }
-  const collegamento = leggi('fonte_url');
-  const url = collegamento ? indirizzo(collegamento) : undefined;
-  if (url && indirizzoDiContatto(url)) {
-    scartaCella();
-    return fuori('scartate', testo, 'La fonte è un indirizzo per scrivere a qualcuno, non una pagina.');
+  const esitoFonte = preparaFonte(tipoFonte, leggi('fonte_url'));
+  if ('problema' in esitoFonte) {
+    if (esitoFonte.recapito) scartaCella();
+    return fuori(esitoFonte.recapito ? 'scartate' : 'dubbi', testo, esitoFonte.problema);
   }
-  if (collegamento && !url) return fuori('dubbi', testo, 'La fonte non è un indirizzo web completo (https://…).');
-  const fonte: FonteProposta = tipoFonte === 'conferma-interna'
-    ? { tipo: tipoFonte, nome: NOME_CONFERMA_INTERNA, ...(url ? { url: collegamento } : {}) }
-    : { tipo: tipoFonte, nome: url!.hostname.replace(/^www\./, ''), url: collegamento };
+  const { fonte } = esitoFonte;
   // Un Vacante senza attendibilità la riceve in coda, dall'Admin: non si inventa.
   const attendibilita = leggi('attendibilita') ? ATTENDIBILITA.get(chiave(leggi('attendibilita'))) : 'da-verificare';
   if (!attendibilita) {
@@ -248,9 +193,7 @@ function esaminaRiga(riga: RigaFile, x: Contesto, scartaCella: () => void): Esit
   const qui = `${ruoloAVideo} · ${club.nome}`;
   const descrizione = stato === 'vacante' ? `Vacante · ${qui}` : `${chi} · ${qui}`;
   if (stato === 'vacante' && chi) return fuori('dubbi', descrizione, 'È segnato Vacante ma ha un nome.');
-  if (stato === 'nome' && /[/;,&+]/.test(chi)) {
-    return fuori('dubbi', descrizione, 'Più nomi nella stessa cella: serve una riga per persona.');
-  }
+  if (stato === 'nome' && piuNomi(chi)) return fuori('dubbi', descrizione, PIU_NOMI);
 
   // Date: se non è valida non si indovina.
   const date: Partial<Record<'data_verifica' | 'dal' | 'al', string>> = {};
@@ -276,7 +219,7 @@ function esaminaRiga(riga: RigaFile, x: Contesto, scartaCella: () => void): Esit
   } else if (leggi('qualifica')) nota.push(`Squadra indicata: ${leggi('qualifica')}`);
 
   const incarichi = x.t.incarichi.filter((i) => i.club_id === club.id && i.ruolo_id === ruolo.id);
-  const titolari = incarichi.filter((i) => !i.fine && (i.alla === null || i.alla >= stagione));
+  const titolari = inCarica(incarichi, stagione);
   const vacante = x.t.ruoli_vacanti.find((v) => v.club_id === club.id && v.ruolo_id === ruolo.id && v.stagione === stagione);
   const nomeTitolare = (i: Incarico) => {
     const p = x.persona(i.persona_id);
@@ -295,12 +238,8 @@ function esaminaRiga(riga: RigaFile, x: Contesto, scartaCella: () => void): Esit
       return fuori('dubbi', descrizione, `In app ci sono ${titolari.length} persone in questo ruolo: servono prima le uscite.`);
     }
     const [lascia] = titolari;
-    if (dal && stagioneDellaData(dal) !== stagione) {
-      return fuori('dubbi', descrizione, `La data «Dal» non cade nella stagione ${stagione}.`);
-    }
-    if (lascia?.inizio && dal && dal < lascia.inizio) {
-      return fuori('dubbi', descrizione, `«Dal» viene prima dell’inizio di ${nomeTitolare(lascia)}.`);
-    }
+    const problema = problemaDataVacante(dal, stagione, lascia, lascia ? nomeTitolare(lascia) : '');
+    if (problema) return fuori('dubbi', descrizione, problema);
     return candidata(descrizione, {
       tipo: 'ruolo-vacante',
       prima: lascia ? { incaricoId: lascia.id } : {},
@@ -324,8 +263,7 @@ function esaminaRiga(riga: RigaFile, x: Contesto, scartaCella: () => void): Esit
       }
       return fuori('dubbi', uscita, 'L’incarico risulta finito ma in app non è aperto: lo Storico non si può ancora importare.');
     }
-    const alla = stagioneDellaData(al)!;
-    if ((suo.inizio && al < suo.inizio) || alla < suo.dalla || (suo.alla !== null && suo.alla < alla)) {
+    if (!vaDAccordoConIncarico(suo, al)) {
       return fuori('dubbi', uscita, 'La data «Al» non va d’accordo con l’incarico che c’è in app.');
     }
     return candidata(uscita, { tipo: 'uscita', prima: { incaricoId: suo.id }, dopo: { fine: al } });
@@ -340,15 +278,11 @@ function esaminaRiga(riga: RigaFile, x: Contesto, scartaCella: () => void): Esit
   if (omonimi.length > 1) {
     return fuori('dubbi', descrizione, `In app ci sono ${omonimi.length} persone con questo nome: non so quale sia.`);
   }
-  if (dal && stagioneDellaData(dal)! > stagione) {
-    return fuori('dubbi', descrizione, `La data «Dal» viene dopo la stagione ${stagione}.`);
-  }
-  const dalla = dal ? stagioneDellaData(dal)! : stagione;
-  // Come la funzione di approvazione: un ruolo singolo con un titolare non si riempie.
-  const occupante = !ruolo.multiplo && incarichi.find((i) => !i.fine && (i.alla === null || i.alla >= dalla));
-  if (occupante) {
-    return fuori('dubbi', descrizione, `Il ruolo è occupato da ${nomeTitolare(occupante)}: serve prima un’uscita.`);
-  }
+  const inizio = stagioneDiInizio(dal, stagione);
+  if ('problema' in inizio) return fuori('dubbi', descrizione, inizio.problema);
+  const { dalla } = inizio;
+  const chiOccupa = occupante(incarichi, ruolo, dalla);
+  if (chiOccupa) return fuori('dubbi', descrizione, `Il ruolo è occupato da ${nomeTitolare(chiOccupa)}: serve prima un’uscita.`);
 
   const motivo: string[] = [];
   let persona: PersonaProposta;
@@ -405,10 +339,10 @@ export function preparaAnteprima(file: FileLetto, tabelle: Tabelle, proposte: Pr
   candidate = scelte.sort((p, q) => p.riga - q.riga);
 
   // 2. Ciò che è già in coda non si riscrive.
-  const inAttesa = proposte.flatMap((p) => (p.stato === 'in-attesa' && p.contenuto ? [p.contenuto] : []));
+  const inAttesa = contenutiInAttesa(proposte);
   candidate = candidate.filter((c) => {
     if (!inAttesa.some((p) => stessaProposta(p, c.contenuto, x.persona))) return true;
-    fuori('inCoda', c, 'È già in coda.');
+    fuori('inCoda', c, GIA_IN_CODA);
     return false;
   });
 
@@ -417,21 +351,17 @@ export function preparaAnteprima(file: FileLetto, tabelle: Tabelle, proposte: Pr
   candidate = candidate.filter((c, i) => {
     const suo = posti[i];
     if (!suo) {
-      const altraData = c.contenuto.tipo === 'uscita' && inAttesa.some((p) =>
-        p.tipo === 'uscita' && c.contenuto.tipo === 'uscita' && p.prima.incaricoId === c.contenuto.prima.incaricoId);
-      if (altraData) fuori('dubbi', c, 'In coda c’è già la sua uscita, con un’altra data: decidila prima.');
+      const altraData = haGiaUnUscita(c.contenuto, inAttesa);
+      if (altraData) fuori('dubbi', c, USCITA_CON_ALTRA_DATA);
       return !altraData;
     }
-    // In un ruolo multiplo i nomi convivono; un Vacante no.
-    const contende = (altro: ContenutoProposta) =>
-      !c.ruolo.multiplo || altro.tipo === 'ruolo-vacante' || c.contenuto.tipo === 'ruolo-vacante';
-    const altre = candidate.filter((d, j) => j !== i && posti[j] === suo && contende(d.contenuto));
+    const altre = candidate.filter((d, j) => j !== i && posti[j] === suo && siContendono(c.contenuto, d.contenuto, c.ruolo));
     if (altre.length > 0) {
       fuori('dubbi', c, `Nel file c’è un’altra riga per lo stesso ruolo (riga ${altre.map((d) => d.riga).join(', ')}).`);
       return false;
     }
-    if (inAttesa.some((p) => posto(p, x.incarico) === suo && contende(p))) {
-      fuori('dubbi', c, 'In coda c’è già un’altra proposta per questo ruolo: decidila prima.');
+    if (contesoInCoda(c.contenuto, c.ruolo, inAttesa, x.incarico)) {
+      fuori('dubbi', c, POSTO_CONTESO_IN_CODA);
       return false;
     }
     return true;
@@ -439,9 +369,7 @@ export function preparaAnteprima(file: FileLetto, tabelle: Tabelle, proposte: Pr
 
   // 4. Una persona nuova una volta sola: all'approvazione ogni proposta ne creerebbe un'altra.
   const nuove = new Map<string, number | undefined>();
-  for (const p of inAttesa) {
-    if (p.tipo === 'nuovo-incarico' && !('id' in p.dopo.persona)) nuove.set(chiaveNome(p.dopo.persona), undefined);
-  }
+  for (const k of nomiNuoviInCoda(inAttesa)) nuove.set(k, undefined);
   candidate = candidate.filter((c) => {
     if (c.contenuto.tipo !== 'nuovo-incarico' || 'id' in c.contenuto.dopo.persona) return true;
     const k = chiaveNome(c.contenuto.dopo.persona);
@@ -458,12 +386,10 @@ export function preparaAnteprima(file: FileLetto, tabelle: Tabelle, proposte: Pr
     ...inAttesa.map((contenuto) => ({ contenuto, dove: 'in coda' })),
   ];
   for (const c of candidate) {
-    if (c.contenuto.tipo !== 'ruolo-vacante' || !c.contenuto.prima.incaricoId) continue;
-    const { incaricoId } = c.contenuto.prima;
-    const uscita = uscite.find((u) => u.contenuto.tipo === 'uscita' && u.contenuto.prima.incaricoId === incaricoId);
-    if (!uscita || uscita.contenuto.tipo !== 'uscita' || uscita.contenuto.dopo.fine === c.contenuto.dopo.dal) continue;
+    const chiude = uscitaCheChiude(c.contenuto, uscite.map((u) => u.contenuto));
+    if (!chiude || c.contenuto.tipo !== 'ruolo-vacante') continue;
     c.contenuto = { ...c.contenuto, prima: {} };
-    c.motivo = [`Approva prima l’uscita (${uscita.dove}).`];
+    c.motivo = [`Approva prima l’uscita (${uscite.find((u) => u.contenuto === chiude)!.dove}).`];
   }
 
   a.entrano = candidate.map((c) => ({
