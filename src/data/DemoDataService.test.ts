@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { caricaDatiDemo } from './caricaDemo';
-import type { SchedaClub } from './DataService';
+import type { DataService, SchedaClub } from './DataService';
 import generati from './demo/generati.json';
 import { DemoDataService } from './DemoDataService';
 import type { DatiDemo } from './formatoFile';
+import { clientFinto } from './supabase/clientFinto';
+import { righeDaDati } from './supabase/righeDiProva';
+import { SupabaseDataService } from './supabase/SupabaseDataService';
 
 const ORA = new Date('2026-12-08T12:00:00Z');
 
@@ -21,14 +24,25 @@ function datiProva(): DatiDemo {
   ];
   return d;
 }
-const servizio = () => new DemoDataService(datiProva());
+type Crea = (d: DatiDemo) => DataService;
 
-async function tutteLeSchede(s: DemoDataService, d: DatiDemo): Promise<SchedaClub[]> {
+/** La stessa batteria sulle due implementazioni: la seconda legge le righe del database ricavate dagli stessi dati. */
+const SERVIZI: [string, Crea][] = [
+  ['demo', (d) => new DemoDataService(d)],
+  ['Supabase', (d) => {
+    const righe = righeDaDati(d);
+    return new SupabaseDataService(() => clientFinto(righe));
+  }],
+];
+
+async function tutteLeSchede(s: DataService, d: DatiDemo): Promise<SchedaClub[]> {
   const ids = d.partecipazioni.filter((p) => p.stagione === d.stagione).map((p) => p.clubId);
   return (await Promise.all(ids.map((id) => s.schedaClub(id)))).filter((x): x is SchedaClub => !!x);
 }
 
-describe('servizio dati della demo (V1)', () => {
+describe.each(SERVIZI)('servizio dati %s (V1)', (_nome, crea) => {
+  const servizio = () => crea(datiProva());
+
   it('paesi con competizioni, in ordine (il Liechtenstein non ha competizioni)', async () => {
     expect((await servizio().paesi()).map((p) => p.id)).toEqual(['it', 'ch']);
   });
@@ -67,7 +81,7 @@ describe('servizio dati della demo (V1)', () => {
 
   it('nei dati compaiono nomi, Vacanti e Fonti discordanti', async () => {
     const d = datiProva();
-    const posti = (await tutteLeSchede(new DemoDataService(d), d)).flatMap((s) => s.organigramma.flatMap((a) => a.posti));
+    const posti = (await tutteLeSchede(crea(d), d)).flatMap((s) => s.organigramma.flatMap((a) => a.posti));
     expect(new Set(posti.map((p) => p.stato.tipo))).toEqual(new Set(['nome', 'vacante']));
     expect(posti.some((p) => p.stato.tipo === 'nome' && p.stato.discordanti)).toBe(true);
   });
@@ -78,7 +92,7 @@ describe('servizio dati della demo (V1)', () => {
 
   it('fonte di un incarico e di un ruolo vacante', async () => {
     const d = datiProva();
-    const s = new DemoDataService(d);
+    const s = crea(d);
     const i = d.incarichi[0];
     const f = (await s.fonte({ tipo: 'incarico', id: i.id }))!;
     expect(f.persona?.id).toBe(i.personaId);
@@ -96,7 +110,7 @@ describe('servizio dati della demo (V1)', () => {
     const d = datiProva();
     d.club.push({ id: 'vaduz-prova', nome: 'Vaduz', citta: 'Vaduz', paeseId: 'li' });
     d.partecipazioni.push({ clubId: 'vaduz-prova', competizioneId: 'super-league', stagione: d.stagione });
-    const s = (await new DemoDataService(d).schedaClub('vaduz-prova'))!;
+    const s = (await crea(d).schedaClub('vaduz-prova'))!;
     expect(s.paese.id).toBe('li');
     expect(s.competizione.paeseId).toBe('ch');
     expect(s.organigramma.flatMap((a) => a.posti)).toEqual([]); // nessun dato: nessun ruolo
@@ -117,12 +131,12 @@ function datiAl(data?: string): DatiDemo {
   return d;
 }
 
-describe('servizio dati della demo (V2): Novità', () => {
+describe.each(SERVIZI)('servizio dati %s (V2): Novità', (_nome, crea) => {
   const F3B = ['millesimo', 'imperia', 'celle-varazze', 'lecce', 'inter', 'roma'];
   /** Le date dei dati generati sono «N giorni prima» di quella con cui sono stati generati. */
   const prima = (giorni: number) =>
     new Date(Date.parse(generati.dataRiferimento) - giorni * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-  const novita = (data = prima(0)) => new DemoDataService(datiAl(data));
+  const novita = (data = prima(0)) => crea(datiAl(data));
 
   it('ritrova i cambi dei 6 club di F3b', async () => {
     const cambi = (await novita().novita()).filter((c) => F3B.includes(c.club.id));
@@ -196,15 +210,15 @@ describe('servizio dati della demo (V2): Novità', () => {
   });
 });
 
-describe('servizio dati della demo (V2): Profilo, scelta della persona, Rete, Confronto', () => {
-  const s = () => new DemoDataService(datiAl());
+describe.each(SERVIZI)('servizio dati %s (V2): Profilo, scelta della persona, Rete, Confronto', (_nome, crea) => {
+  const s = () => crea(datiAl());
 
   it('profilo di chi ha un incarico oggi e di chi ha lasciato', async () => {
     const d = datiAl();
     const lasciato = d.incarichi.find((i) => i.clubId === 'millesimo' && i.fine &&
       !d.incarichi.some((x) => x.personaId === i.personaId && !x.fine))!;
     const attivo = d.incarichi.find((i) => i.clubId === 'millesimo' && !i.fine)!;
-    const servizio = new DemoDataService(d);
+    const servizio = crea(d);
     const a = (await servizio.profilo(attivo.personaId))!;
     expect(a.attuale?.club.id).toBe('millesimo');
     expect(a.ultimo).toBeUndefined();
@@ -220,7 +234,7 @@ describe('servizio dati della demo (V2): Profilo, scelta della persona, Rete, Co
     const d = datiAl();
     const p = d.persone.find((x) => x.cognome.length >= 6)!;
     const sbagliato = p.cognome.slice(0, 2) + p.cognome.slice(3); // una lettera in meno
-    const servizio = new DemoDataService(d);
+    const servizio = crea(d);
     const trovate = await servizio.cercaPersone(`${p.nome} ${sbagliato}`);
     expect(trovate.map((t) => t.persona.id)).toContain(p.id);
     expect(trovate.find((t) => t.persona.id === p.id)!.incarico).toBeDefined();
@@ -231,7 +245,7 @@ describe('servizio dati della demo (V2): Profilo, scelta della persona, Rete, Co
   it('rete e grafo; cambiando filtro il grafo non si ricalcola', async () => {
     const d = datiAl();
     const id = d.incarichi.find((i) => i.clubId === 'lugano')!.personaId;
-    const servizio = new DemoDataService(d);
+    const servizio = crea(d);
     const grafo = (await servizio.grafoRete(id))!;
     const tutti = (await servizio.rete(id))!;
     expect(tutti.totale).toBe(grafo.nodi.filter((n) => n.tipo === 'persona').length - 1);
@@ -257,7 +271,7 @@ describe('servizio dati della demo (V2): Profilo, scelta della persona, Rete, Co
       id: 'car-prova', personaId: p.id, clubId: 'lugano', dalla: '2001-02', alla: '2003-04',
       fonteId: d.fonti[0].id, verificatoIl: '2026-12-01', attendibilita: 'media',
     }];
-    const servizio = new DemoDataService(d);
+    const servizio = crea(d);
     expect((await servizio.profilo(p.id))!.carriera).toMatchObject([{ club: { id: 'lugano' }, inDemo: true }]);
     expect(await servizio.fonte({ tipo: 'carriera', id: 'car-prova' })).toMatchObject({ ruolo: 'Calciatore', persona: { id: p.id } });
   });

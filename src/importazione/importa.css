@@ -1,0 +1,37 @@
+/* «Importa da file». Token e componenti condivisi: styles/global.css. */
+
+.importa { display: flex; flex-direction: column; gap: 12px; }
+.importa .testata { margin-bottom: 0; }
+.importa p { margin: 0; overflow-wrap: anywhere; }
+.importa-attesa { text-align: center; padding: 48px 0; }
+.importa-errore { color: var(--zona-retrocessione); font-weight: 500; }
+.importa-fatto { font-size: var(--fs-22); font-weight: 700; text-align: center; padding: 32px 0 8px; }
+
+/* Categorie dell'anteprima: una riga con nome e numero, da aprire per l'elenco. */
+.importa-categorie { background: var(--surface-1); border-radius: 14px; overflow: hidden; }
+.importa-categoria + .importa-categoria { border-top: 1px solid var(--border); }
+.importa-categoria summary, .importa-categoria.vuota {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 52px; padding: 8px 14px; font-size: var(--fs-15); font-weight: 600;
+}
+.importa-categoria summary { cursor: pointer; list-style: none; }
+.importa-categoria summary::-webkit-details-marker { display: none; }
+/* La freccia dice che si apre. */
+.importa-categoria summary .numero::after { content: ' ›'; color: var(--text-3); }
+.importa-categoria[open] summary .numero::after { content: ' ⌄'; }
+.importa-categoria.vuota { color: var(--text-2); }
+.importa-categoria ul { list-style: none; margin: 0; padding: 0 14px 8px; }
+.importa-categoria li { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: 1px solid var(--border); }
+.importa-testo { font-size: var(--fs-15); font-weight: 600; overflow-wrap: anywhere; }
+
+/* Due tasti affiancati; con il testo grande vanno uno sotto l'altro. */
+.importa-azioni { display: flex; flex-wrap: wrap; gap: 8px; }
+.importa-tasto {
+  flex: 1 1 140px; min-height: 48px; font-size: var(--fs-15); font-weight: 600; white-space: normal; text-align: center;
+}
+.importa-primario {
+  border-radius: 12px; background: var(--accent); color: var(--on-accent);
+  display: inline-flex; align-items: center; justify-content: center; padding: 0 12px;
+}
+.importa-scegli { flex: none; cursor: pointer; }
+.importa-scegli:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }

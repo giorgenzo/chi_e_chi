@@ -27,7 +27,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # Variabili del repository (Settings → Secrets and variables → Actions → Variables), solo per il build:
+      # i test restano sulla demo. Se mancano sono vuote e il sito è la demo senza accesso.
+      # La chiave «publishable» è pubblica per progetto: la chiave di servizio non va mai qui.
       - run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

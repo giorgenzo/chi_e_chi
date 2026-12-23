@@ -155,6 +155,18 @@ Ogni versione viene **mostrata e accettata dal procuratore** prima di passare al
 | **v1.0 – Team** | — | Serie A-D complete e aggiornate, ricerca su carriera, notifiche sui seguiti. | Reali |
 | **v2 – Prodotto** | — | "Come arrivo a X", mappa della rete (PC), estero reale, più clienti, abbonamenti, adeguamento privacy completo. | Reali |
 
+### v0.3a — fondamenta con dati finti
+Costruita sui rami, **non ancora approvata dal committente** (`docs/adr/0004`). Stack: `docs/adr/0003`.
+
+| Funzione | Cosa fa | Cosa manca |
+|---|---|---|
+| **Accesso con 2FA** | Solo su invito: email, password e codice di un'app di autenticazione. Senza accesso non si vede nessun dato. | Utenti creati e abilitati dal pannello di Supabase (nessuna schermata Utenti); nessun «cambia» o «dimentica password»; **sessione unica non attiva** (serve il piano a pagamento). |
+| **Coda «Da approvare»** | Solo Admin: ogni proposta con prima e dopo, fonte e chi l'ha creata; approva o scarta. Il catalogo si scrive solo approvando; da lì nascono le Novità. | Si approva una proposta alla volta. |
+| **Import da file** | Solo Admin: file .xlsx o .csv sul modello, anteprima (nuove, già presenti, dubbi, scartate), poi le righe buone entrano in coda. | Lo Storico non si importa. |
+| **Inserimento manuale** | Una persona o un ruolo, con fonte, verso la coda. | Si costruisce a parte, non ancora unito. |
+
+La data di riferimento di Novità è quella fissata sull'organizzazione, se c'è, altrimenti il giorno corrente in Italia (`docs/adr/0004`).
+
 ## 10. Dati della Demo 2
 - **Club veri** della stagione 2026-27, stemmi segnaposto, competizioni e gironi **completi** (servono per la classifica). V1: Serie A, un girone di Serie D, Super League. Altre competizioni dopo il riscontro del procuratore.
 - **Classifica reale**: uno script salva un'**istantanea** nei dati dell'app, con data e fonte; si rilancia prima di ogni versione. Il telefono non chiama mai la fonte. Fonte e condizioni d'uso si verificano e si approvano prima (F0 del piano).
@@ -168,7 +180,7 @@ Ogni versione viene **mostrata e accettata dal procuratore** prima di passare al
 |---|---|---|
 | D1 | Ruoli fuori organigramma (3.3) | **Decisa in parte** l'11/12/2026; il resto dopo lo studio fonti |
 | D2 | Visualizzazione ruoli non verificati (3.5) | **Decisa** l'11/12/2026 |
-| D3 | Stack backend (Supabase, Spring Boot, ibrido) e database a grafo | Dopo il 19/12 |
+| D3 | Stack backend (Supabase, Spring Boot, ibrido) e database a grafo | **Chiusa** il 21/12/2026: Supabase in regione UE (`docs/adr/0003`). Nessun database a grafo: Rete e Confronto si calcolano nell'app |
 | D4 | Fonti, frequenza, costi, AI locale o cloud | Studio fonti |
 | D5 | Nome della squadra giovanile principale in Serie C | Studio fonti |
 | D6 | Momento del consulente privacy (vedi §8) | **Chiusa** l'11/12/2026: scheda dei rischi prima della v0.3, consulente prima di qualsiasi apertura esterna o vendita |

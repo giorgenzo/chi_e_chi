@@ -1,0 +1,55 @@
+/* «Aggiungi a mano»: un passo per volta. Token e componenti condivisi: styles/global.css e coda/coda.css. */
+
+.manuale { display: flex; flex-direction: column; gap: 12px; }
+.manuale .testata { margin-bottom: 0; }
+.manuale p { margin: 0; overflow-wrap: anywhere; }
+.manuale-titolo { margin: 0; font-size: var(--fs-22); font-weight: 700; }
+.manuale-passo { display: flex; flex-direction: column; gap: 12px; }
+
+.manuale-campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.manuale-campo label, .manuale-etichetta { font-size: var(--fs-13); font-weight: 500; color: var(--text-2); }
+.manuale-campo input, .manuale-campo select {
+  width: 100%; min-width: 0; min-height: 52px; padding: 0 14px;
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; color: var(--text-1);
+  /* 16px minimo: sotto, iPhone ingrandisce la pagina da solo. */
+  font-size: max(16px, var(--fs-17));
+}
+/* Su iPhone un campo data vuoto collassa e si allinea al centro. */
+.manuale-campo input[type='date'] { -webkit-appearance: none; appearance: none; text-align: left; line-height: 50px; }
+.manuale-campo input::-webkit-date-and-time-value { text-align: left; }
+.manuale-campo input::placeholder { color: var(--text-3); }
+.manuale-campo input:focus-visible, .manuale-campo select:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent;
+}
+.manuale-togli {
+  align-self: flex-start; min-height: 44px; font-size: var(--fs-15); font-weight: 600; text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.manuale-elenco { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.manuale-voce, .manuale-scelto {
+  width: 100%; min-height: 56px; padding: 10px 14px; border-radius: 14px; background: var(--surface-1);
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left;
+}
+.manuale-voce { border: 1px solid transparent; }
+.manuale-voce[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); }
+.manuale-voce-nome { font-size: var(--fs-17); font-weight: 600; overflow-wrap: anywhere; }
+.manuale-scelto .tasto-contorno { margin-top: 6px; }
+
+/* Scelte affiancate a due a due; con il testo grande l'etichetta va a capo. */
+.manuale-scelte { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.manuale-scelte button {
+  min-height: 48px; padding: 6px 8px; border-radius: 12px; border: 1px solid var(--border);
+  font-size: var(--fs-15); font-weight: 600; color: var(--text-2);
+}
+.manuale-scelte button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); color: var(--text-1); }
+
+.manuale-blocco { display: flex; flex-direction: column; gap: 8px; }
+.manuale-blocco p, .manuale-errore { color: var(--zona-retrocessione); font-weight: 500; }
+.manuale-avanti { flex: none; width: 100%; margin-top: 4px; }
+.manuale-fonte { border-top: 1px solid var(--border); padding-top: 10px; }
+.manuale-attesa { text-align: center; padding: 48px 0; }
+.manuale-attesa-breve { text-align: center; }
+.manuale-fatto { font-size: var(--fs-22); font-weight: 700; text-align: center; padding-top: 32px; }
+.manuale-fine { flex-wrap: wrap; margin-top: 8px; }
+.manuale-fine .coda-tasto { flex: 1 1 140px; }

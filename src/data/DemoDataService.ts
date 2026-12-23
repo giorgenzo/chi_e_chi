@@ -7,7 +7,7 @@ import {
 import { costruisciOrganigramma, ultimaVerifica } from '../domain/organigramma';
 import { carriera, personaDi, situazione } from '../domain/profilo';
 import { confronta, grafoDi, vistaPerPersona, type FiltroRete, type GrafoRete } from '../domain/rete';
-import type { Club, Competizione, Persona } from '../domain/types';
+import type { Club, Competizione, DataIso, Persona } from '../domain/types';
 import { punteggio } from '../lib/ricerca';
 import { caricaDatiDemo } from './caricaDemo';
 import type {
@@ -30,8 +30,13 @@ export class DemoDataService implements DataService {
   /** I dati della demo non cambiano: un grafo si calcola una volta per persona. */
   private readonly grafi = new Map<string, GrafoRete>();
 
-  constructor(dati: DatiDemo = caricaDatiDemo()) {
+  /** «Oggi» di Novità, chiesto a ogni calcolo. */
+  private readonly oggi: () => DataIso;
+
+  /** Senza `oggi` è la data dei dati (l'istantanea della classifica più recente), come nella demo. */
+  constructor(dati: DatiDemo = caricaDatiDemo(), oggi?: () => DataIso) {
     this.d = dati;
+    this.oggi = oggi ?? (() => dataRiferimento(dati.classifiche));
     this.club = new Map(dati.club.map((c) => [c.id, c]));
     this.persone = new Map(dati.persone.map((p) => [p.id, p]));
     this.indice = creaIndice(dati);
@@ -100,7 +105,7 @@ export class DemoDataService implements DataService {
   // --- V2 ---
 
   async dataRiferimento() {
-    return dataRiferimento(this.d.classifiche);
+    return this.oggi();
   }
 
   async novita(filtri?: FiltriNovita) {
@@ -108,7 +113,7 @@ export class DemoDataService implements DataService {
   }
 
   async riepilogoSettimana(filtri?: FiltriNovita) {
-    return riepiloga(this.cambi(filtri), dataRiferimento(this.d.classifiche));
+    return riepiloga(this.cambi(filtri), this.oggi());
   }
 
   async opzioniNovita(filtri?: FiltriNovita) {
@@ -156,7 +161,7 @@ export class DemoDataService implements DataService {
   }
 
   private cambi(filtri?: FiltriNovita) {
-    return filtraCambi(ricavaCambi(this.indice, dataRiferimento(this.d.classifiche)), filtri);
+    return filtraCambi(ricavaCambi(this.indice, this.oggi()), filtri);
   }
 
   private grafo(personaId: string): GrafoRete | undefined {

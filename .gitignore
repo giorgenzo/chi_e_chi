@@ -5,3 +5,8 @@ dist
 
 # Note locali non versionate (percorsi privati)
 CLAUDE.local.md
+
+# Variabili d'ambiente: si versiona solo il modello con i valori vuoti
+.env
+.env.*
+!.env.example

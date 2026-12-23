@@ -6,7 +6,8 @@ Si parte dall'Italia (Serie A, B, C, D) con una struttura che accoglie i campion
 L'app **non contiene recapiti** ed è pensata **multi-utente** su invito, con Admin e Collaboratori (ADR 0002).
 
 **Demo 2 chiusa**: accettata al meeting del 19/12/2026 (piano e storia: `docs/PIANO-DEMO-2.md`).
-**Ora: v0.3 in preparazione** (backend, login vero, dati reali; stack da decidere, D3). Il piano di v0.3 non è ancora scritto: finché non c'è, niente codice nuovo senza una mia istruzione.
+**Ora: v0.3a**, le fondamenta di v0.3 con **soli dati finti**: database, accesso con 2FA, coda «Da approvare», import da file e inserimento manuale. Stack deciso: **Supabase** in regione UE (ADR 0003), dati per organizzazione e scritture solo per approvazione (ADR 0004). Piano: `gestione/21-PIANO-v0.3a.md` nel repository privato.
+Blocco in corso: **8, integrazione e preparazione della pubblicazione** (ramo `v03a/integrazione`). Il blocco 7 (inserimento manuale) è sul ramo `v03a/manuale` e si unisce più tardi. Niente codice fuori dal piano senza una mia istruzione.
 Ogni versione viene approvata da me e poi dal procuratore prima della successiva. **Non anticipare funzioni non approvate**: si costruisce solo ciò che è nella versione in corso del piano.
 
 ## Comandi per verificare
@@ -20,7 +21,7 @@ Ogni versione viene approvata da me e poi dal procuratore prima della successiva
 3. `docs/REQUISITI-v2.md`: requisiti del prodotto e stato di ogni decisione (DECISO / APERTO / IPOTESI).
 4. `DESIGN.md`: colori, tipografia, componenti, animazioni, cose da fare e da evitare.
 5. `CONTEXT.md`: glossario del dominio. Usa **questi termini** nel codice e nell'interfaccia (Persona, Ruolo, Incarico, Attendibilità, Fonte, Collegamento, Rete, Cambio…). I termini della demo 1 elencati in fondo non si usano più.
-6. `docs/adr/`: decisioni difficili da cambiare (0002: nessun recapito, app condivisa dal team; sostituisce la 0001).
+6. `docs/adr/`: decisioni difficili da cambiare (0002: nessun recapito, app condivisa dal team, sostituisce la 0001; 0003: Supabase; 0004: organizzazioni e scritture solo per approvazione).
 7. `docs/fonti/feedback-2026-11-30.md`: il feedback originale del procuratore dopo la demo 1.
 
 Se una richiesta contraddice questi documenti, segnalalo prima di procedere.
@@ -40,7 +41,7 @@ Se un termine viene chiarito, aggiorna `CONTEXT.md`.
 - Tutte le schermate leggono i dati **solo** dal **servizio dati** (un'interfaccia TypeScript), comprese rete e confronto: le schermate chiedono "la rete di X", non la calcolano. Nella demo l'implementazione legge file JSON e calcola in memoria; nell'app vera risponderà il backend. Le schermate non devono sapere da dove arrivano i dati.
 - I dati del singolo utente, quando arriveranno (Seguiti, ricerche recenti…), stanno sul telefono (localStorage) dietro un'interfaccia separata, con letture e scritture protette da try/catch.
 - **Nessun recapito** (telefoni, email di persone o club). Ammessi solo link a **profili professionali**: nella demo sono inventati e non si aprono.
-- Backend: stack da decidere dopo il 19/12 (Supabase, Spring Boot o ibrido, D3). Non anticipare scelte che lo vincolano.
+- Backend: **Supabase** (ADR 0003 e 0004); il sito resta statico. Con `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` l'app si apre solo dopo l'accesso (email, password, 2FA) e legge dal database; **senza, è la demo**. In locale stanno in `.env.local` (modello: `.env.example`); per GitHub Pages sono **variabili** del repository, passate al solo build. La chiave di servizio non entra mai nel client né nel repository.
 - Nessun nome dell'app a schermo, nessun logo ufficiale dei club, nessuna etichetta "DEMO".
 
 ## Dati demo
