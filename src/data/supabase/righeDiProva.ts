@@ -7,6 +7,8 @@ import type { Tabelle } from './righe';
 interface Semina {
   leggiIngresso(): unknown;
   generaSeme(ingresso: unknown): { file: { sql: string }[] };
+  leggiAggiunta(): unknown;
+  generaAggiunta(ingresso: unknown): { file: { sql: string }[]; aggiornamento: { sql: string } };
 }
 
 // `import.meta.glob` e non `import`: lo script usa Node, e il controllo dei tipi di `src` non lo conosce.
@@ -50,16 +52,31 @@ function leggiSql(sql: string, tabelle: Record<string, Record<string, unknown>[]
   }
 }
 
-function righeDa(ingresso: unknown): Tabelle {
-  const tabelle: Record<string, Record<string, unknown>[]> = {};
+/** Le sole modifiche ammesse: l'attivazione dei gironi (file di aggiornamento di v0.3b). */
+const ATTIVA_GIRONE = /update public\.gironi set incluso = true, zone = '([^']*)'::jsonb\n {2}where competizione_id = '([^']*)' and id = '([^']*)' and not incluso;/g;
+
+function righeDa(ingresso: unknown, tabelle: Record<string, Record<string, unknown>[]> = {}): Tabelle {
   for (const f of semina.generaSeme(ingresso).file) leggiSql(f.sql, tabelle);
   // La semina non scrive la nazionalità: nel database la colonna c'è ed è vuota.
   tabelle.persone = tabelle.persone.map((p) => ({ ...p, nazionalita: null }));
   return tabelle as unknown as Tabelle;
 }
 
-/** Le righe del database caricato con la semina di oggi (dai JSON della demo). */
-export const righeDaiJson = (): Tabelle => righeDa(semina.leggiIngresso());
+/**
+ * Le righe del database caricato con le semine di oggi (dai JSON della demo): quella di v0.3a,
+ * poi i file di `seed/v03b/`, inserimenti e attivazione dei gironi.
+ */
+export function righeDaiJson(): Tabelle {
+  const tabelle = righeDa(semina.leggiIngresso());
+  const { file, aggiornamento } = semina.generaAggiunta(semina.leggiAggiunta());
+  for (const f of file) leggiSql(f.sql.replaceAll('\non conflict do nothing', ''), tabelle as never);
+  for (const [, zone, competizione, id] of aggiornamento.sql.matchAll(ATTIVA_GIRONE)) {
+    Object.assign(tabelle.gironi.find((g) => g.competizione_id === competizione && g.id === id)!, {
+      incluso: true, zone: JSON.parse(zone),
+    });
+  }
+  return tabelle;
+}
 
 /** Le righe di un insieme di dati qualsiasi, anche modificato da un test. */
 export function righeDaDati(d: DatiDemo): Tabelle {

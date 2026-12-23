@@ -28,15 +28,38 @@ export interface VoceClassifica {
   clubAttesi: number;
   /** Nome usato da Wikipedia → id del club dell'app. */
   corrispondenze: Record<string, string>;
-  /** Errori noti della voce (nome usato da Wikipedia → punti giusti), dichiarati con il loro motivo. */
+  /** Errori noti della voce (nome usato da Wikipedia → correzione), dichiarati con il loro motivo. */
   correzioni?: Record<string, Correzione>;
 }
 
-/** Si applica solo finché la fonte riporta `inTabella`: se quel numero cambia, smette da sola. */
-export interface Correzione {
+/** Una correzione dichiarata per una riga della voce, in due forme. */
+export type Correzione = CorrezionePunti | ContiVerificati;
+
+interface CorrezioneDichiarata {
+  /** I punti che la voce riporta: se cambiano, la correzione non si applica più. */
   inTabella: number;
-  punti: number;
   motivo: string;
+  /** Link delle fonti lette a mano: almeno due, di domini diversi (vedi `controllaCorrezioni`). */
+  fonti?: string[];
+}
+
+/** I punti della voce sono sbagliati: si usano quelli giusti. */
+export interface CorrezionePunti extends CorrezioneDichiarata {
+  punti: number;
+  contiVerificati?: never;
+}
+
+/**
+ * Punti, posizione e partite giocate della voce sono giusti (confermati dalle fonti), sbagliate solo
+ * vittorie, pareggi o sconfitte: per quella riga non si fa il controllo 3 × V + N.
+ * Vale solo finché la voce riporta gli stessi punti, giocate e posizione.
+ */
+export interface ContiVerificati extends CorrezioneDichiarata {
+  contiVerificati: true;
+  giocate: number;
+  posizione: number;
+  /** Solo se anche le due fonti li danno: sostituiscono quelli della voce e il controllo si fa. */
+  vnp?: { vinte: number; pareggiate: number; perse: number };
 }
 
 export class ErroreClassifica extends Error {
@@ -221,6 +244,40 @@ export function leggiTabella(html: string, titoloVoce: string): RigaWiki[] {
 }
 
 // ---------------------------------------------------------------------------
+// Fonti delle correzioni
+// ---------------------------------------------------------------------------
+
+/** Mai dichiarabili come fonte: aggregatori di dati e siti di Lega. */
+const FONTI_ESCLUSE =
+  /(^|\.)(fotmob\.com|whoscored\.com|theanalyst\.com|lnd\.it|transfermarkt\.[a-z.]+|tuttocampo\.it|legaseriea\.it|legab\.it|lega-pro\.com|seriec\.com|sfl\.ch)$/;
+
+/** La sola correzione dichiarata prima della regola delle due fonti (13/12/2026): resta com'era. */
+const precedenteAllaRegola = (voce: VoceClassifica, nome: string, c: Correzione) =>
+  voce.file === 'super-league.json' && nome === 'Sion' && !c.contiVerificati && c.inTabella === 29 && c.punti === 30;
+
+/** Ogni correzione ha un motivo e almeno due fonti di domini diversi, nessuna tra quelle escluse. */
+export function controllaCorrezioni(voci: VoceClassifica[]): void {
+  for (const voce of voci) {
+    for (const [nome, c] of Object.entries(voce.correzioni ?? {})) {
+      if (precedenteAllaRegola(voce, nome, c)) continue;
+      const dove = `Correzione di «${nome}» in ${voce.file}`;
+      if (!c.motivo?.trim()) throw new ErroreClassifica(`${dove}: manca il motivo.`);
+      const domini = new Set<string>();
+      for (const fonte of c.fonti ?? []) {
+        const url = URL.canParse(fonte) ? new URL(fonte) : undefined;
+        if (!url || !/^https?:$/.test(url.protocol)) throw new ErroreClassifica(`${dove}: «${fonte}» non è un indirizzo web.`);
+        const host = url.hostname.toLowerCase();
+        if (FONTI_ESCLUSE.test(host)) throw new ErroreClassifica(`${dove}: ${host} non si può dichiarare come fonte.`);
+        domini.add(host.split('.').slice(-2).join('.'));
+      }
+      if (domini.size < 2) {
+        throw new ErroreClassifica(`${dove}: servono in "fonti" almeno due indirizzi di domini diversi, letti a mano.`);
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Controlli e abbinamento
 // ---------------------------------------------------------------------------
 
@@ -238,7 +295,8 @@ export interface EsitoControlli {
  * Controlla la tabella e abbina i nomi ai club dell'app.
  * Si ferma se: numero di club diverso dall'atteso, nome senza corrispondenza o ripetuto, club fuori
  * dalla competizione, posizioni non in ordine, punti ≠ 3 × V + N (meno la penalizzazione indicata nella
- * tabella accanto al nome). Le sole correzioni ammesse sono quelle dichiarate in `voce.correzioni`.
+ * tabella accanto al nome). Le sole correzioni ammesse sono quelle dichiarate in `voce.correzioni`
+ * (con `contiVerificati` il controllo dei punti si salta per quella sola riga).
  * Posizione nell'app = indice della riga + 1, nell'ordine della tabella. La posizione scritta nella
  * fonte serve solo al controllo dell'ordine (a pari punti Wikipedia può ripeterla).
  */
@@ -249,13 +307,35 @@ export function controllaEAbbina(voce: VoceClassifica, lette: RigaWiki[], clubDe
   const correzioni: string[] = [];
 
   // Le correzioni si applicano prima dei controlli: i conti devono tornare anche dopo.
-  const righe = lette.map((r) => {
+  const senzaContoPunti = new Set<string>();
+  const scadute = new Set<string>();
+  const righe = lette.map((r, i) => {
     const c = voce.correzioni?.[r.nome];
     if (!c) return r;
-    if (r.punti !== c.inTabella) {
-      avvisi.push(`«${r.nome}»: la fonte ora dà ${r.punti} punti, la correzione ${c.inTabella} → ${c.punti} non si applica più (toglila da scripts/classifica-voci.json)`);
+    const nonVale = (perche: string) => {
+      scadute.add(r.nome);
+      avvisi.push(`«${r.nome}»: ${perche} non si applica più (toglila da scripts/classifica-voci.json)`);
+      return r;
+    };
+    if (c.contiVerificati) {
+      if (r.punti !== c.inTabella || r.giocate !== c.giocate || i + 1 !== c.posizione) {
+        return nonVale(
+          `la fonte ora dà ${r.punti} punti, ${r.giocate} giocate, riga ${i + 1}: la correzione «conti verificati» ` +
+          `(${c.inTabella} punti, ${c.giocate} giocate, riga ${c.posizione})`,
+        );
+      }
+      if (r.vinte !== undefined && r.pareggiate !== undefined && 3 * r.vinte + r.pareggiate - (r.penalita ?? 0) === r.punti) {
+        avvisi.push(`«${r.nome}»: ora i conti della voce tornano, la correzione si può togliere da scripts/classifica-voci.json`);
+      }
+      correzioni.push(
+        `«${r.nome}»: ${r.punti} punti, ${r.giocate} giocate e posizione ${c.posizione} confermati ` +
+        `(${c.motivo}; fonti: ${(c.fonti ?? []).join(' e ')})`,
+      );
+      if (c.vnp) return { ...r, ...c.vnp };
+      senzaContoPunti.add(r.nome);
       return r;
     }
+    if (r.punti !== c.inTabella) return nonVale(`la fonte ora dà ${r.punti} punti, la correzione ${c.inTabella} → ${c.punti}`);
     correzioni.push(`«${r.nome}»: ${c.punti} punti invece dei ${c.inTabella} della voce (${c.motivo})`);
     return { ...r, punti: c.punti };
   });
@@ -286,13 +366,14 @@ export function controllaEAbbina(voce: VoceClassifica, lette: RigaWiki[], clubDe
     if (prima && r.punti > prima.punti) throw new ErroreClassifica(`${v}: «${r.nome}» ha più punti della squadra che lo precede.`);
 
     // Punti = 3 × vittorie + pareggi − penalizzazione.
-    if (r.vinte !== undefined && r.pareggiate !== undefined) {
+    if (!senzaContoPunti.has(r.nome) && r.vinte !== undefined && r.pareggiate !== undefined) {
       const penalita = r.penalita ?? 0;
       const attesi = 3 * r.vinte + r.pareggiate - penalita;
       if (r.punti !== attesi) {
         throw new ErroreClassifica(
           `${v}: i punti di «${r.nome}» non tornano: in tabella ${r.punti}, ma 3 × ${r.vinte} + ${r.pareggiate}` +
-          `${penalita ? ` − ${penalita}` : ''} = ${attesi}. Va corretta la fonte, oppure si dichiara la correzione (con il motivo) in scripts/classifica-voci.json.`,
+          `${penalita ? ` − ${penalita}` : ''} = ${attesi}. Va corretta la fonte, oppure si dichiara la correzione (con il motivo) in scripts/classifica-voci.json.` +
+          (scadute.has(r.nome) ? ' La correzione dichiarata per questa riga non si applica più.' : ''),
         );
       }
       if (penalita) penalizzazioni.push(`«${r.nome}»: ${penalita} punti di penalizzazione`);
@@ -418,4 +499,35 @@ export async function scaricaClassifica(
     file: fileClassifica(voce, stagione, esito.righe, revisione, esito.correzioni),
     avvisi: esito.avvisi, penalizzazioni: esito.penalizzazioni, correzioni: esito.correzioni, revisione,
   };
+}
+
+// ---------------------------------------------------------------------------
+// Tutte le voci
+// ---------------------------------------------------------------------------
+
+export type ClassificaScaricata = Awaited<ReturnType<typeof scaricaClassifica>>;
+export interface VoceSaltata { voce: VoceClassifica; motivo: string }
+
+/**
+ * Scarica tutte le voci, in sequenza. Di norma è tutto o niente: al primo ErroreClassifica si lancia.
+ * Con `saltaErrori` la voce che non supera i controlli finisce tra le `saltate` e le altre proseguono.
+ * Gli errori di altro tipo (di programma) si lanciano sempre.
+ */
+export async function scaricaTutte(
+  chiedi: Chiedi, voci: VoceClassifica[], stagione: string,
+  clubDi: (voce: VoceClassifica) => string[], opzioni: { saltaErrori?: boolean } = {},
+): Promise<{ pronte: (ClassificaScaricata & { voce: VoceClassifica })[]; saltate: VoceSaltata[] }> {
+  // Una correzione dichiarata male ferma tutto, anche con `saltaErrori`.
+  controllaCorrezioni(voci);
+  const pronte: (ClassificaScaricata & { voce: VoceClassifica })[] = [];
+  const saltate: VoceSaltata[] = [];
+  for (const voce of voci) {
+    try {
+      pronte.push({ voce, ...(await scaricaClassifica(chiedi, voce, stagione, clubDi(voce))) });
+    } catch (e) {
+      if (!opzioni.saltaErrori || !(e instanceof ErroreClassifica)) throw e;
+      saltate.push({ voce, motivo: e.message });
+    }
+  }
+  return { pronte, saltate };
 }

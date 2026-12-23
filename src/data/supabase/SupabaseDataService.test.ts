@@ -16,9 +16,10 @@ function demo() {
   const d = caricaDatiDemo(new Date(`${righe.organizzazioni[0].data_riferimento}T12:00:00Z`));
   const soloData = <T extends { verificatoIl: string }>(v: T[]) =>
     v.map((x) => ({ ...x, verificatoIl: x.verificatoIl.slice(0, 10) }));
+  // «Oggi» è quello scritto nell'organizzazione, non la data delle classifiche (più recenti).
   return new DemoDataService({
     ...d, incarichi: soloData(d.incarichi), vacanti: soloData(d.vacanti), carriere: soloData(d.carriere),
-  });
+  }, () => righe.organizzazioni[0].data_riferimento!);
 }
 
 async function risposte(s: DataService) {
@@ -27,7 +28,14 @@ async function risposte(s: DataService) {
   return {
     paesi: await s.paesi(),
     competizioni: await s.competizioni('it'),
-    classifiche: await Promise.all([s.classifica('serie-a'), s.classifica('serie-d', 'A'), s.classifica('super-league')]),
+    classifiche: await Promise.all([
+      s.classifica('serie-a'), s.classifica('serie-b'), s.classifica('serie-c', 'A'), s.classifica('serie-c', 'B'),
+      s.classifica('serie-d', 'A'), s.classifica('serie-d', 'I'), s.classifica('super-league'),
+    ]),
+    clubDeiGironi: await Promise.all([
+      s.clubDelGirone('serie-a'), s.clubDelGirone('serie-c', 'B'), s.clubDelGirone('serie-d', 'C'),
+      s.clubDelGirone('serie-d', 'F'), s.clubDelGirone('serie-d'), s.clubDelGirone('non-esiste'),
+    ]),
     schede: await Promise.all(d.partecipazioni.map((p) => s.schedaClub(p.clubId))),
     dataRiferimento: await s.dataRiferimento(),
     novita: await s.novita(),

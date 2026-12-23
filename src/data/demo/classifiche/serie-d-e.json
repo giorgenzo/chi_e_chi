@@ -1,0 +1,125 @@
+{
+  "_nota": "Istantanea della classifica dalla voce «Serie D 2026-2027 (gironi D-E-F)» di Wikipedia in italiano (versione 153923895). Questo file è distribuito con licenza CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it), come la fonte; i dati inventati della demo stanno in altri file. Dati rielaborati: posizioni rinumerate 1..N nell'ordine della tabella; a pari punti la voce può ripeterle. Scritto da scripts/classifica.ts (npm run classifica): non modificare a mano.",
+  "competizioneId": "serie-d",
+  "stagione": "2026-27",
+  "gironeId": "E",
+  "righe": [
+    {
+      "clubId": "prato",
+      "posizione": 1,
+      "punti": 34,
+      "giocate": 16
+    },
+    {
+      "clubId": "ternana",
+      "posizione": 2,
+      "punti": 33,
+      "giocate": 16
+    },
+    {
+      "clubId": "siena",
+      "posizione": 3,
+      "punti": 32,
+      "giocate": 16
+    },
+    {
+      "clubId": "follonica-gavorrano",
+      "posizione": 4,
+      "punti": 32,
+      "giocate": 16
+    },
+    {
+      "clubId": "seravezza-pozzi",
+      "posizione": 5,
+      "punti": 28,
+      "giocate": 16
+    },
+    {
+      "clubId": "aquila-montevarchi",
+      "posizione": 6,
+      "punti": 26,
+      "giocate": 16
+    },
+    {
+      "clubId": "lucchese",
+      "posizione": 7,
+      "punti": 25,
+      "giocate": 16
+    },
+    {
+      "clubId": "terranuova-traiana",
+      "posizione": 8,
+      "punti": 22,
+      "giocate": 16
+    },
+    {
+      "clubId": "san-donato-tavarnelle",
+      "posizione": 9,
+      "punti": 21,
+      "giocate": 16
+    },
+    {
+      "clubId": "flaminia",
+      "posizione": 10,
+      "punti": 21,
+      "giocate": 16
+    },
+    {
+      "clubId": "scandicci",
+      "posizione": 11,
+      "punti": 20,
+      "giocate": 16
+    },
+    {
+      "clubId": "mezzolara",
+      "posizione": 12,
+      "punti": 19,
+      "giocate": 16
+    },
+    {
+      "clubId": "tau-altopascio",
+      "posizione": 13,
+      "punti": 19,
+      "giocate": 16
+    },
+    {
+      "clubId": "sasso-marconi",
+      "posizione": 14,
+      "punti": 16,
+      "giocate": 16
+    },
+    {
+      "clubId": "rondinella-marzocco",
+      "posizione": 15,
+      "punti": 14,
+      "giocate": 16
+    },
+    {
+      "clubId": "grassina",
+      "posizione": 16,
+      "punti": 11,
+      "giocate": 16
+    },
+    {
+      "clubId": "progresso",
+      "posizione": 17,
+      "punti": 9,
+      "giocate": 16
+    },
+    {
+      "clubId": "ghiviborgo",
+      "posizione": 18,
+      "punti": 7,
+      "giocate": 16
+    }
+  ],
+  "attribuzione": {
+    "fonte": "Wikipedia in italiano",
+    "titolo": "Serie D 2026-2027 (gironi D-E-F)",
+    "url": "https://it.wikipedia.org/w/index.php?title=Serie_D_2026-2027_(gironi_D-E-F)&oldid=153923895",
+    "revid": 153923895,
+    "dataVersione": "2026-12-21",
+    "licenza": "CC BY-SA 4.0",
+    "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.it"
+  }
+}

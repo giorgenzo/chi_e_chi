@@ -2,7 +2,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  generaSeme, IMPRONTE, improntaSemina, leggiIngresso, letterale, MAX_BYTE, RADICE, testoConteggi, testoControllo,
+  generaAggiunta, generaSeme, IMPRONTE, improntaSemina, leggiAggiunta, leggiIngresso, letterale, MAX_BYTE, RADICE,
+  testoConteggi, testoConteggiAggiunta, testoControllo, testoControlloAggiunta, V03B,
 } from './genera-seed-sql.ts';
 
 const ingresso = leggiIngresso();
@@ -96,5 +97,62 @@ describe('semina SQL', () => {
   it('raddoppia gli apostrofi e scrive null per i valori assenti', () => {
     expect(letterale("D'Angelo")).toBe("'D''Angelo'");
     expect(letterale(undefined)).toBe('null');
+  });
+});
+
+describe('semina SQL: aggiunta di v0.3b (club reali)', () => {
+  const ingressoNuovo = leggiAggiunta();
+  const aggiunta = generaAggiunta(ingressoNuovo);
+  const sql = aggiunta.file.map((f) => f.sql).join('\n');
+  const senzaCommenti = (t: string) => t.split('\n').filter((r) => !r.startsWith('--')).join('\n');
+
+  it('inserisce 214 club, 224 partecipazioni, Serie B e C con i suoi gironi', () => {
+    expect(Object.fromEntries(aggiunta.conteggi)).toEqual({
+      competizioni: 2,
+      gironi: 3,
+      club: 214,
+      partecipazioni: 224,
+      classifiche: ingressoNuovo.classifiche.length,
+      righe_classifica: ingressoNuovo.classifiche.flatMap((c) => c.righe).length,
+    });
+  });
+
+  it('è solo additiva: ogni istruzione è un inserimento che lascia stare le righe già presenti', () => {
+    const istruzioni = aggiunta.file.flatMap((f) => senzaCommenti(f.sql).split(';\n').map((i) => i.trim()).filter(Boolean));
+    expect(istruzioni.length).toBeGreaterThan(0);
+    for (const i of istruzioni) {
+      expect(i).toMatch(/^insert into public\.\w+ /);
+      expect(i.endsWith('on conflict do nothing')).toBe(true);
+    }
+    expect(senzaCommenti(sql)).not.toMatch(/\b(update|delete|truncate|drop|alter)\b/i);
+  });
+
+  it('non inserisce dati di persone né ripete righe della semina di v0.3a', () => {
+    expect(sql).not.toMatch(/insert into public\.(persone|fonti|incarichi|ruoli_vacanti|periodi_calciatore|organizzazioni) /);
+    const gia = new Set(ingresso.club.club.map((c) => c.id));
+    for (const c of ingressoNuovo.club.club) expect(gia.has(c.id), c.id).toBe(false);
+  });
+
+  it('l’unico file che modifica attiva i soli 8 gironi di Serie D, e solo se ancora chiusi', () => {
+    const righe = senzaCommenti(aggiunta.aggiornamento.sql);
+    const istruzioni = righe.split(';\n').map((i) => i.trim()).filter(Boolean);
+    expect(istruzioni).toHaveLength(8);
+    V03B.gironiAttivati['serie-d'].forEach((id, i) => {
+      expect(istruzioni[i]).toMatch(/^update public\.gironi set incluso = true, zone = /);
+      expect(istruzioni[i]).toContain(`where competizione_id = 'serie-d' and id = '${id}' and not incluso`);
+    });
+  });
+
+  it('i file salvati sono quelli attuali, di al massimo 40 KB, con la licenza solo sulle classifiche', () => {
+    const cartella = join(RADICE, 'supabase/seed/v03b');
+    const tutti = [...aggiunta.file, aggiunta.aggiornamento];
+    expect(readdirSync(cartella).filter((n) => /^\d{2}-.*\.sql$/.test(n)).sort()).toEqual(tutti.map((f) => f.nome));
+    for (const f of tutti) {
+      expect(readFileSync(join(cartella, f.nome), 'utf8')).toBe(f.sql);
+      expect(new TextEncoder().encode(f.sql).length).toBeLessThanOrEqual(MAX_BYTE);
+      expect(f.sql.includes('CC BY-SA 4.0')).toBe(/insert into public\.(classifiche|righe_classifica) /.test(f.sql));
+    }
+    expect(readFileSync(join(cartella, 'CONTEGGI.md'), 'utf8')).toBe(testoConteggiAggiunta(seme, aggiunta));
+    expect(readFileSync(join(cartella, 'CONTROLLO.sql'), 'utf8')).toBe(testoControlloAggiunta(aggiunta));
   });
 });

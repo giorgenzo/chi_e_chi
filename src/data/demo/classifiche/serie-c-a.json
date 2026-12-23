@@ -1,0 +1,137 @@
+{
+  "_nota": "Istantanea della classifica dalla voce «Serie C 2026-2027» di Wikipedia in italiano (versione 153918216). Questo file è distribuito con licenza CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it), come la fonte; i dati inventati della demo stanno in altri file. Dati rielaborati: posizioni rinumerate 1..N nell'ordine della tabella; a pari punti la voce può ripeterle. Scritto da scripts/classifica.ts (npm run classifica): non modificare a mano.",
+  "competizioneId": "serie-c",
+  "stagione": "2026-27",
+  "gironeId": "A",
+  "righe": [
+    {
+      "clubId": "union-brescia",
+      "posizione": 1,
+      "punti": 42,
+      "giocate": 19
+    },
+    {
+      "clubId": "cittadella",
+      "posizione": 2,
+      "punti": 40,
+      "giocate": 19
+    },
+    {
+      "clubId": "trento",
+      "posizione": 3,
+      "punti": 39,
+      "giocate": 19
+    },
+    {
+      "clubId": "ospitaletto",
+      "posizione": 4,
+      "punti": 32,
+      "giocate": 19
+    },
+    {
+      "clubId": "treviso",
+      "posizione": 5,
+      "punti": 31,
+      "giocate": 19
+    },
+    {
+      "clubId": "lecco",
+      "posizione": 6,
+      "punti": 28,
+      "giocate": 19
+    },
+    {
+      "clubId": "arzignano-valchiampo",
+      "posizione": 7,
+      "punti": 28,
+      "giocate": 19
+    },
+    {
+      "clubId": "alcione",
+      "posizione": 8,
+      "punti": 26,
+      "giocate": 19
+    },
+    {
+      "clubId": "renate",
+      "posizione": 9,
+      "punti": 24,
+      "giocate": 19
+    },
+    {
+      "clubId": "pergolettese",
+      "posizione": 10,
+      "punti": 23,
+      "giocate": 19
+    },
+    {
+      "clubId": "juventus-next-gen",
+      "posizione": 11,
+      "punti": 23,
+      "giocate": 19
+    },
+    {
+      "clubId": "pro-vercelli",
+      "posizione": 12,
+      "punti": 23,
+      "giocate": 19
+    },
+    {
+      "clubId": "albinoleffe",
+      "posizione": 13,
+      "punti": 21,
+      "giocate": 19
+    },
+    {
+      "clubId": "novara",
+      "posizione": 14,
+      "punti": 20,
+      "giocate": 19
+    },
+    {
+      "clubId": "lumezzane",
+      "posizione": 15,
+      "punti": 19,
+      "giocate": 19
+    },
+    {
+      "clubId": "desenzano",
+      "posizione": 16,
+      "punti": 19,
+      "giocate": 19
+    },
+    {
+      "clubId": "folgore-caratese",
+      "posizione": 17,
+      "punti": 18,
+      "giocate": 19
+    },
+    {
+      "clubId": "carpi",
+      "posizione": 18,
+      "punti": 17,
+      "giocate": 19
+    },
+    {
+      "clubId": "giana-erminio",
+      "posizione": 19,
+      "punti": 16,
+      "giocate": 19
+    },
+    {
+      "clubId": "dolomiti-bellunesi",
+      "posizione": 20,
+      "punti": 16,
+      "giocate": 19
+    }
+  ],
+  "attribuzione": {
+    "fonte": "Wikipedia in italiano",
+    "titolo": "Serie C 2026-2027",
+    "url": "https://it.wikipedia.org/w/index.php?title=Serie_C_2026-2027&oldid=153918216",
+    "revid": 153918216,
+    "dataVersione": "2026-12-21",
+    "licenza": "CC BY-SA 4.0",
+    "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.it"
+  }
+}

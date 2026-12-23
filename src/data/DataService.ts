@@ -98,6 +98,11 @@ export interface DataService {
   competizioni(paeseId: string): Promise<Competizione[]>;
   /** Classifica di un girone; senza `gironeId` per le competizioni a girone unico. Assente = girone non incluso. */
   classifica(competizioneId: string, gironeId?: string): Promise<ClassificaGirone | undefined>;
+  /**
+   * I Club di un girone (o di una competizione a girone unico) nella stagione corrente, in ordine alfabetico:
+   * serve quando la classifica manca. Assente = girone non incluso o competizione sconosciuta.
+   */
+  clubDelGirone(competizioneId: string, gironeId?: string): Promise<Club[] | undefined>;
   /** Scheda di un Club della stagione corrente. Assente = club non nella demo. */
   schedaClub(clubId: string): Promise<SchedaClub | undefined>;
   /** Fonte di un Incarico, di un Ruolo vacante o di un periodo della Carriera da calciatore. */

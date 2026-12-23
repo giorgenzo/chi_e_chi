@@ -1,0 +1,125 @@
+{
+  "_nota": "Istantanea della classifica dalla voce «Serie D 2026-2027 (gironi G-H-I)» di Wikipedia in italiano (versione 153924040). Questo file è distribuito con licenza CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it), come la fonte; i dati inventati della demo stanno in altri file. Dati rielaborati: posizioni rinumerate 1..N nell'ordine della tabella; a pari punti la voce può ripeterle. Scritto da scripts/classifica.ts (npm run classifica): non modificare a mano.",
+  "competizioneId": "serie-d",
+  "stagione": "2026-27",
+  "gironeId": "H",
+  "righe": [
+    {
+      "clubId": "virtus-francavilla",
+      "posizione": 1,
+      "punti": 34,
+      "giocate": 17
+    },
+    {
+      "clubId": "martina",
+      "posizione": 2,
+      "punti": 32,
+      "giocate": 17
+    },
+    {
+      "clubId": "gladiator",
+      "posizione": 3,
+      "punti": 31,
+      "giocate": 17
+    },
+    {
+      "clubId": "palmese",
+      "posizione": 4,
+      "punti": 29,
+      "giocate": 17
+    },
+    {
+      "clubId": "brindisi",
+      "posizione": 5,
+      "punti": 28,
+      "giocate": 17
+    },
+    {
+      "clubId": "real-aversa",
+      "posizione": 6,
+      "punti": 27,
+      "giocate": 17
+    },
+    {
+      "clubId": "turris",
+      "posizione": 7,
+      "punti": 26,
+      "giocate": 17
+    },
+    {
+      "clubId": "manfredonia",
+      "posizione": 8,
+      "punti": 25,
+      "giocate": 17
+    },
+    {
+      "clubId": "nocerina",
+      "posizione": 9,
+      "punti": 24,
+      "giocate": 17
+    },
+    {
+      "clubId": "gravina",
+      "posizione": 10,
+      "punti": 24,
+      "giocate": 17
+    },
+    {
+      "clubId": "fidelis-andria",
+      "posizione": 11,
+      "punti": 24,
+      "giocate": 17
+    },
+    {
+      "clubId": "real-forio",
+      "posizione": 12,
+      "punti": 22,
+      "giocate": 17
+    },
+    {
+      "clubId": "bisceglie",
+      "posizione": 13,
+      "punti": 21,
+      "giocate": 17
+    },
+    {
+      "clubId": "ischia",
+      "posizione": 14,
+      "punti": 18,
+      "giocate": 17
+    },
+    {
+      "clubId": "melfi",
+      "posizione": 15,
+      "punti": 16,
+      "giocate": 17
+    },
+    {
+      "clubId": "nardo",
+      "posizione": 16,
+      "punti": 13,
+      "giocate": 17
+    },
+    {
+      "clubId": "francavilla-in-sinni",
+      "posizione": 17,
+      "punti": 12,
+      "giocate": 17
+    },
+    {
+      "clubId": "ebolitana",
+      "posizione": 18,
+      "punti": 12,
+      "giocate": 17
+    }
+  ],
+  "attribuzione": {
+    "fonte": "Wikipedia in italiano",
+    "titolo": "Serie D 2026-2027 (gironi G-H-I)",
+    "url": "https://it.wikipedia.org/w/index.php?title=Serie_D_2026-2027_(gironi_G-H-I)&oldid=153924040",
+    "revid": 153924040,
+    "dataVersione": "2026-12-21",
+    "licenza": "CC BY-SA 4.0",
+    "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.it"
+  }
+}

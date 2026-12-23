@@ -46,9 +46,10 @@ Uguale per tutti i club; a schermo solo i ruoli con un nome o vacanti (3.5).
 | Allenatore prima squadra | |
 
 - **Scouting** è un ruolo con più persone: nella scheda si vede la prima, con un indicatore «persone» e il numero delle altre, che apre l'elenco (deciso il 12/12/2026).
-- **Squadra giovanile principale**: stesso ruolo, nome a schermo per competizione — *Primavera* (Serie A, B), *Juniores Nazionale U19* (Serie D), *U21* (Svizzera); Serie C **da verificare** club per club.
+- **Squadra giovanile principale**: stesso ruolo, nome a schermo per competizione — *Primavera* (Serie A, B), *Juniores Nazionale U19* (Serie D), *U21* (Svizzera); Serie C **da verificare** club per club (in v0.3b si usa *Primavera* come **IPOTESI**, scelta il 23/12/2026).
 - Il confronto tra club si fa **solo** sui ruoli standard.
 - **Seconde squadre** (es. Milan Futuro): fanno parte del **settore giovanile del club principale** (deciso dal committente l'11/12/2026). Nella Demo 2 non ce ne sono.
+  - In v0.3b le quattro seconde squadre della stagione sono nei gironi e in classifica come club a sé, senza persone (**IPOTESI**): il legame col club principale si decide prima dell'import.
 
 ### 3.3 Ruoli fuori organigramma — DECISO IN PARTE (D1)
 Deciso dal committente l'11/12/2026. Si mostrano, **solo quando la fonte li riporta**:

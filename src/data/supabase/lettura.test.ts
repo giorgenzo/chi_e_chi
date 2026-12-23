@@ -28,7 +28,7 @@ describe('lettura a pagine', () => {
 
   it('se le righe non arrivano tutte, è un errore', async () => {
     const monco = clientFinto(righe, { massimo: 0 });
-    await expect(leggiTabella(monco, 'club')).rejects.toThrow('Lettura incompleta (club): 0 righe su 67.');
+    await expect(leggiTabella(monco, 'club')).rejects.toThrow('Lettura incompleta (club): 0 righe su 281.');
   });
 
   it('un errore su una sola tabella ferma tutto', async () => {

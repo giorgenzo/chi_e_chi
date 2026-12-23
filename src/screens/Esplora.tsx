@@ -1,12 +1,14 @@
 // Esplora (V1, fase F2a): selettori fissi Paese ▸ Competizione ▸ Girone, ricordati sul telefono,
 // e i club del girone come card in ordine di classifica, con la zona.
+// Se la classifica manca, i club in ordine alfabetico, senza posizione né punti.
 // Tornando da una scheda: stessa posizione e stessi selettori; se nella scheda si è sfogliato
 // fino a un altro club, la lista si sposta su quel club e lo evidenzia per un attimo.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Attribuzione } from '../components/Attribuzione';
 import { StatoVuoto } from '../components/StatoVuoto';
 import { Logo } from '../components/Stemma';
-import { chiavi, datiPronti, useClassifica, useCompetizioni, usePaesi } from '../data/dati';
+import { chiavi, datiPronti, useClassifica, useClubDelGirone, useCompetizioni, usePaesi } from '../data/dati';
+import { etichettaCompetizione } from '../domain/etichette';
 import type { Paese } from '../domain/types';
 import { giornoMese } from '../lib/date';
 import { chiaveListaDi, prendiClubSfogliato, provenienzaDaClassifica, useApriClub } from '../lib/listaScheda';
@@ -38,9 +40,13 @@ export function Esplora() {
 
   const idClassifica = competizione && !nonIncluso ? competizione.id : null;
   const classifica = useClassifica(idClassifica, girone?.id);
+  const pronta = idClassifica !== null && datiPronti(chiavi.classifica(idClassifica, girone?.id));
+  // I club si chiedono solo quando è certo che la classifica non c'è.
+  const idClub = pronta && !classifica ? idClassifica : null;
+  const club = useClubDelGirone(idClub, girone?.id);
   const stato = statoLista({
-    competizione, girone, classifica,
-    pronta: idClassifica !== null && datiPronti(chiavi.classifica(idClassifica, girone?.id)),
+    competizione, girone, classifica, pronta, club,
+    clubPronti: idClub !== null && datiPronti(chiavi.clubDelGirone(idClub, girone?.id)),
   });
   const chiaveLista = competizione ? chiaveListaDi(competizione.id, girone?.id) : '';
 
@@ -140,6 +146,23 @@ export function Esplora() {
               ))}
             </ul>
             <Attribuzione a={stato.classifica.attribuzione} />
+          </section>
+        )}
+        {stato.tipo === 'senza-classifica' && competizione && (
+          <section className="esplora-classifica" aria-label={`Club di ${etichettaCompetizione(competizione, girone)}`}>
+            <p className="meta data-classifica">{stato.testo}</p>
+            <ul ref={lista} className="lista">
+              {stato.card.map((c) => (
+                <li key={c.club.id}>
+                  <CardClub card={c} evidenziata={c.club.id === evidenziato}
+                    onApri={() => apriClub(c.club.id, {
+                      sequenza: stato.card.map((x) => x.club.id),
+                      etichetta: etichettaCompetizione(competizione, girone),
+                      chiaveLista,
+                    })} />
+                </li>
+              ))}
+            </ul>
           </section>
         )}
         {stato.tipo === 'non-incluso' && <StatoVuoto icona={<IconaGironeNonIncluso />} testo={stato.testo} />}

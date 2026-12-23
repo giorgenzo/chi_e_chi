@@ -8,7 +8,13 @@
  * (`generati.json`), non da oggi.
  *
  * Scrive anche CONTROLLO.sql (un md5 per tabella, da confrontare dopo il caricamento) e CONTEGGI.md
- * con i valori attesi. Gli md5 non si calcolano qui: si misurano su un Postgres 17 vero con la semina
+ * con i valori attesi.
+ *
+ * La semina di v0.3a (questa cartella) è già applicata e non cambia: si genera dai soli dati di allora.
+ * I club reali di v0.3b vanno in `seed/v03b/`, con soli inserimenti che non toccano righe esistenti, più
+ * un file a parte, e dichiarato, che attiva i gironi già presenti come non inclusi.
+ *
+ * Gli md5 non si calcolano qui: si misurano su un Postgres 17 vero con la semina
  * applicata e si copiano in IMPRONTE. Se i dati cambiano vanno rimisurati, e il test lo segnala.
  */
 import { createHash } from 'node:crypto';
@@ -28,6 +34,15 @@ export interface IngressoSeme {
   classifiche: FileClassifica[];
   generati: FileGenerati;
 }
+
+/** Ciò che v0.3b aggiunge rispetto ai dati della semina di v0.3a. */
+export const V03B = {
+  competizioni: ['serie-b', 'serie-c'],
+  /** Già nel database come non inclusi e senza zone. */
+  gironiAttivati: { 'serie-d': ['B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'] } as Record<string, string[]>,
+  /** Classifiche della semina di v0.3a: ogni altro file di `classifiche/` è un'aggiunta. */
+  classificheBase: ['serie-a.json', 'serie-d-a.json', 'super-league.json'],
+};
 
 export interface FileSeme {
   nome: string;
@@ -98,12 +113,12 @@ function diOrganizzazione<T>(nome: string, dati: T[], colonne: Record<string, (x
 const byte = (s: string) => new TextEncoder().encode(s).length;
 
 /** Divide le tabelle di un gruppo in testi SQL di al massimo MAX_BYTE, intestazione compresa. */
-function aPezzi(intestazione: string, tabelle: Tabella[]): string[] {
+function aPezzi(intestazione: string, tabelle: Tabella[], coda = ''): string[] {
   const pezzi: string[] = [];
   let chiusi = ''; // istruzioni complete del pezzo in costruzione
   let aperto = ''; // istruzione in costruzione, senza il punto e virgola
   const chiudiIstruzione = () => {
-    if (aperto) chiusi += `${aperto};\n`;
+    if (aperto) chiusi += `${aperto}${coda};\n`;
     aperto = '';
   };
   const chiudiPezzo = () => {
@@ -117,19 +132,90 @@ function aPezzi(intestazione: string, tabelle: Tabella[]): string[] {
     for (const valori of t.righe) {
       const riga = `  (${valori.join(', ')})`;
       const candidata = aperto ? `${aperto},\n${riga}` : testa + riga;
-      if (byte(intestazione + chiusi + candidata + ';\n') <= MAX_BYTE) {
+      if (byte(intestazione + chiusi + candidata + coda + ';\n') <= MAX_BYTE) {
         aperto = candidata;
         continue;
       }
       chiudiPezzo();
       aperto = testa + riga;
-      if (byte(intestazione + aperto + ';\n') > MAX_BYTE) throw new Error(`Riga troppo lunga in ${t.nome}`);
+      if (byte(intestazione + aperto + coda + ';\n') > MAX_BYTE) throw new Error(`Riga troppo lunga in ${t.nome}`);
     }
     chiudiIstruzione();
   }
   chiudiPezzo();
   return pezzi;
 }
+
+/** Come si scrive in SQL ogni tabella che la semina di v0.3a e l'aggiunta di v0.3b hanno in comune. */
+const tabellaCompetizioni = (competizioni: FileStruttura['competizioni']) => tabella('competizioni', competizioni, {
+  id: (c) => letterale(c.id),
+  paese_id: (c) => letterale(c.paeseId),
+  nome: (c) => letterale(c.nome),
+  livello: (c) => letterale(c.livello),
+  squadra_giovanile_principale: (c) => letterale(c.squadraGiovanilePrincipale),
+  squadre_giovanili: (c) => testi(c.squadreGiovanili),
+  zone: (c) => json(c.zone),
+});
+
+const tabellaGironi = (competizioni: FileStruttura['competizioni']) =>
+  tabella('gironi', competizioni.flatMap((c) => c.gironi.map((g) => ({ ...g, competizioneId: c.id }))), {
+    competizione_id: (g) => letterale(g.competizioneId),
+    id: (g) => letterale(g.id),
+    nome: (g) => letterale(g.nome),
+    incluso: (g) => letterale(g.incluso),
+    zone: (g) => json(g.zone),
+  });
+
+const tabelleClub = ({ club, partecipazioni }: FileClub): Tabella[] => [
+  diOrganizzazione('club', club, {
+    id: (c) => letterale(c.id),
+    nome: (c) => letterale(c.nome),
+    citta: (c) => letterale(c.citta),
+    paese_id: (c) => letterale(c.paeseId),
+    colori: (c) => testi(c.colori),
+    sigla: (c) => letterale(c.sigla),
+  }),
+  diOrganizzazione('partecipazioni', partecipazioni, {
+    club_id: (p) => letterale(p.clubId),
+    competizione_id: (p) => letterale(p.competizioneId),
+    stagione: (p) => letterale(p.stagione),
+    girone_id: (p) => letterale(p.gironeId),
+  }),
+];
+
+const idClassifica = (c: FileClassifica) => [c.competizioneId, c.stagione, c.gironeId].filter(Boolean).join('-');
+
+const licenza = (classifiche: FileClassifica[]) => [
+  '-- Classifiche da Wikipedia in italiano, distribuite con licenza CC BY-SA 4.0',
+  '-- (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Dati rielaborati.',
+  '-- I dati inventati stanno in altri file e non ricadono sotto questa licenza.',
+  ...classifiche.map((c) => `-- ${c.attribuzione.titolo}: ${c.attribuzione.url}`),
+  '',
+].join('\n');
+
+const tabelleClassifiche = (classifiche: FileClassifica[]): Tabella[] => [
+  diOrganizzazione('classifiche', classifiche, {
+    id: (c) => letterale(idClassifica(c)),
+    competizione_id: (c) => letterale(c.competizioneId),
+    stagione: (c) => letterale(c.stagione),
+    girone_id: (c) => letterale(c.gironeId),
+    fonte: (c) => letterale(c.attribuzione.fonte),
+    titolo: (c) => letterale(c.attribuzione.titolo),
+    url: (c) => letterale(c.attribuzione.url),
+    revid: (c) => letterale(c.attribuzione.revid),
+    data_versione: (c) => letterale(c.attribuzione.dataVersione),
+    licenza: (c) => letterale(c.attribuzione.licenza),
+    licenza_url: (c) => letterale(c.attribuzione.licenzaUrl),
+    segnaposto: (c) => letterale(c.attribuzione.segnaposto ?? false),
+  }),
+  diOrganizzazione('righe_classifica', classifiche.flatMap((c) => c.righe.map((r) => ({ ...r, classifica: idClassifica(c) }))), {
+    classifica_id: (r) => letterale(r.classifica),
+    club_id: (r) => letterale(r.clubId),
+    posizione: (r) => letterale(r.posizione),
+    punti: (r) => letterale(r.punti),
+    giocate: (r) => letterale(r.giocate),
+  }),
+];
 
 const GENERATO = '-- Generato da scripts/genera-seed-sql.ts (npm run genera-seed): non modificare a mano.\n';
 
@@ -139,18 +225,7 @@ export function generaSeme({ struttura, club, classifiche, generati }: IngressoS
   const giorniPrima = (n: number) =>
     letterale(new Date(Date.parse(`${riferimento}T00:00:00Z`) - n * 86_400_000).toISOString().slice(0, 10));
 
-  const idClassifica = (c: FileClassifica) =>
-    [c.competizioneId, c.stagione, c.gironeId].filter(Boolean).join('-');
-
   const inventati = '-- Dati inventati della demo (i nomi dei club sono veri).\n';
-  const licenza = [
-    '-- Classifiche da Wikipedia in italiano, distribuite con licenza CC BY-SA 4.0',
-    '-- (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Dati rielaborati.',
-    '-- I dati inventati stanno in altri file e non ricadono sotto questa licenza.',
-    ...classifiche.map((c) => `-- ${c.attribuzione.titolo}: ${c.attribuzione.url}`),
-    '',
-  ].join('\n');
-
   const gruppi: { nome: string; intestazione: string; tabelle: Tabella[] }[] = [
     {
       nome: 'organizzazione',
@@ -170,22 +245,8 @@ export function generaSeme({ struttura, club, classifiche, generati }: IngressoS
           nome: (p) => letterale(p.nome),
           ordine: (p) => letterale(p.ordine),
         }),
-        tabella('competizioni', struttura.competizioni, {
-          id: (c) => letterale(c.id),
-          paese_id: (c) => letterale(c.paeseId),
-          nome: (c) => letterale(c.nome),
-          livello: (c) => letterale(c.livello),
-          squadra_giovanile_principale: (c) => letterale(c.squadraGiovanilePrincipale),
-          squadre_giovanili: (c) => testi(c.squadreGiovanili),
-          zone: (c) => json(c.zone),
-        }),
-        tabella('gironi', struttura.competizioni.flatMap((c) => c.gironi.map((g) => ({ ...g, competizioneId: c.id }))), {
-          competizione_id: (g) => letterale(g.competizioneId),
-          id: (g) => letterale(g.id),
-          nome: (g) => letterale(g.nome),
-          incluso: (g) => letterale(g.incluso),
-          zone: (g) => json(g.zone),
-        }),
+        tabellaCompetizioni(struttura.competizioni),
+        tabellaGironi(struttura.competizioni),
         tabella('ruoli', struttura.ruoli, {
           id: (r) => letterale(r.id),
           nome: (r) => letterale(r.nome),
@@ -202,49 +263,12 @@ export function generaSeme({ struttura, club, classifiche, generati }: IngressoS
     {
       nome: 'club',
       intestazione: '-- Club veri, stemmi segnaposto.\n',
-      tabelle: [
-        diOrganizzazione('club', club.club, {
-          id: (c) => letterale(c.id),
-          nome: (c) => letterale(c.nome),
-          citta: (c) => letterale(c.citta),
-          paese_id: (c) => letterale(c.paeseId),
-          colori: (c) => testi(c.colori),
-          sigla: (c) => letterale(c.sigla),
-        }),
-        diOrganizzazione('partecipazioni', club.partecipazioni, {
-          club_id: (p) => letterale(p.clubId),
-          competizione_id: (p) => letterale(p.competizioneId),
-          stagione: (p) => letterale(p.stagione),
-          girone_id: (p) => letterale(p.gironeId),
-        }),
-      ],
+      tabelle: tabelleClub(club),
     },
     {
       nome: 'classifiche',
-      intestazione: licenza,
-      tabelle: [
-        diOrganizzazione('classifiche', classifiche, {
-          id: (c) => letterale(idClassifica(c)),
-          competizione_id: (c) => letterale(c.competizioneId),
-          stagione: (c) => letterale(c.stagione),
-          girone_id: (c) => letterale(c.gironeId),
-          fonte: (c) => letterale(c.attribuzione.fonte),
-          titolo: (c) => letterale(c.attribuzione.titolo),
-          url: (c) => letterale(c.attribuzione.url),
-          revid: (c) => letterale(c.attribuzione.revid),
-          data_versione: (c) => letterale(c.attribuzione.dataVersione),
-          licenza: (c) => letterale(c.attribuzione.licenza),
-          licenza_url: (c) => letterale(c.attribuzione.licenzaUrl),
-          segnaposto: (c) => letterale(c.attribuzione.segnaposto ?? false),
-        }),
-        diOrganizzazione('righe_classifica', classifiche.flatMap((c) => c.righe.map((r) => ({ ...r, classifica: idClassifica(c) }))), {
-          classifica_id: (r) => letterale(r.classifica),
-          club_id: (r) => letterale(r.clubId),
-          posizione: (r) => letterale(r.posizione),
-          punti: (r) => letterale(r.punti),
-          giocate: (r) => letterale(r.giocate),
-        }),
-      ],
+      intestazione: licenza(classifiche),
+      tabelle: tabelleClassifiche(classifiche),
     },
     {
       nome: 'persone',
@@ -379,20 +403,127 @@ export function testoConteggi(seme: Seme): string {
   ].join('\n');
 }
 
+// ---------------------------------------------------------------------------
+// v0.3b: aggiunta dei club reali
+// ---------------------------------------------------------------------------
+
+export interface IngressoAggiunta {
+  struttura: FileStruttura;
+  club: FileClub;
+  classifiche: FileClassifica[];
+}
+
+export interface Aggiunta {
+  /** Soli inserimenti: una riga già presente resta com'è. */
+  file: FileSeme[];
+  /** L'unico file che modifica righe esistenti: attiva i gironi già nel database. */
+  aggiornamento: FileSeme;
+  /** Righe inserite per tabella. */
+  conteggi: [tabella: string, righe: number][];
+}
+
+const NON_TOCCARE = '\non conflict do nothing';
+
+export function generaAggiunta({ struttura, club, classifiche }: IngressoAggiunta): Aggiunta {
+  const nuove = struttura.competizioni.filter((c) => V03B.competizioni.includes(c.id));
+  const gruppi: { nome: string; intestazione: string; tabelle: Tabella[] }[] = [
+    {
+      nome: 'configurazione',
+      intestazione: '-- Tabelle comuni a tutte le organizzazioni.\n',
+      tabelle: [tabellaCompetizioni(nuove), tabellaGironi(nuove)],
+    },
+    { nome: 'club', intestazione: '-- Club veri, stemmi segnaposto, senza persone.\n', tabelle: tabelleClub(club) },
+    { nome: 'classifiche', intestazione: licenza(classifiche), tabelle: tabelleClassifiche(classifiche) },
+  ];
+  const file = gruppi
+    .flatMap((g) => aPezzi(GENERATO + g.intestazione, g.tabelle, NON_TOCCARE).map((sql) => ({ nome: g.nome, sql })))
+    .map((f, i) => ({ nome: `${String(i + 1).padStart(2, '0')}-${f.nome}.sql`, sql: f.sql }));
+
+  const aggiornamenti = Object.entries(V03B.gironiAttivati).flatMap(([competizioneId, ids]) => ids.map((id) => {
+    const girone = struttura.competizioni.find((c) => c.id === competizioneId)?.gironi.find((g) => g.id === id);
+    if (!girone?.incluso) throw new Error(`Girone da attivare assente o non incluso: ${competizioneId}/${id}`);
+    return `update public.gironi set incluso = true, zone = ${json(girone.zone)}\n` +
+      `  where competizione_id = ${letterale(competizioneId)} and id = ${letterale(id)} and not incluso;\n`;
+  }));
+  const aggiornamento = {
+    nome: '90-AGGIORNA-gironi.sql',
+    sql: GENERATO +
+      '-- ATTENZIONE: non è additivo. Modifica righe già nel database: i gironi B-I di Serie D, seminati\n' +
+      '-- come non inclusi e senza zone. Senza questo file i loro club entrano ma i gironi restano chiusi.\n' +
+      '-- Cambia solo i gironi ancora non inclusi.\n\n' + aggiornamenti.join(''),
+  };
+
+  const conteggi = gruppi.flatMap((g) => g.tabelle.map((t): [string, number] => [t.nome, t.righe.length]));
+  return { file, aggiornamento, conteggi };
+}
+
+/** CONTEGGI.md dell'aggiunta: righe inserite e totali, partendo dalla semina di v0.3a. */
+export function testoConteggiAggiunta(base: Seme, aggiunta: Aggiunta): string {
+  const prima = Object.fromEntries(base.conteggi);
+  return [
+    '# Conteggi attesi dopo l’aggiunta di v0.3b (club reali)',
+    '',
+    'Generato da `npm run genera-seed`: non modificare a mano.',
+    '',
+    `Si parte da un database con la sola semina di v0.3a. Si applicano in ordine i ${aggiunta.file.length} file \`NN-nome.sql\`,`,
+    `che inseriscono soltanto (\`on conflict do nothing\`), e poi \`${aggiunta.aggiornamento.nome}\`, che **modifica**`,
+    `${Object.values(V03B.gironiAttivati).flat().length} gironi già presenti. Poi si esegue \`CONTROLLO.sql\`. Le altre tabelle non cambiano.`,
+    '',
+    '| Tabella | Righe inserite | Totale dopo |',
+    '|---|---:|---:|',
+    ...aggiunta.conteggi.map(([t, n]) => `| \`${t}\` | ${n} | ${prima[t] + n} |`),
+    '',
+    `Gironi inclusi dopo l’aggiornamento: ${prima.gironi + Object.fromEntries(aggiunta.conteggi).gironi}.`,
+    '',
+  ].join('\n');
+}
+
+/** CONTROLLO.sql dell'aggiunta: solo righe, da confrontare con CONTEGGI.md. */
+export function testoControlloAggiunta({ conteggi }: Aggiunta): string {
+  const righe = conteggi.map(([t]) => {
+    const dove = COMUNI.has(t) ? '' : ` where organizzazione_id = '${ORGANIZZAZIONE.id}'`;
+    return `select '${t}' as tabella, count(*) as righe from public.${t}${dove}`;
+  });
+  return GENERATO + '-- Solo lettura.\n\n' + [
+    ...righe,
+    "select 'gironi inclusi', count(*) from public.gironi where incluso",
+  ].join('\nunion all\n') + ';\n';
+}
+
 export const RADICE = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-export function leggiIngresso(radice = RADICE): IngressoSeme {
+function leggiDemo(radice: string) {
   const demo = join(radice, 'src/data/demo');
   const leggi = (percorso: string) => JSON.parse(readFileSync(join(demo, percorso), 'utf8'));
+  const nomi = readdirSync(join(demo, 'classifiche')).filter((n) => n.endsWith('.json')).sort();
+  const classifiche = (tieni: (nome: string) => boolean): FileClassifica[] =>
+    nomi.filter(tieni).map((n) => leggi(`classifiche/${n}`));
+  return { leggi, classifiche, struttura: leggi('struttura.json') as FileStruttura };
+}
+
+/** I dati della semina di v0.3a: ciò che v0.3b aggiunge è lasciato fuori. */
+export function leggiIngresso(radice = RADICE): IngressoSeme {
+  const { leggi, classifiche, struttura } = leggiDemo(radice);
   return {
-    struttura: leggi('struttura.json'),
+    struttura: {
+      ...struttura,
+      competizioni: struttura.competizioni
+        .filter((c) => !V03B.competizioni.includes(c.id))
+        .map((c) => ({
+          ...c,
+          gironi: c.gironi.map((g) =>
+            (V03B.gironiAttivati[c.id]?.includes(g.id) ? { id: g.id, nome: g.nome, incluso: false } : g)),
+        })),
+    },
     club: leggi('club.json'),
     generati: leggi('generati.json'),
-    classifiche: readdirSync(join(demo, 'classifiche'))
-      .filter((n) => n.endsWith('.json'))
-      .sort()
-      .map((n) => leggi(`classifiche/${n}`)),
+    classifiche: classifiche((n) => V03B.classificheBase.includes(n)),
   };
+}
+
+export function leggiAggiunta(radice = RADICE): IngressoAggiunta {
+  const { leggi, classifiche, struttura } = leggiDemo(radice);
+  return { struttura, club: leggi('club-reali.json'), classifiche: classifiche((n) => !V03B.classificheBase.includes(n)) };
 }
 
 function principale(): void {
@@ -405,6 +536,16 @@ function principale(): void {
   writeFileSync(join(cartella, 'CONTEGGI.md'), testoConteggi(seme));
   console.log(`${seme.file.length} file in supabase/seed/`);
   for (const [t, n] of seme.conteggi) console.log(`  ${t}: ${n}`);
+
+  const v03b = join(cartella, 'v03b');
+  const aggiunta = generaAggiunta(leggiAggiunta());
+  rmSync(v03b, { recursive: true, force: true });
+  mkdirSync(v03b, { recursive: true });
+  for (const f of [...aggiunta.file, aggiunta.aggiornamento]) writeFileSync(join(v03b, f.nome), f.sql);
+  writeFileSync(join(v03b, 'CONTROLLO.sql'), testoControlloAggiunta(aggiunta));
+  writeFileSync(join(v03b, 'CONTEGGI.md'), testoConteggiAggiunta(seme, aggiunta));
+  console.log(`${aggiunta.file.length} file additivi e 1 di aggiornamento in supabase/seed/v03b/`);
+  for (const [t, n] of aggiunta.conteggi) console.log(`  ${t}: +${n}`);
 }
 
 // Solo se lanciato come comando: i test importano le funzioni senza scrivere niente.

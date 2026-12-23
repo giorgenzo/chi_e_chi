@@ -19,6 +19,40 @@
       ]
     },
     {
+      "id": "serie-b",
+      "paeseId": "it",
+      "nome": "Serie B",
+      "livello": 2,
+      "squadraGiovanilePrincipale": "Primavera",
+      "squadreGiovanili": ["Primavera", "U18", "U17", "U16", "U15"],
+      "gironi": [],
+      "zone": [
+        { "tipo": "promozione", "da": 1, "a": 2 },
+        { "tipo": "playoff", "da": 3, "a": 8 },
+        { "tipo": "salvezza", "da": 16, "a": 17, "etichetta": "Playout" },
+        { "tipo": "retrocessione", "da": 18, "a": 20 }
+      ]
+    },
+    {
+      "id": "serie-c",
+      "paeseId": "it",
+      "nome": "Serie C",
+      "livello": 3,
+      "squadraGiovanilePrincipale": "Primavera",
+      "squadreGiovanili": ["Primavera", "U18", "U17", "U16", "U15"],
+      "gironi": [
+        { "id": "A", "nome": "Girone A", "incluso": true },
+        { "id": "B", "nome": "Girone B", "incluso": true },
+        { "id": "C", "nome": "Girone C", "incluso": true }
+      ],
+      "zone": [
+        { "tipo": "promozione", "da": 1, "a": 1 },
+        { "tipo": "playoff", "da": 2, "a": 10 },
+        { "tipo": "salvezza", "da": 16, "a": 19, "etichetta": "Playout" },
+        { "tipo": "retrocessione", "da": 20, "a": 20 }
+      ]
+    },
+    {
       "id": "serie-d",
       "paeseId": "it",
       "nome": "Serie D",
@@ -35,14 +69,78 @@
             { "tipo": "retrocessione", "da": 17, "a": 18 }
           ]
         },
-        { "id": "B", "nome": "Girone B", "incluso": false },
-        { "id": "C", "nome": "Girone C", "incluso": false },
-        { "id": "D", "nome": "Girone D", "incluso": false },
-        { "id": "E", "nome": "Girone E", "incluso": false },
-        { "id": "F", "nome": "Girone F", "incluso": false },
-        { "id": "G", "nome": "Girone G", "incluso": false },
-        { "id": "H", "nome": "Girone H", "incluso": false },
-        { "id": "I", "nome": "Girone I", "incluso": false }
+        {
+          "id": "B", "nome": "Girone B", "incluso": true,
+          "zone": [
+            { "tipo": "promozione", "da": 1, "a": 1 },
+            { "tipo": "playoff", "da": 2, "a": 5 },
+            { "tipo": "salvezza", "da": 13, "a": 16, "etichetta": "Playout" },
+            { "tipo": "retrocessione", "da": 17, "a": 18 }
+          ]
+        },
+        {
+          "id": "C", "nome": "Girone C", "incluso": true,
+          "zone": [
+            { "tipo": "promozione", "da": 1, "a": 1 },
+            { "tipo": "playoff", "da": 2, "a": 5 },
+            { "tipo": "salvezza", "da": 13, "a": 16, "etichetta": "Playout" },
+            { "tipo": "retrocessione", "da": 17, "a": 18 }
+          ]
+        },
+        {
+          "id": "D", "nome": "Girone D", "incluso": true,
+          "zone": [
+            { "tipo": "promozione", "da": 1, "a": 1 },
+            { "tipo": "playoff", "da": 2, "a": 5 },
+            { "tipo": "salvezza", "da": 13, "a": 16, "etichetta": "Playout" },
+            { "tipo": "retrocessione", "da": 17, "a": 18 }
+          ]
+        },
+        {
+          "id": "E", "nome": "Girone E", "incluso": true,
+          "zone": [
+            { "tipo": "promozione", "da": 1, "a": 1 },
+            { "tipo": "playoff", "da": 2, "a": 5 },
+            { "tipo": "salvezza", "da": 13, "a": 16, "etichetta": "Playout" },
+            { "tipo": "retrocessione", "da": 17, "a": 18 }
+          ]
+        },
+        {
+          "id": "F", "nome": "Girone F", "incluso": true,
+          "zone": [
+            { "tipo": "promozione", "da": 1, "a": 1 },
+            { "tipo": "playoff", "da": 2, "a": 5 },
+            { "tipo": "salvezza", "da": 13, "a": 16, "etichetta": "Playout" },
+            { "tipo": "retrocessione", "da": 17, "a": 18 }
+          ]
+        },
+        {
+          "id": "G", "nome": "Girone G", "incluso": true,
+          "zone": [
+            { "tipo": "promozione", "da": 1, "a": 1 },
+            { "tipo": "playoff", "da": 2, "a": 5 },
+            { "tipo": "salvezza", "da": 13, "a": 16, "etichetta": "Playout" },
+            { "tipo": "retrocessione", "da": 17, "a": 18 }
+          ]
+        },
+        {
+          "id": "H", "nome": "Girone H", "incluso": true,
+          "zone": [
+            { "tipo": "promozione", "da": 1, "a": 1 },
+            { "tipo": "playoff", "da": 2, "a": 5 },
+            { "tipo": "salvezza", "da": 13, "a": 16, "etichetta": "Playout" },
+            { "tipo": "retrocessione", "da": 17, "a": 18 }
+          ]
+        },
+        {
+          "id": "I", "nome": "Girone I", "incluso": true,
+          "zone": [
+            { "tipo": "promozione", "da": 1, "a": 1 },
+            { "tipo": "playoff", "da": 2, "a": 5 },
+            { "tipo": "salvezza", "da": 13, "a": 16, "etichetta": "Playout" },
+            { "tipo": "retrocessione", "da": 17, "a": 18 }
+          ]
+        }
       ],
       "zone": []
     },

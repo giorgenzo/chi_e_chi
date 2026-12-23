@@ -123,6 +123,7 @@ export const chiavi = {
   paesi: () => 'paesi',
   competizioni: (paeseId: string) => `competizioni:${paeseId}`,
   classifica: (competizioneId: string, gironeId?: string) => `classifica:${competizioneId}|${gironeId ?? ''}`,
+  clubDelGirone: (competizioneId: string, gironeId?: string) => `club:${competizioneId}|${gironeId ?? ''}`,
   scheda: (clubId: string) => `scheda:${clubId}`,
   fonte: (rif: RiferimentoFonte) => `fonte:${rif.tipo}:${rif.id}`,
   profilo: (personaId: string) => `profilo:${personaId}`,
@@ -138,6 +139,10 @@ export const useCompetizioni = (paeseId: string | null) =>
 export const useClassifica = (competizioneId: string | null, gironeId?: string) =>
   useDati(competizioneId === null ? null : chiavi.classifica(competizioneId, gironeId),
     (s) => s.classifica(competizioneId!, gironeId));
+
+export const useClubDelGirone = (competizioneId: string | null, gironeId?: string) =>
+  useDati(competizioneId === null ? null : chiavi.clubDelGirone(competizioneId, gironeId),
+    (s) => s.clubDelGirone(competizioneId!, gironeId));
 
 export const useSchedaClub = (clubId: string | null) =>
   useDati(clubId === null ? null : chiavi.scheda(clubId), (s) => s.schedaClub(clubId!));

@@ -94,6 +94,419 @@
           "motivo": "9 vittorie e 3 pareggi fanno 30, come conta anche la voce inglese; deciso il 13/12/2026 in attesa di una fonte migliore"
         }
       }
+    },
+    {
+      "file": "serie-b.json",
+      "competizioneId": "serie-b",
+      "titolo": "Serie B 2026-2027",
+      "sezione": [
+        "Classifica"
+      ],
+      "clubAttesi": 20,
+      "corrispondenze": {
+        "Arezzo": "arezzo",
+        "Ascoli": "ascoli",
+        "Avellino": "avellino",
+        "Benevento": "benevento",
+        "Carrarese": "carrarese",
+        "Catanzaro": "catanzaro",
+        "Cesena": "cesena",
+        "Cremonese": "cremonese",
+        "Empoli": "empoli",
+        "Juve Stabia": "juve-stabia",
+        "Mantova": "mantova",
+        "Modena": "modena",
+        "Padova": "padova",
+        "Palermo": "palermo",
+        "Pisa": "pisa",
+        "Sampdoria": "sampdoria",
+        "Südtirol": "sudtirol",
+        "Verona": "hellas-verona",
+        "Vicenza": "vicenza",
+        "Virtus Entella": "virtus-entella"
+      }
+    },
+    {
+      "file": "serie-c-a.json",
+      "competizioneId": "serie-c",
+      "gironeId": "A",
+      "titolo": "Serie C 2026-2027",
+      "sezione": [
+        "Girone A",
+        "Classifica"
+      ],
+      "clubAttesi": 20,
+      "corrispondenze": {
+        "AlbinoLeffe": "albinoleffe",
+        "Alcione": "alcione",
+        "Arzignano Valchiampo": "arzignano-valchiampo",
+        "Carpi": "carpi",
+        "Cittadella": "cittadella",
+        "Desenzano": "desenzano",
+        "Dolomiti Bellunesi": "dolomiti-bellunesi",
+        "Folgore Caratese": "folgore-caratese",
+        "Giana Erminio": "giana-erminio",
+        "Juventus Next Gen": "juventus-next-gen",
+        "Lecco": "lecco",
+        "Lumezzane": "lumezzane",
+        "Novara": "novara",
+        "Ospitaletto": "ospitaletto",
+        "Pergolettese": "pergolettese",
+        "Pro Vercelli": "pro-vercelli",
+        "Renate": "renate",
+        "Trento": "trento",
+        "Treviso": "treviso",
+        "Union Brescia": "union-brescia"
+      }
+    },
+    {
+      "file": "serie-c-b.json",
+      "competizioneId": "serie-c",
+      "gironeId": "B",
+      "titolo": "Serie C 2026-2027",
+      "sezione": [
+        "Girone B",
+        "Classifica"
+      ],
+      "clubAttesi": 20,
+      "corrispondenze": {
+        "Atalanta U23": "atalanta-u23",
+        "Campobasso": "campobasso",
+        "Forlì": "forli",
+        "Grosseto": "grosseto",
+        "Gubbio": "gubbio",
+        "Guidonia Montecelio": "guidonia-montecelio",
+        "Latina": "latina",
+        "Livorno": "livorno",
+        "Ostiamare": "ostiamare",
+        "Perugia": "perugia",
+        "Pescara": "pescara",
+        "Pianese": "pianese",
+        "Pineto": "pineto",
+        "Ravenna": "ravenna",
+        "Reggiana": "reggiana",
+        "Sambenedettese": "sambenedettese",
+        "Spezia": "spezia",
+        "Torres": "torres",
+        "Vado": "vado",
+        "Vis Pesaro": "vis-pesaro"
+      },
+      "correzioni": {
+        "Pescara": {
+          "contiVerificati": true,
+          "inTabella": 34,
+          "giocate": 19,
+          "posizione": 3,
+          "motivo": "nella voce vittorie, pareggi e sconfitte non danno i punti; letti a mano il 23/12/2026, dopo la 19ª giornata",
+          "fonti": [
+            "https://www.tuttosport.com/live/classifica-serie-c-girone-b",
+            "https://www.sportivo24.it/notizie/calcio/lega-pro/206115-serie-c-gironi-a-b-e-c-risultati-e-classifiche-19a-giornata/"
+          ]
+        },
+        "Torres": {
+          "contiVerificati": true,
+          "inTabella": 29,
+          "giocate": 19,
+          "posizione": 6,
+          "motivo": "nella voce vittorie, pareggi e sconfitte non danno i punti; letti a mano il 23/12/2026, dopo la 19ª giornata",
+          "fonti": [
+            "https://www.tuttosport.com/live/classifica-serie-c-girone-b",
+            "https://www.sportivo24.it/notizie/calcio/lega-pro/206115-serie-c-gironi-a-b-e-c-risultati-e-classifiche-19a-giornata/"
+          ]
+        },
+        "Perugia": {
+          "contiVerificati": true,
+          "inTabella": 24,
+          "giocate": 19,
+          "posizione": 11,
+          "motivo": "nella voce vittorie, pareggi e sconfitte non danno i punti; letti a mano il 23/12/2026, dopo la 19ª giornata",
+          "fonti": [
+            "https://www.tuttosport.com/live/classifica-serie-c-girone-b",
+            "https://www.sportivo24.it/notizie/calcio/lega-pro/206115-serie-c-gironi-a-b-e-c-risultati-e-classifiche-19a-giornata/"
+          ]
+        }
+      }
+    },
+    {
+      "file": "serie-c-c.json",
+      "competizioneId": "serie-c",
+      "gironeId": "C",
+      "titolo": "Serie C 2026-2027",
+      "sezione": [
+        "Girone C",
+        "Classifica"
+      ],
+      "clubAttesi": 20,
+      "corrispondenze": {
+        "AZ Picerno": "picerno",
+        "Altamura": "altamura",
+        "Audace Cerignola": "audace-cerignola",
+        "Bari": "bari",
+        "Barletta": "barletta",
+        "Casarano": "casarano",
+        "Casertana": "casertana",
+        "Catania": "catania",
+        "Cavese": "cavese",
+        "Cosenza": "cosenza",
+        "Crotone": "crotone",
+        "Foggia": "foggia",
+        "Giugliano": "giugliano",
+        "Inter U23": "inter-u23",
+        "Monopoli": "monopoli",
+        "Potenza": "potenza",
+        "Salernitana": "salernitana",
+        "Savoia": "savoia",
+        "Scafatese": "scafatese",
+        "Sorrento": "sorrento"
+      }
+    },
+    {
+      "file": "serie-d-b.json",
+      "competizioneId": "serie-d",
+      "gironeId": "B",
+      "titolo": "Serie D 2026-2027 (gironi A-B-C)",
+      "sezione": [
+        "Girone B",
+        "Classifica"
+      ],
+      "clubAttesi": 18,
+      "corrispondenze": {
+        "Brusaporto": "brusaporto",
+        "Caldiero": "caldiero-terme",
+        "Chievo": "chievo",
+        "Club Milano": "club-milano",
+        "Fiorenzuola": "fiorenzuola",
+        "Leon": "leon",
+        "Milan Futuro": "milan-futuro",
+        "Nibbiano & Valtidone": "nibbiano-valtidone",
+        "Palazzolo": "pro-palazzolo",
+        "Pavonese": "pavonese",
+        "Piacenza": "piacenza",
+        "Real Calepina": "real-calepina",
+        "Rovato": "rovato",
+        "Scanzorosciate": "scanzorosciate",
+        "Tritium": "tritium",
+        "Villa Valle": "villa-valle",
+        "Virtus CiseranoBergamo": "virtus-ciserano-bergamo",
+        "Virtus Verona": "virtus-verona"
+      }
+    },
+    {
+      "file": "serie-d-c.json",
+      "competizioneId": "serie-d",
+      "gironeId": "C",
+      "titolo": "Serie D 2026-2027 (gironi A-B-C)",
+      "sezione": [
+        "Girone C",
+        "Classifica"
+      ],
+      "clubAttesi": 18,
+      "corrispondenze": {
+        "Bassano": "bassano",
+        "Brian Lignano": "brian-lignano",
+        "Calvi Noale": "calvi-noale",
+        "Campodarsego": "campodarsego",
+        "Cjarlins Muzane": "cjarlins-muzane",
+        "Conegliano": "conegliano",
+        "Este": "este",
+        "Lavarian Mortean Esperia": "lavarian-mortean",
+        "Legnago": "legnago",
+        "Luparense": "luparense",
+        "Mestre": "mestre",
+        "Obermais": "obermais",
+        "Sandonà": "sandona",
+        "Schio": "schio",
+        "Triestina": "triestina",
+        "Union Clodiense CS": "union-clodiense",
+        "Unione La Rocca Altavilla": "la-rocca-altavilla",
+        "Virtus Bolzano": "virtus-bolzano"
+      }
+    },
+    {
+      "file": "serie-d-d.json",
+      "competizioneId": "serie-d",
+      "gironeId": "D",
+      "titolo": "Serie D 2026-2027 (gironi D-E-F)",
+      "sezione": [
+        "Girone D",
+        "Classifica"
+      ],
+      "clubAttesi": 18,
+      "corrispondenze": {
+        "Arconatese": "arconatese",
+        "Casatese Merate": "casatese-merate",
+        "Castellanzese": "castellanzese",
+        "Cittadella Modena": "cittadella-vis-modena",
+        "Correggese": "correggese",
+        "Crema": "crema",
+        "Lentigione": "lentigione",
+        "Oltrepò": "oltrepo",
+        "Pavia": "pavia",
+        "Pistoiese": "pistoiese",
+        "Pontedera": "pontedera",
+        "Pro Patria": "pro-patria",
+        "Pro Sesto": "pro-sesto",
+        "Sant'Angelo": "sant-angelo",
+        "Solbiatese": "solbiatese",
+        "Tropical Coriano": "tropical-coriano",
+        "Varese": "varese",
+        "Varesina": "varesina"
+      }
+    },
+    {
+      "file": "serie-d-e.json",
+      "competizioneId": "serie-d",
+      "gironeId": "E",
+      "titolo": "Serie D 2026-2027 (gironi D-E-F)",
+      "sezione": [
+        "Girone E",
+        "Classifica"
+      ],
+      "clubAttesi": 18,
+      "corrispondenze": {
+        "Flaminia C.C.": "flaminia",
+        "Follonica Gavorrano": "follonica-gavorrano",
+        "Ghiviborgo": "ghiviborgo",
+        "Grassina": "grassina",
+        "Lucchese": "lucchese",
+        "Mezzolara": "mezzolara",
+        "Montevarchi": "aquila-montevarchi",
+        "Prato": "prato",
+        "Progresso": "progresso",
+        "Rondinella": "rondinella-marzocco",
+        "San Donato Tavarnelle": "san-donato-tavarnelle",
+        "Sasso Marconi": "sasso-marconi",
+        "Scandicci": "scandicci",
+        "Seravezza Pozzi": "seravezza-pozzi",
+        "Siena": "siena",
+        "Tau Altopascio": "tau-altopascio",
+        "Ternana": "ternana",
+        "Terranuova Traiana": "terranuova-traiana"
+      }
+    },
+    {
+      "file": "serie-d-f.json",
+      "competizioneId": "serie-d",
+      "gironeId": "F",
+      "titolo": "Serie D 2026-2027 (gironi D-E-F)",
+      "sezione": [
+        "Girone F",
+        "Classifica"
+      ],
+      "clubAttesi": 18,
+      "corrispondenze": {
+        "Ancona": "ancona",
+        "Angelana": "angelana",
+        "Atletico Ascoli": "atletico-ascoli",
+        "Foligno": "foligno",
+        "Forsempronese": "forsempronese",
+        "Giulianova": "giulianova",
+        "Lanciano FC": "lanciano",
+        "L’Aquila": "l-aquila",
+        "Maceratese": "maceratese",
+        "Montecchio Gallo": "montecchio-gallo",
+        "Notaresco": "notaresco",
+        "Pietralunghese": "pietralunghese",
+        "Recanatese": "recanatese",
+        "Santegidiese": "santegidiese",
+        "Teramo": "teramo",
+        "Termoli": "termoli",
+        "Trestina": "sporting-trestina",
+        "Vigor Senigallia": "vigor-senigallia"
+      }
+    },
+    {
+      "file": "serie-d-g.json",
+      "competizioneId": "serie-d",
+      "gironeId": "G",
+      "titolo": "Serie D 2026-2027 (gironi G-H-I)",
+      "sezione": [
+        "Girone G",
+        "Classifica"
+      ],
+      "clubAttesi": 18,
+      "corrispondenze": {
+        "Afragolese": "afragolese",
+        "Albalonga": "albalonga",
+        "Anagni": "citta-di-anagni",
+        "Anzio": "anzio",
+        "Aranova": "aranova",
+        "Atletico Lodigiani": "atletico-lodigiani",
+        "Budoni": "budoni",
+        "COS Sarrabus Ogliastra": "cos-sarrabus-ogliastra",
+        "Gelbison": "gelbison",
+        "Latte Dolce": "latte-dolce",
+        "Monastir": "monastir",
+        "Ossese": "ossese",
+        "Paganese": "paganese",
+        "Sarnese": "sarnese",
+        "Trastevere": "trastevere",
+        "UniPomezia": "unipomezia",
+        "Venafro": "venafro",
+        "Vigor Campagnano": "vigor-campagnano"
+      }
+    },
+    {
+      "file": "serie-d-h.json",
+      "competizioneId": "serie-d",
+      "gironeId": "H",
+      "titolo": "Serie D 2026-2027 (gironi G-H-I)",
+      "sezione": [
+        "Girone H",
+        "Classifica"
+      ],
+      "clubAttesi": 18,
+      "corrispondenze": {
+        "Bisceglie": "bisceglie",
+        "Brindisi": "brindisi",
+        "Ebolitana": "ebolitana",
+        "FC Francavilla": "francavilla-in-sinni",
+        "Fidelis Andria": "fidelis-andria",
+        "Gladiator": "gladiator",
+        "Gravina": "gravina",
+        "Ischia Isolaverde": "ischia",
+        "Manfredonia": "manfredonia",
+        "Martina": "martina",
+        "Melfi": "melfi",
+        "Nardò": "nardo",
+        "Nocerina": "nocerina",
+        "Palmese": "palmese",
+        "Real Aversa": "real-aversa",
+        "Real Forio": "real-forio",
+        "Turris": "turris",
+        "Virtus Francavilla": "virtus-francavilla"
+      }
+    },
+    {
+      "file": "serie-d-i.json",
+      "competizioneId": "serie-d",
+      "gironeId": "I",
+      "titolo": "Serie D 2026-2027 (gironi G-H-I)",
+      "sezione": [
+        "Girone I",
+        "Classifica"
+      ],
+      "clubAttesi": 18,
+      "corrispondenze": {
+        "Athletic Club Palermo": "athletic-club-palermo",
+        "Avola": "avola",
+        "CastrumFavara": "castrumfavara",
+        "Enna": "enna",
+        "Gela": "gela",
+        "Igea Virtus": "igea-virtus",
+        "Licata": "licata",
+        "Milazzo": "milazzo",
+        "Modica": "modica",
+        "Nissa": "nissa",
+        "PraiaTortora": "praiatortora",
+        "Ragusa": "ragusa",
+        "Reggina": "reggina",
+        "Sambiase": "sambiase",
+        "Siracusa": "siracusa",
+        "Trapani": "trapani",
+        "Vibonese": "vibonese",
+        "Vigor Lamezia": "vigor-lamezia"
+      }
     }
   ]
 }

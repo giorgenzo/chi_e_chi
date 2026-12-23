@@ -9,7 +9,7 @@ import { carriera, personaDi, situazione } from '../domain/profilo';
 import { confronta, grafoDi, vistaPerPersona, type FiltroRete, type GrafoRete } from '../domain/rete';
 import type { Club, Competizione, DataIso, Persona } from '../domain/types';
 import { punteggio } from '../lib/ricerca';
-import { caricaDatiDemo } from './caricaDemo';
+import { caricaDatiDemo, DATA_DATI_DEMO } from './caricaDemo';
 import type {
   ClassificaGirone, DataService, DettaglioFonte, PersonaTrovata, ProfiloPersona, RiferimentoFonte, SchedaClub,
 } from './DataService';
@@ -33,10 +33,14 @@ export class DemoDataService implements DataService {
   /** «Oggi» di Novità, chiesto a ogni calcolo. */
   private readonly oggi: () => DataIso;
 
-  /** Senza `oggi` è la data dei dati (l'istantanea della classifica più recente), come nella demo. */
-  constructor(dati: DatiDemo = caricaDatiDemo(), oggi?: () => DataIso) {
+  /**
+   * Senza argomenti è la demo dell'app: «oggi» è la data dei dati inventati.
+   * Con dati passati da fuori e senza `oggi`, è l'istantanea della classifica più recente.
+   */
+  constructor(passati?: DatiDemo, oggi?: () => DataIso) {
+    const dati = passati ?? caricaDatiDemo();
     this.d = dati;
-    this.oggi = oggi ?? (() => dataRiferimento(dati.classifiche));
+    this.oggi = oggi ?? (passati ? () => dataRiferimento(dati.classifiche) : () => DATA_DATI_DEMO);
     this.club = new Map(dati.club.map((c) => [c.id, c]));
     this.persone = new Map(dati.persone.map((p) => [p.id, p]));
     this.indice = creaIndice(dati);
@@ -53,6 +57,15 @@ export class DemoDataService implements DataService {
 
   async classifica(competizioneId: string, gironeId?: string): Promise<ClassificaGirone | undefined> {
     return copia(this.classificaInterna(competizioneId, gironeId));
+  }
+
+  async clubDelGirone(competizioneId: string, gironeId?: string): Promise<Club[] | undefined> {
+    const scelto = this.gironeIncluso(competizioneId, gironeId);
+    if (!scelto) return undefined;
+    const ids = this.d.partecipazioni
+      .filter((p) => p.stagione === this.d.stagione && p.competizioneId === competizioneId && p.gironeId === scelto.girone?.id)
+      .map((p) => p.clubId);
+    return copia(ids.flatMap((id) => this.club.get(id) ?? []).sort((a, b) => a.nome.localeCompare(b.nome, 'it')));
   }
 
   async schedaClub(clubId: string): Promise<SchedaClub | undefined> {
@@ -175,11 +188,19 @@ export class DemoDataService implements DataService {
     return p && this.d.competizioni.find((c) => c.id === p.competizioneId);
   }
 
-  private classificaInterna(competizioneId: string, gironeId?: string): ClassificaGirone | undefined {
+  /** La competizione e il girone richiesti, se ci sono e il girone è incluso. */
+  private gironeIncluso(competizioneId: string, gironeId?: string) {
     const competizione = this.d.competizioni.find((c) => c.id === competizioneId);
     if (!competizione) return undefined;
     const girone = competizione.gironi.find((g) => g.id === gironeId);
-    if (competizione.gironi.length > 0 && (!girone || !girone.incluso)) return undefined;
+    if (competizione.gironi.length > 0 && !girone?.incluso) return undefined;
+    return { competizione, girone };
+  }
+
+  private classificaInterna(competizioneId: string, gironeId?: string): ClassificaGirone | undefined {
+    const scelto = this.gironeIncluso(competizioneId, gironeId);
+    if (!scelto) return undefined;
+    const { competizione, girone } = scelto;
     const k = this.d.classifiche.find((x) =>
       x.competizioneId === competizioneId && x.stagione === this.d.stagione && x.gironeId === girone?.id);
     const paese = this.d.paesi.find((x) => x.id === competizione.paeseId);
