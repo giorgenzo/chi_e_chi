@@ -130,4 +130,47 @@ describe('servizio dati su Supabase', () => {
     await s.paesi();
     expect(prima.aperture()).toBe(2);
   });
+
+  describe('data di riferimento di Novità (ADR 0004)', () => {
+    /** Le 00:30 del 23 dicembre in Italia, quando in UTC è ancora il 22. */
+    const adesso = () => new Date('2026-12-22T23:30:00Z');
+
+    /** Un arrivo per ciascuna data, sul database finto. */
+    function conArrivi(dataRiferimento: string | null) {
+      const tabelle = structuredClone(righe);
+      tabelle.organizzazioni[0].data_riferimento = dataRiferimento;
+      const modello = tabelle.incarichi.find((i) => i.fine === null)!;
+      for (const [id, inizio] of [['ieri', '2026-12-22'], ['oggi', '2026-12-23'], ['domani', '2026-12-24']]) {
+        tabelle.incarichi.push({ ...modello, id: `arrivo-${id}`, inizio, dalla: '2026-27', alla: null });
+      }
+      return new SupabaseDataService(() => clientFinto(tabelle), adesso);
+    }
+
+    const arrivi = async (s: DataService) =>
+      (await s.novita()).map((c) => c.rif.id).filter((id) => id.startsWith('arrivo-')).sort();
+
+    it('se è vuota è la data di oggi in Italia: ieri e oggi compaiono, domani no', async () => {
+      const s = conArrivi(null);
+      expect(await s.dataRiferimento()).toBe('2026-12-23');
+      expect(await arrivi(s)).toEqual(['arrivo-ieri', 'arrivo-oggi']);
+      expect(await s.riepilogoSettimana()).toMatchObject({ dal: '2026-12-17', al: '2026-12-23' });
+    });
+
+    it('se è valorizzata vale quella, anche se oggi è più avanti', async () => {
+      const s = conArrivi('2026-12-22');
+      expect(await s.dataRiferimento()).toBe('2026-12-22');
+      expect(await arrivi(s)).toEqual(['arrivo-ieri']);
+      expect(await s.riepilogoSettimana()).toMatchObject({ al: '2026-12-22' });
+    });
+
+    it('con l’app aperta oltre la mezzanotte «oggi» avanza senza rileggere il database', async () => {
+      const tabelle = structuredClone(righe);
+      tabelle.organizzazioni[0].data_riferimento = null;
+      let ora = new Date('2026-12-23T12:00:00Z');
+      const s = new SupabaseDataService(() => clientFinto(tabelle), () => ora);
+      expect(await s.dataRiferimento()).toBe('2026-12-23');
+      ora = new Date('2026-12-24T12:00:00Z');
+      expect(await s.dataRiferimento()).toBe('2026-12-24');
+    });
+  });
 });

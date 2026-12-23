@@ -2,6 +2,7 @@ import type { FiltriNovita } from '../../domain/novita';
 import type { FiltroRete } from '../../domain/rete';
 import type { DataService, RiferimentoFonte } from '../DataService';
 import { DemoDataService } from '../DemoDataService';
+import { dataRiferimentoDi } from './dataRiferimento';
 import { leggiTutto, type ClientLettura } from './lettura';
 import { componiDaRighe } from './mappe';
 
@@ -13,10 +14,12 @@ import { componiDaRighe } from './mappe';
  */
 export class SupabaseDataService implements DataService {
   private readonly apriClient: () => ClientLettura | Promise<ClientLettura>;
+  private readonly adesso: () => Date;
   private pronto?: Promise<DemoDataService>;
 
-  constructor(apriClient: () => ClientLettura | Promise<ClientLettura>) {
+  constructor(apriClient: () => ClientLettura | Promise<ClientLettura>, adesso: () => Date = () => new Date()) {
     this.apriClient = apriClient;
+    this.adesso = adesso;
   }
 
   /**
@@ -40,7 +43,9 @@ export class SupabaseDataService implements DataService {
   }
 
   private async carica() {
-    return new DemoDataService(componiDaRighe(await leggiTutto(await this.apriClient())));
+    const tabelle = await leggiTutto(await this.apriClient());
+    const [organizzazione] = tabelle.organizzazioni;
+    return new DemoDataService(componiDaRighe(tabelle), () => dataRiferimentoDi(organizzazione, this.adesso()));
   }
 
   async paesi() {
