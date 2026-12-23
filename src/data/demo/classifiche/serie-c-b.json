@@ -1,0 +1,137 @@
+{
+  "_nota": "Istantanea della classifica dalla voce «Serie C 2026-2027» di Wikipedia in italiano (versione 153918216). Questo file è distribuito con licenza CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it), come la fonte; i dati inventati della demo stanno in altri file. Dati rielaborati: posizioni rinumerate 1..N nell'ordine della tabella; a pari punti la voce può ripeterle. Correzioni rispetto alla voce: «Pescara»: 34 punti, 19 giocate e posizione 3 confermati (nella voce vittorie, pareggi e sconfitte non danno i punti; letti a mano il 23/12/2026, dopo la 19ª giornata; fonti: https://www.tuttosport.com/live/classifica-serie-c-girone-b e https://www.sportivo24.it/notizie/calcio/lega-pro/206115-serie-c-gironi-a-b-e-c-risultati-e-classifiche-19a-giornata/); «Torres»: 29 punti, 19 giocate e posizione 6 confermati (nella voce vittorie, pareggi e sconfitte non danno i punti; letti a mano il 23/12/2026, dopo la 19ª giornata; fonti: https://www.tuttosport.com/live/classifica-serie-c-girone-b e https://www.sportivo24.it/notizie/calcio/lega-pro/206115-serie-c-gironi-a-b-e-c-risultati-e-classifiche-19a-giornata/); «Perugia»: 24 punti, 19 giocate e posizione 11 confermati (nella voce vittorie, pareggi e sconfitte non danno i punti; letti a mano il 23/12/2026, dopo la 19ª giornata; fonti: https://www.tuttosport.com/live/classifica-serie-c-girone-b e https://www.sportivo24.it/notizie/calcio/lega-pro/206115-serie-c-gironi-a-b-e-c-risultati-e-classifiche-19a-giornata/). Scritto da scripts/classifica.ts (npm run classifica): non modificare a mano.",
+  "competizioneId": "serie-c",
+  "stagione": "2026-27",
+  "gironeId": "B",
+  "righe": [
+    {
+      "clubId": "spezia",
+      "posizione": 1,
+      "punti": 48,
+      "giocate": 19
+    },
+    {
+      "clubId": "ravenna",
+      "posizione": 2,
+      "punti": 45,
+      "giocate": 19
+    },
+    {
+      "clubId": "pescara",
+      "posizione": 3,
+      "punti": 34,
+      "giocate": 19
+    },
+    {
+      "clubId": "guidonia-montecelio",
+      "posizione": 4,
+      "punti": 31,
+      "giocate": 19
+    },
+    {
+      "clubId": "latina",
+      "posizione": 5,
+      "punti": 31,
+      "giocate": 19
+    },
+    {
+      "clubId": "torres",
+      "posizione": 6,
+      "punti": 29,
+      "giocate": 19
+    },
+    {
+      "clubId": "atalanta-u23",
+      "posizione": 7,
+      "punti": 27,
+      "giocate": 19
+    },
+    {
+      "clubId": "reggiana",
+      "posizione": 8,
+      "punti": 26,
+      "giocate": 19
+    },
+    {
+      "clubId": "pineto",
+      "posizione": 9,
+      "punti": 26,
+      "giocate": 19
+    },
+    {
+      "clubId": "forli",
+      "posizione": 10,
+      "punti": 26,
+      "giocate": 19
+    },
+    {
+      "clubId": "perugia",
+      "posizione": 11,
+      "punti": 24,
+      "giocate": 19
+    },
+    {
+      "clubId": "grosseto",
+      "posizione": 12,
+      "punti": 24,
+      "giocate": 19
+    },
+    {
+      "clubId": "livorno",
+      "posizione": 13,
+      "punti": 24,
+      "giocate": 19
+    },
+    {
+      "clubId": "campobasso",
+      "posizione": 14,
+      "punti": 24,
+      "giocate": 19
+    },
+    {
+      "clubId": "pianese",
+      "posizione": 15,
+      "punti": 18,
+      "giocate": 19
+    },
+    {
+      "clubId": "vado",
+      "posizione": 16,
+      "punti": 18,
+      "giocate": 19
+    },
+    {
+      "clubId": "gubbio",
+      "posizione": 17,
+      "punti": 17,
+      "giocate": 19
+    },
+    {
+      "clubId": "sambenedettese",
+      "posizione": 18,
+      "punti": 16,
+      "giocate": 19
+    },
+    {
+      "clubId": "ostiamare",
+      "posizione": 19,
+      "punti": 15,
+      "giocate": 19
+    },
+    {
+      "clubId": "vis-pesaro",
+      "posizione": 20,
+      "punti": 13,
+      "giocate": 19
+    }
+  ],
+  "attribuzione": {
+    "fonte": "Wikipedia in italiano",
+    "titolo": "Serie C 2026-2027",
+    "url": "https://it.wikipedia.org/w/index.php?title=Serie_C_2026-2027&oldid=153918216",
+    "revid": 153918216,
+    "dataVersione": "2026-12-21",
+    "licenza": "CC BY-SA 4.0",
+    "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.it"
+  }
+}

@@ -111,8 +111,33 @@ describe('Esplora: stato della lista', () => {
 
   it('girone non incluso: lo stato "Girone non incluso", senza chiedere la classifica', () => {
     const c = serieD();
-    expect(statoLista({ competizione: c, girone: c.gironi[1], pronta: false }))
+    expect(statoLista({ competizione: c, girone: c.gironi[1], pronta: false, clubPronti: false }))
       .toEqual({ tipo: 'non-incluso', testo: 'Girone non incluso. Disponibile: Girone A.' });
+  });
+
+  it('girone incluso senza classifica: i club in ordine alfabetico, senza posizione, punti né zona', async () => {
+    const d = structuredClone(caricaDatiDemo(ORA));
+    d.classifiche = d.classifiche.filter((k) => !(k.competizioneId === 'serie-d' && k.gironeId === 'B'));
+    const s = new DemoDataService(d);
+    const c = (await s.competizioni('it')).find((x) => x.id === 'serie-d')!;
+    const b = c.gironi.find((g) => g.id === 'B')!;
+    expect(await s.classifica('serie-d', 'B')).toBeUndefined();
+    const club = (await s.clubDelGirone('serie-d', 'B'))!;
+    const stato = statoLista({ competizione: c, girone: b, pronta: true, club, clubPronti: true });
+    if (stato.tipo !== 'senza-classifica') throw new Error(stato.tipo);
+    expect(stato.testo).toBe('Classifica non disponibile');
+    expect(stato.card).toHaveLength(18);
+    const nomi = stato.card.map((x) => x.club.nome);
+    expect(nomi).toEqual([...nomi].sort((x, y) => x.localeCompare(y, 'it')));
+    expect(stato.card.every((x) => x.posizione === undefined && x.punti === undefined && !x.zona)).toBe(true);
+    expect(descrizioneCard(stato.card[0])).toBe(`${stato.card[0].club.nome}, ${stato.card[0].club.citta}`);
+  });
+
+  it('finché mancano la classifica o i club non compare la scritta «non disponibile»', () => {
+    const c = serieD();
+    const base = { competizione: c, girone: c.gironi[0] };
+    expect(statoLista({ ...base, pronta: false, clubPronti: false }).tipo).toBe('caricamento');
+    expect(statoLista({ ...base, pronta: true, clubPronti: false }).tipo).toBe('caricamento');
   });
 
   it('girone non incluso con i dati della demo: il servizio non ha la classifica', async () => {
@@ -124,7 +149,8 @@ describe('Esplora: stato della lista', () => {
     const b = c.gironi.find((g) => g.id === 'B')!;
     expect(b.incluso).toBe(false);
     expect(await s.classifica('serie-d', 'B')).toBeUndefined();
-    expect(statoLista({ competizione: c, girone: b, pronta: true }).tipo).toBe('non-incluso');
+    expect(await s.clubDelGirone('serie-d', 'B')).toBeUndefined();
+    expect(statoLista({ competizione: c, girone: b, pronta: true, clubPronti: true }).tipo).toBe('non-incluso');
   });
 
   it('testo con uno, più o nessun girone incluso', () => {
@@ -138,11 +164,12 @@ describe('Esplora: stato della lista', () => {
   it('caricamento, classifica, non disponibile, vuota', async () => {
     const c = serieD();
     const k = (await new DemoDataService(datiPieni()).classifica('serie-d', 'A'))!;
-    expect(statoLista({ pronta: false }).tipo).toBe('caricamento');
-    expect(statoLista({ competizione: c, girone: c.gironi[0], pronta: false }).tipo).toBe('caricamento');
-    const s = statoLista({ competizione: c, girone: c.gironi[0], classifica: k, pronta: true });
+    const base = { competizione: c, girone: c.gironi[0], clubPronti: false };
+    expect(statoLista({ pronta: false, clubPronti: false }).tipo).toBe('caricamento');
+    expect(statoLista({ ...base, pronta: false }).tipo).toBe('caricamento');
+    const s = statoLista({ ...base, classifica: k, pronta: true });
     expect(s.tipo === 'classifica' && s.card.length).toBe(18);
-    expect(statoLista({ competizione: c, girone: c.gironi[0], pronta: true }).tipo).toBe('non-disponibile');
-    expect(statoLista({ competizione: c, girone: c.gironi[0], classifica: { ...k, righe: [] }, pronta: true }).tipo).toBe('vuota');
+    expect(statoLista({ ...base, pronta: true, club: [], clubPronti: true }).tipo).toBe('non-disponibile');
+    expect(statoLista({ ...base, classifica: { ...k, righe: [] }, pronta: true }).tipo).toBe('vuota');
   });
 });

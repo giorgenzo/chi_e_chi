@@ -25,7 +25,7 @@ Ancora aperto (non decidere): se il 19/12 la demo sarà un **racconto guidato** 
 
 ## Dati
 - **Club veri** della stagione 2026-27, composizione verificata sul web e confermata prima dell'uso. Stemmi segnaposto (iniziali nei colori sociali), mai loghi ufficiali.
-- **Classifica reale** (posizione, punti, partite giocate): **istantanea** presa da **Wikipedia in italiano** da uno script, rilanciato prima di ogni versione. Il telefono non chiama mai la fonte. Se la voce ha un errore noto, la correzione si **dichiara** in `scripts/classifica-voci.json` con il suo motivo, vale solo finché la voce riporta quel numero e resta scritta nel file della classifica (deciso il 13/12/2026: Sion, 30 punti invece di 29). Una fonte migliore è da cercare. Dettagli e piano B: `docs/F0-RISULTATI.md`.
+- **Classifica reale** (posizione, punti, partite giocate): **istantanea** presa da **Wikipedia in italiano** da uno script, rilanciato prima di ogni versione. Il telefono non chiama mai la fonte. Se la voce ha un errore noto, la correzione si **dichiara** in `scripts/classifica-voci.json` con il suo motivo, vale solo finché la voce riporta quel numero e resta scritta nel file della classifica (deciso il 13/12/2026: Sion, 30 punti invece di 29). Dal 23/12/2026 ogni correzione nuova vuole **due fonti** di domini diversi, lette a mano; la forma «conti verificati» (punti, posizione e giocate confermati, sbagliate solo vittorie, pareggi o sconfitte) salta il controllo dei punti per quella sola riga. Una fonte migliore è da cercare. Dettagli e piano B: `docs/F0-RISULTATI.md`.
 - I file della classifica sono sotto **CC BY-SA 4.0** e stanno **separati** dai dati inventati (persone, incarichi, fonti finte), che non ricadono sotto quella licenza.
 - **Persone inventate**. **Fonti e link inventati**, non apribili: al loro posto il pannello Fonte dice «Link disponibile con i dati reali». Con i dati demo l'unico link apribile è l'attribuzione della classifica, vera (lo chiede la licenza).
 - Ogni Incarico ha stagioni, **fonte**, **data di verifica** e **attendibilità**, visibili a tutti.
@@ -67,6 +67,7 @@ Uguale per tutti i club; a schermo compaiono solo i ruoli con un nome o «Vacant
 ### Esplora
 - Selettori fissi in alto: **Paese ▸ Competizione ▸ Girone** (il girone solo dove esiste). Ricordano l'ultima scelta.
 - Club come card compatte **in ordine di classifica**: posizione, stemma, nome, città, punti, striscia colorata della **zona**: **solo i 4 tipi** promozione, playoff, salvezza, retrocessione (posizioni per competizione in `docs/F0-RISULTATI.md`, salvate nei dati). Niente zone europee, niente divisione in gruppi, niente regola del distacco.
+- Girone incluso ma **senza classifica**: al posto della data la riga «Classifica non disponibile», e i club della stagione in **ordine alfabetico**, senza posizione, punti né zona. Il girone non incluso resta com'è.
 - Sotto i selettori, la data della classifica ("Classifica al 07/12"). Sotto la classifica, l'**attribuzione**: "Classifica da Wikipedia, voce … (versione del …), licenza CC BY-SA 4.0. Dati rielaborati.", con link apribile alla versione della voce e alla licenza.
 - Un tocco su una card apre la scheda club.
 

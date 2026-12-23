@@ -156,5 +156,5 @@ Zone, confermate come **ipotesi** (comunicati di Lega B e LND non letti):
 
 Restano escluse le regole del distacco di punti e la vincitrice della Coppa di Serie C nei playoff.
 
-**Classifiche**: una voce per girone in `scripts/classifica-voci.json`. Il 23/12 Serie C girone B e Serie D gironi C e F non superavano i controlli dello script e non hanno un'istantanea: si riprendono con `npm run classifica -- --salta-errori` quando la fonte è corretta. Senza istantanea il girone mostra «Classifica non disponibile» e i suoi club non compaiono in Esplora.
+**Classifiche**: una voce per girone in `scripts/classifica-voci.json`. Il 23/12 Serie D gironi C e F non superavano i controlli dello script e non hanno un'istantanea: si riprendono con `npm run classifica -- --salta-errori` quando la fonte è corretta. Senza istantanea il girone mostra «Classifica non disponibile» e i suoi club in ordine alfabetico. Serie C girone B è entrata con tre correzioni «conti verificati» (due fonti scritte in `scripts/classifica-voci.json`).
 

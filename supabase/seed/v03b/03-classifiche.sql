@@ -5,6 +5,7 @@
 -- Serie B 2026-2027: https://it.wikipedia.org/w/index.php?title=Serie_B_2026-2027&oldid=153917994
 -- Serie C 2026-2027: https://it.wikipedia.org/w/index.php?title=Serie_C_2026-2027&oldid=153918216
 -- Serie C 2026-2027: https://it.wikipedia.org/w/index.php?title=Serie_C_2026-2027&oldid=153918216
+-- Serie C 2026-2027: https://it.wikipedia.org/w/index.php?title=Serie_C_2026-2027&oldid=153918216
 -- Serie D 2026-2027 (gironi A-B-C): https://it.wikipedia.org/w/index.php?title=Serie_D_2026-2027_(gironi_A-B-C)&oldid=153944214
 -- Serie D 2026-2027 (gironi D-E-F): https://it.wikipedia.org/w/index.php?title=Serie_D_2026-2027_(gironi_D-E-F)&oldid=153923895
 -- Serie D 2026-2027 (gironi D-E-F): https://it.wikipedia.org/w/index.php?title=Serie_D_2026-2027_(gironi_D-E-F)&oldid=153923895
@@ -15,6 +16,7 @@
 insert into public.classifiche (organizzazione_id, id, competizione_id, stagione, girone_id, fonte, titolo, url, revid, data_versione, licenza, licenza_url, segnaposto) values
   ('org-demo', 'serie-b-2026-27', 'serie-b', '2026-27', null, 'Wikipedia in italiano', 'Serie B 2026-2027', 'https://it.wikipedia.org/w/index.php?title=Serie_B_2026-2027&oldid=153917994', 153917994, '2026-12-21', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/deed.it', false),
   ('org-demo', 'serie-c-2026-27-A', 'serie-c', '2026-27', 'A', 'Wikipedia in italiano', 'Serie C 2026-2027', 'https://it.wikipedia.org/w/index.php?title=Serie_C_2026-2027&oldid=153918216', 153918216, '2026-12-21', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/deed.it', false),
+  ('org-demo', 'serie-c-2026-27-B', 'serie-c', '2026-27', 'B', 'Wikipedia in italiano', 'Serie C 2026-2027', 'https://it.wikipedia.org/w/index.php?title=Serie_C_2026-2027&oldid=153918216', 153918216, '2026-12-21', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/deed.it', false),
   ('org-demo', 'serie-c-2026-27-C', 'serie-c', '2026-27', 'C', 'Wikipedia in italiano', 'Serie C 2026-2027', 'https://it.wikipedia.org/w/index.php?title=Serie_C_2026-2027&oldid=153918216', 153918216, '2026-12-21', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/deed.it', false),
   ('org-demo', 'serie-d-2026-27-B', 'serie-d', '2026-27', 'B', 'Wikipedia in italiano', 'Serie D 2026-2027 (gironi A-B-C)', 'https://it.wikipedia.org/w/index.php?title=Serie_D_2026-2027_(gironi_A-B-C)&oldid=153944214', 153944214, '2026-12-22', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/deed.it', false),
   ('org-demo', 'serie-d-2026-27-D', 'serie-d', '2026-27', 'D', 'Wikipedia in italiano', 'Serie D 2026-2027 (gironi D-E-F)', 'https://it.wikipedia.org/w/index.php?title=Serie_D_2026-2027_(gironi_D-E-F)&oldid=153923895', 153923895, '2026-12-21', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/deed.it', false),
@@ -65,6 +67,26 @@ insert into public.righe_classifica (organizzazione_id, classifica_id, club_id, 
   ('org-demo', 'serie-c-2026-27-A', 'carpi', 18, 17, 19),
   ('org-demo', 'serie-c-2026-27-A', 'giana-erminio', 19, 16, 19),
   ('org-demo', 'serie-c-2026-27-A', 'dolomiti-bellunesi', 20, 16, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'spezia', 1, 48, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'ravenna', 2, 45, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'pescara', 3, 34, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'guidonia-montecelio', 4, 31, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'latina', 5, 31, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'torres', 6, 29, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'atalanta-u23', 7, 27, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'reggiana', 8, 26, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'pineto', 9, 26, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'forli', 10, 26, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'perugia', 11, 24, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'grosseto', 12, 24, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'livorno', 13, 24, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'campobasso', 14, 24, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'pianese', 15, 18, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'vado', 16, 18, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'gubbio', 17, 17, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'sambenedettese', 18, 16, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'ostiamare', 19, 15, 19),
+  ('org-demo', 'serie-c-2026-27-B', 'vis-pesaro', 20, 13, 19),
   ('org-demo', 'serie-c-2026-27-C', 'potenza', 1, 43, 19),
   ('org-demo', 'serie-c-2026-27-C', 'monopoli', 2, 33, 19),
   ('org-demo', 'serie-c-2026-27-C', 'bari', 3, 32, 19),

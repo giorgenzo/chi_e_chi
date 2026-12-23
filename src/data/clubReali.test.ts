@@ -42,6 +42,17 @@ describe('club reali 2026-27', () => {
     }
   });
 
+  it('un girone senza classifica ha comunque i suoi 18 club, in ordine alfabetico', async () => {
+    const s = new DemoDataService(d);
+    for (const g of ['C', 'F']) {
+      expect(await s.classifica('serie-d', g), g).toBeUndefined();
+      const club = (await s.clubDelGirone('serie-d', g))!;
+      expect(club, g).toHaveLength(18);
+      expect(club.map((c) => c.nome)).toEqual(club.map((c) => c.nome).sort((a, b) => a.localeCompare(b, 'it')));
+    }
+    expect(await s.clubDelGirone('serie-d')).toBeUndefined();
+  });
+
   it('un club senza persone ha la sua scheda, con la classifica e l’organigramma vuoto', async () => {
     const scheda = (await new DemoDataService(d).schedaClub('palermo'))!;
     expect(scheda.etichetta).toBe('Serie B');

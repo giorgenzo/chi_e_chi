@@ -60,6 +60,10 @@ export class SupabaseDataService implements DataService {
     return (await this.servizio()).classifica(competizioneId, gironeId);
   }
 
+  async clubDelGirone(competizioneId: string, gironeId?: string) {
+    return (await this.servizio()).clubDelGirone(competizioneId, gironeId);
+  }
+
   async schedaClub(clubId: string) {
     return (await this.servizio()).schedaClub(clubId);
   }

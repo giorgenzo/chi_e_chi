@@ -190,6 +190,41 @@
         "Torres": "torres",
         "Vado": "vado",
         "Vis Pesaro": "vis-pesaro"
+      },
+      "correzioni": {
+        "Pescara": {
+          "contiVerificati": true,
+          "inTabella": 34,
+          "giocate": 19,
+          "posizione": 3,
+          "motivo": "nella voce vittorie, pareggi e sconfitte non danno i punti; letti a mano il 23/12/2026, dopo la 19ª giornata",
+          "fonti": [
+            "https://www.tuttosport.com/live/classifica-serie-c-girone-b",
+            "https://www.sportivo24.it/notizie/calcio/lega-pro/206115-serie-c-gironi-a-b-e-c-risultati-e-classifiche-19a-giornata/"
+          ]
+        },
+        "Torres": {
+          "contiVerificati": true,
+          "inTabella": 29,
+          "giocate": 19,
+          "posizione": 6,
+          "motivo": "nella voce vittorie, pareggi e sconfitte non danno i punti; letti a mano il 23/12/2026, dopo la 19ª giornata",
+          "fonti": [
+            "https://www.tuttosport.com/live/classifica-serie-c-girone-b",
+            "https://www.sportivo24.it/notizie/calcio/lega-pro/206115-serie-c-gironi-a-b-e-c-risultati-e-classifiche-19a-giornata/"
+          ]
+        },
+        "Perugia": {
+          "contiVerificati": true,
+          "inTabella": 24,
+          "giocate": 19,
+          "posizione": 11,
+          "motivo": "nella voce vittorie, pareggi e sconfitte non danno i punti; letti a mano il 23/12/2026, dopo la 19ª giornata",
+          "fonti": [
+            "https://www.tuttosport.com/live/classifica-serie-c-girone-b",
+            "https://www.sportivo24.it/notizie/calcio/lega-pro/206115-serie-c-gironi-a-b-e-c-risultati-e-classifiche-19a-giornata/"
+          ]
+        }
       }
     },
     {

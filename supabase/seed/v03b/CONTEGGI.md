@@ -12,7 +12,7 @@ che inseriscono soltanto (`on conflict do nothing`), e poi `90-AGGIORNA-gironi.s
 | `gironi` | 3 | 12 |
 | `club` | 214 | 281 |
 | `partecipazioni` | 224 | 274 |
-| `classifiche` | 9 | 12 |
-| `righe_classifica` | 168 | 218 |
+| `classifiche` | 10 | 13 |
+| `righe_classifica` | 188 | 238 |
 
 Gironi inclusi dopo l’aggiornamento: 12.

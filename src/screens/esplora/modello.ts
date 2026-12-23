@@ -1,15 +1,15 @@
 // Logica pura della schermata Esplora: cosa mostrare, non come.
 // Le zone e l'ordine arrivano già dal servizio dati; qui si preparano le card
-// e si decide lo stato della lista (classifica, girone non incluso, non disponibile).
+// e si decide lo stato della lista (classifica, club senza classifica, girone non incluso, non disponibile).
 import type { ClassificaGirone, RigaClassificaClub } from '../../data/DataService';
 import { etichettaZona, TIPI_ZONA } from '../../domain/etichette';
 import type { Club, Competizione, Girone, TipoZona } from '../../domain/types';
 
-/** Ciò che serve a una card della lista. */
+/** Ciò che serve a una card della lista. Senza classifica non ci sono posizione, punti né zona. */
 export interface CardClub {
   club: Club;
-  posizione: number;
-  punti: number;
+  posizione?: number;
+  punti?: number;
   /** Solo i 4 tipi ammessi, con il nome a schermo della competizione ("Playout", "Spareggio"). */
   zona?: { tipo: TipoZona; etichetta: string };
 }
@@ -31,7 +31,9 @@ export function cardDellaClassifica(k: Pick<ClassificaGirone, 'righe'>): CardClu
 
 /** Testo per chi usa un lettore di schermo: "3°, Biellese, Biella, 26 punti, zona Playoff". */
 export function descrizioneCard(c: CardClub): string {
-  const parti = [`${c.posizione}°`, c.club.nome, c.club.citta, `${c.punti} ${c.punti === 1 ? 'punto' : 'punti'}`];
+  const parti = [c.club.nome, c.club.citta];
+  if (c.posizione !== undefined) parti.unshift(`${c.posizione}°`);
+  if (c.punti !== undefined) parti.push(`${c.punti} ${c.punti === 1 ? 'punto' : 'punti'}`);
   if (c.zona) parti.push(`zona ${c.zona.etichetta}`);
   return parti.join(', ');
 }
@@ -41,7 +43,8 @@ export type StatoLista =
   | { tipo: 'non-incluso'; testo: string }
   | { tipo: 'non-disponibile'; testo: string }
   | { tipo: 'vuota'; testo: string }
-  | { tipo: 'classifica'; classifica: ClassificaGirone; card: CardClub[] };
+  | { tipo: 'classifica'; classifica: ClassificaGirone; card: CardClub[] }
+  | { tipo: 'senza-classifica'; testo: string; card: CardClub[] };
 
 /** "Girone non incluso. Disponibile: Girone A." */
 export function testoGironeNonIncluso(competizione: Pick<Competizione, 'gironi'>): string {
@@ -53,12 +56,16 @@ export function testoGironeNonIncluso(competizione: Pick<Competizione, 'gironi'>
 /**
  * Cosa mostra la lista sotto i selettori.
  * - `pronta`: la richiesta della classifica è conclusa (anche senza risultato).
+ * - `club`: i club del girone in ordine alfabetico, letti solo se la classifica manca;
+ *   `clubPronti`: anche quella richiesta è conclusa.
  */
 export function statoLista(a: {
   competizione?: Competizione;
   girone?: Girone;
   classifica?: ClassificaGirone;
   pronta: boolean;
+  club?: Club[];
+  clubPronti: boolean;
 }): StatoLista {
   if (!a.competizione) return { tipo: 'caricamento' };
   if (a.girone && !a.girone.incluso) return { tipo: 'non-incluso', testo: testoGironeNonIncluso(a.competizione) };
@@ -68,6 +75,8 @@ export function statoLista(a: {
       ? { tipo: 'classifica', classifica: a.classifica, card }
       : { tipo: 'vuota', testo: 'Nessun club in classifica.' };
   }
-  if (a.pronta) return { tipo: 'non-disponibile', testo: 'Classifica non disponibile.' };
-  return { tipo: 'caricamento' };
+  // La scritta aspetta anche i club: se no comparirebbe per un attimo senza la lista.
+  if (!a.pronta || !a.clubPronti) return { tipo: 'caricamento' };
+  if (a.club?.length) return { tipo: 'senza-classifica', testo: 'Classifica non disponibile', card: a.club.map((club) => ({ club })) };
+  return { tipo: 'non-disponibile', testo: 'Classifica non disponibile.' };
 }

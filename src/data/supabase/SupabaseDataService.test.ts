@@ -32,6 +32,10 @@ async function risposte(s: DataService) {
       s.classifica('serie-a'), s.classifica('serie-b'), s.classifica('serie-c', 'A'), s.classifica('serie-c', 'B'),
       s.classifica('serie-d', 'A'), s.classifica('serie-d', 'I'), s.classifica('super-league'),
     ]),
+    clubDeiGironi: await Promise.all([
+      s.clubDelGirone('serie-a'), s.clubDelGirone('serie-c', 'B'), s.clubDelGirone('serie-d', 'C'),
+      s.clubDelGirone('serie-d', 'F'), s.clubDelGirone('serie-d'), s.clubDelGirone('non-esiste'),
+    ]),
     schede: await Promise.all(d.partecipazioni.map((p) => s.schedaClub(p.clubId))),
     dataRiferimento: await s.dataRiferimento(),
     novita: await s.novita(),

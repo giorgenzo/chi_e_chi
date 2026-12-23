@@ -21,7 +21,7 @@ const SERIE_D: ZonaAttesa[] = [
   { tipo: 'salvezza', da: 13, a: 16, etichetta: 'Playout' },
   { tipo: 'retrocessione', da: 17, a: 18 },
 ];
-/** Mancano C-B, D-C e D-F: la fonte non superava i controlli (vedi scripts/lib/classifica.test.ts). */
+/** Mancano D-C e D-F: la fonte non superava i controlli (vedi scripts/lib/classifica.test.ts). */
 const ZONE_VERIFICATE: Record<string, ZonaAttesa[]> = {
   'serie-a': [{ tipo: 'retrocessione', da: 18, a: 20 }],
   'serie-b': [
@@ -31,6 +31,7 @@ const ZONE_VERIFICATE: Record<string, ZonaAttesa[]> = {
     { tipo: 'retrocessione', da: 18, a: 20 },
   ],
   'serie-c/A': SERIE_C,
+  'serie-c/B': SERIE_C,
   'serie-c/C': SERIE_C,
   ...Object.fromEntries(['A', 'B', 'D', 'E', 'G', 'H', 'I'].map((g) => [`serie-d/${g}`, SERIE_D])),
   'super-league': [

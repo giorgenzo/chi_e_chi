@@ -59,6 +59,15 @@ export class DemoDataService implements DataService {
     return copia(this.classificaInterna(competizioneId, gironeId));
   }
 
+  async clubDelGirone(competizioneId: string, gironeId?: string): Promise<Club[] | undefined> {
+    const scelto = this.gironeIncluso(competizioneId, gironeId);
+    if (!scelto) return undefined;
+    const ids = this.d.partecipazioni
+      .filter((p) => p.stagione === this.d.stagione && p.competizioneId === competizioneId && p.gironeId === scelto.girone?.id)
+      .map((p) => p.clubId);
+    return copia(ids.flatMap((id) => this.club.get(id) ?? []).sort((a, b) => a.nome.localeCompare(b.nome, 'it')));
+  }
+
   async schedaClub(clubId: string): Promise<SchedaClub | undefined> {
     const club = this.club.get(clubId);
     const p = this.d.partecipazioni.find((x) => x.clubId === clubId && x.stagione === this.d.stagione);
@@ -179,11 +188,19 @@ export class DemoDataService implements DataService {
     return p && this.d.competizioni.find((c) => c.id === p.competizioneId);
   }
 
-  private classificaInterna(competizioneId: string, gironeId?: string): ClassificaGirone | undefined {
+  /** La competizione e il girone richiesti, se ci sono e il girone è incluso. */
+  private gironeIncluso(competizioneId: string, gironeId?: string) {
     const competizione = this.d.competizioni.find((c) => c.id === competizioneId);
     if (!competizione) return undefined;
     const girone = competizione.gironi.find((g) => g.id === gironeId);
-    if (competizione.gironi.length > 0 && (!girone || !girone.incluso)) return undefined;
+    if (competizione.gironi.length > 0 && !girone?.incluso) return undefined;
+    return { competizione, girone };
+  }
+
+  private classificaInterna(competizioneId: string, gironeId?: string): ClassificaGirone | undefined {
+    const scelto = this.gironeIncluso(competizioneId, gironeId);
+    if (!scelto) return undefined;
+    const { competizione, girone } = scelto;
     const k = this.d.classifiche.find((x) =>
       x.competizioneId === competizioneId && x.stagione === this.d.stagione && x.gironeId === girone?.id);
     const paese = this.d.paesi.find((x) => x.id === competizione.paeseId);
