@@ -1,5 +1,6 @@
 // Profilo di una Persona: incarico attuale o ultimo, Storico e Carriera da calciatore.
 // VERSIONE DI PROVA (F4): è completa quanto basta alla schermata Profilo (F5c).
+import { dettagliIncarico, type DettagliIncarico } from './dettagli';
 import { nomeRuolo } from './etichette';
 import type { Indice } from './indice';
 import { inCorso } from './stagioni';
@@ -23,6 +24,8 @@ export interface VoceStorico {
   inizio?: DataIso;
   fine?: DataIso;
   qualifica?: string;
+  /** Qualifica ufficiale, aree e responsabile, se l'Incarico li ha. */
+  dettagli?: DettagliIncarico;
   attendibilita: Attendibilita;
 }
 
@@ -50,12 +53,18 @@ export function voceStorico(indice: Indice, i: Incarico): VoceStorico | undefine
   const ruolo = indice.ruoloPerId.get(i.ruoloId);
   if (!club || !ruolo) return undefined;
   const collocazione = indice.collocazione(club.id);
+  const etichetta = nomeRuolo(ruolo, collocazione?.competizione);
+  const dettagli = dettagliIncarico({
+    incarico: i, ruolo, etichetta, stagione: indice.stagione, incarichi: indice.incarichi,
+    persona: (id) => indice.personaPerId.get(id),
+  });
   return {
     rif: { tipo: 'incarico', id: i.id },
     club,
     inDemo: !!collocazione,
     ruoloId: ruolo.id,
-    ruolo: nomeRuolo(ruolo, collocazione?.competizione),
+    ruolo: etichetta,
+    ...(dettagli ? { dettagli } : {}),
     dalla: i.dalla,
     alla: i.alla,
     inizio: i.inizio,

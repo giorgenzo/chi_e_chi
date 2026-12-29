@@ -72,7 +72,21 @@ Ruolo che può avere da 0 a più Persone, sia in Prima squadra sia nel Settore g
 La squadra giovanile più alta del Club. Il nome dipende dalla Competizione: Primavera (Serie A, B; in Serie C è un'**ipotesi**, D5 aperta), Juniores Nazionale U19 (Serie D), U21 (Svizzera).
 
 **Altri dirigenti**
-Ruoli fuori dall'Organigramma standard, mostrati **solo quando la Fonte li riporta**: Direttore generale, Amministratore delegato (distinto dal presidente), Direttore operativo, Co-presidente, Patron (questi ultimi due nella riga del Presidente); nel Settore giovanile Coordinatore e Capo scouting. Gli altri ruoli (per esempio Responsabile area tecnica) restano fuori. _Deciso in parte dal committente l'11/12/2026 (D1); il termine resta provvisorio._
+Ruoli fuori dall'Organigramma standard, mostrati **solo quando c'è una persona**: Direttore generale, Amministratore delegato (distinto dal presidente), Direttore operativo, Co-presidente, Patron (questi ultimi due nella riga del Presidente), Coordinatore e Capo scouting, e da v0.3b i 16 ruoli per Italia ed estero (area tecnica, vice direttore sportivo, responsabili e scout per area, Academy, Collaboratore tecnico, Club Manager…: elenco in `docs/DEMO-SPEC.md`). _Il termine resta provvisorio._
+
+**Qualifica ufficiale**
+Come il club chiama l'incarico di una Persona, nella sua lingua («Head of Recruitment»). Sta sull'Incarico, accanto al Ruolo, che resta quello nostro.
+_Da non confondere con_: la Squadra seguita.
+
+**Squadra seguita**
+La squadra giovanile che uno scout segue o che un tecnico allena («U17»). Solo per i ruoli che la prevedono.
+
+**Area geografica**
+I paesi o le zone che una Persona segue per il suo Club («Italia, Spagna»). Alcuni Ruoli ne hanno una predefinita («Scout area Italia»).
+_Da non confondere con_: la Squadra seguita.
+
+**Responsabile diretto**
+Il superiore diretto di una Persona nel suo Club, scritto per nome e cognome. L'app lo collega alla Persona se nel Club ce n'è una sola in carica con quel nome.
 
 **Ruolo vacante**
 Ruolo **certamente scoperto**: una Fonte dice che non c'è nessuno (es. esonero o dimissioni senza sostituto). Mostrato come "Vacante". _Deciso dal committente l'11/12/2026._

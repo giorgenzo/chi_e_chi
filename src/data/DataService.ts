@@ -61,6 +61,8 @@ export interface DettaglioFonte {
   persona?: Persona;
   /** Es. "Esonero, sostituto non ancora annunciato". */
   nota?: string;
+  /** Qualifica ufficiale dell'Incarico, come la scrive il club. */
+  dicitura?: string;
 }
 
 /** Tutto ciò che serve al Profilo persona. */

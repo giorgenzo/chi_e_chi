@@ -56,7 +56,7 @@ Deciso dal committente l'11/12/2026. Si mostrano, **solo quando la fonte li ripo
 - in prima squadra: **Direttore generale**, **Amministratore delegato** (se distinto dal presidente), **Direttore operativo**; **patron** e **co-presidenti**, ruoli propri nella riga del presidente;
 - nel settore giovanile: **Coordinatore** e **Capo scouting**.
 
-Restano **fuori** gli altri ruoli (per esempio Responsabile area tecnica). **Ancora aperto**: se e come si estende l'elenco, e il nome della sezione ("Altri dirigenti" è provvisorio): si decide dopo lo studio delle fonti.
+**Estensione del 29/12/2026 (richiesta del procuratore, v0.3b)**: entrano anche l'area tecnica (prima esclusa) e gli altri ruoli per Italia ed estero, 31 in tutto (elenco in `DEMO-SPEC.md`, «Organigramma»), sempre visibili solo se c'è una persona. Per ogni incarico si possono indicare **qualifica ufficiale**, **area geografica** e **responsabile diretto**. **Ancora aperto**: il nome della sezione ("Altri dirigenti" è provvisorio).
 
 ### 3.4 Incarico — DECISO
 Ogni incarico (persona + ruolo + club) ha:

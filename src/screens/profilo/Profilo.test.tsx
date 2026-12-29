@@ -37,7 +37,7 @@ const profilo: ProfiloPersona = {
 };
 
 const nulla = () => {};
-const AZIONI: AzioniProfilo = { onFonte: nulla, onClub: nulla, onRete: nulla, onConfronta: nulla };
+const AZIONI: AzioniProfilo = { onFonte: nulla, onClub: nulla, onPersona: nulla, onRete: nulla, onConfronta: nulla };
 const html = (p: ProfiloPersona) => renderToStaticMarkup(<CorpoProfilo p={p} {...AZIONI} />);
 const testo = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -139,6 +139,7 @@ describe('Profilo: tocchi', () => {
       p: profilo,
       onFonte: (r: RiferimentoFonte[]) => fatti.push(`fonte ${r.map((x) => `${x.tipo}:${x.id}`).join(' ')}`),
       onClub: (id) => fatti.push(`club ${id}`),
+      onPersona: (id) => fatti.push(`persona ${id}`),
       onRete: () => fatti.push('rete'),
       onConfronta: () => fatti.push('confronta'),
     }), (p) => typeof p.onClick === 'function');

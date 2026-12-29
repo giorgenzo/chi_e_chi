@@ -80,7 +80,7 @@ export function nomeInCarica(t: Tabelle, stagione: string, clubId: string, nome:
   return t.persone.some((p) => inClub.has(p.id) && chiave(`${p.nome} ${p.cognome}`) === chiave(nome));
 }
 export const RESPONSABILE_NON_TROVATO = (nome: string) =>
-  `Non trovo «${nome}» tra le persone di questo club: resta scritto il nome, senza collegamento.`;
+  `Non trovo «${nome}» tra le persone di questo club: per ora si vedrà il nome, senza collegamento.`;
 
 // ---------------------------------------------------------------------------
 // Date

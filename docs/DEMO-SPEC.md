@@ -53,7 +53,11 @@ Uguale per tutti i club; a schermo compaiono solo i ruoli con un nome o «Vacant
 | Allenatore prima squadra | |
 
 - **Squadra giovanile principale**: *Primavera* (Serie A, B), *Juniores Nazionale U19* (Serie D), *U21* (Svizzera); Serie C *IPOTESI* (D5 aperta, non serve in V1).
-- **Ruoli in più** (D1 decisa in parte, deciso dal committente l'11/12/2026; sostituisce la regola F0b del «quasi tutti i club»): si mostrano **solo quando la fonte li riporta**, nelle sezioni indicate sotto (fase F3c). Prima squadra: **Direttore generale**, **Amministratore delegato** (se distinto dal presidente), **Direttore operativo**; **Co-presidente** e **Patron**, ruoli propri nella riga del Presidente (F3e). Settore giovanile: **Coordinatore** e **Capo scouting**. Restano **fuori** gli altri ruoli (per esempio Responsabile area tecnica).
+- **Ruoli in più** (D1 decisa in parte, deciso dal committente l'11/12/2026; sostituisce la regola F0b del «quasi tutti i club»): si mostrano **solo quando la fonte li riporta**, nelle sezioni indicate sotto (fase F3c). Prima squadra: **Direttore generale**, **Amministratore delegato** (se distinto dal presidente), **Direttore operativo**; **Co-presidente** e **Patron**, ruoli propri nella riga del Presidente (F3e). Settore giovanile: **Coordinatore** e **Capo scouting**. L'elenco si è allargato in v0.3b (punto seguente).
+- **Ruoli per Italia ed estero** (v0.3b, richiesta del procuratore del 29/12/2026): 31 ruoli in tutto, 16 in più dei precedenti. Fuori dalle quattro righe qui sopra e dalle altre già standard, compaiono **solo se c'è una persona**. In ordine:
+  - **Prima squadra:** Presidente, Co-presidente, Patron, Direttore generale, Amministratore delegato, Direttore operativo, Direttore area tecnica, Direttore tecnico, Direttore sportivo, Vice direttore sportivo, Responsabile scouting prima squadra, Capo scouting internazionale, Responsabile scouting area Italia, Scout area Italia, Scout internazionale, Scouting, Responsabile sviluppo calciatori, Allenatore prima squadra, Collaboratore tecnico, Club Manager.
+  - **Settore giovanile:** Direttore Academy, Direttore sportivo Academy, Responsabile settore giovanile, Vice responsabile settore giovanile, Coordinatore settore giovanile, Coordinatore scouting giovanile, Capo scouting, Responsabile scouting giovanile area Italia, Scouting, Allenatore principale, Allenatore altra squadra.
+  - I ruoli nuovi ammettono più persone (tranne Club Manager); quelli di prima restano come erano. «Squadra seguita» anche per Coordinatore scouting giovanile e Responsabile scouting giovanile area Italia. I tre ruoli «area Italia» hanno l'area predefinita «Italia».
 - **Seconde squadre**: fanno parte del settore giovanile del club principale (deciso l'11/12/2026). Nella demo non ce ne sono.
 - Ruoli ed etichette stanno nei dati, per paese e competizione: aggiungerne uno dopo la risposta del procuratore non richiede di cambiare le schermate.
 
@@ -66,7 +70,7 @@ Uguale per tutti i club; a schermo compaiono solo i ruoli con un nome o «Vacant
 
 ### Esplora
 - Selettori fissi in alto: **Paese ▸ Competizione ▸ Girone** (il girone solo dove esiste). Ricordano l'ultima scelta.
-- Club come card compatte **in ordine di classifica**: posizione, stemma, nome, città, punti, striscia colorata della **zona**: **solo i 4 tipi** promozione, playoff, salvezza, retrocessione (posizioni per competizione in `docs/F0-RISULTATI.md`, salvate nei dati). Niente zone europee, niente divisione in gruppi, niente regola del distacco.
+- Club come card compatte **in ordine di classifica**: posizione, stemma, nome, città (**solo in Serie D e fuori dall'Italia**, v0.3b), punti, striscia colorata della **zona**: **solo i 4 tipi** promozione, playoff, salvezza, retrocessione (posizioni per competizione in `docs/F0-RISULTATI.md`, salvate nei dati). Niente zone europee, niente divisione in gruppi, niente regola del distacco.
 - Girone incluso ma **senza classifica**: al posto della data la riga «Classifica non disponibile», e i club della stagione in **ordine alfabetico**, senza posizione, punti né zona. Il girone non incluso resta com'è.
 - Sotto i selettori, la data della classifica ("Classifica al 07/12"). Sotto la classifica, l'**attribuzione**: "Classifica da Wikipedia, voce … (versione del …), licenza CC BY-SA 4.0. Dati rielaborati.", con link apribile alla versione della voce e alla licenza.
 - Un tocco su una card apre la scheda club.
@@ -83,7 +87,7 @@ Uguale per tutti i club; a schermo compaiono solo i ruoli con un nome o «Vacant
 - **Attendibilità** (D2, rivista con F3d): nessuna etichetta Alta o Media in riga. In riga restano **Vacante** e **Fonti discordanti**. «Non verificato» non compare: senza nome il ruolo non c'è.
 - **Il tocco** (V2): su un **nome** si apre il **Profilo persona** (in V1 apriva la fonte); su **Vacante**, **Fonti discordanti** e «Prima: …» si apre il pannello **Fonte**. Il pannello Fonte ha: nome della fonte, data di verifica, attendibilità con una frase che la spiega e, se la fonte ha un indirizzo web http(s) vero, il link **«Apri articolo»** (nuova scheda, `rel="noopener noreferrer"`). Gli indirizzi dei dati demo sono inventati: «Link disponibile con i dati reali», non cliccabile. Mai recapiti di persone.
 - Swipe orizzontale o frecce ‹ › per il club successivo o precedente **nell'ordine di classifica** del girone di provenienza.
-- **Ruoli in più** (F3c, D1 decisa in parte; ipotesi di schermata confermate l'11/12/2026). Seguono la regola di tutti: senza dato **nessuna riga**; con dato, nome, attendibilità e Fonte come gli altri. Nessun altro ruolo fuori organigramma.
+- **Ruoli in più** (F3c, D1 decisa in parte; ipotesi di schermata confermate l'11/12/2026). Seguono la regola di tutti: senza dato **nessuna riga**; con dato, nome, attendibilità e Fonte come gli altri. L'elenco completo, con i ruoli di v0.3b, è in «Organigramma».
   1. **Prima squadra**, dopo «Presidente»: «Direttore generale», «Amministratore delegato / CEO», «Direttore operativo». L'etichetta «Presidente / CEO» diventa **«Presidente»** (il CEO ha la sua riga).
   2. **Co-presidente** e **Patron** sono **ruoli propri** (F3e), con il loro nome come etichetta, e stanno nella parte «+N» del **Presidente**: in riga solo il Presidente, nell'elenco gli altri, ciascuno con la sua etichetta (prima i Co-presidenti, poi il Patron). Se il Presidente manca, la riga mostra il ruolo vero («Co-presidente» o «Patron»), mai «Presidente»; se il Presidente è Vacante, la riga resta «Presidente · Vacante» con gli altri nel «+N». Nei dati: `inRigaDi` sul ruolo.
   3. **Settore giovanile**, dopo «Responsabile settore giovanile»: «Coordinatore settore giovanile» e «Capo scouting». La riga «Scouting» resta com'è.
@@ -96,6 +100,13 @@ Uguale per tutti i club; a schermo compaiono solo i ruoli con un nome o «Vacant
 
 ### Riga persona
 Ruolo sopra (1 riga, con i puntini se lungo), nome sotto (fino a 2 righe, mai tagliato); l'etichetta solo per «Fonti discordanti». Accanto alla riga, se ci sono altre persone, l'indicatore. Nessun tasto di contatto. Il tocco sul nome apre il Profilo persona (in V1 il pannello Fonte); Vacante, Fonti discordanti e «Prima: …» aprono il pannello Fonte. Accanto al nome può comparire la **squadra seguita**, piccola e secondaria («· U17»). Sotto la riga possono comparire «In carica dal GG/MM/AAAA» (dentro la riga) e, come riga a parte, «Prima: Nome Cognome, fino al GG/MM/AAAA».
+
+**Campi di v0.3b** (scheda club e profilo), solo per chi li ha; le righe senza non cambiano altezza:
+- sotto il nome, piccola, la **qualifica ufficiale** come la scrive il club, solo se non ripete il nome del nostro ruolo o una delle sue etichette («Responsabile SG», «Allenatore 1ª squadra»);
+- «**Segue:** Italia, Spagna»: le aree geografiche (per i ruoli «area Italia», se non sono scritte, «Italia»);
+- «**Risponde a:** Nome Cognome»: si tocca, e apre il profilo, solo se nel club è in carica **una sola** persona con quel nome; altrimenti è testo.
+
+Il pannello **Fonte** mostra la qualifica ufficiale e la data di verifica della fonte (non il giorno dell'approvazione).
 
 ---
 

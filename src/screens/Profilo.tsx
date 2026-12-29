@@ -39,6 +39,7 @@ export function Profilo() {
             p={p}
             onFonte={(rif) => apri({ tipo: 'fonte', rif })}
             onClub={(clubId) => navigate(ROTTE.club(clubId))}
+            onPersona={(personaId) => navigate(ROTTE.persona(personaId))}
             onRete={() => navigate(ROTTE.rete(id))}
             onConfronta={() => navigate(ROTTE.confronto(id))}
           />

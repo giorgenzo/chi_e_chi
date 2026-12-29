@@ -8,6 +8,8 @@ import type { Club, Competizione, Girone, TipoZona } from '../../domain/types';
 /** Ciò che serve a una card della lista. Senza classifica non ci sono posizione, punti né zona. */
 export interface CardClub {
   club: Club;
+  /** Solo nelle liste che la mostrano: Serie D e campionati fuori dall'Italia. */
+  citta?: string;
   posizione?: number;
   punti?: number;
   /** Solo i 4 tipi ammessi, con il nome a schermo della competizione ("Playout", "Spareggio"). */
@@ -29,9 +31,15 @@ export function cardDellaClassifica(k: Pick<ClassificaGirone, 'righe'>): CardClu
     .map(({ r }) => ({ club: r.club, posizione: r.posizione, punti: r.punti, zona: zonaDellaCard(r) }));
 }
 
+/** La città sta nella lista solo in Serie D e fuori dall'Italia. */
+function conCitta(card: CardClub[], competizione: Pick<Competizione, 'id' | 'paeseId'>): CardClub[] {
+  const mostra = competizione.id === 'serie-d' || competizione.paeseId !== 'it';
+  return mostra ? card.map((c) => ({ ...c, citta: c.club.citta })) : card;
+}
+
 /** Testo per chi usa un lettore di schermo: "3°, Biellese, Biella, 26 punti, zona Playoff". */
 export function descrizioneCard(c: CardClub): string {
-  const parti = [c.club.nome, c.club.citta];
+  const parti = c.citta ? [c.club.nome, c.citta] : [c.club.nome];
   if (c.posizione !== undefined) parti.unshift(`${c.posizione}°`);
   if (c.punti !== undefined) parti.push(`${c.punti} ${c.punti === 1 ? 'punto' : 'punti'}`);
   if (c.zona) parti.push(`zona ${c.zona.etichetta}`);
@@ -70,13 +78,16 @@ export function statoLista(a: {
   if (!a.competizione) return { tipo: 'caricamento' };
   if (a.girone && !a.girone.incluso) return { tipo: 'non-incluso', testo: testoGironeNonIncluso(a.competizione) };
   if (a.classifica) {
-    const card = cardDellaClassifica(a.classifica);
+    const card = conCitta(cardDellaClassifica(a.classifica), a.competizione);
     return card.length > 0
       ? { tipo: 'classifica', classifica: a.classifica, card }
       : { tipo: 'vuota', testo: 'Nessun club in classifica.' };
   }
   // La scritta aspetta anche i club: se no comparirebbe per un attimo senza la lista.
   if (!a.pronta || !a.clubPronti) return { tipo: 'caricamento' };
-  if (a.club?.length) return { tipo: 'senza-classifica', testo: 'Classifica non disponibile', card: a.club.map((club) => ({ club })) };
+  if (a.club?.length) {
+    const card = conCitta(a.club.map((club) => ({ club })), a.competizione);
+    return { tipo: 'senza-classifica', testo: 'Classifica non disponibile', card };
+  }
   return { tipo: 'non-disponibile', testo: 'Classifica non disponibile.' };
 }

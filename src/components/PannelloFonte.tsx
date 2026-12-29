@@ -33,6 +33,7 @@ export function DettagliFonte({ d }: { d: DettaglioFonte }) {
   return (
     <section className="voce-fonte">
       <div className="meta">{chi} · {d.ruolo} · {d.club.nome}</div>
+      {d.dicitura && <div className="dettaglio">Qualifica ufficiale: {d.dicitura}</div>}
       {d.nota && <div className="dettaglio">{d.nota}</div>}
       <div className="fonte-nome"><IconaFonte size={18} /> {d.fonte.nome}</div>
       <div className="fonte-righe">

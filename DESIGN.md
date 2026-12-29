@@ -116,7 +116,7 @@ Sotto i selettori, la **data della classifica** ("Classifica al 07/12"). Con mol
 **Sotto la classifica**, in Esplora: "Classifica da Wikipedia, voce «Serie A 2026-2027» (versione del 08/12/2026), licenza CC BY-SA 4.0. Dati rielaborati." (13/500, `text-2`). La voce (link alla versione precisa) e la licenza sono **link veri e apribili** (sottolineati, `text-1`): sono gli **unici link apribili dell'app**, perché li chiede la licenza. La data della classifica non si ripete qui: sta sotto i selettori.
 
 ### Card club (lista)
-Riga su `surface-1`, altezza ~72px: striscia della zona a sinistra · posizione (cifre fisse) · stemma segnaposto 40px · nome club (17/600) + città (13, `text-2`) · punti. Un tocco apre la scheda. Nessuna stellina, nessuna anteprima di recapiti.
+Riga su `surface-1`, altezza ~72px: striscia della zona a sinistra · posizione (cifre fisse) · stemma segnaposto 40px · nome club (17/600) + città (13, `text-2`; **solo in Serie D e fuori dall'Italia**) · punti. Un tocco apre la scheda. Nessuna stellina, nessuna anteprima di recapiti.
 
 ### Scheda club
 - Intestazione: freccia indietro, stemma, nome club (22/700), competizione e girone, **posizione e punti**, "Aggiornato N giorni fa" (la verifica più recente tra i suoi dati). Nessun tasto Aggiorna.
@@ -133,6 +133,7 @@ Riga su `surface-1`, altezza ~72px: striscia della zona a sinistra · posizione 
   1. **Nome**, senza etichette di attendibilità (stanno nel pannello Fonte). **Fonti discordanti**: i due nomi in sospeso, "Nome A o Nome B", con l'etichetta FONTI DISCORDANTI.
   2. **Vacante**: testo "Vacante" in `warning` (17/600) e sotto la nota della fonte (13, `text-2`, es. "Esonero, sostituto non ancora annunciato").
 - **Squadra seguita** (F3c): accanto al nome, dopo «·», in testo secondario (13/400, `text-2`, stile `.qualifica`): «U17», per scout e allenatori giovanili. Va a capo col nome.
+- **Qualifica ufficiale, aree e responsabile** (v0.3b, scheda club e profilo): righe in testo secondario (13, `text-2`) dentro la riga, solo per chi le ha: la qualifica sotto il nome, poi «In carica dal…», «Segue: …», «Risponde a: …». Se il responsabile è collegato, «Risponde a» è un tasto a sé sotto la riga (alto 44px, mai dentro il tasto della riga), con il nome in `text-1` sottolineato.
 - **Riga secondaria** (F3b, solo scheda club), in testo secondario (13, `text-2`, come la nota del Vacante), sempre per intero: va a capo, non usa i puntini e non taglia i nomi lunghi (a 375px e con testo +30%).
   - «In carica dal GG/MM/AAAA»: dentro la riga del titolare, sotto il nome, solo se la fonte riporta la data di inizio nella stagione corrente.
   - «Prima: Nome Cognome, fino al GG/MM/AAAA»: riga a parte (`riga precedente`, alta almeno 44px, senza separatore) sotto il titolare o sotto «Vacante». Il tocco apre il pannello Fonte dell'incarico concluso. Nessun colore o etichetta nuovi.

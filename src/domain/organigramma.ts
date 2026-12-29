@@ -1,3 +1,4 @@
+import { dettagliIncarico, type DettagliIncarico } from './dettagli';
 import { AREE, nomeRuolo } from './etichette';
 import { inStagione, stagioneDellaData } from './stagioni';
 import type { Area, Competizione, DataIso, Incarico, Persona, Ruolo, RuoloVacante, Stagione } from './types';
@@ -11,6 +12,8 @@ export interface VoceIncarico {
    * Assente se la fonte non la riporta o se l'incarico è iniziato in una stagione precedente.
    */
   inCaricoDal?: DataIso;
+  /** Qualifica ufficiale, aree e responsabile, se l'Incarico li ha. */
+  dettagli?: DettagliIncarico;
 }
 
 /**
@@ -93,6 +96,11 @@ export function costruisciOrganigramma(o: {
     return i >= 0 ? i : Number.MAX_SAFE_INTEGER;
   };
   const posti = ruoliPer(o.ruoli, o.competizione.id).flatMap((ruolo): PostoOrganigramma[] => {
+    const etichetta = nomeRuolo(ruolo, o.competizione);
+    const conDettagli = (v: VoceIncarico): VoceIncarico => {
+      const dettagli = dettagliIncarico({ ...o, incarico: v.incarico, ruolo, etichetta });
+      return dettagli ? { ...v, dettagli } : v;
+    };
     const tutte = o.incarichi
       .filter((i) => i.ruoloId === ruolo.id && inStagione(o.stagione, i.dalla, i.alla))
       .flatMap((incarico) => {
@@ -105,13 +113,13 @@ export function costruisciOrganigramma(o: {
       .map((v): VoceIncarico => v.incarico.inizio && stagioneDellaData(v.incarico.inizio) === o.stagione
         ? { ...v, inCaricoDal: v.incarico.inizio }
         : v)
+      .map(conDettagli)
       .sort((a, b) =>
         ordineQualifica(a.incarico.qualifica) - ordineQualifica(b.incarico.qualifica) ||
         a.persona.cognome.localeCompare(b.persona.cognome, 'it') || a.persona.nome.localeCompare(b.persona.nome, 'it'));
     const precedente = tutte
       .filter((v) => v.incarico.fine)
       .sort((a, b) => (b.incarico.fine ?? '').localeCompare(a.incarico.fine ?? ''))[0];
-    const etichetta = nomeRuolo(ruolo, o.competizione);
     const base = precedente ? { ruolo, etichetta, precedente } : { ruolo, etichetta };
     if (voci.length > 0) {
       const discordanti = voci.some((v) => v.incarico.attendibilita === 'fonti-discordanti');
