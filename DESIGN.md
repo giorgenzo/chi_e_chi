@@ -10,7 +10,7 @@ Strumento di lavoro per il team di un procuratore sportivo: un'anagrafica dei di
 Tre parole guida: **veloce, leggibile, sobrio**.
 Stile: **scuro minimal sportivo**, cioè tema scuro OLED con impostazione piatta (Flat / Swiss). Niente decorazioni: lo spazio visivo va ai **nomi delle persone**; il colore serve solo a dire **dove sei** (elemento scelto), **in che zona di classifica** è un club e **quanto è sicuro un dato**.
 
-Regola dei 3 tocchi: dall'apertura all'organigramma di un club qualsiasi non servono più di 3 tocchi (Paese ▸ Competizione o Girone ▸ club). Con i selettori già sulla scelta giusta (vengono ricordati) basta 1 tocco.
+Regola dei 3 tocchi: dall'apertura all'organigramma di un club qualsiasi non servono più di 3 tocchi (Italia: Competizione o Girone ▸ club; estero: Europa ▸ campionato ▸ club). Con i selettori già sulla scelta giusta (vengono ricordati) basta 1 tocco.
 
 ## Colors
 
@@ -109,7 +109,10 @@ Simbolo astratto originale (niente testo, niente elementi di club reali): monogr
 Due voci, **Esplora** e **Novità** (V2, *IPOTESI*; in V1 non c'era). Fissa in basso, sfondo `bg` con un divisore `border` sopra, rispetta la zona sicura. Ogni voce: icona 24px sopra il testo (13/600); scelta in `accent`, l'altra in `text-2`. Si vede **solo nelle due sezioni**: scheda club, Profilo, Rete e Confronto hanno ‹ Indietro e niente barra. Il contenuto e i messaggi brevi stanno sopra la barra, i pannelli dal basso la coprono. La vecchia barra Squadre · Novità · Preferiti · Recenti non esiste più.
 
 ### Selettori di Esplora
-Fissi in alto: **Paese ▸ Competizione ▸ Girone** (il girone solo dove esiste), controlli a segmenti. Ricordano l'ultima scelta. Un girone che esiste ma non è nella demo si vede come "Girone non incluso".
+Fissi in alto, controlli a segmenti. Prima riga: **Italia · Europa** (Europa è ogni paese che non è l'Italia, Svizzera compresa). In Italia: **Competizione ▸ Girone** (il girone solo dove esiste). Ricordano l'ultima scelta. Un girone che esiste ma non è nella demo si vede come "Girone non incluso".
+- **Europa, elenco**: una card per campionato (stessa card dei club, senza stemmi, bandiere o loghi): paese (17/600), sotto «Bundesliga · 18 club» (13, `text-2`). Nell'ordine dei paesi; un paese con più competizioni ha una riga per ognuna. Nomi mai tagliati.
+- **Europa, campionato aperto**: al posto dell'elenco i club. Sotto la prima riga resta fissa una riga su `surface-1`, alta almeno 44px: «‹ Campionati» e «Germania · Bundesliga» (va a capo se non ci sta). Tutta la riga, o di nuovo «Europa», riporta all'elenco.
+- **Larghezza delle voci**: pari, ma una voce non è mai più stretta del suo testo né di 44px.
 Sotto i selettori, la **data della classifica** ("Classifica al 07/12"). Con molte voci (es. 9 gironi) la riga scorre di lato e l'ultima voce visibile resta tagliata a metà, per far capire che ce ne sono altre.
 
 ### Riga di attribuzione della classifica

@@ -1,24 +1,30 @@
-// Esplora (V1, fase F2a): selettori fissi Paese ▸ Competizione ▸ Girone, ricordati sul telefono,
-// e i club del girone come card in ordine di classifica, con la zona.
+// Esplora: selettori fissi in alto, ricordati sul telefono, e i club come card in ordine di classifica, con la zona.
+// Prima riga «Italia» · «Europa». In Italia: Competizione ▸ Girone. In Europa: l'elenco dei campionati,
+// poi i club del campionato aperto, con «‹ Campionati» per tornare (anche con il tasto Indietro).
 // Se la classifica manca, i club in ordine alfabetico, senza posizione né punti.
 // Tornando da una scheda: stessa posizione e stessi selettori; se nella scheda si è sfogliato
 // fino a un altro club, la lista si sposta su quel club e lo evidenzia per un attimo.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Attribuzione } from '../components/Attribuzione';
 import { StatoVuoto } from '../components/StatoVuoto';
 import { Logo } from '../components/Stemma';
-import { chiavi, datiPronti, useClassifica, useClubDelGirone, useCompetizioni, usePaesi } from '../data/dati';
+import { chiavi, datiPronti, useClassifica, useClubDelGirone, useCompetizioni, useDati, usePaesi } from '../data/dati';
 import { etichettaCompetizione } from '../domain/etichette';
 import type { Paese } from '../domain/types';
 import { giornoMese } from '../lib/date';
 import { chiaveListaDi, prendiClubSfogliato, provenienzaDaClassifica, useApriClub } from '../lib/listaScheda';
-import { usePosizione } from '../lib/navigazione';
+import { ROTTE, usePosizione } from '../lib/navigazione';
 import { CardClub } from './esplora/CardClub';
+import { ElencoCampionati, RitornoCampionati } from './esplora/ElencoEuropa';
+import { chiaveCampionati, ID_ITALIA, leggiCampionati, paesiEsteri } from './esplora/europa';
 import { statoLista } from './esplora/modello';
 import { RigaSegmenti } from './esplora/RigaSegmenti';
 import {
-  competizioneScelta, conCompetizione, conGirone, conPaese, creaMemoriaScelta, gironeScelto, paeseScelto, pulisciScelta,
+  campionatoAperto, competizioneScelta, conCampionato, conCompetizione, conGirone, conVoce, creaMemoriaScelta,
+  gironeScelto, pulisciScelta, voceScelta, type Voce,
 } from './esplora/scelta';
+import { allineaAllaStoria, passiApri, passiElenco, passiLascia, type Passo, type StatoEsplora } from './esplora/storia';
 import './Esplora.css';
 
 /** La scelta dei selettori, sul telefono. */
@@ -32,9 +38,17 @@ export function Esplora() {
   const scelta = useMemo(() => pulisciScelta(grezza), [grezza]);
 
   const paesi = usePaesi();
-  const paese = paesi && paeseScelto(scelta, paesi);
-  const competizioni = useCompetizioni(paese?.id ?? null);
-  const competizione = paese && competizioni ? competizioneScelta(scelta, paese.id, competizioni) : undefined;
+  const italia = paesi?.find((p) => p.id === ID_ITALIA);
+  const esteri = paesi ? paesiEsteri(paesi) : [];
+  const voce: Voce | undefined = paesi && (!italia ? 'europa' : esteri.length === 0 ? 'italia' : voceScelta(scelta));
+  const campionati = useDati(esteri.length > 0 ? chiaveCampionati(esteri) : null, (s) => leggiCampionati(s, esteri));
+  const aperto = voce === 'europa' && campionati ? campionatoAperto(scelta, campionati) : undefined;
+  const elenco = voce === 'europa' && campionati && !aperto ? campionati : undefined;
+
+  const competizioni = useCompetizioni(voce === 'italia' && italia ? italia.id : null);
+  const competizione = voce === 'europa'
+    ? aperto?.competizione
+    : italia && competizioni ? competizioneScelta(scelta, italia.id, competizioni) : undefined;
   const girone = competizione && gironeScelto(scelta, competizione);
   const nonIncluso = !!girone && !girone.incluso;
 
@@ -53,7 +67,7 @@ export function Esplora() {
   // Posizione di scorrimento: si ripristina una volta, quando la prima lista è pronta
   // (tornando da una scheda è subito pronta, perché i dati sono già in memoria).
   const giaPronta = useRef(false);
-  if (stato.tipo !== 'caricamento') giaPronta.current = true;
+  if (stato.tipo !== 'caricamento' || elenco) giaPronta.current = true;
   usePosizione('esplora', giaPronta.current);
 
   // Ritorno da una scheda sfogliata: porta in vista il club e lo evidenzia per un attimo.
@@ -101,6 +115,56 @@ export function Esplora() {
     memoriaScelta.set(f(scelta));
   };
 
+  // Cronologia di Europa: un campionato aperto sta sopra l'elenco (vedi esplora/storia.ts).
+  const location = useLocation();
+  const navigate = useNavigate();
+  const nav = (location.state ?? {}) as StatoEsplora;
+  const esegui = (passi: Passo[]) => {
+    for (const p of passi) {
+      if (p.tipo === 'indietro') navigate(-1);
+      else navigate(ROTTE.esplora, { replace: p.tipo === 'sostituisci', state: p.stato });
+    }
+  };
+
+  const scegliVoce = (v: Voce) => {
+    const nuova = conVoce(scelta, v);
+    scegli(() => nuova);
+    if (v === 'italia') { esegui(passiLascia(nav)); return; }
+    const c = campionati && campionatoAperto(nuova, campionati);
+    if (c) esegui(passiApri(nav, c.competizione.id));
+  };
+  const apriCampionato = (id: string) => {
+    scegli((s) => conCampionato(conVoce(s, 'europa'), id));
+    esegui(passiApri(nav, id));
+  };
+  const tornaElenco = () => {
+    scegli((s) => conCampionato(s, null));
+    esegui(passiElenco(nav));
+  };
+
+  // Indietro, Avanti e ritorno da una scheda: la memoria segue la pagina della cronologia.
+  const idAperto = aperto?.competizione.id;
+  useLayoutEffect(() => {
+    const allineata = allineaAllaStoria(pulisciScelta(memoriaScelta.get()), nav);
+    if (!allineata) return;
+    if ((idAperto ?? null) !== allineata.campionato) tornaInizioLista();
+    memoriaScelta.set(allineata);
+    // Conta solo il cambio di pagina nella cronologia.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.key]);
+
+  // Campionato ritrovato dalla memoria (app riaperta): sotto non c'è l'elenco. Si mette al primo tocco,
+  // dopo la guardia di `installaGuardiaIndietro` (senza un gesto il browser ignora la voce aggiunta).
+  const manca = idAperto !== undefined && !nav.sopraElenco ? idAperto : undefined;
+  useEffect(() => {
+    if (manca === undefined) return;
+    const metti = () => esegui(passiApri(nav, manca));
+    const opzioni = { once: true, capture: true };
+    window.addEventListener('pointerdown', metti, opzioni);
+    return () => window.removeEventListener('pointerdown', metti, opzioni);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [manca, location.key]);
+
   const apriClub = useApriClub();
 
   return (
@@ -113,14 +177,20 @@ export function Esplora() {
 
       <div ref={sentinella} />
       <div ref={selettori} className="esplora-selettori">
-        {paesi && paesi.length > 0 && (
-          <RigaSegmenti nome="Paese" voci={paesi.map((p) => ({ id: p.id, testo: p.nome }))}
-            scelto={paese?.id} onScegli={(id) => scegli((s) => conPaese(s, id))} />
+        {voce && (
+          <RigaSegmenti nome="Italia o Europa"
+            voci={[
+              ...(italia ? [{ id: 'italia', testo: italia.nome }] : []),
+              ...(esteri.length > 0 ? [{ id: 'europa', testo: 'Europa' }] : []),
+            ]}
+            scelto={voce} onScegli={(id) => scegliVoce(id as Voce)}
+            onRitocca={(id) => { if (id === 'europa' && aperto) tornaElenco(); }} />
         )}
-        {paese && competizioni && competizioni.length > 0 && (
+        {voce === 'italia' && italia && competizioni && competizioni.length > 0 && (
           <RigaSegmenti nome="Competizione" voci={competizioni.map((c) => ({ id: c.id, testo: c.nome }))}
-            scelto={competizione?.id} onScegli={(id) => scegli((s) => conCompetizione(s, paese.id, id))} />
+            scelto={competizione?.id} onScegli={(id) => scegli((s) => conCompetizione(s, italia.id, id))} />
         )}
+        {aperto && <RitornoCampionati campionato={aperto} onElenco={tornaElenco} />}
         {competizione && competizione.gironi.length > 0 && (
           <RigaSegmenti nome="Girone" titolo="Girone"
             voci={competizione.gironi.map((g) => ({ id: g.id, testo: g.id, etichetta: g.nome, attenuato: !g.incluso }))}
@@ -131,6 +201,7 @@ export function Esplora() {
       {/* Area della lista alta almeno quanto lo schermo: cambiando selettore, mentre la nuova
           classifica arriva, la pagina non si accorcia e i selettori restano fissi in alto. */}
       <div className="esplora-contenuto">
+        {elenco && <ElencoCampionati campionati={elenco} onApri={apriCampionato} />}
         {stato.tipo === 'classifica' && (
           <section className="esplora-classifica" aria-label={`Classifica ${stato.classifica.etichetta}`}>
             <p className="meta data-classifica">

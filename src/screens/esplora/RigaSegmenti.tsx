@@ -16,7 +16,7 @@ export interface Segmento {
  * Un selettore di Esplora: controllo a segmenti. Con poche voci si allargano a tutta la riga;
  * con molte (i 9 gironi della Serie D) la riga scorre in orizzontale, la pagina no.
  */
-export function RigaSegmenti({ nome, titolo, voci, scelto, onScegli }: {
+export function RigaSegmenti({ nome, titolo, voci, scelto, onScegli, onRitocca }: {
   /** Nome del gruppo per il lettore di schermo ("Paese"). */
   nome: string;
   /** Titolo visibile davanti ai segmenti (es. "Girone"). */
@@ -24,9 +24,12 @@ export function RigaSegmenti({ nome, titolo, voci, scelto, onScegli }: {
   voci: Segmento[];
   scelto?: string;
   onScegli: (id: string) => void;
+  /** Tocco sulla voce già scelta (in Esplora, «Europa» riporta all'elenco). */
+  onRitocca?: (id: string) => void;
 }) {
   const riga = useRef<HTMLDivElement>(null);
 
+  // Nessuna voce è più stretta del suo testo: lo garantisce Esplora.css (min-width: max-content).
   // Se la riga scorre, le voci si allargano quanto basta perché l'ultima visibile sia tagliata a metà:
   // così si capisce che ce ne sono altre (niente sfumature, come vuole DESIGN.md).
   useLayoutEffect(() => {
@@ -67,7 +70,7 @@ export function RigaSegmenti({ nome, titolo, voci, scelto, onScegli }: {
         {voci.map((v) => (
           <button key={v.id} type="button" aria-pressed={v.id === scelto} aria-label={v.etichetta}
             className={v.attenuato ? 'attenuato' : undefined}
-            onClick={() => { if (v.id !== scelto) onScegli(v.id); }}>
+            onClick={() => { if (v.id !== scelto) onScegli(v.id); else onRitocca?.(v.id); }}>
             {v.testo}
           </button>
         ))}

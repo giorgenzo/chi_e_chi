@@ -7,7 +7,7 @@ L'app **non contiene recapiti** ed è pensata **multi-utente** su invito, con Ad
 
 **Demo 2 chiusa**: accettata al meeting del 19/12/2026 (piano e storia: `docs/PIANO-DEMO-2.md`).
 **Ora: v0.3a**, le fondamenta di v0.3 con **soli dati finti**: database, accesso con 2FA, coda «Da approvare», import da file e inserimento manuale. Stack deciso: **Supabase** in regione UE (ADR 0003), dati per organizzazione e scritture solo per approvazione (ADR 0004). Piano: `gestione/21-PIANO-v0.3a.md` nel repository privato.
-Blocco in corso: **v0.3b, club esteri** (ramo `v03b/club-esteri`, da `v03b/ruoli-e-campi`: si pubblicano insieme). Niente codice fuori dal piano senza una mia istruzione.
+Blocco in corso: **v0.3b, Italia ed Europa in Esplora** (ramo `v03b/esplora-europa`, da `v03b/club-esteri`; `v03b/ruoli-e-campi`, i club esteri e questo si pubblicano insieme). Niente codice fuori dal piano senza una mia istruzione.
 Ogni versione viene approvata da me e poi dal procuratore prima della successiva. **Non anticipare funzioni non approvate**: si costruisce solo ciò che è nella versione in corso del piano.
 
 ## Comandi per verificare

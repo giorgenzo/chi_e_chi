@@ -45,7 +45,7 @@ Nomi svizzeri in italiano dove la stampa italiana li usa (Basilea, Zurigo, Losan
 ### Campionati esteri (v0.3b)
 Otto campionati di massima serie chiesti dal procuratore, con i 142 club della stagione 2026-27 (elenco confermato il 29/12/2026): **senza persone e senza classifica**, stemmi segnaposto, per poterli popolare con l'import.
 
-| Paese, nell'ordine dei selettori | Competizione | Club |
+| Paese, nell'ordine dell'elenco di Europa | Competizione | Club |
 |---|---|---|
 | Germania | Bundesliga | 18 |
 | Inghilterra | Premier League | 20 |
@@ -57,7 +57,7 @@ Otto campionati di massima serie chiesti dal procuratore, con i 142 club della s
 | Austria | Bundesliga | 12 |
 
 - Vengono dopo Italia e Svizzera. Un solo livello per paese, senza gironi né zone.
-- Il Monaco gioca in Ligue 1 ma ha sede nel Principato di Monaco, che come il Liechtenstein non compare tra i selettori.
+- Il Monaco gioca in Ligue 1 ma ha sede nel Principato di Monaco, che come il Liechtenstein non ha una riga sua.
 - Nell'import la colonna Competizione accetta «Bundesliga (Germania)» e «Bundesliga (Austria)», come il menu dei modelli.
 - **Squadra giovanile principale: U19 per tutti (IPOTESI)**. Squadre seguite ordinate da U23 a U13 (**IPOTESI**).
 
@@ -88,7 +88,12 @@ Uguale per tutti i club; a schermo compaiono solo i ruoli con un nome o «Vacant
 - L'app si apre su **Esplora**. In V1 **non c'è la barra in basso** (avrebbe una sola voce): arriva con la V2, quando le sezioni sono due (Esplora e Novità).
 
 ### Esplora
-- Selettori fissi in alto: **Paese ▸ Competizione ▸ Girone** (il girone solo dove esiste). Ricordano l'ultima scelta. Con dieci paesi la riga **scorre di lato** e all'apertura il paese scelto è in vista (v0.3b).
+- Selettori fissi in alto: prima riga **Italia · Europa**; in Italia **Competizione ▸ Girone** (il girone solo dove esiste). Sostituisce la riga dei paesi, illeggibile con dieci voci (v0.3b, 29/12/2026).
+- **Europa** raccoglie ogni paese che non è l'Italia, Svizzera compresa: il raggruppamento si ricava nella schermata, non sta nei dati.
+  - **Elenco dei campionati**: una riga per competizione, nell'ordine dei paesi: paese in evidenza, sotto nome e numero di club («Bundesliga · 18 club»). Nessuna bandiera o logo.
+  - **Campionato aperto**: i club al posto dell'elenco e, fissa sotto la prima riga, «‹ Campionati» con «Germania · Bundesliga». Toccarla, o toccare di nuovo «Europa», riporta all'elenco; lo stesso fa il tasto **Indietro** del telefono e del browser, senza uscire da Esplora.
+  - **3 tocchi**: Europa, campionato, club.
+- **Memoria**: l'ultima voce tra Italia ed Europa e l'ultimo campionato aperto (o l'elenco, se si era lì). Chi aveva scelto un paese estero con i selettori di prima lo ritrova aperto dentro Europa.
 - Club come card compatte **in ordine di classifica**: posizione, stemma, nome, città (**solo in Serie D e fuori dall'Italia**, v0.3b), punti, striscia colorata della **zona**: **solo i 4 tipi** promozione, playoff, salvezza, retrocessione (posizioni per competizione in `docs/F0-RISULTATI.md`, salvate nei dati). Niente zone europee, niente divisione in gruppi, niente regola del distacco.
 - Girone incluso, o campionato a girone unico, ma **senza classifica**: al posto della data la riga «Classifica non disponibile», e i club della stagione in **ordine alfabetico**, senza posizione, punti né zona. Il girone non incluso resta com'è.
 - Sotto i selettori, la data della classifica ("Classifica al 07/12"). Sotto la classifica, l'**attribuzione**: "Classifica da Wikipedia, voce … (versione del …), licenza CC BY-SA 4.0. Dati rielaborati.", con link apribile alla versione della voce e alla licenza.

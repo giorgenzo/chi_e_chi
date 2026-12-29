@@ -1,10 +1,17 @@
-// Scelta dei selettori di Esplora (Paese ▸ Competizione ▸ Girone), ricordata sul telefono.
-// Si ricorda l'ultima competizione di ogni paese e l'ultimo girone di ogni competizione:
-// tornando a un paese si ritrova la competizione e il girone lasciati.
-import type { Competizione, Girone, Paese } from '../../domain/types';
+// Scelta di Esplora, ricordata sul telefono: Italia o Europa; in Italia Competizione ▸ Girone,
+// in Europa il campionato aperto (o l'elenco). Si ricorda l'ultima competizione di ogni paese
+// e l'ultimo girone di ogni competizione: tornando si ritrovano.
+import type { Competizione, Girone } from '../../domain/types';
 import { creaArchivio, type Archivio } from '../../store/archivio';
+import { ID_ITALIA, type Campionato } from './europa';
+
+export type Voce = 'italia' | 'europa';
 
 export interface SceltaEsplora {
+  voce?: Voce;
+  /** Europa: il campionato aperto (id della Competizione); `null` = si era nell'elenco. */
+  campionato?: string | null;
+  /** Solo nella memoria di prima (Paese ▸ Competizione ▸ Girone): il paese scelto allora. Si legge, non si scrive. */
   paeseId?: string;
   /** Ultima competizione scelta in ogni paese: paeseId → competizioneId. */
   competizioni?: Record<string, string>;
@@ -30,15 +37,28 @@ export function pulisciScelta(v: unknown): SceltaEsplora {
     return voci.length ? Object.fromEntries(voci) : undefined;
   };
   return {
+    voce: o.voce === 'italia' || o.voce === 'europa' ? o.voce : undefined,
+    campionato: typeof o.campionato === 'string' || o.campionato === null ? o.campionato : undefined,
     paeseId: typeof o.paeseId === 'string' ? o.paeseId : undefined,
     competizioni: mappa(o.competizioni),
     gironi: mappa(o.gironi),
   };
 }
 
-/** Il paese ricordato, se esiste ancora; altrimenti il primo. */
-export function paeseScelto(s: SceltaEsplora, paesi: Paese[]): Paese | undefined {
-  return paesi.find((p) => p.id === s.paeseId) ?? paesi[0];
+/** L'ultima voce tra Italia ed Europa; chi aveva scelto un paese estero con i selettori di prima è in Europa. */
+export function voceScelta(s: SceltaEsplora): Voce {
+  return s.voce ?? (s.paeseId !== undefined && s.paeseId !== ID_ITALIA ? 'europa' : 'italia');
+}
+
+/**
+ * Il campionato aperto in Europa; assente = si vede l'elenco (anche se quello ricordato non esiste più).
+ * Con la memoria di prima: il campionato del paese estero scelto allora.
+ */
+export function campionatoAperto(s: SceltaEsplora, campionati: Campionato[]): Campionato | undefined {
+  if (s.campionato !== undefined) return campionati.find((c) => c.competizione.id === s.campionato);
+  const delPaese = campionati.filter((c) => c.paese.id === s.paeseId);
+  const id = s.paeseId === undefined ? undefined : s.competizioni?.[s.paeseId];
+  return delPaese.find((c) => c.competizione.id === id) ?? delPaese[0];
 }
 
 /** La competizione ricordata per il paese, se esiste ancora; altrimenti la più alta. */
@@ -59,12 +79,17 @@ export function gironeScelto(s: SceltaEsplora, competizione: Competizione): Giro
     ?? competizione.gironi[0];
 }
 
-export function conPaese(s: SceltaEsplora, paeseId: string): SceltaEsplora {
-  return { ...s, paeseId };
+export function conVoce(s: SceltaEsplora, voce: Voce): SceltaEsplora {
+  return { ...s, voce };
+}
+
+/** `null` = l'elenco dei campionati. */
+export function conCampionato(s: SceltaEsplora, campionato: string | null): SceltaEsplora {
+  return { ...s, campionato };
 }
 
 export function conCompetizione(s: SceltaEsplora, paeseId: string, competizioneId: string): SceltaEsplora {
-  return { ...s, paeseId, competizioni: { ...s.competizioni, [paeseId]: competizioneId } };
+  return { ...s, competizioni: { ...s.competizioni, [paeseId]: competizioneId } };
 }
 
 export function conGirone(s: SceltaEsplora, competizioneId: string, gironeId: string): SceltaEsplora {

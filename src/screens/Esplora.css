@@ -26,10 +26,12 @@
   position: relative; /* riferimento per offsetLeft delle voci */
 }
 .esplora-segmenti::-webkit-scrollbar { display: none; }
-.esplora-segmenti button {
-  flex: 1 0 auto;
-  /* --voce-min: allargata da RigaSegmenti quando la riga scorre (l'ultima voce visibile resta a metà). */
-  min-width: var(--voce-min, 44px); min-height: 40px;
+/* Due classi: deve battere `.segmenti button` di global.css, che nel foglio finale arriva dopo. */
+.segmenti.esplora-segmenti button {
+  /* Voci di pari larghezza, ma mai più strette del loro testo (min-width).
+     --voce-min: allargata da RigaSegmenti quando la riga scorre (l'ultima voce visibile resta a metà). */
+  flex: 1 0 var(--voce-min, 44px);
+  min-width: max-content; min-height: 40px;
   padding: 0 12px;
   white-space: nowrap;
   transition: background-color var(--t-press) linear;
@@ -38,6 +40,20 @@
 /* Girone che esiste ma non è nella demo: si sceglie, ma è in grigio. */
 .esplora-segmenti button.attenuato { color: var(--text-3); font-weight: 500; }
 .esplora-segmenti button.attenuato[aria-pressed='true'] { color: var(--text-2); }
+
+/* Europa: la riga fissa «‹ Campionati» sopra i club, e le card dell'elenco. */
+.esplora-ritorno {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 12px;
+  width: 100%; min-height: 44px; padding: 4px 12px; text-align: left;
+  background: var(--surface-1); border-radius: 12px;
+}
+.esplora-ritorno:active { background: var(--surface-2); }
+.esplora-ritorno .indietro { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; white-space: nowrap; }
+.esplora-ritorno .aperto {
+  font-size: var(--fs-13); font-weight: 500; color: var(--text-2); overflow-wrap: anywhere;
+}
+.esplora-campionato { width: 100%; text-align: left; }
+.esplora-campionato .nome { overflow-wrap: anywhere; line-height: 1.25; }
 
 /* Area sotto i selettori alta almeno quanto lo schermo (meno i selettori più bassi, 2 righe):
    la posizione "inizio lista con selettori in alto" esiste sempre, anche durante il caricamento. */
