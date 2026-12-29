@@ -70,7 +70,10 @@ describe('ogni caso', () => {
           clubId: 'atalanta', ruoloId: 'direttore-generale', dalla: '2026-27',
         },
       },
-      fonte: { tipo: 'sito-ufficiale', nome: 'atalanta-esempio.it', url: 'https://www.atalanta-esempio.it/societa' },
+      fonte: {
+        tipo: 'sito-ufficiale', nome: 'atalanta-esempio.it', url: 'https://www.atalanta-esempio.it/societa',
+        verificatoIl: '2026-12-20',
+      },
       attendibilita: 'alta',
       nota: 'Verificato il 20/12/2026 · LinkedIn: https://www.linkedin.com/in/esempio-bressanelli',
     });
@@ -103,7 +106,8 @@ describe('ogni caso', () => {
   it('da verificare e conferma interna', async () => {
     const a = await anteprima(RIGHE);
     expect(proposta(a, 8).attendibilita).toBe('da-verificare');
-    expect(proposta(a, 9).fonte).toEqual({ tipo: 'conferma-interna', nome: 'Conferma interna del team' });
+    expect(proposta(a, 9).fonte).toEqual(
+      { tipo: 'conferma-interna', nome: 'Conferma interna del team', verificatoIl: '2026-12-20' });
   });
 
   it('ogni motivo è una frase', async () => {
@@ -274,5 +278,66 @@ describe('nessun recapito', () => {
     expect(righe(a.scartate)).toEqual([3, 4, 5]);
     expect(a.celleScartate).toBe(6);
     expect(a.entrano[0].proposta.nota).toBe('Verificato il 20/12/2026');
+  });
+});
+
+describe('campi per Italia ed estero', () => {
+  const nuova = async (altro: RigaDiProva) => (await anteprima([riga(altro)])).entrano[0];
+
+  it('qualifica ufficiale, area e responsabile stanno nei loro campi, non nella nota', async () => {
+    const v = await nuova({
+      incarico_originale: 'Head of Recruitment', area_geografica: 'italy; Spagna / IT, spagna',
+      responsabile_diretto: 'Nessuno Inventato',
+    });
+    expect(v.proposta.contenuto).toMatchObject({
+      dopo: { dicitura: 'Head of Recruitment', area: ['Italia', 'Spagna'], responsabile: 'Nessuno Inventato' },
+    });
+    expect(v.proposta.nota).toBe('Verificato il 20/12/2026');
+  });
+
+  it('senza i tre campi la proposta non li ha (i file di prima valgono)', async () => {
+    const v = await nuova({});
+    expect(Object.keys(v.proposta.contenuto.dopo!)).toEqual(['persona', 'clubId', 'ruoloId', 'dalla']);
+  });
+
+  it('il responsabile che non si trova si avvisa, senza fermare la riga', async () => {
+    const v = await nuova({ responsabile_diretto: 'Nessuno Inventato' });
+    expect(v.motivo).toContain('Non trovo «Nessuno Inventato»');
+  });
+
+  it('nessun avviso se il responsabile è in carica nel club o è in un’altra riga del file', async () => {
+    // Roberto Sormani è il presidente dell’Atalanta.
+    expect((await nuova({ responsabile_diretto: 'roberto sormani' })).motivo).toBe('Persona nuova.');
+    const a = await anteprima([
+      riga({ responsabile_diretto: 'Capo Fittizio' }),
+      riga({ ruolo: 'Direttore tecnico', nome: 'Capo', cognome: 'Fittizio' }),
+    ]);
+    expect(a.entrano.map((v) => v.motivo)).toEqual(['Persona nuova.', 'Persona nuova.']);
+  });
+
+  it('un recapito in uno dei tre campi si scarta, la riga resta', async () => {
+    const a = await anteprima([riga({ responsabile_diretto: `Mario ${['333', '1234567'].join(' ')}`, area_geografica: 'Italia' })]);
+    expect(a.celleScartate).toBe(1);
+    expect(a.entrano[0].proposta.contenuto).not.toHaveProperty('dopo.responsabile');
+    expect(a.entrano[0].proposta.contenuto).toMatchObject({ dopo: { area: ['Italia'] } });
+  });
+
+  it('su un’uscita la qualifica ufficiale resta nella nota', async () => {
+    const a = await anteprima([
+      riga({ ruolo: 'DS', nome: 'Nicola', cognome: 'Redaelli', al: '2026-12-10', incarico_originale: 'Sporting Director' }),
+    ]);
+    expect(a.entrano[0].proposta.contenuto.tipo).toBe('uscita');
+    expect(a.entrano[0].proposta.nota).toContain('Nel file: Sporting Director');
+  });
+
+  it('per chi è già in carica l’import dice che non cambia i dati', async () => {
+    const a = await anteprima([riga({ ruolo: 'Presidente', nome: 'Roberto', cognome: 'Sormani', area_geografica: 'Italia' })]);
+    expect(a.presenti[0].motivo).toContain('non cambia i dati');
+  });
+
+  it('una data di verifica nel futuro va tra i dubbi', async () => {
+    const file = await leggiFile(fileDiProva('prova.csv', csvDaRighe([riga({ data_verifica: '2026-12-21' })])));
+    expect(preparaAnteprima(file, tabelle, [], '2026-12-20').dubbi[0].motivo).toBe('La data di verifica è nel futuro.');
+    expect(preparaAnteprima(file, tabelle, [], '2026-12-21').entrano).toHaveLength(1);
   });
 });

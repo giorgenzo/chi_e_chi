@@ -2,49 +2,22 @@
 // Regola di fondo: si riconosce solo ciò che corrisponde; il resto lo decide una persona.
 import { dataValida } from '../coda/contenuto';
 import type { RigheTabelle, Tabelle } from '../data/supabase/righe';
+import { ETICHETTE_RUOLO } from '../domain/etichetteRuolo';
 import { distanza } from '../lib/ricerca';
 import type { Cella } from './lettura';
 import { chiave } from './testo';
 
 // ---------------------------------------------------------------------------
-// Ruoli (specifica §4 e menu del modello, §9)
+// Ruoli (specifica §4 e menu dei modelli: le etichette stanno in domain/etichetteRuolo.ts)
 // ---------------------------------------------------------------------------
-
-const ETICHETTE_RUOLO: Record<string, string[]> = {
-  presidente: ['Presidente'],
-  'co-presidente': ['Co-presidente', 'Copresidente'],
-  patron: ['Patron'],
-  'direttore-generale': ['Direttore generale', 'DG'],
-  'amministratore-delegato': ['Amministratore delegato', 'AD', 'CEO', 'Amministratore delegato / CEO'],
-  'direttore-operativo': ['Direttore operativo'],
-  'direttore-sportivo': ['Direttore sportivo', 'DS'],
-  'scouting-prima-squadra': ['Responsabile scouting', 'Scouting', 'Capo scouting prima squadra', 'Scouting prima squadra'],
-  allenatore: ['Allenatore prima squadra', 'Allenatore 1ª squadra'],
-  'responsabile-settore-giovanile': ['Responsabile settore giovanile', 'Responsabile SG'],
-  'vice-responsabile-settore-giovanile': ['Vice responsabile SG', 'Vice responsabile settore giovanile'],
-  'coordinatore-settore-giovanile': ['Coordinatore settore giovanile'],
-  'capo-scouting': ['Capo scouting SG', 'Capo scouting settore giovanile'],
-  'scouting-settore-giovanile': [
-    'Scout Primavera', 'Scout U18/U17', 'Scout U16/U15', 'Scout U14/U13', 'Scouting attività di base',
-    'Scouting territoriale', 'Altri osservatori', 'Scouting settore giovanile',
-  ],
-  'allenatore-giovanile': [
-    'Allenatore Juniores Nazionale U19', 'Allenatore Primavera / U19', 'Allenatore Primavera / Juniores',
-    'Allenatore Primavera / Juniores U19', 'Allenatore Primavera',
-  ],
-  'allenatore-altra-squadra-giovanile': [
-    'Allenatore altra squadra giovanile', 'Allenatore U18', 'Allenatore U17', 'Allenatore U16', 'Allenatore U15',
-    'Allenatore U14', 'Allenatore U13',
-  ],
-};
 
 /** Le squadre seguite ammesse, dalla più alta. */
 export const QUALIFICHE = [
-  'Primavera', 'U19', 'U18', 'U17', 'U16', 'U15', 'U14', 'U13', 'Attività di base', 'Territoriale',
+  'Primavera', 'U23', 'U21', 'U20', 'U19', 'U18', 'U17', 'U16', 'U15', 'U14', 'U13', 'Attività di base', 'Territoriale',
 ];
 
 /** La squadra scritta dentro l'etichetta di uno scout o di un allenatore («Scout U18/U17» → «U18»). */
-const QUALIFICA_NEL_RUOLO = /^(?:scout|scouting|allenatore) (primavera|u1[3-9]|attivita di base|territoriale)\b/;
+const QUALIFICA_NEL_RUOLO = /^(?:scout|scouting|allenatore) (primavera|u1[3-9]|u2[013]|attivita di base|territoriale)\b/;
 
 /** La più alta tra le squadre scritte («U18/U17» → «U18»); `null` se una non è ammessa. */
 export function leggiQualifica(testo: string): string | null {
@@ -64,6 +37,23 @@ export function riconosciRuolo(testo: string): { ruoloId: string; qualifica?: st
   const squadra = QUALIFICA_NEL_RUOLO.exec(k)?.[1];
   const qualifica = squadra ? QUALIFICHE.find((q) => chiave(q) === squadra) : undefined;
   return { ruoloId, ...(qualifica ? { qualifica } : {}) };
+}
+
+// ---------------------------------------------------------------------------
+// Area geografica
+// ---------------------------------------------------------------------------
+
+const COME_ITALIA = new Set(['italia', 'italy', 'it']);
+
+/** «Italia, Spagna; italy» → Italia, Spagna. Separate da `,` `;` o `/`, senza doppioni. */
+export function leggiArea(testo: string): string[] {
+  const aree = new Map<string, string>();
+  for (const pezzo of testo.split(/[,;/]/)) {
+    const scritta = pezzo.replace(/\s+/g, ' ').trim();
+    const area = COME_ITALIA.has(chiave(scritta)) ? 'Italia' : scritta;
+    if (chiave(area) && !aree.has(chiave(area))) aree.set(chiave(area), area);
+  }
+  return [...aree.values()];
 }
 
 // ---------------------------------------------------------------------------

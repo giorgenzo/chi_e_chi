@@ -5,7 +5,8 @@
 import { stagioneDellaData, stagioneValida } from '../domain/stagioni';
 import { TIPI_CAMBIO } from '../domain/novita';
 import {
-  TIPI_FONTE, type AttendibilitaProposta, type ContenutoProposta, type FonteProposta, type PersonaProposta,
+  TIPI_FONTE, type AttendibilitaProposta, type CampiIncarico, type ContenutoProposta, type FonteProposta,
+  type PersonaProposta,
   type Proposta, type RigaProposta, type StatoProposta, type TipoFonteProposta, type TipoProposta,
 } from './tipi';
 
@@ -63,6 +64,17 @@ function leggiPersona(v: unknown, r: Raccolta): PersonaProposta {
   return { nome: nome ?? '', cognome: cognome ?? '', ...(nazionalita ? { nazionalita } : {}) };
 }
 
+/** Qualifica ufficiale, aree e responsabile: ciò che è vuoto non c'è. */
+function leggiCampi(dopo: Oggetto, r: Raccolta): CampiIncarico {
+  const dicitura = testo(dopo.dicitura);
+  const responsabile = testo(dopo.responsabile);
+  let area: string[] = [];
+  if (Array.isArray(dopo.area) && dopo.area.every((a) => typeof a === 'string')) {
+    area = [...new Set(dopo.area.flatMap((a) => testo(a) ?? []))];
+  } else if (dopo.area !== undefined && dopo.area !== null) r.errore('L’area geografica deve essere un elenco.');
+  return { ...(dicitura ? { dicitura } : {}), ...(area.length > 0 ? { area } : {}), ...(responsabile ? { responsabile } : {}) };
+}
+
 /** Il contenuto di un tipo, o i problemi. */
 export function leggiContenuto(tipo: TipoProposta, grezzo: unknown): { contenuto?: ContenutoProposta; problemi: string[] } {
   const r = new Raccolta();
@@ -83,7 +95,10 @@ export function leggiContenuto(tipo: TipoProposta, grezzo: unknown): { contenuto
     const qualifica = testo(dopo.qualifica);
     contenuto = {
       tipo, prima: null,
-      dopo: { persona, clubId, ruoloId, dalla, ...(inizio ? { inizio } : {}), ...(qualifica ? { qualifica } : {}) },
+      dopo: {
+        persona, clubId, ruoloId, dalla, ...(inizio ? { inizio } : {}), ...(qualifica ? { qualifica } : {}),
+        ...leggiCampi(dopo, r),
+      },
     };
   } else if (tipo === 'uscita') {
     const incaricoId = èOggetto(prima) ? r.testoObbligatorio(prima.incaricoId, 'l’incarico che finisce') : (r.errore('Manca l’incarico che finisce.'), '');
@@ -110,7 +125,7 @@ export function leggiContenuto(tipo: TipoProposta, grezzo: unknown): { contenuto
     const dalla = r.stagione(dopo.dalla, 'La stagione di inizio');
     const inizio = r.data(dopo.inizio, 'inizio');
     if (inizio && dalla && stagioneDellaData(inizio) !== dalla) r.errore('La data di inizio non cade nella stagione indicata.');
-    contenuto = { tipo, prima: { incaricoId }, dopo: { ruoloId, dalla, ...(inizio ? { inizio } : {}) } };
+    contenuto = { tipo, prima: { incaricoId }, dopo: { ruoloId, dalla, ...(inizio ? { inizio } : {}), ...leggiCampi(dopo, r) } };
   }
   return r.problemi.length > 0 ? { problemi: r.problemi } : { contenuto, problemi: [] };
 }
@@ -125,8 +140,10 @@ export function leggiFonte(grezza: unknown): { fonte?: FonteProposta; problemi: 
   if (!nome) problemi.push('La fonte non ha un nome.');
   const url = testo(grezza.url);
   if (tipo && tipo !== 'conferma-interna' && !url) problemi.push('La fonte non ha un indirizzo.');
+  const verificatoIl = testo(grezza.verificatoIl);
+  if (verificatoIl && !dataValida(verificatoIl)) problemi.push('La data di verifica non è valida.');
   if (problemi.length > 0 || !tipo || !nome) return { problemi };
-  return { fonte: { tipo, nome, ...(url ? { url } : {}) }, problemi: [] };
+  return { fonte: { tipo, nome, ...(url ? { url } : {}), ...(verificatoIl ? { verificatoIl } : {}) }, problemi: [] };
 }
 
 const STATI: StatoProposta[] = ['in-attesa', 'approvata', 'scartata'];

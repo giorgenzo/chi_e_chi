@@ -32,6 +32,8 @@ export interface RigheTabelle {
   incarichi: {
     id: string; persona_id: string; club_id: string; ruolo_id: string; dalla: Stagione; alla: Stagione | null;
     inizio: DataIso | null; fine: DataIso | null; qualifica: string | null;
+    /** Dalla migrazione 0005: prima le colonne non ci sono. */
+    dicitura?: string | null; area_competenza?: string[] | null; responsabile?: string | null;
     fonte_id: string; verificato_il: DataIso; attendibilita: Attendibilita;
   };
   ruoli_vacanti: {

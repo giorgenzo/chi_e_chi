@@ -1,17 +1,21 @@
 // Che cosa succederebbe importando: ogni riga del file finisce in una categoria, e quelle che entrano diventano
 // Proposte di cambio. Qui non si scrive niente. Regole: gestione/import/TEMPLATE-IMPORT.md (repository privato).
-import type { ContenutoProposta, FonteProposta, PersonaProposta, Proposta, PropostaNuova } from '../coda/tipi';
+import type {
+  CampiIncarico, ContenutoProposta, FonteProposta, PersonaProposta, Proposta, PropostaNuova,
+} from '../coda/tipi';
+import { dataRiferimentoDi } from '../data/supabase/dataRiferimento';
 import { stagioneCorrente } from '../data/supabase/mappe';
 import type { RigheTabelle, Tabelle } from '../data/supabase/righe';
 import { stagioneValida } from '../domain/stagioni';
 import { ErroreFile, type Colonna, type FileLetto, type RigaFile } from './lettura';
 import {
-  chiaveNome, indicePersone, leggiData, leggiNazionalita, leggiQualifica, riconosciRuolo, riconoscitoreClub,
+  chiaveNome, indicePersone, leggiArea, leggiData, leggiNazionalita, leggiQualifica, riconosciRuolo, riconoscitoreClub,
 } from './riconoscimento';
 import {
-  contenutiInAttesa, contesoInCoda, GIA_IN_CODA, haGiaUnUscita, inCarica, indirizzo, nomeRuoloNelClub, nomiNuoviInCoda,
-  occupante, piuNomi, PIU_NOMI, posto, POSTO_CONTESO_IN_CODA, preparaFonte, problemaDataVacante, siContendono,
-  stagioneDiInizio, stessaProposta, USCITA_CON_ALTRA_DATA, uscitaCheChiude, vaDAccordoConIncarico,
+  contenutiInAttesa, contesoInCoda, GIA_IN_CODA, haGiaUnUscita, inCarica, indirizzo, nomeInCarica, nomeRuoloNelClub,
+  nomiNuoviInCoda, occupante, piuNomi, PIU_NOMI, posto, POSTO_CONTESO_IN_CODA, preparaFonte, problemaDataVacante,
+  RESPONSABILE_NON_TROVATO, siContendono, stagioneDiInizio, stessaProposta, USCITA_CON_ALTRA_DATA, uscitaCheChiude,
+  vaDAccordoConIncarico,
 } from './regole';
 import { chiave, haRecapito } from './testo';
 
@@ -89,13 +93,14 @@ function profiloLinkedIn(testo: string): string | undefined {
     : undefined;
 }
 
-function preparaContesto(t: Tabelle) {
+function preparaContesto(t: Tabelle, oggi: string) {
   const stagione = stagioneCorrente(t.partecipazioni);
   const persone = new Map(t.persone.map((p) => [p.id, p]));
   const incarichi = new Map(t.incarichi.map((i) => [i.id, i]));
   const ruoli = new Map(t.ruoli.map((r) => [r.id, r]));
   return {
     t,
+    oggi,
     stagione,
     club: riconoscitoreClub(t, stagione),
     omonimi: indicePersone(t),
@@ -122,7 +127,7 @@ function esaminaRiga(riga: RigaFile, x: Contesto, scartaCella: () => void): Esit
     conRecapito.forEach(scartaCella);
     return fuori('scartate', `Riga ${riga.numero}`, 'C’è un’email o un numero di telefono dove non può stare.');
   }
-  for (const c of ['note', 'incarico_originale'] as const) {
+  for (const c of ['note', 'incarico_originale', 'area_geografica', 'responsabile_diretto'] as const) {
     if (haRecapito(leggi(c))) { delete celle[c]; scartaCella(); }
   }
   if (leggi('linkedin')) {
@@ -170,7 +175,6 @@ function esaminaRiga(riga: RigaFile, x: Contesto, scartaCella: () => void): Esit
     if (esitoFonte.recapito) scartaCella();
     return fuori(esitoFonte.recapito ? 'scartate' : 'dubbi', testo, esitoFonte.problema);
   }
-  const { fonte } = esitoFonte;
   // Un Vacante senza attendibilità la riceve in coda, dall'Admin: non si inventa.
   const attendibilita = leggi('attendibilita') ? ATTENDIBILITA.get(chiave(leggi('attendibilita'))) : 'da-verificare';
   if (!attendibilita) {
@@ -206,11 +210,18 @@ function esaminaRiga(riga: RigaFile, x: Contesto, scartaCella: () => void): Esit
   }
   const { dal, al } = date;
   if (dal && al && al < dal) return fuori('dubbi', descrizione, '«Al» viene prima di «Dal».');
+  if (date.data_verifica! > x.oggi) return fuori('dubbi', descrizione, 'La data di verifica è nel futuro.');
+  const fonte: FonteProposta = { ...esitoFonte.fonte, verificatoIl: date.data_verifica };
 
   // Squadra seguita: solo per i ruoli che la prevedono.
   let qualifica: string | undefined;
   const nota = [`Verificato il ${giorno(date.data_verifica!)}`];
-  if (leggi('incarico_originale')) nota.push(`Nel file: ${leggi('incarico_originale')}`);
+  const dicitura = leggi('incarico_originale');
+  const area = leggiArea(leggi('area_geografica'));
+  const responsabile = leggi('responsabile_diretto');
+  const campi: CampiIncarico = {
+    ...(dicitura ? { dicitura } : {}), ...(area.length > 0 ? { area } : {}), ...(responsabile ? { responsabile } : {}),
+  };
   if (leggi('linkedin')) nota.push(`LinkedIn: ${leggi('linkedin')}`);
   if (ruolo.con_qualifica) {
     const scritta = leggi('qualifica') ? leggiQualifica(leggi('qualifica')) : riconosciuto.qualifica;
@@ -231,6 +242,9 @@ function esaminaRiga(riga: RigaFile, x: Contesto, scartaCella: () => void): Esit
       verificatoIl: date.data_verifica!, nota,
     },
   });
+
+  // Uscite e Vacanti non hanno dove tenere la qualifica ufficiale: resta scritta nella nota.
+  if (dicitura && (stato === 'vacante' || al)) nota.push(`Nel file: ${dicitura}`);
 
   if (stato === 'vacante') {
     if (vacante) return fuori('presenti', descrizione, 'È già segnato Vacante.');
@@ -271,9 +285,13 @@ function esaminaRiga(riga: RigaFile, x: Contesto, scartaCella: () => void): Esit
 
   if (suoi.length > 0) {
     const [suo] = suoi;
+    const diversi = (dicitura && suo.dicitura !== dicitura) ||
+      (area.length > 0 && suo.area_competenza?.join() !== area.join()) || (responsabile && suo.responsabile !== responsabile);
     return fuori('presenti', descrizione, qualifica && suo.qualifica !== qualifica
       ? `È già in carica (in app ${suo.qualifica ?? 'senza squadra'}, nel file ${qualifica}): l’import non cambia i dati.`
-      : 'È già in carica.');
+      : diversi
+        ? 'È già in carica: l’import non cambia i dati (qualifica ufficiale, area e responsabile restano quelli in app).'
+        : 'È già in carica.');
   }
   if (omonimi.length > 1) {
     return fuori('dubbi', descrizione, `In app ci sono ${omonimi.length} persone con questo nome: non so quale sia.`);
@@ -299,7 +317,10 @@ function esaminaRiga(riga: RigaFile, x: Contesto, scartaCella: () => void): Esit
   return candidata(descrizione, {
     tipo: 'nuovo-incarico',
     prima: null,
-    dopo: { persona, clubId: club.id, ruoloId: ruolo.id, dalla, ...(dal ? { inizio: dal } : {}), ...(qualifica ? { qualifica } : {}) },
+    dopo: {
+      persona, clubId: club.id, ruoloId: ruolo.id, dalla, ...(dal ? { inizio: dal } : {}), ...(qualifica ? { qualifica } : {}),
+      ...campi,
+    },
   }, motivo);
 }
 
@@ -307,8 +328,33 @@ function esaminaRiga(riga: RigaFile, x: Contesto, scartaCella: () => void): Esit
 // Tutto il file
 // ---------------------------------------------------------------------------
 
-export function preparaAnteprima(file: FileLetto, tabelle: Tabelle, proposte: Proposta[]): Anteprima {
-  const x = preparaContesto(tabelle);
+/** Le persone nominate nel file, club per club («club|nome cognome»): servono a riconoscere i responsabili. */
+function nominatiNelFile(file: FileLetto, x: Contesto): Set<string> {
+  const nominati = new Set<string>();
+  for (const { celle } of file.righe) {
+    const leggi = (c: Colonna) => String(celle[c] ?? '');
+    const club = x.club(leggi('club'), leggi('competizione'), leggi('girone'));
+    if ('id' in club) nominati.add(`${club.id}|${chiave(`${leggi('nome')} ${leggi('cognome')}`)}`);
+  }
+  return nominati;
+}
+
+/** Il responsabile scritto non si trova: si avvisa, senza fermare niente (in app resterà solo il nome). */
+function avvisaResponsabili(candidate: Candidata[], file: FileLetto, x: Contesto) {
+  const nelFile = nominatiNelFile(file, x);
+  for (const { contenuto, motivo } of candidate) {
+    if (contenuto.tipo !== 'nuovo-incarico' || !contenuto.dopo.responsabile) continue;
+    const { clubId, responsabile } = contenuto.dopo;
+    if (nelFile.has(`${clubId}|${chiave(responsabile)}`) || nomeInCarica(x.t, x.stagione, clubId, responsabile)) continue;
+    motivo.push(RESPONSABILE_NON_TROVATO(responsabile));
+  }
+}
+
+export function preparaAnteprima(
+  file: FileLetto, tabelle: Tabelle, proposte: Proposta[],
+  oggi = dataRiferimentoDi({ data_riferimento: null }, new Date()),
+): Anteprima {
+  const x = preparaContesto(tabelle, oggi);
   const stagioni = new Set(file.righe.map((r) => String(r.celle.stagione ?? '')).filter(stagioneValida));
   if (stagioni.size > 1) {
     throw new ErroreFile(`Nel file ci sono più stagioni (${[...stagioni].sort().join(', ')}): ne serve una sola per file.`);
@@ -391,6 +437,8 @@ export function preparaAnteprima(file: FileLetto, tabelle: Tabelle, proposte: Pr
     c.contenuto = { ...c.contenuto, prima: {} };
     c.motivo = [`Approva prima l’uscita (${uscite.find((u) => u.contenuto === chiude)!.dove}).`];
   }
+
+  avvisaResponsabili(candidate, file, x);
 
   a.entrano = candidate.map((c) => ({
     riga: c.riga,

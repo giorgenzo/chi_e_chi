@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { nomeCompleto } from '../domain/etichette';
 import { ricavaCambi } from '../domain/novita';
 import { costruisciOrganigramma } from '../domain/organigramma';
+import { leggiContenuto, leggiFonte } from './contenuto';
 import { applicaProposta, type Catalogo } from './applica';
 import { catalogoDiProva, indiceDelCatalogo, proposta } from './catalogoDiProva';
 import { CodaInMemoria } from './codaInMemoria';
@@ -326,5 +327,35 @@ describe('dopo l’approvazione Novità mostra il Cambio (i Cambi non sono una t
     expect(postoNellOrganigramma(c.catalogo, 'y', 'direttore-generale')).toBe('vacante');
     await c.approva('p1');
     expect(postoNellOrganigramma(c.catalogo, 'y', 'direttore-generale')).toBe('Nina Zeta');
+  });
+});
+
+describe('data di verifica e campi facoltativi', () => {
+  const nuovo = proposta('n', {
+    tipo: 'nuovo-incarico', prima: null,
+    dopo: {
+      persona: { id: 'a' }, clubId: 'y', ruoloId: 'direttore-generale', dalla: '2026-27',
+      dicitura: 'General Manager', area: ['Italia'], responsabile: 'Bruno Beta',
+    },
+  }, { fonte: { tipo: 'comunicato', nome: 'Comunicato del club', url: 'club.example/c', verificatoIl: '2026-11-28' } });
+  const genera = (k: string) => `${k}-nuovo`;
+
+  it('la data è quella della fonte e i campi restano sull’incarico', () => {
+    const c = applicaProposta(catalogoDiProva(), nuovo, '2026-12-20', genera);
+    expect(c.incarichi.at(-1)).toMatchObject(
+      { verificatoIl: '2026-11-28', dicitura: 'General Manager', area: ['Italia'], responsabile: 'Bruno Beta' });
+    expect(c.fonti.at(-1)).not.toHaveProperty('verificatoIl');
+  });
+
+  it('una data di verifica nel futuro si rifiuta', () => {
+    expect(() => applicaProposta(catalogoDiProva(), nuovo, '2026-11-27', genera)).toThrow('nel futuro');
+  });
+
+  it('la coda legge i tre campi e la data, e rifiuta forme sbagliate', () => {
+    expect(leggiContenuto('nuovo-incarico', nuovo.contenuto).contenuto).toEqual(nuovo.contenuto);
+    expect(leggiFonte(nuovo.fonte).fonte).toEqual(nuovo.fonte);
+    expect(leggiFonte({ ...nuovo.fonte, verificatoIl: '28/11/2026' }).problemi).toEqual(['La data di verifica non è valida.']);
+    const sbagliato = { prima: null, dopo: { ...nuovo.contenuto!.dopo, area: 'Italia' } };
+    expect(leggiContenuto('nuovo-incarico', sbagliato).problemi).toEqual(['L’area geografica deve essere un elenco.']);
   });
 });

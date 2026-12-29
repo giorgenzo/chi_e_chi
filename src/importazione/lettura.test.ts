@@ -51,8 +51,8 @@ describe('csv', () => {
   it('le intestazioni valgono in forma tecnica o del modello, senza badare a maiuscole e accenti', async () => {
     const delModello = [
       'STAGIONE', 'Competizione', 'girone', 'Club', 'Ruolo', 'Stato', 'Nome', 'Cognome', 'attendibilita', 'Fonte (link)',
-      'Tipo Fonte', 'Data verifica', 'Squadra seguita', 'Incarico come scritto dalla fonte', 'Dal', 'Al', 'NAZIONALITA',
-      'LinkedIn', 'Note',
+      'Tipo Fonte', 'Data verifica', 'Squadra seguita', 'Incarico come scritto dalla fonte', 'Area geografica',
+      'Responsabile diretto', 'Dal', 'Al', 'NAZIONALITA', 'LinkedIn', 'Note',
     ];
     const valori = COLONNE.map((c) => riga({ qualifica: 'U17', nazionalita: 'IT' })[c] ?? '');
     const a = await leggiFile(fileDiProva('a.csv', csv(COLONNE, [valori])));

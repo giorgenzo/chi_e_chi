@@ -211,6 +211,12 @@ export interface Incarico extends DatoVerificato {
    * Squadra giovanile seguita ("U17"), in testo secondario accanto al nome. Solo nei ruoli `conQualifica`.
    */
   qualifica?: string;
+  /** Qualifica ufficiale, come la scrive il club nella sua lingua. */
+  dicitura?: string;
+  /** Aree geografiche di competenza. Assente = vale quella predefinita del Ruolo, se c'è. */
+  area?: string[];
+  /** Responsabile diretto: nome e cognome come scritti. Il collegamento alla Persona si ricava leggendo. */
+  responsabile?: string;
 }
 
 /** Ruolo certamente scoperto in un Club, con la Fonte che lo dice (stato deciso dal committente l'11/12/2026). */

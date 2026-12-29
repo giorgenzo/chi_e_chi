@@ -16,9 +16,11 @@ const tabelle = righeDaiJson();
 const catalogo = (coda: Proposta[] = []) => preparaCatalogo(tabelle, coda);
 const x = catalogo();
 
+/** «Oggi» fisso: la data di verifica parte da qui. */
+const OGGI = '2026-12-23';
 const FONTE: Partial<Bozza> = { fonteTipo: 'comunicato', fonteUrl: 'https://www.club-esempio.it/nota', attendibilita: 'alta' };
-const bozza = (b: Partial<Bozza>): Bozza => ({ ...bozzaVuota(), ...FONTE, ...b });
-const controlla = (b: Partial<Bozza>, coda: Proposta[] = []) => valuta(bozza(b), catalogo(coda));
+const bozza = (b: Partial<Bozza>): Bozza => ({ ...bozzaVuota(OGGI), ...FONTE, ...b });
+const controlla = (b: Partial<Bozza>, coda: Proposta[] = []) => valuta(bozza(b), catalogo(coda), OGGI);
 
 const inAttesa = (p: PropostaNuova): Proposta =>
   ({ ...p, id: 'q', tipo: p.contenuto.tipo, stato: 'in-attesa', problemi: [], creataDa: 'u', creataIl: '2026-12-23T00:00:00Z' });
@@ -58,7 +60,7 @@ describe('una proposta per tipo', () => {
           clubId: 'atalanta', ruoloId: 'direttore-generale', dalla: '2026-27',
         },
       },
-      fonte: { tipo: 'comunicato', nome: 'club-esempio.it', url: 'https://www.club-esempio.it/nota' },
+      fonte: { tipo: 'comunicato', nome: 'club-esempio.it', url: 'https://www.club-esempio.it/nota', verificatoIl: OGGI },
       attendibilita: 'alta',
       nota: NOTA_A_MANO,
     });
@@ -174,7 +176,7 @@ describe('fonte', () => {
   it('senza indirizzo vale solo la conferma interna', () => {
     expect(controlla({ ...NUOVO, fonteUrl: '' }).esiti.fonte.manca).toEqual(['l’indirizzo della fonte']);
     expect(controlla({ ...NUOVO, fonteTipo: 'conferma-interna', fonteUrl: '' }).proposta?.fonte)
-      .toEqual({ tipo: 'conferma-interna', nome: 'Conferma interna del team' });
+      .toEqual({ tipo: 'conferma-interna', nome: 'Conferma interna del team', verificatoIl: OGGI });
   });
 
   it('tipo e attendibilità obbligatori; l’indirizzo dev’essere completo', () => {
@@ -233,7 +235,7 @@ describe('date', () => {
       ...tabelle,
       incarichi: tabelle.incarichi.map((i) => (i.id === 'inc-0105' ? { ...i, dalla: '2026-27', inizio: null } : i)),
     };
-    const v = valuta(bozza({ ...CAMBIO, data: '' }), preparaCatalogo(t, []));
+    const v = valuta(bozza({ ...CAMBIO, data: '' }), preparaCatalogo(t, []), OGGI);
     expect(v.esiti.date.manca).toEqual([SERVE_LA_DATA_DEL_CAMBIO]);
   });
 });
@@ -280,5 +282,35 @@ describe('cosa offre il catalogo', () => {
   it('il vacante ha un passo in meno: non c’è una persona', () => {
     expect(passiPer('ruolo-vacante')).toEqual(['tipo', 'dove', 'date', 'fonte', 'riepilogo']);
     expect(passiPer('uscita')).toEqual(['tipo', 'dove', 'persona', 'date', 'fonte', 'riepilogo']);
+  });
+});
+
+describe('data di verifica e campi facoltativi', () => {
+  it('parte da oggi, si può cambiare, non può mancare né stare nel futuro', () => {
+    expect(bozzaVuota(OGGI).verificatoIl).toBe(OGGI);
+    expect(controlla({ ...NUOVO, verificatoIl: '2026-12-01' }).proposta?.fonte.verificatoIl).toBe('2026-12-01');
+    expect(controlla({ ...NUOVO, verificatoIl: '' }).esiti.fonte.manca).toEqual(['la data di verifica']);
+    expect(blocchi(controlla({ ...NUOVO, verificatoIl: '2026-12-24' }), 'fonte')).toEqual(['La data di verifica è nel futuro.']);
+  });
+
+  it('qualifica ufficiale, area e responsabile entrano nella proposta, puliti', () => {
+    const v = controlla({ ...NUOVO, dicitura: '  General   Manager ', area: 'IT, Spagna', responsabile: 'Roberto Sormani' });
+    expect(v.proposta?.contenuto).toMatchObject({
+      dopo: { dicitura: 'General Manager', area: ['Italia', 'Spagna'], responsabile: 'Roberto Sormani' },
+    });
+    expect(v.esiti.persona.avvisi).toEqual([]);
+    const creato = approva(v.proposta!).incarichi.at(-1)!;
+    expect(creato).toMatchObject({ dicitura: 'General Manager', area: ['Italia', 'Spagna'], verificatoIl: OGGI });
+  });
+
+  it('valgono anche nel cambio di ruolo', () => {
+    expect(controlla({ ...CAMBIO, dicitura: 'COO' }).proposta?.contenuto).toMatchObject({ dopo: { dicitura: 'COO' } });
+  });
+
+  it('un responsabile che non è nel club si avvisa senza fermare; un recapito blocca', () => {
+    const v = controlla({ ...NUOVO, responsabile: 'Nessuno Inventato' });
+    expect(v.esiti.persona.avvisi.join()).toContain('Nessuno Inventato');
+    expect(v.proposta).toBeDefined();
+    expect(blocchi(controlla({ ...NUOVO, responsabile: ['333', '1234567'].join(' ') }), 'persona')).toEqual([RECAPITO]);
   });
 });
