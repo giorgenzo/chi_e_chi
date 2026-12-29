@@ -12,10 +12,12 @@ import { IndicatorePersone } from './IndicatorePersone';
  * Stato senza nome: solo "Vacante" (con la sua fonte). Un ruolo senza dati non ha riga.
  * Con altre persone nello stesso ruolo, accanto alla riga c'è l'indicatore che apre l'elenco (`altri`).
  * Accanto al nome, in testo secondario, l'eventuale squadra seguita ("U17").
+ * Sotto il nome, per chi li ha: qualifica ufficiale, "Segue: …" e "Risponde a: …". Se il responsabile è collegato,
+ * "Risponde a" è un tasto a sé (sotto, mai dentro quello della riga) che ne apre il profilo.
  * Sotto il nome, se la fonte riporta la data di inizio nella stagione: "In carica dal GG/MM/AAAA".
  * Cosa apre il tocco lo decide chi la usa (Profilo o pannello Fonte): `apre` serve al testo accessibile.
  */
-export function RigaPersona({ ruolo, contenuto, onApri, apre = 'fonte', id, altri }: {
+export function RigaPersona({ ruolo, contenuto, onApri, apre = 'fonte', id, altri, onResponsabile }: {
   /** Nome del ruolo a schermo: "Allenatore Primavera". */
   ruolo: string;
   contenuto: ContenutoRiga;
@@ -27,18 +29,34 @@ export function RigaPersona({ ruolo, contenuto, onApri, apre = 'fonte', id, altr
   id?: string;
   /** Persone in più nello stesso ruolo: quante sono e come aprire l'elenco completo. */
   altri?: { quanti: number; onApri: () => void };
+  /** Tocco su "Risponde a", quando il responsabile è una persona dell'app. */
+  onResponsabile?: (personaId: string) => void;
 }) {
+  const capo = contenuto.tipo === 'nome' ? contenuto.voce.dettagli?.responsabile : undefined;
+  const collegato = capo?.personaId && onApri && onResponsabile ? { nome: capo.nome, id: capo.personaId } : undefined;
   const corpo = (
     <span className="corpo">
       <span className="ruolo">{ruolo}</span>
-      <Contenuto c={contenuto} />
+      <Contenuto c={contenuto} collegato={!!collegato} />
     </span>
   );
 
   if (!onApri) {
     return <div className={`riga ${contenuto.tipo}`} id={id}>{corpo}</div>;
   }
-  const etichetta = `${ruolo}: ${testoAccessibile(contenuto)}. ${apre === 'profilo' ? 'Apri il profilo' : 'Apri la fonte'}`;
+  const etichetta =
+    `${ruolo}: ${testoAccessibile(contenuto, !!collegato)}. ${apre === 'profilo' ? 'Apri il profilo' : 'Apri la fonte'}`;
+  if (collegato) {
+    return (
+      <div className={`riga con-risponde ${contenuto.tipo}`} id={id}>
+        <div className="sopra">
+          <button type="button" className="apri" onClick={onApri} aria-label={etichetta}>{corpo}</button>
+          {altri && <IndicatorePersone ruolo={ruolo} quanti={altri.quanti} onApri={altri.onApri} />}
+        </div>
+        <TastoRisponde nome={collegato.nome} onApri={() => onResponsabile!(collegato.id)} />
+      </div>
+    );
+  }
   if (altri) {
     // Due tasti affiancati (mai uno dentro l'altro): il nome apre il profilo (o la fonte), l'indicatore l'elenco.
     return (
@@ -51,6 +69,15 @@ export function RigaPersona({ ruolo, contenuto, onApri, apre = 'fonte', id, altr
   return (
     <button type="button" className={`riga tocco ${contenuto.tipo}`} id={id} onClick={onApri} aria-label={etichetta}>
       {corpo}
+    </button>
+  );
+}
+
+/** "Risponde a: Nome Cognome", che apre il profilo del responsabile. */
+export function TastoRisponde({ nome, onApri }: { nome: string; onApri: () => void }) {
+  return (
+    <button type="button" className="risponde" onClick={onApri} aria-label={`Risponde a ${nome}. Apri il profilo`}>
+      Risponde a: <span className="collegato">{nome}</span>
     </button>
   );
 }
@@ -84,7 +111,7 @@ export function RigaPrecedente({ ruolo, voce, onApri }: {
   );
 }
 
-function Contenuto({ c }: { c: ContenutoRiga }) {
+function Contenuto({ c, collegato }: { c: ContenutoRiga; collegato: boolean }) {
   switch (c.tipo) {
     case 'nome':
       return (
@@ -94,7 +121,12 @@ function Contenuto({ c }: { c: ContenutoRiga }) {
             {c.voce.incarico.qualifica && <><span className="qualifica">· {c.voce.incarico.qualifica}</span>{' '}</>}
             <EtichettaAttendibilita attendibilita={c.voce.incarico.attendibilita} />
           </span>
+          {c.voce.dettagli?.dicitura && <span className="dettaglio ufficiale">{c.voce.dettagli.dicitura}</span>}
           {c.voce.inCaricoDal && <span className="dettaglio">In carica dal {dataEstesa(c.voce.inCaricoDal)}</span>}
+          {c.voce.dettagli?.area && <span className="dettaglio">Segue: {c.voce.dettagli.area.join(', ')}</span>}
+          {c.voce.dettagli?.responsabile && !collegato && (
+            <span className="dettaglio">Risponde a: {c.voce.dettagli.responsabile.nome}</span>
+          )}
         </>
       );
     case 'discordanti':
@@ -119,9 +151,15 @@ function Contenuto({ c }: { c: ContenutoRiga }) {
   }
 }
 
-function testoAccessibile(c: ContenutoRiga): string {
+function testoAccessibile(c: ContenutoRiga, collegato: boolean): string {
   switch (c.tipo) {
-    case 'nome': return c.voce.incarico.qualifica ? `${nomeCompleto(c.voce.persona)}, ${c.voce.incarico.qualifica}` : nomeCompleto(c.voce.persona);
+    case 'nome': {
+      const d = c.voce.dettagli;
+      return [
+        nomeCompleto(c.voce.persona), c.voce.incarico.qualifica, d?.dicitura, d?.area && `Segue: ${d.area.join(', ')}`,
+        !collegato && d?.responsabile && `Risponde a: ${d.responsabile.nome}`,
+      ].filter(Boolean).join(', ');
+    }
     case 'discordanti': return `fonti discordanti tra ${c.voci.map((v) => nomeCompleto(v.persona)).join(' e ')}`;
     case 'vacante': return 'vacante';
   }

@@ -1,5 +1,5 @@
--- Test della funzione `approva_proposta` (0004_approvazione.sql). Si esegue dal connettore come `postgres`,
--- tutto insieme, dopo le migrazioni 0001-0004. Crea dati di prova, finisce con rollback e non lascia niente.
+-- Test della funzione `approva_proposta` (0004_approvazione.sql, ridefinita in 0005_ruoli_e_campi.sql). Si esegue dal connettore come `postgres`,
+-- tutto insieme, dopo le migrazioni 0001-0005. Crea dati di prova, finisce con rollback e non lascia niente.
 -- Se qualcosa non torna si ferma con un errore «APPROVAZIONE …»; se va tutto bene l'ultima riga lo dice.
 -- Funziona con o senza la semina (usa solo dati propri, in due organizzazioni di prova).
 
@@ -55,7 +55,10 @@ values
   -- i5: ruolo occupato in c3
   ('prova-a', 'i5', 'p2', 'c3', 'prova-singolo', '2026-27', null, null, null, 'f1', date '2026-12-01', 'alta'),
   -- i6: ruolo concluso da tempo in c3 (non occupa il ruolo)
-  ('prova-a', 'i6', 'p4', 'c3', 'prova-altro', '2023-24', '2024-25', null, null, 'f1', date '2026-12-01', 'alta');
+  ('prova-a', 'i6', 'p4', 'c3', 'prova-altro', '2023-24', '2024-25', null, null, 'f1', date '2026-12-01', 'alta'),
+  -- i7: cambio di ruolo con i campi nuovi; i8: uscita con la data di verifica della fonte
+  ('prova-a', 'i7', 'p1', 'c3', 'prova-multiplo', '2026-27', null, null, null, 'f1', date '2026-12-01', 'alta'),
+  ('prova-a', 'i8', 'p3', 'c3', 'prova-multiplo', '2026-27', null, null, null, 'f1', date '2026-12-01', 'alta');
 insert into public.ruoli_vacanti (organizzazione_id, id, club_id, ruolo_id, stagione, fonte_id, verificato_il)
 values ('prova-a', 'v1', 'c1', 'prova-singolo', '2026-27', 'f1', date '2026-12-01');
 
@@ -142,6 +145,50 @@ insert into public.proposte (organizzazione_id, id, tipo, contenuto, fonte, atte
     'alta', '00000000-0000-4000-8000-00000000000a'),
   ('prova-a', '00000000-0000-4000-8000-00000000020c', 'cambio-ruolo',     -- al ruolo occupato di c3 (i5)
     '{"prima": {"incaricoId": "i2"}, "dopo": {"ruoloId": "prova-singolo", "dalla": "2026-27", "inizio": "2026-10-15"}}',
+    '{"tipo": "conferma-interna", "nome": "Conferma interna del team"}',
+    'alta', '00000000-0000-4000-8000-00000000000a'),
+  -- Con i campi nuovi e la data di verifica della fonte (0005)
+  ('prova-a', '00000000-0000-4000-8000-000000000108', 'nuovo-incarico',
+    '{"prima": null, "dopo": {"persona": {"id": "p1"}, "clubId": "c2", "ruoloId": "prova-multiplo", "dalla": "2026-27",
+      "dicitura": "  Head of Recruitment ", "area": ["Italia", " Spagna ", "Italia", " "], "responsabile": " Aldo Alfa "}}',
+    '{"tipo": "conferma-interna", "nome": "Conferma interna del team", "verificatoIl": "2026-11-28"}',
+    'alta', '00000000-0000-4000-8000-00000000000a'),
+  ('prova-a', '00000000-0000-4000-8000-000000000109', 'cambio-ruolo',
+    '{"prima": {"incaricoId": "i7"}, "dopo": {"ruoloId": "prova-quarto", "dalla": "2026-27", "inizio": "2026-10-20",
+      "dicitura": "Technical Director", "area": ["Europa"], "responsabile": "Bruno Beta"}}',
+    '{"tipo": "conferma-interna", "nome": "Conferma interna del team", "verificatoIl": "2026-11-29"}',
+    'alta', '00000000-0000-4000-8000-00000000000a'),
+  ('prova-a', '00000000-0000-4000-8000-00000000010a', 'uscita',
+    '{"prima": {"incaricoId": "i8"}, "dopo": {"fine": "2026-11-01"}}',
+    '{"tipo": "conferma-interna", "nome": "Conferma interna del team", "verificatoIl": "2026-11-30"}',
+    'alta', '00000000-0000-4000-8000-00000000000a'),
+  ('prova-a', '00000000-0000-4000-8000-00000000010b', 'ruolo-vacante',
+    '{"prima": {}, "dopo": {"clubId": "c2", "ruoloId": "prova-singolo", "stagione": "2026-27"}}',
+    '{"tipo": "conferma-interna", "nome": "Conferma interna del team", "verificatoIl": "2026-12-02"}',
+    'alta', '00000000-0000-4000-8000-00000000000a'),
+  ('prova-a', '00000000-0000-4000-8000-00000000010c', 'nuovo-incarico',   -- campi vuoti
+    '{"prima": null, "dopo": {"persona": {"id": "p4"}, "clubId": "c2", "ruoloId": "prova-multiplo", "dalla": "2026-27", "dicitura": "  ", "area": [""], "responsabile": ""}}',
+    '{"tipo": "conferma-interna", "nome": "Conferma interna del team", "verificatoIl": ""}',
+    'alta', '00000000-0000-4000-8000-00000000000a'),
+  -- Da rifiutare per i campi nuovi
+  ('prova-a', '00000000-0000-4000-8000-000000000210', 'nuovo-incarico',   -- verifica nel futuro
+    '{"prima": null, "dopo": {"persona": {"id": "p1"}, "clubId": "c2", "ruoloId": "prova-multiplo", "dalla": "2026-27"}}',
+    '{"tipo": "conferma-interna", "nome": "Conferma interna del team", "verificatoIl": "2999-01-01"}',
+    'alta', '00000000-0000-4000-8000-00000000000a'),
+  ('prova-a', '00000000-0000-4000-8000-000000000211', 'nuovo-incarico',   -- giorno che non esiste
+    '{"prima": null, "dopo": {"persona": {"id": "p1"}, "clubId": "c2", "ruoloId": "prova-multiplo", "dalla": "2026-27"}}',
+    '{"tipo": "conferma-interna", "nome": "Conferma interna del team", "verificatoIl": "2026-02-30"}',
+    'alta', '00000000-0000-4000-8000-00000000000a'),
+  ('prova-a', '00000000-0000-4000-8000-000000000212', 'nuovo-incarico',   -- formato sbagliato
+    '{"prima": null, "dopo": {"persona": {"id": "p1"}, "clubId": "c2", "ruoloId": "prova-multiplo", "dalla": "2026-27"}}',
+    '{"tipo": "conferma-interna", "nome": "Conferma interna del team", "verificatoIl": "01/12/2026"}',
+    'alta', '00000000-0000-4000-8000-00000000000a'),
+  ('prova-a', '00000000-0000-4000-8000-000000000213', 'nuovo-incarico',   -- area non in elenco
+    '{"prima": null, "dopo": {"persona": {"id": "p1"}, "clubId": "c2", "ruoloId": "prova-multiplo", "dalla": "2026-27", "area": "Italia"}}',
+    '{"tipo": "conferma-interna", "nome": "Conferma interna del team"}',
+    'alta', '00000000-0000-4000-8000-00000000000a'),
+  ('prova-a', '00000000-0000-4000-8000-000000000214', 'nuovo-incarico',   -- area con un numero
+    '{"prima": null, "dopo": {"persona": {"id": "p1"}, "clubId": "c2", "ruoloId": "prova-multiplo", "dalla": "2026-27", "area": ["Italia", 3]}}',
     '{"tipo": "conferma-interna", "nome": "Conferma interna del team"}',
     'alta', '00000000-0000-4000-8000-00000000000a'),
   -- Di B
@@ -317,6 +364,11 @@ begin
   perform pg_temp.rifiutata_admin('incarico già concluso', '00000000-0000-4000-8000-00000000020a', 'incarico-gia-concluso');
   perform pg_temp.rifiutata_admin('club inesistente', '00000000-0000-4000-8000-00000000020b', 'club-non-trovato');
   perform pg_temp.rifiutata_admin('cambio verso ruolo occupato', '00000000-0000-4000-8000-00000000020c', 'ruolo-occupato');
+  perform pg_temp.rifiutata_admin('verifica nel futuro', '00000000-0000-4000-8000-000000000210', 'contenuto-non-valido');
+  perform pg_temp.rifiutata_admin('verifica in un giorno che non esiste', '00000000-0000-4000-8000-000000000211', 'contenuto-non-valido');
+  perform pg_temp.rifiutata_admin('verifica in un altro formato', '00000000-0000-4000-8000-000000000212', 'contenuto-non-valido');
+  perform pg_temp.rifiutata_admin('area non in elenco', '00000000-0000-4000-8000-000000000213', 'contenuto-non-valido');
+  perform pg_temp.rifiutata_admin('area con un numero', '00000000-0000-4000-8000-000000000214', 'contenuto-non-valido');
   perform pg_temp.rifiutata_admin('proposta inesistente', '00000000-0000-4000-8000-0000000009ff', 'proposta-non-trovata');
   if pg_temp.fotografia() <> prima then raise exception 'APPROVAZIONE: un rifiuto ha lasciato scritture parziali'; end if;
   perform pg_temp.attese('rifiuti', $q$select 1 from public.proposte where organizzazione_id = 'prova-a' and stato <> 'in-attesa'$q$, 0);
@@ -424,17 +476,74 @@ select pg_temp.attese('5 nuovo senza data',
      and ruolo_id = 'prova-altro' and dalla = '2026-27' and alla is null and inizio is null and fine is null$q$, 1);
 
 -- ---------------------------------------------------------------------------
+-- 6. Data di verifica della fonte e campi nuovi (0005)
+-- ---------------------------------------------------------------------------
+
+select pg_temp.approva_admin('00000000-0000-4000-8000-000000000108');
+select pg_temp.attese('6 nuovo incarico con i campi nuovi',
+  $q$select 1 from public.incarichi where organizzazione_id = 'prova-a' and persona_id = 'p1' and club_id = 'c2'
+     and ruolo_id = 'prova-multiplo' and dicitura = 'Head of Recruitment' and area_competenza = array['Italia', 'Spagna']
+     and responsabile = 'Aldo Alfa' and verificato_il = date '2026-11-28'$q$, 1);
+
+select pg_temp.approva_admin('00000000-0000-4000-8000-000000000109');
+select pg_temp.attese('6 cambio di ruolo: il nuovo',
+  $q$select 1 from public.incarichi where organizzazione_id = 'prova-a' and persona_id = 'p1' and club_id = 'c3'
+     and ruolo_id = 'prova-quarto' and dicitura = 'Technical Director' and area_competenza = array['Europa']
+     and responsabile = 'Bruno Beta' and verificato_il = date '2026-11-29'$q$, 1);
+select pg_temp.attese('6 cambio di ruolo: il vecchio',
+  $q$select 1 from public.incarichi where organizzazione_id = 'prova-a' and id = 'i7' and fine = date '2026-10-20'
+     and verificato_il = date '2026-11-29' and dicitura is null$q$, 1);
+
+select pg_temp.approva_admin('00000000-0000-4000-8000-00000000010a');
+select pg_temp.attese('6 uscita',
+  $q$select 1 from public.incarichi where organizzazione_id = 'prova-a' and id = 'i8' and fine = date '2026-11-01'
+     and verificato_il = date '2026-11-30'$q$, 1);
+
+select pg_temp.approva_admin('00000000-0000-4000-8000-00000000010b');
+select pg_temp.attese('6 vacante',
+  $q$select 1 from public.ruoli_vacanti where organizzazione_id = 'prova-a' and club_id = 'c2' and ruolo_id = 'prova-singolo'
+     and stagione = '2026-27' and verificato_il = date '2026-12-02'$q$, 1);
+
+select pg_temp.approva_admin('00000000-0000-4000-8000-00000000010c');
+select pg_temp.attese('6 campi vuoti: niente stringhe vuote, data di oggi',
+  $q$select 1 from public.incarichi where organizzazione_id = 'prova-a' and persona_id = 'p4' and club_id = 'c2'
+     and ruolo_id = 'prova-multiplo' and dicitura is null and area_competenza is null and responsabile is null
+     and verificato_il = current_date$q$, 1);
+
+-- Le colonne non accettano stringhe vuote nemmeno scrivendo a mano.
+do $$
+declare
+  modifica text;
+begin
+  foreach modifica in array array[
+    $q$update public.incarichi set dicitura = ' ' where organizzazione_id = 'prova-a' and id = 'i1'$q$,
+    $q$update public.incarichi set responsabile = '' where organizzazione_id = 'prova-a' and id = 'i1'$q$,
+    $q$update public.incarichi set area_competenza = '{}' where organizzazione_id = 'prova-a' and id = 'i1'$q$,
+    $q$update public.incarichi set area_competenza = array[''] where organizzazione_id = 'prova-a' and id = 'i1'$q$,
+    $q$update public.incarichi set area_competenza = array[null]::text[] where organizzazione_id = 'prova-a' and id = 'i1'$q$,
+    $q$update public.ruoli set area_predefinita = '' where id = 'prova-singolo'$q$
+  ] loop
+    begin
+      execute modifica;
+      raise exception 'APPROVAZIONE struttura: accettato un valore vuoto (%)', modifica;
+    exception when check_violation then null;
+    end;
+  end loop;
+end
+$$;
+
+-- ---------------------------------------------------------------------------
 -- Registro, isolamento e conteggio finale
 -- ---------------------------------------------------------------------------
 
 select pg_temp.attese('registro: una riga per approvazione',
-  $q$select 1 from public.registro_azioni where azione = 'proposta-approvata' and organizzazione_id = 'prova-a'$q$, 7);
+  $q$select 1 from public.registro_azioni where azione = 'proposta-approvata' and organizzazione_id = 'prova-a'$q$, 12);
 select pg_temp.attese('B intatta',
   $q$select 1 from public.incarichi where organizzazione_id = 'prova-b'$q$, 0);
 select pg_temp.attese('proposta di B intatta',
   $q$select 1 from public.proposte where organizzazione_id = 'prova-b' and stato = 'in-attesa'$q$, 1);
 select pg_temp.attese('proposte rifiutate ancora in attesa',
-  $q$select 1 from public.proposte where organizzazione_id = 'prova-a' and stato = 'in-attesa'$q$, 12);
+  $q$select 1 from public.proposte where organizzazione_id = 'prova-a' and stato = 'in-attesa'$q$, 17);
 
 rollback;
 

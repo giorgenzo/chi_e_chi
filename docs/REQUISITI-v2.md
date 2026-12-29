@@ -56,7 +56,7 @@ Deciso dal committente l'11/12/2026. Si mostrano, **solo quando la fonte li ripo
 - in prima squadra: **Direttore generale**, **Amministratore delegato** (se distinto dal presidente), **Direttore operativo**; **patron** e **co-presidenti**, ruoli propri nella riga del presidente;
 - nel settore giovanile: **Coordinatore** e **Capo scouting**.
 
-Restano **fuori** gli altri ruoli (per esempio Responsabile area tecnica). **Ancora aperto**: se e come si estende l'elenco, e il nome della sezione ("Altri dirigenti" è provvisorio): si decide dopo lo studio delle fonti.
+**Estensione del 29/12/2026 (richiesta del procuratore, v0.3b)**: entrano anche l'area tecnica (prima esclusa) e gli altri ruoli per Italia ed estero, 31 in tutto (elenco in `DEMO-SPEC.md`, «Organigramma»), sempre visibili solo se c'è una persona. Per ogni incarico si possono indicare **qualifica ufficiale**, **area geografica** e **responsabile diretto**. **Ancora aperto**: il nome della sezione ("Altri dirigenti" è provvisorio).
 
 ### 3.4 Incarico — DECISO
 Ogni incarico (persona + ruolo + club) ha:
@@ -167,6 +167,9 @@ Costruita sui rami, **non ancora approvata dal committente** (`docs/adr/0004`). 
 | **Inserimento manuale** | Una persona o un ruolo, con fonte, verso la coda. | Si costruisce a parte, non ancora unito. |
 
 La data di riferimento di Novità è quella fissata sull'organizzazione, se c'è, altrimenti il giorno corrente in Italia (`docs/adr/0004`).
+
+### v0.3b — estero anticipato (29/12/2026)
+Su richiesta del procuratore l'**estero con dati reali**, previsto in v2, è **anticipato** e passa davanti alla v0.3c (decisione n. 90). Primo passo: i club di otto campionati esteri, senza persone né classifica (elenco in `DEMO-SPEC.md`, «Campionati esteri»). Vengono poi l'approvazione di più proposte insieme, l'import estero e il filtro «Mercato Italia».
 
 ## 10. Dati della Demo 2
 - **Club veri** della stagione 2026-27, stemmi segnaposto, competizioni e gironi **completi** (servono per la classifica). V1: Serie A, un girone di Serie D, Super League. Altre competizioni dopo il riscontro del procuratore.

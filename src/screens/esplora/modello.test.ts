@@ -97,9 +97,40 @@ describe('Esplora: zone di classifica', () => {
 
   it('descrizione per il lettore di schermo, con la zona', () => {
     const club = { id: 'x', nome: 'Club X', citta: 'Città X', paeseId: 'it' };
-    expect(descrizioneCard({ club, posizione: 3, punti: 26, zona: { tipo: 'playoff', etichetta: 'Playoff' } }))
+    expect(descrizioneCard({ club, citta: 'Città X', posizione: 3, punti: 26, zona: { tipo: 'playoff', etichetta: 'Playoff' } }))
       .toBe('3°, Club X, Città X, 26 punti, zona Playoff');
-    expect(descrizioneCard({ club, posizione: 9, punti: 1 })).toBe('9°, Club X, Città X, 1 punto');
+    expect(descrizioneCard({ club, posizione: 9, punti: 1 })).toBe('9°, Club X, 1 punto');
+  });
+});
+
+describe('Esplora: la città', () => {
+  const card = async (paese: string, competizione: string) => {
+    const s = new DemoDataService(caricaDatiDemo(ORA));
+    const c = (await s.competizioni(paese)).find((x) => x.id === competizione)!;
+    const girone = c.gironi.find((g) => g.incluso);
+    const classifica = await s.classifica(c.id, girone?.id);
+    const stato = statoLista({ competizione: c, girone, classifica, pronta: true, clubPronti: true });
+    if (stato.tipo !== 'classifica') throw new Error(stato.tipo);
+    return stato.card;
+  };
+
+  it('c’è anche in un campionato estero senza classifica, con i club in ordine alfabetico', async () => {
+    const s = new DemoDataService(caricaDatiDemo(ORA));
+    const [c] = await s.competizioni('at');
+    const club = (await s.clubDelGirone(c.id))!;
+    const stato = statoLista({ competizione: c, pronta: true, club, clubPronti: true });
+    if (stato.tipo !== 'senza-classifica') throw new Error(stato.tipo);
+    expect(stato.card.map((x) => x.club.nome)).toEqual(club.map((x) => x.nome));
+    expect(stato.card.map((x) => x.citta)).toEqual(club.map((x) => x.citta));
+  });
+
+  it('c’è in Serie D e fuori dall’Italia, non in Serie A, B e C', async () => {
+    for (const [paese, competizione] of [['it', 'serie-d'], ['ch', 'super-league']]) {
+      expect((await card(paese, competizione)).every((c) => c.citta === c.club.citta)).toBe(true);
+    }
+    for (const competizione of ['serie-a', 'serie-b', 'serie-c']) {
+      expect((await card('it', competizione)).every((c) => c.citta === undefined)).toBe(true);
+    }
   });
 });
 

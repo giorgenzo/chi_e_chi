@@ -55,7 +55,9 @@ export class StatoManuale {
     const bozza = { ...prima, ...parziale };
     // Cambiando club o tipo, ciò che dipendeva da quello di prima non vale più.
     if (bozza.clubId !== prima.clubId || bozza.tipo !== prima.tipo) {
-      Object.assign(bozza, { ruoloId: undefined, incaricoId: undefined, qualifica: '' }, parziale);
+      Object.assign(bozza, {
+        ruoloId: undefined, incaricoId: undefined, qualifica: '', dicitura: '', area: '', responsabile: '',
+      }, parziale);
     }
     if (bozza.tipo !== prima.tipo) Object.assign(bozza, { data: '', nota: '' });
     this.tentata = false;

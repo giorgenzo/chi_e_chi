@@ -1,6 +1,7 @@
 import { giorniFa } from '../lib/date';
 import type { DatiDemo, FileClassifica, FileClub, FileGenerati, FileStruttura } from './formatoFile';
 import clubBase from './demo/club.json';
+import clubEsteri from './demo/club-esteri.json';
 import clubReali from './demo/club-reali.json';
 import generati from './demo/generati.json';
 import struttura from './demo/struttura.json';
@@ -36,7 +37,7 @@ export function componiDatiDemo(
  */
 export const DATA_DATI_DEMO = (generati as FileGenerati).dataRiferimento!;
 
-/** Unisce più file di club: quelli della demo e quelli reali senza persone (`club-reali.json`). */
+/** Unisce più file di club: quelli della demo e quelli veri senza persone (`club-reali.json`, `club-esteri.json`). */
 export function unisciClub(...file: FileClub[]): FileClub {
   return { club: file.flatMap((f) => f.club), partecipazioni: file.flatMap((f) => f.partecipazioni) };
 }
@@ -45,7 +46,7 @@ export function unisciClub(...file: FileClub[]): FileClub {
 export function caricaDatiDemo(ora = new Date()): DatiDemo {
   return componiDatiDemo({
     struttura: struttura as FileStruttura,
-    club: unisciClub(clubBase as FileClub, clubReali as FileClub),
+    club: unisciClub(clubBase as FileClub, clubReali as FileClub, clubEsteri as FileClub),
     classifiche: Object.keys(fileClassifiche).sort().map((k) => fileClassifiche[k]),
     generati: generati as FileGenerati,
   }, ora);

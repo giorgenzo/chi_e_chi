@@ -260,6 +260,24 @@ button.riga:active { background: var(--surface-2); transform: none; }
 }
 .indicatore-persone:active { background: var(--border); }
 
+/* Qualifica ufficiale sotto il nome: testo secondario, va a capo e non si taglia. */
+.riga .ufficiale { overflow-wrap: anywhere; }
+/* Riga con il responsabile collegato: sopra la riga, sotto "Risponde a" (alto 44px per il tocco). */
+.riga.con-risponde { flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
+.riga.con-risponde .sopra { display: flex; align-items: center; gap: 8px; }
+.riga.con-risponde .apri {
+  flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center;
+  padding: 10px 14px 0; text-align: left;
+}
+.riga .risponde {
+  min-height: 44px; padding: 0 14px 6px; text-align: left; font-size: var(--fs-13); color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.riga .risponde .collegato { color: var(--text-1); font-weight: 600; text-decoration: underline; }
+.riga.con-risponde .apri:active, .riga .risponde:active { background: var(--surface-2); }
+/* "Prima: …" non risale sopra il tasto "Risponde a". */
+.riga.con-risponde + .riga.precedente { margin-top: 0; }
+
 /* Etichetta di attendibilità (accanto al nome solo "Fonti discordanti") */
 .attendibilita {
   display: inline-block; vertical-align: 2px;

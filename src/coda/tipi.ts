@@ -25,6 +25,18 @@ export interface FonteProposta {
   nome: string;
   /** Obbligatorio per ogni tipo tranne la Conferma interna. */
   url?: string;
+  /** Quando la fonte è stata controllata: è la data che si vede nell'app. Assente = il giorno dell'approvazione. */
+  verificatoIl?: DataIso;
+}
+
+/** Ciò che un nuovo incarico (anche da cambio di ruolo) può dire in più, tutto facoltativo. */
+export interface CampiIncarico {
+  /** Qualifica ufficiale. */
+  dicitura?: string;
+  /** Aree geografiche. */
+  area?: string[];
+  /** Responsabile diretto, nome e cognome. */
+  responsabile?: string;
 }
 
 /** Una Persona già nel catalogo, oppure una nuova (da creare all'approvazione). */
@@ -43,7 +55,9 @@ export type ContenutoProposta =
   | {
     tipo: 'nuovo-incarico';
     prima: null;
-    dopo: { persona: PersonaProposta; clubId: string; ruoloId: string; dalla: Stagione; inizio?: DataIso; qualifica?: string };
+    dopo: CampiIncarico & {
+      persona: PersonaProposta; clubId: string; ruoloId: string; dalla: Stagione; inizio?: DataIso; qualifica?: string;
+    };
   }
   | { tipo: 'uscita'; prima: { incaricoId: string }; dopo: { fine: DataIso; alla?: Stagione } }
   | {
@@ -51,7 +65,11 @@ export type ContenutoProposta =
     prima: { incaricoId?: string };
     dopo: { clubId: string; ruoloId: string; stagione: Stagione; dal?: DataIso; nota?: string };
   }
-  | { tipo: 'cambio-ruolo'; prima: { incaricoId: string }; dopo: { ruoloId: string; dalla: Stagione; inizio?: DataIso } };
+  | {
+    tipo: 'cambio-ruolo';
+    prima: { incaricoId: string };
+    dopo: CampiIncarico & { ruoloId: string; dalla: Stagione; inizio?: DataIso };
+  };
 
 /** Una proposta da scrivere in coda: nasce «in attesa», con chi la crea e quando messi dal database. */
 export interface PropostaNuova {

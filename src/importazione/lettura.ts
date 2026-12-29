@@ -10,7 +10,7 @@ export const FOGLIO = 'Incarichi';
 
 export const COLONNE = [
   'stagione', 'competizione', 'girone', 'club', 'ruolo', 'stato', 'nome', 'cognome', 'attendibilita', 'fonte_url',
-  'tipo_fonte', 'data_verifica', 'qualifica', 'incarico_originale', 'dal', 'al', 'nazionalita', 'linkedin', 'note',
+  'tipo_fonte', 'data_verifica', 'qualifica', 'incarico_originale', 'area_geografica', 'responsabile_diretto', 'dal', 'al', 'nazionalita', 'linkedin', 'note',
 ] as const;
 export type Colonna = (typeof COLONNE)[number];
 
@@ -24,6 +24,8 @@ const DEL_MODELLO: Partial<Record<Colonna, string>> = {
 const INTESTAZIONI = new Map<string, Colonna>([
   ...COLONNE.map((c) => [chiave(c), c] as const),
   ...Object.entries(DEL_MODELLO).map(([c, testo]) => [chiave(testo), c as Colonna] as const),
+  // Nei modelli nuovi l'incarico come scritto dalla fonte si chiama così («Qualifica» da sola è la squadra seguita).
+  [chiave('Qualifica ufficiale'), 'incarico_originale'],
 ]);
 
 /** Senza queste colonne il file non si può leggere («girone» e «stato» possono mancare). */

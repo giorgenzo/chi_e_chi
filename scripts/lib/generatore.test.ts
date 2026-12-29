@@ -10,6 +10,7 @@ import generatiSuDisco from '../../src/data/demo/generati.json';
 import struttura from '../../src/data/demo/struttura.json';
 import obiettivi from '../obiettivi-compilazione.json';
 import { inCorso, stagioneDellaData } from '../../src/domain/stagioni';
+import { V03B } from '../genera-seed-sql';
 import { creaCasuale } from './casuale';
 import { CAMBI_RECENTI } from './cambi';
 import { piuGiorni } from './contesto';
@@ -214,7 +215,8 @@ describe('ruoli in più (F3c)', () => {
 
   it('i ruoli nuovi sono dati: fuori organigramma, senza quota di compilazione', () => {
     const nuovi = S.ruoli.filter((r) => r.fuoriStandard).map((r) => r.id);
-    expect(nuovi.sort()).toEqual([
+    // I ruoli di v0.3b (Italia ed estero) si guardano in genera-seed-sql.test.ts.
+    expect(nuovi.filter((id) => id in V03B.ordineRuoliDiPrima).sort()).toEqual([
       'allenatore-altra-squadra-giovanile', 'amministratore-delegato', 'capo-scouting', 'co-presidente',
       'coordinatore-settore-giovanile', 'direttore-generale', 'direttore-operativo', 'patron',
     ]);

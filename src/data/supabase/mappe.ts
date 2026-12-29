@@ -43,6 +43,7 @@ export function componiDaRighe(t: Tabelle): DatiDemo {
       fuoriStandard: r.fuori_standard || undefined,
       inRigaDi: r.in_riga_di ?? undefined,
       conQualifica: r.con_qualifica || undefined,
+      areaPredefinita: r.area_predefinita ?? undefined,
     })),
     club: t.club.map((c) => compatta({
       id: c.id,
@@ -102,6 +103,9 @@ export function componiDaRighe(t: Tabelle): DatiDemo {
       inizio: i.inizio ?? undefined,
       fine: i.fine ?? undefined,
       qualifica: i.qualifica ?? undefined,
+      dicitura: i.dicitura ?? undefined,
+      area: i.area_competenza ?? undefined,
+      responsabile: i.responsabile ?? undefined,
       fonteId: i.fonte_id,
       verificatoIl: i.verificato_il,
       attendibilita: i.attendibilita,

@@ -97,7 +97,7 @@ export function RuoliArea({ area, posti, onFonte, onProfilo, onElenco }: Tocchi 
         const { riga, altri, precedente } = rigaInVista(posto);
         const viste = [
           <RigaPersona key={posto.ruolo.id} ruolo={posto.etichetta} contenuto={riga}
-            {...tocco(riga, { onFonte, onProfilo })}
+            {...tocco(riga, { onFonte, onProfilo })} onResponsabile={onProfilo}
             altri={altri > 0 ? { quanti: altri, onApri: () => onElenco(posto) } : undefined} />,
         ];
         if (precedente) {
@@ -122,7 +122,8 @@ export function ElencoPersone({ posto, onFonte, onProfilo }: Tocchi & { posto: P
       {postiDellaRiga(posto).flatMap((p, n) => {
         const { precedente } = p;
         const viste = righeDelPosto(p).map((c, i) => (
-          <RigaPersona key={`${p.ruolo.id}-${i}`} ruolo={p.etichetta} contenuto={c} {...tocco(c, { onFonte, onProfilo })} />
+          <RigaPersona key={`${p.ruolo.id}-${i}`} ruolo={p.etichetta} contenuto={c} {...tocco(c, { onFonte, onProfilo })}
+            onResponsabile={onProfilo} />
         ));
         if (n > 0 && precedente) {
           viste.push(

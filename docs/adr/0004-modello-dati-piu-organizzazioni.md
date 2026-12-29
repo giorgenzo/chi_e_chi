@@ -28,6 +28,11 @@ Qui si fissano le regole; le tabelle e il loro SQL, definiti nel blocco 1, stann
 
 La coda, l'import, l'inserimento a mano, la nazionalità e la «Conferma interna» vanno oltre i requisiti già confermati dal committente: non li ha ancora approvati. Si possono costruire in v0.3a su rami non pubblicati, ma non entrano in `main` senza il suo riscontro.
 
+## Aggiunte di v0.3b (29/12/2026, migrazione 0005)
+- L'Incarico può avere **qualifica ufficiale**, **aree geografiche** e **responsabile diretto** (testo: il collegamento alla Persona si ricava leggendo, non è una chiave). Il Ruolo può avere un'**area predefinita**, applicata in lettura.
+- La **data di verifica** viaggia nella Fonte della Proposta: l'approvazione usa quella (mai nel futuro) e, solo se manca, il giorno dell'approvazione.
+- La regola 5 non cambia: anche i campi nuovi si scrivono solo approvando.
+
 ## Alternative scartate
 - **Nessuna organizzazione, un solo insieme di dati:** più semplice oggi, ma la separazione tra clienti andrebbe aggiunta su tabelle e regole RLS già in uso.
 - **Un progetto o un database per cliente:** separazione netta, ma costi e aggiornamenti moltiplicati per ogni cliente.

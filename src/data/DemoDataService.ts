@@ -110,7 +110,11 @@ export class DemoDataService implements DataService {
       ruolo: ruolo ? nomeRuolo(ruolo, this.competizioneDi(club.id)) : 'Calciatore',
     };
     if ('personaId' in dato) {
-      return copia({ ...base, attendibilita: dato.attendibilita, persona: this.persone.get(dato.personaId) });
+      const dicitura = 'dicitura' in dato ? dato.dicitura : undefined;
+      return copia({
+        ...base, attendibilita: dato.attendibilita, persona: this.persone.get(dato.personaId),
+        ...(dicitura ? { dicitura } : {}),
+      });
     }
     return copia({ ...base, nota: dato.nota });
   }

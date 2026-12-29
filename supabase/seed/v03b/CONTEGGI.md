@@ -16,3 +16,5 @@ che inseriscono soltanto (`on conflict do nothing`), e poi `90-AGGIORNA-gironi.s
 | `righe_classifica` | 188 | 238 |
 
 Gironi inclusi dopo l’aggiornamento: 12.
+
+`91-ruoli.sql` è un passo a parte, **dopo la migrazione 0005**, e si può rilanciare: questi conteggi non lo riguardano.

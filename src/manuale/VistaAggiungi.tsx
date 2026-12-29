@@ -7,6 +7,7 @@ import { TIPI_FONTE, type AttendibilitaProposta, type Proposta, type PropostaNuo
 import { IconaIndietro } from '../components/Icone';
 import { AREE, ETICHETTA_AREA, ETICHETTA_ATTENDIBILITA, ETICHETTA_CAMBIO } from '../domain/etichette';
 import { TIPI_CAMBIO } from '../domain/novita';
+import { dataEstesa } from '../lib/date';
 import { QUALIFICHE } from '../importazione/riconoscimento';
 import { inCarica, NOME_CONFERMA_INTERNA } from '../importazione/regole';
 import { passiPer, valida, type Blocco, type Bozza, type Passo, type Valutazione } from './bozza';
@@ -149,6 +150,20 @@ function SceltaRuolo({ ruoli, clubId, catalogo, ...menu }: {
   );
 }
 
+/** Qualifica ufficiale, area e responsabile: tutti facoltativi. */
+function CampiIncarico({ bozza: b, onCambia }: Pick<PropsPasso, 'bozza' | 'onCambia'>) {
+  return (
+    <>
+      <CampoTesto id="manuale-dicitura" etichetta="Qualifica ufficiale (facoltativa)" valore={b.dicitura}
+        onValore={(dicitura) => onCambia({ dicitura })} aiuto="Come la scrive il club, nella sua lingua." />
+      <CampoTesto id="manuale-area" etichetta="Area geografica (facoltativa)" valore={b.area} autoCapitalize="words"
+        onValore={(area) => onCambia({ area })} aiuto="Più aree separate da virgola: Italia, Spagna." />
+      <CampoTesto id="manuale-responsabile" etichetta="Responsabile diretto (facoltativo)" valore={b.responsabile}
+        autoCapitalize="words" onValore={(responsabile) => onCambia({ responsabile })} aiuto="Nome e cognome." />
+    </>
+  );
+}
+
 function PassoPersona({ bozza: b, catalogo: x, onCambia }: PropsPasso) {
   if (b.tipo === 'nuovo-incarico') {
     const scelta = b.personaId ? x.schedaPersona(b.personaId) : undefined;
@@ -172,6 +187,7 @@ function PassoPersona({ bozza: b, catalogo: x, onCambia }: PropsPasso) {
           <Ricerca id="manuale-persona" etichetta="Cerca la persona" scelta={scelta} cerca={x.cercaPersone}
             onScegli={(personaId) => onCambia({ personaId })} nessuno="Nessuno con questo nome: passa a «Persona nuova»." />
         )}
+        <CampiIncarico bozza={b} onCambia={onCambia} />
       </>
     );
   }
@@ -197,6 +213,7 @@ function PassoPersona({ bozza: b, catalogo: x, onCambia }: PropsPasso) {
           ruoli={x.ruoliDelClub(b.clubId).filter((r) => r.id !== suo.incarico.ruolo_id)}
           valore={b.ruoloId ?? ''} onValore={(ruoloId) => onCambia({ ruoloId: ruoloId || undefined })} />
       )}
+      {b.tipo === 'cambio-ruolo' && suo && <CampiIncarico bozza={b} onCambia={onCambia} />}
     </>
   );
 }
@@ -255,6 +272,12 @@ function PassoFonte({ bozza: b, onCambia }: PropsPasso) {
             onClick={() => onCambia({ attendibilita: a })}>{nome}</button>
         ))}
       </div>
+      <div className="manuale-campo">
+        <label htmlFor="manuale-verificato">Data di verifica</label>
+        <input id="manuale-verificato" type="date" value={b.verificatoIl}
+          onChange={(e) => onCambia({ verificatoIl: e.target.value })} />
+        <span className="meta">Il giorno in cui hai controllato la fonte.</span>
+      </div>
     </>
   );
 }
@@ -298,6 +321,7 @@ function Riepilogo({ bozza: b, catalogo: x, v, proposta }: PropsPasso & { propos
         <span className="etichetta">Fonte</span>
         <span className="coda-principale">{ETICHETTA_TIPO_FONTE[fonte.tipo]} · {fonte.nome}</span>
         {fonte.url && <span className="coda-riga meta">{fonte.url}</span>}
+        {fonte.verificatoIl && <span className="coda-riga meta">Verificato il {dataEstesa(fonte.verificatoIl)}</span>}
         <span className="coda-riga meta">Attendibilità: {ATTENDIBILITA.find(([a]) => a === attendibilita)![1]}</span>
       </div>
       {avvisi.map((a) => <p key={a} className="coda-avviso">{a}</p>)}

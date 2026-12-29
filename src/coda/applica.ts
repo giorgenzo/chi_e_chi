@@ -41,7 +41,7 @@ interface Chiusura {
   alla: Stagione;
   fonteId: string;
   attendibilita: Incarico['attendibilita'];
-  oggi: DataIso;
+  verificatoIl: DataIso;
 }
 
 /** Chiude un incarico (stagione finale, data di fine se c'è, fonte di chi lo dice). Ridà l'elenco e l'incarico chiuso. */
@@ -54,7 +54,7 @@ function chiudi(incarichi: Incarico[], c: Chiusura): { incarichi: Incarico[]; ch
   }
   const chiuso: Incarico = {
     ...i, ...(c.fine ? { fine: c.fine } : {}), alla: c.alla,
-    fonteId: c.fonteId, verificatoIl: c.oggi, attendibilita: c.attendibilita,
+    fonteId: c.fonteId, verificatoIl: c.verificatoIl, attendibilita: c.attendibilita,
   };
   return { incarichi: incarichi.map((x) => (x.id === c.id ? chiuso : x)), chiuso };
 }
@@ -71,6 +71,9 @@ export function applicaProposta(catalogo: Catalogo, p: Proposta, oggi: DataIso, 
   if (!c) throw new ErroreCoda('contenuto-non-valido', p.problemi[0]);
   if (!p.fonte) throw new ErroreCoda('fonte-mancante');
   const fonte: FonteProposta = p.fonte;
+  // La data di verifica è quella della fonte; senza, oggi.
+  const verificatoIl = fonte.verificatoIl ?? oggi;
+  if (verificatoIl > oggi) throw new ErroreCoda('contenuto-non-valido', 'La data di verifica è nel futuro.');
 
   // La Fonte: si riusa quella uguale, altrimenti se ne crea una con id nuovo.
   let fonti = catalogo.fonti;
@@ -93,7 +96,7 @@ export function applicaProposta(catalogo: Catalogo, p: Proposta, oggi: DataIso, 
 
   switch (c.tipo) {
     case 'nuovo-incarico': {
-      const { persona, clubId, ruoloId, dalla, inizio, qualifica } = c.dopo;
+      const { persona, clubId, ruoloId, dalla, inizio, qualifica, dicitura, area, responsabile } = c.dopo;
       esisteClub(clubId);
       const r = ruolo(ruoloId);
       if (qualifica && !r.conQualifica) throw new ErroreCoda('contenuto-non-valido', 'Questo ruolo non prevede una squadra seguita.');
@@ -111,7 +114,8 @@ export function applicaProposta(catalogo: Catalogo, p: Proposta, oggi: DataIso, 
       vacanti = senzaVacante(clubId, ruoloId, dalla);
       incarichi = [...incarichi, {
         id: genera('inc'), personaId, clubId, ruoloId, dalla, ...(inizio ? { inizio } : {}), ...(qualifica ? { qualifica } : {}),
-        fonteId, verificatoIl: oggi, attendibilita,
+        ...(dicitura ? { dicitura } : {}), ...(area ? { area } : {}), ...(responsabile ? { responsabile } : {}),
+        fonteId, verificatoIl, attendibilita,
       }];
       break;
     }
@@ -121,7 +125,7 @@ export function applicaProposta(catalogo: Catalogo, p: Proposta, oggi: DataIso, 
       if (!alla || alla !== stagioneDellaData(fine)) {
         throw new ErroreCoda('contenuto-non-valido', 'La data di fine non cade nell’ultima stagione indicata.');
       }
-      incarichi = chiudi(incarichi, { id: c.prima.incaricoId, fine, alla, fonteId, attendibilita, oggi }).incarichi;
+      incarichi = chiudi(incarichi, { id: c.prima.incaricoId, fine, alla, fonteId, attendibilita, verificatoIl }).incarichi;
       break;
     }
     case 'ruolo-vacante': {
@@ -141,21 +145,21 @@ export function applicaProposta(catalogo: Catalogo, p: Proposta, oggi: DataIso, 
         if (!lascia.fine && (lascia.alla === undefined || lascia.alla >= stagione)) {
           const fine = dal ?? oggi;
           if (stagioneDellaData(fine) !== stagione) throw new ErroreCoda('contenuto-non-valido', 'Indica da quando il ruolo è vacante.');
-          incarichi = chiudi(incarichi, { id: lascia.id, fine, alla: stagione, fonteId, attendibilita, oggi }).incarichi;
+          incarichi = chiudi(incarichi, { id: lascia.id, fine, alla: stagione, fonteId, attendibilita, verificatoIl }).incarichi;
         }
       }
       if (ruoloOccupato(incarichi, clubId, ruoloId, stagione)) throw new ErroreCoda('ruolo-con-titolare');
       vacanti = [...vacanti, {
-        id: genera('vac'), clubId, ruoloId, stagione, fonteId, verificatoIl: oggi, ...(nota ? { nota } : {}), ...(dal ? { dal } : {}),
+        id: genera('vac'), clubId, ruoloId, stagione, fonteId, verificatoIl, ...(nota ? { nota } : {}), ...(dal ? { dal } : {}),
       }];
       break;
     }
     case 'cambio-ruolo': {
-      const { ruoloId, dalla, inizio } = c.dopo;
+      const { ruoloId, dalla, inizio, dicitura, area, responsabile } = c.dopo;
       const nuovo = ruolo(ruoloId);
       // Con la data esatta il vecchio incarico finisce quel giorno; senza, con la stagione prima: una data non si inventa.
       const chiusura = chiudi(incarichi, {
-        id: c.prima.incaricoId, fine: inizio, alla: inizio ? dalla : stagionePrecedente(dalla), fonteId, attendibilita, oggi,
+        id: c.prima.incaricoId, fine: inizio, alla: inizio ? dalla : stagionePrecedente(dalla), fonteId, attendibilita, verificatoIl,
       });
       incarichi = chiusura.incarichi;
       const vecchio = chiusura.chiuso;
@@ -164,7 +168,9 @@ export function applicaProposta(catalogo: Catalogo, p: Proposta, oggi: DataIso, 
       vacanti = senzaVacante(vecchio.clubId, ruoloId, dalla);
       incarichi = [...incarichi, {
         id: genera('inc'), personaId: vecchio.personaId, clubId: vecchio.clubId, ruoloId, dalla,
-        ...(inizio ? { inizio } : {}), fonteId, verificatoIl: oggi, attendibilita,
+        ...(inizio ? { inizio } : {}),
+        ...(dicitura ? { dicitura } : {}), ...(area ? { area } : {}), ...(responsabile ? { responsabile } : {}),
+        fonteId, verificatoIl, attendibilita,
       }];
       break;
     }

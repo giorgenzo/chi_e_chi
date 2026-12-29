@@ -1,7 +1,7 @@
 // Una proposta in parole: il tipo e il «prima → dopo» con nomi di persona, club e ruolo (mai id).
 import { nomeRuolo } from '../domain/etichette';
 import { dataEstesa } from '../lib/date';
-import type { Proposta } from './tipi';
+import type { CampiIncarico, Proposta } from './tipi';
 import type { Riferimenti } from './servizio';
 
 /** Un lato del «prima → dopo»: la voce principale (di solito una persona) e le righe sotto. */
@@ -33,6 +33,13 @@ const ruoloEClub = (r: Riferimenti, ruoloId: string, clubId: string) => `${nomeD
 /** «Dal 12/12/2026» se c'è la data esatta, altrimenti «Dalla stagione 2026-27». */
 const dal = (stagione: string, data?: string) => (data ? `Dal ${dataEstesa(data)}` : `Dalla stagione ${stagione}`);
 
+/** Qualifica ufficiale, aree e responsabile, se la proposta li ha. */
+const campi = (d: CampiIncarico): string[] => [
+  ...(d.dicitura ? [`Qualifica ufficiale: ${d.dicitura}`] : []),
+  ...(d.area ? [`Segue: ${d.area.join(', ')}`] : []),
+  ...(d.responsabile ? [`Risponde a: ${d.responsabile}`] : []),
+];
+
 /** L'incarico di cui parla una proposta: chi è, in che ruolo e club. */
 function incarico(r: Riferimenti, id: string | undefined): Lato {
   const i = id ? r.incarico(id) : undefined;
@@ -61,6 +68,7 @@ export function descriviProposta(p: Proposta, r: Riferimenti): Descrizione {
           righe: [
             ruoloEClub(r, d.ruoloId, d.clubId),
             ...(d.qualifica ? [`Squadra ${d.qualifica}`] : []),
+            ...campi(d),
             dal(d.dalla, d.inizio),
             ...(nuova ? [`Persona nuova${nazionalita ? ` · ${nazionalita}` : ''}`] : []),
           ],
@@ -96,7 +104,11 @@ export function descriviProposta(p: Proposta, r: Riferimenti): Descrizione {
         prima,
         dopo: {
           principale: prima.principale,
-          righe: [attuale ? ruoloEClub(r, c.dopo.ruoloId, attuale.clubId) : nomeDelRuolo(r, c.dopo.ruoloId), dal(c.dopo.dalla, c.dopo.inizio)],
+          righe: [
+            attuale ? ruoloEClub(r, c.dopo.ruoloId, attuale.clubId) : nomeDelRuolo(r, c.dopo.ruoloId),
+            ...campi(c.dopo),
+            dal(c.dopo.dalla, c.dopo.inizio),
+          ],
         },
       };
     }

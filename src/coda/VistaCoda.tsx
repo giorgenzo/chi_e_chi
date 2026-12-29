@@ -75,6 +75,7 @@ function SchedaProposta({ proposta: p, riferimenti, utenteId, ora, occupata, err
         {p.fonte?.tipo === 'conferma-interna' && <span className="coda-conferma">Conferma interna</span>}
       </div>
       {p.fonte?.url && <span className="coda-indirizzo meta">{p.fonte.url}</span>}
+      {p.fonte?.verificatoIl && <span className="coda-riga meta">Verificato il {dataEstesa(p.fonte.verificatoIl)}</span>}
 
       <div className="coda-meta meta">
         Creata da {chi} · {tempoFa(p.creataIl, ora)}

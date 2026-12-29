@@ -43,3 +43,10 @@ describe('pannello Fonte', () => {
     expect(h).not.toContain('Attendibilità');
   });
 });
+
+describe('pannello Fonte: qualifica ufficiale', () => {
+  it('c’è solo se l’incarico la ha', () => {
+    expect(html(dettaglio('', 'alta'))).not.toContain('Qualifica ufficiale');
+    expect(html({ ...dettaglio('', 'alta'), dicitura: 'Head of Recruitment' })).toContain('Qualifica ufficiale: Head of Recruitment');
+  });
+});

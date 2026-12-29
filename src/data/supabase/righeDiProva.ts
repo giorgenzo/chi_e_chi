@@ -9,6 +9,10 @@ interface Semina {
   generaSeme(ingresso: unknown): { file: { sql: string }[] };
   leggiAggiunta(): unknown;
   generaAggiunta(ingresso: unknown): { file: { sql: string }[]; aggiornamento: { sql: string } };
+  generaRuoli(struttura: unknown): { sql: string };
+  leggiEstero(): unknown;
+  generaEstero(ingresso: unknown): { file: { sql: string }[] };
+  CODA_RUOLI: string;
 }
 
 // `import.meta.glob` e non `import`: lo script usa Node, e il controllo dei tipi di `src` non lo conosce.
@@ -64,17 +68,25 @@ function righeDa(ingresso: unknown, tabelle: Record<string, Record<string, unkno
 
 /**
  * Le righe del database caricato con le semine di oggi (dai JSON della demo): quella di v0.3a,
- * poi i file di `seed/v03b/`, inserimenti e attivazione dei gironi.
+ * poi i file di `seed/v03b/`, inserimenti, attivazione dei gironi, ruoli per Italia ed estero e club esteri.
  */
 export function righeDaiJson(): Tabelle {
   const tabelle = righeDa(semina.leggiIngresso());
-  const { file, aggiornamento } = semina.generaAggiunta(semina.leggiAggiunta());
-  for (const f of file) leggiSql(f.sql.replaceAll('\non conflict do nothing', ''), tabelle as never);
+  const ingressoNuovo = semina.leggiAggiunta() as { struttura: unknown };
+  const { file, aggiornamento } = semina.generaAggiunta(ingressoNuovo);
+  for (const f of [...file, ...semina.generaEstero(semina.leggiEstero()).file]) {
+    leggiSql(f.sql.replaceAll('\non conflict do nothing', ''), tabelle as never);
+  }
   for (const [, zone, competizione, id] of aggiornamento.sql.matchAll(ATTIVA_GIRONE)) {
     Object.assign(tabelle.gironi.find((g) => g.competizione_id === competizione && g.id === id)!, {
       incluso: true, zone: JSON.parse(zone),
     });
   }
+  // Come `on conflict (id) do update`: i ruoli nuovi si aggiungono, di quelli di prima cambiano ordine e area.
+  const nuovi: Record<string, Record<string, unknown>[]> = {};
+  leggiSql(semina.generaRuoli(ingressoNuovo.struttura).sql.replace(semina.CODA_RUOLI, ''), nuovi);
+  const perId = new Map(tabelle.ruoli.map((r) => [r.id, r]));
+  tabelle.ruoli = (nuovi.ruoli as unknown as Tabelle['ruoli']).map((r) => ({ ...perId.get(r.id), ...r }));
   return tabelle;
 }
 

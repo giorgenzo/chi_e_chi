@@ -5,14 +5,15 @@ import { dataValida } from '../coda/contenuto';
 import type {
   AttendibilitaProposta, ContenutoProposta, FonteProposta, PersonaProposta, PropostaNuova, TipoFonteProposta, TipoProposta,
 } from '../coda/tipi';
+import { dataRiferimentoDi } from '../data/supabase/dataRiferimento';
 import { stagioneDellaData } from '../domain/stagioni';
 import {
   contesoInCoda, GIA_IN_CODA, haGiaUnUscita, inCarica, nomiNuoviInCoda, occupante, piuNomi, PIU_NOMI,
-  POSTO_CONTESO_IN_CODA, preparaFonte, problemaDataVacante, stagioneDiInizio, stessaProposta, USCITA_CON_ALTRA_DATA,
-  uscitaCheChiude, vaDAccordoConIncarico,
+  POSTO_CONTESO_IN_CODA, preparaFonte, problemaDataVacante, RESPONSABILE_NON_TROVATO, stagioneDiInizio, stessaProposta,
+  USCITA_CON_ALTRA_DATA, uscitaCheChiude, vaDAccordoConIncarico,
 } from '../importazione/regole';
-import { chiaveNome, leggiNazionalita } from '../importazione/riconoscimento';
-import { haRecapito } from '../importazione/testo';
+import { chiaveNome, leggiArea, leggiNazionalita } from '../importazione/riconoscimento';
+import { chiave, haRecapito } from '../importazione/testo';
 import type { Catalogo, RigaIncarico } from './catalogo';
 
 export interface Bozza {
@@ -35,10 +36,20 @@ export interface Bozza {
   fonteNome: string;
   fonteUrl: string;
   attendibilita?: AttendibilitaProposta;
+  /** Quando è stata controllata la fonte: parte da oggi. */
+  verificatoIl: string;
+  /** Nuovo incarico e cambio di ruolo, tutti facoltativi: qualifica ufficiale, aree e responsabile diretto. */
+  dicitura: string;
+  area: string;
+  responsabile: string;
 }
 
-export const bozzaVuota = (): Bozza => ({
+/** Il giorno di oggi in Italia. */
+export const oggiInItalia = () => dataRiferimentoDi({ data_riferimento: null }, new Date());
+
+export const bozzaVuota = (oggi = oggiInItalia()): Bozza => ({
   qualifica: '', nuova: false, nome: '', cognome: '', nazionalita: '', data: '', nota: '', fonteNome: '', fonteUrl: '',
+  verificatoIl: oggi, dicitura: '', area: '', responsabile: '',
 });
 
 export type Passo = 'tipo' | 'dove' | 'persona' | 'date' | 'fonte' | 'riepilogo';
@@ -93,7 +104,7 @@ const pulito = (s: string) => s.replace(/\s+/g, ' ').trim();
 /** La proposta in coda (o no) che tocca quell'incarico: uscita, cambio di ruolo o Vacante che lo chiude. */
 const toccaIncarico = (p: ContenutoProposta, id: string) => p.tipo !== 'nuovo-incarico' && p.prima.incaricoId === id;
 
-export function valuta(b: Bozza, x: Catalogo): Valutazione {
+export function valuta(b: Bozza, x: Catalogo, oggi = oggiInItalia()): Valutazione {
   const esito = (): EsitoPasso => ({ manca: [], blocchi: [], avvisi: [] });
   const esiti: Record<Passo, EsitoPasso> = {
     tipo: esito(), dove: esito(), persona: esito(), date: esito(), fonte: esito(), riepilogo: esito(),
@@ -137,6 +148,22 @@ export function valuta(b: Bozza, x: Catalogo): Valutazione {
     }
   }
   if (!b.attendibilita) manca('fonte', 'l’attendibilità');
+  if (!b.verificatoIl) manca('fonte', 'la data di verifica');
+  else if (!dataValida(b.verificatoIl)) blocca('fonte', 'La data di verifica non è valida.');
+  else if (b.verificatoIl > oggi) blocca('fonte', 'La data di verifica è nel futuro.');
+
+  // Qualifica ufficiale, aree e responsabile (contano solo per chi entra in un ruolo).
+  const dicitura = pulito(b.dicitura);
+  const area = leggiArea(b.area);
+  const responsabile = pulito(b.responsabile);
+  const campi = {
+    ...(dicitura ? { dicitura } : {}), ...(area.length > 0 ? { area } : {}), ...(responsabile ? { responsabile } : {}),
+  };
+  const controllaCampi = (clubId: string) => {
+    senzaRecapiti('persona', dicitura, b.area, responsabile);
+    const trovato = x.titolari(clubId).some((t) => chiave(t.nome) === chiave(responsabile));
+    if (responsabile && !trovato) avvisa('persona', RESPONSABILE_NON_TROVATO(responsabile));
+  };
 
   // Il contenuto, quando c'è abbastanza per scriverlo.
   let contenuto: ContenutoProposta | undefined;
@@ -171,6 +198,7 @@ export function valuta(b: Bozza, x: Catalogo): Valutazione {
       else manca('persona', 'la persona');
 
       if (club && ruolo) {
+        controllaCampi(club.id);
         const qualifica = ruolo.con_qualifica && b.qualifica ? b.qualifica : undefined;
         // Con il ruolo già occupato oggi si dice subito; con una data indietro, al passo della data.
         const chi = occupante(incarichi, ruolo, x.stagione);
@@ -181,7 +209,7 @@ export function valuta(b: Bozza, x: Catalogo): Valutazione {
             tipo: 'nuovo-incarico', prima: null,
             dopo: {
               persona, clubId: club.id, ruoloId: ruolo.id, dalla,
-              ...(data ? { inizio: data } : {}), ...(qualifica ? { qualifica } : {}),
+              ...(data ? { inizio: data } : {}), ...(qualifica ? { qualifica } : {}), ...campi,
             },
           };
           const personaId = 'id' in persona ? persona.id : undefined;
@@ -257,9 +285,10 @@ export function valuta(b: Bozza, x: Catalogo): Valutazione {
         }
       }
       if (club && suo && ruolo && ruolo.id !== suo.ruolo_id) {
+        controllaCampi(club.id);
         contenuto = {
           tipo: 'cambio-ruolo', prima: { incaricoId: suo.id },
-          dopo: { ruoloId: ruolo.id, dalla, ...(data ? { inizio: data } : {}) },
+          dopo: { ruoloId: ruolo.id, dalla, ...(data ? { inizio: data } : {}), ...campi },
         };
         const incarichi = x.incarichi(club.id, ruolo.id);
         const chi = occupante(incarichi, ruolo, dalla);
@@ -280,7 +309,7 @@ export function valuta(b: Bozza, x: Catalogo): Valutazione {
 
   const tuttoBene = v.passi.every((p) => valida(v, p));
   if (tuttoBene && contenuto && fonte && b.attendibilita) {
-    v.proposta = { contenuto, fonte, attendibilita: b.attendibilita, nota: NOTA_A_MANO };
+    v.proposta = { contenuto, fonte: { ...fonte, verificatoIl: b.verificatoIl }, attendibilita: b.attendibilita, nota: NOTA_A_MANO };
   }
   return v;
 }

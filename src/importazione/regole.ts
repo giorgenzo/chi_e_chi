@@ -6,7 +6,7 @@ import type { RigheTabelle, Tabelle } from '../data/supabase/righe';
 import { nomeRuolo } from '../domain/etichette';
 import { stagioneDellaData } from '../domain/stagioni';
 import { chiaveNome } from './riconoscimento';
-import { indirizzoDiContatto } from './testo';
+import { chiave, indirizzoDiContatto } from './testo';
 
 type Incarico = RigheTabelle['incarichi'];
 type Ruolo = RigheTabelle['ruoli'];
@@ -73,6 +73,14 @@ export const inCarica = (incarichi: Incarico[], stagione: string): Incarico[] =>
 export function occupante(incarichiDelPosto: Incarico[], ruolo: Ruolo, dalla: string): Incarico | undefined {
   return ruolo.multiplo ? undefined : inCarica(incarichiDelPosto, dalla)[0];
 }
+
+/** Vero se in quel club c'è qualcuno in carica con quel nome e cognome («Nome Cognome»). */
+export function nomeInCarica(t: Tabelle, stagione: string, clubId: string, nome: string): boolean {
+  const inClub = new Set(inCarica(t.incarichi.filter((i) => i.club_id === clubId), stagione).map((i) => i.persona_id));
+  return t.persone.some((p) => inClub.has(p.id) && chiave(`${p.nome} ${p.cognome}`) === chiave(nome));
+}
+export const RESPONSABILE_NON_TROVATO = (nome: string) =>
+  `Non trovo «${nome}» tra le persone di questo club: per ora si vedrà il nome, senza collegamento.`;
 
 // ---------------------------------------------------------------------------
 // Date
