@@ -194,7 +194,6 @@ describe('dati che non tornano', () => {
     [{ dal: 'estate' }, 'La data «Dal» non è valida'],
     [{ dal: '2027-08-01' }, 'viene dopo la stagione'],
     [{ al: '2026-12-10' }, 'lo Storico non si può ancora importare'],
-    [{ ruolo: 'Vice responsabile SG' }, 'non c’è ancora nell’app'],
     [{ ruolo: 'Altro (scrivi l’incarico nella colonna N)', incarico_originale: 'Capo area' }, '«Capo area»'],
     [{ fonte_url: 'atalanta-esempio.it/societa' }, 'indirizzo web completo'],
     [{ attendibilita: 'Confermato' }, 'L’attendibilità deve essere'],
@@ -205,6 +204,12 @@ describe('dati che non tornano', () => {
     const a = await anteprima([riga(altro)]);
     expect(a.entrano).toEqual([]);
     expect(a.dubbi[0].motivo).toContain(motivo);
+  });
+
+  it('un ruolo riconosciuto ma che il database non ha ancora va tra i dubbi', async () => {
+    const senza = { ...tabelle, ruoli: tabelle.ruoli.filter((r) => r.id !== 'vice-responsabile-settore-giovanile') };
+    const file = await leggiFile(fileDiProva('prova.csv', csvDaRighe([riga({ ruolo: 'Vice responsabile SG' })])));
+    expect(preparaAnteprima(file, senza, []).dubbi[0].motivo).toContain('non c’è ancora nell’app');
   });
 
   it('la squadra seguita viene dall’etichetta (la più alta); sugli altri ruoli resta nella nota', async () => {

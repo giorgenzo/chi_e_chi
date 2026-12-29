@@ -145,6 +145,7 @@ const NOMI_BREVI: Record<string, string> = {
   'scouting-prima-squadra': 'scout',
   'scouting-settore-giovanile': 'scout',
   'amministratore-delegato': 'amministratore delegato',
+  'club-manager': 'Club Manager',
 };
 
 const nomeBreve = (c: Come) =>

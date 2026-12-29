@@ -13,6 +13,8 @@ export interface RigheTabelle {
   ruoli: {
     id: string; nome: string; area: Area; multiplo: boolean; ordine: number; competizioni: string[] | null;
     fuori_standard: boolean; in_riga_di: string | null; con_qualifica: boolean;
+    /** Dalla migrazione 0005: prima la colonna non c'è. */
+    area_predefinita?: string | null;
   };
   club: {
     id: string; nome: string; citta: string; paese_id: string; colori: [string, string] | null; sigla: string | null;

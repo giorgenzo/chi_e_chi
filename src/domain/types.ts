@@ -147,6 +147,8 @@ export interface Ruolo {
   inRigaDi?: string;
   /** Le Persone del ruolo possono avere la squadra giovanile seguita (`Incarico.qualifica`): scout e allenatori. */
   conQualifica?: boolean;
+  /** Area geografica che vale se l'Incarico non ne dice una («Scout area Italia» → «Italia»). */
+  areaPredefinita?: string;
 }
 
 /** Link a un profilo professionale. Nella demo è inventato e si mostra come testo, non apribile. */
