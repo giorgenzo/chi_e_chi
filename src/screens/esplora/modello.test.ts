@@ -114,6 +114,16 @@ describe('Esplora: la città', () => {
     return stato.card;
   };
 
+  it('c’è anche in un campionato estero senza classifica, con i club in ordine alfabetico', async () => {
+    const s = new DemoDataService(caricaDatiDemo(ORA));
+    const [c] = await s.competizioni('at');
+    const club = (await s.clubDelGirone(c.id))!;
+    const stato = statoLista({ competizione: c, pronta: true, club, clubPronti: true });
+    if (stato.tipo !== 'senza-classifica') throw new Error(stato.tipo);
+    expect(stato.card.map((x) => x.club.nome)).toEqual(club.map((x) => x.nome));
+    expect(stato.card.map((x) => x.citta)).toEqual(club.map((x) => x.citta));
+  });
+
   it('c’è in Serie D e fuori dall’Italia, non in Serie A, B e C', async () => {
     for (const [paese, competizione] of [['it', 'serie-d'], ['ch', 'super-league']]) {
       expect((await card(paese, competizione)).every((c) => c.citta === c.club.citta)).toBe(true);

@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { righeDaiJson } from '../data/supabase/righeDiProva';
 import { stagioneValida } from '../domain/stagioni';
 import { daTabella, FOGLIO } from './lettura';
-import { leggiQualifica, riconosciRuolo } from './riconoscimento';
+import { leggiQualifica, riconosciRuolo, riconoscitoreClub } from './riconoscimento';
 import { chiave } from './testo';
 
 const MODELLI = [
@@ -14,11 +14,12 @@ const MODELLI = [
   'Modello-4-Aggiornamenti',
 ];
 
-/** I campionati esteri dei menu che l'app non ha ancora: entrano con i club esteri. */
-const NON_ANCORA_IN_APP = [
-  'Bundesliga (Germania)', 'Premier League', 'LaLiga', 'Ligue 1', 'Eredivisie', 'Pro League', 'Primeira Liga',
-  'Bundesliga (Austria)',
-];
+/** Come si può scrivere una competizione: il nome, o il nome con il paese («Bundesliga (Austria)»). */
+function nomiCompetizioni(): Set<string> {
+  const t = righeDaiJson();
+  const paese = new Map(t.paesi.map((p) => [p.id, p.nome]));
+  return new Set(t.competizioni.flatMap((c) => [c.nome, `${c.nome} (${paese.get(c.paese_id)})`]));
+}
 
 const AMMESSI: Record<string, (v: string) => boolean> = {
   Attendibilità: (v) => ['Alta', 'Media', 'Fonti discordanti', 'Da verificare'].includes(v),
@@ -27,7 +28,7 @@ const AMMESSI: Record<string, (v: string) => boolean> = {
   Stato: (v) => ['nome', 'vacante', 'non trovato'].includes(chiave(v)),
   'Squadra seguita': (v) => leggiQualifica(v) !== null,
   Girone: (v) => /^[A-I]$/.test(v),
-  Competizione: (v) => NON_ANCORA_IN_APP.includes(v) || righeDaiJson().competizioni.some((c) => c.nome === v),
+  Competizione: (v) => nomiCompetizioni().has(v),
 };
 
 const apri = (nome: string) => new Uint8Array(readFileSync(new URL(`./prove/${nome}.xlsx`, import.meta.url))).buffer;
@@ -38,6 +39,30 @@ async function menu(nome: string): Promise<Map<string, string[]>> {
   const fine = testata.indexOf(null);
   return new Map(testata.slice(0, fine).map((titolo, i) =>
     [String(titolo), righe.flatMap((r) => (r[i] ? [String(r[i])] : []))]));
+}
+
+/** I menu dei club: le colonne dopo la prima vuota, una per competizione («Serie C A» = Serie C, girone A). */
+async function menuClub(nome: string) {
+  const [testata, ...righe] = await readSheet(apri(nome), 'Elenchi');
+  return testata.slice(testata.indexOf(null) + 1).map((titolo, i) => {
+    const colonna = testata.indexOf(null) + 1 + i;
+    const [, competizione, girone = ''] = /^(.+?)(?: ([A-I]))?$/.exec(String(titolo))!;
+    return { competizione, girone, club: righe.flatMap((r) => (r[colonna] ? [String(r[colonna])] : [])) };
+  });
+}
+
+/** I club che nel database hanno un nome diverso da quello dei dati demo: i menu usano quello del database. */
+const NOMI_NEL_DATABASE: Record<string, string> = {
+  chievo: 'Chievo Verona', rovato: 'Rovato Vertovese', 'pro-patria': 'Aurora Pro Patria', 'seravezza-pozzi': 'Seravezza',
+  'tau-altopascio': 'Tau Calcio Altopascio', 'montecchio-gallo': 'K-Sport Montecchio Gallo',
+  forsempronese: 'Fossombrone (Forsempronese)', ischia: 'Ischia', alcione: 'Alcione Milano', novara: 'Novara FC',
+  'real-aversa': 'Puteoli Real Normanna', 'vigor-campagnano': 'Viterbese (V. Campagnano Gialloblù)', 'lavarian-mortean': 'LME',
+};
+
+function tabelleDelDatabase() {
+  const t = righeDaiJson();
+  t.club = t.club.map((c) => ({ ...c, nome: NOMI_NEL_DATABASE[c.id] ?? c.nome }));
+  return t;
 }
 
 describe.each(MODELLI)('%s', (nome) => {
@@ -54,6 +79,15 @@ describe.each(MODELLI)('%s', (nome) => {
     expect(voci.length).toBeGreaterThan(10);
     const senza = voci.filter((v) => !v.startsWith('Altro') && !ruoli.has(riconosciRuolo(v)?.ruoloId ?? ''));
     expect(senza).toEqual([]);
+  });
+
+  it('ogni club dei menu si riconosce', async () => {
+    const riconosci = riconoscitoreClub(tabelleDelDatabase(), '2026-27');
+    const colonne = await menuClub(nome);
+    const ignoti = colonne.flatMap(({ competizione, girone, club }) =>
+      club.filter((c) => !('id' in riconosci(c, competizione, girone))).map((c) => `${competizione} ${girone}: ${c}`));
+    expect(colonne.flatMap((c) => c.club).length).toBeGreaterThan(100);
+    expect(ignoti).toEqual([]);
   });
 
   it('ogni valore degli altri menu è ammesso', async () => {

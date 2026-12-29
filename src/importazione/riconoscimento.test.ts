@@ -1,7 +1,8 @@
 // Etichette dei ruoli, squadre seguite e aree geografiche.
 import { describe, expect, it } from 'vitest';
+import { righeDaiJson } from '../data/supabase/righeDiProva';
 import { ETICHETTE_RUOLO } from '../domain/etichetteRuolo';
-import { leggiArea, leggiQualifica, riconosciRuolo } from './riconoscimento';
+import { leggiArea, leggiQualifica, riconosciRuolo, riconoscitoreClub } from './riconoscimento';
 import { chiave } from './testo';
 
 const ruolo = (testo: string) => riconosciRuolo(testo)?.ruoloId;
@@ -38,5 +39,17 @@ describe('squadre seguite e aree', () => {
   it('aree separate da , ; o /, senza doppioni, con l’Italia scritta in un modo solo', () => {
     expect(leggiArea('Italia, Spagna;Portogallo / italy , IT')).toEqual(['Italia', 'Spagna', 'Portogallo']);
     expect(leggiArea(' ; , / ')).toEqual([]);
+  });
+});
+
+describe('competizioni con lo stesso nome', () => {
+  it('«Bundesliga (Germania)» e «Bundesliga (Austria)» distinguono due club omonimi', () => {
+    const t = righeDaiJson();
+    for (const id of ['amburgo', 'salisburgo']) t.club.find((c) => c.id === id)!.nome = 'Omonimo';
+    const riconosci = riconoscitoreClub(t, '2026-27');
+    expect(riconosci('Omonimo', 'Bundesliga (Germania)', '')).toMatchObject({ id: 'amburgo' });
+    expect(riconosci('Omonimo', 'Bundesliga (Austria)', '')).toMatchObject({ id: 'salisburgo' });
+    // Senza il paese non si sceglie.
+    expect(riconosci('Omonimo', 'Bundesliga', '')).toHaveProperty('motivo');
   });
 });

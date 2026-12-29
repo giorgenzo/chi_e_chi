@@ -10,6 +10,9 @@ import { SupabaseDataService } from './supabase/SupabaseDataService';
 
 const ORA = new Date('2026-12-08T12:00:00Z');
 
+/** I paesi nei selettori: hanno una competizione. */
+const PAESI = ['it', 'ch', 'de', 'en', 'es', 'fr', 'nl', 'be', 'pt', 'at'];
+
 /**
  * Dati veri della demo con classifiche fissate dal test: così i test non dipendono
  * dall'istantanea (che F2c sostituisce) né dai dati generati (che cambiano con il seme).
@@ -43,8 +46,8 @@ async function tutteLeSchede(s: DataService, d: DatiDemo): Promise<SchedaClub[]>
 describe.each(SERVIZI)('servizio dati %s (V1)', (_nome, crea) => {
   const servizio = () => crea(datiProva());
 
-  it('paesi con competizioni, in ordine (il Liechtenstein non ha competizioni)', async () => {
-    expect((await servizio().paesi()).map((p) => p.id)).toEqual(['it', 'ch']);
+  it('paesi con competizioni, in ordine (Liechtenstein e Monaco non ne hanno)', async () => {
+    expect((await servizio().paesi()).map((p) => p.id)).toEqual(PAESI);
   });
 
   it('competizioni di un paese, dalla più alta, con i gironi', async () => {
@@ -204,7 +207,7 @@ describe.each(SERVIZI)('servizio dati %s (V2): Novità', (_nome, crea) => {
 
   it('le opzioni dei filtri seguono la scelta', async () => {
     const o = await novita().opzioniNovita({ paeseId: 'it', competizioneId: 'serie-d' });
-    expect(o.paesi.map((p) => p.id)).toEqual(['it', 'ch']);
+    expect(o.paesi.map((p) => p.id)).toEqual(PAESI);
     expect(o.competizioni.map((c) => c.id)).toEqual(['serie-a', 'serie-b', 'serie-c', 'serie-d']);
     expect(o.gironi.map((g) => g.id)).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I']);
     expect(o.ruoli.map((r) => r.nome)).toContain('Allenatore Juniores Nazionale U19');

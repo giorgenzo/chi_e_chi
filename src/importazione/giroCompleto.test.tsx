@@ -1,5 +1,5 @@
-// Tutto il giro dei campi nuovi: le righe d'esempio del modello 3 (estero, inventate) → anteprima → coda →
-// approvazione → scheda club, profilo e pannello Fonte.
+// Tutto il giro dei campi nuovi: le righe d'esempio del modello 3 (estero, persone e link inventati), messe su un
+// club estero vero → anteprima → coda → approvazione → scheda club, profilo e pannello Fonte.
 import { readFileSync } from 'node:fs';
 import { readSheet } from 'read-excel-file/universal';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -23,31 +23,21 @@ async function righeDelModello() {
   const dati = readFileSync(new URL('./prove/Modello-3-Estero-mercato-Italia.xlsx', import.meta.url));
   const [testata, ...righe] = await readSheet(new Uint8Array(dati).buffer, 'Esempi');
   const fine = righe.findIndex((r) => r.every((v) => v === null));
-  return daTabella([testata, ...righe.slice(0, fine)]);
-}
-
-/** Le righe del database con in più il club inventato del modello, in un campionato estero. */
-function tabelle() {
-  const t = righeDaiJson();
-  t.paesi.push({ id: 'en', nome: 'Inghilterra', ordine: 9 });
-  t.competizioni.push({
-    id: 'premier-league', paese_id: 'en', nome: 'Premier League', livello: 1, squadra_giovanile_principale: 'U21',
-    squadre_giovanili: null, zone: [],
-  });
-  t.club.push({ id: 'fakeham', nome: 'Fakeham Town', citta: 'Fakeham', paese_id: 'en', colori: null, sigla: null });
-  t.partecipazioni.push({ club_id: 'fakeham', competizione_id: 'premier-league', stagione: '2026-27', girone_id: null });
-  return t;
+  const file = daTabella([testata, ...righe.slice(0, fine)]);
+  // Il club d'esempio è inventato: al suo posto uno vero, di un campionato il cui nome si ripete in due paesi.
+  for (const { celle } of file.righe) Object.assign(celle, { competizione: 'Bundesliga (Austria)', club: 'Salisburgo' });
+  return file;
 }
 
 async function approvato() {
-  const t = tabelle();
+  const t = righeDaiJson();
   const anteprima = preparaAnteprima(await righeDelModello(), t, [], OGGI);
   const coda = new CodaInMemoria({ catalogo: componiDaRighe(t), proposte: [], oggi: OGGI, tabelle: t });
   await coda.inserisci(anteprima.entrano.map((v) => v.proposta));
   for (const p of (await coda.leggi()).proposte) await coda.approva(p.id);
   const c = coda.catalogo;
   const servizio = new DemoDataService({ ...componiDaRighe(t), persone: c.persone, fonti: c.fonti as never, incarichi: c.incarichi });
-  const scheda = (await servizio.schedaClub('fakeham'))!;
+  const scheda = (await servizio.schedaClub('salisburgo'))!;
   const posti = scheda.organigramma.find((a) => a.area === 'prima-squadra')!.posti;
   const idDi = (cognome: string) => c.persone.find((p) => p.cognome === cognome)!.id;
   return { anteprima, servizio, posti, idDi };

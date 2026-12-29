@@ -42,6 +42,25 @@ Ancora aperto (non decidere): se il 19/12 la demo sarà un **racconto guidato** 
 I gironi non inclusi si vedono come "Girone non incluso".
 Nomi svizzeri in italiano dove la stampa italiana li usa (Basilea, Zurigo, Losanna, Lucerna, San Gallo). Il Vaduz è un club del Liechtenstein: compare sotto Svizzera ▸ Super League. Colori non verificati: grigio neutro.
 
+### Campionati esteri (v0.3b)
+Otto campionati di massima serie chiesti dal procuratore, con i 142 club della stagione 2026-27 (elenco confermato il 29/12/2026): **senza persone e senza classifica**, stemmi segnaposto, per poterli popolare con l'import.
+
+| Paese, nell'ordine dei selettori | Competizione | Club |
+|---|---|---|
+| Germania | Bundesliga | 18 |
+| Inghilterra | Premier League | 20 |
+| Spagna | LaLiga | 20 |
+| Francia | Ligue 1 | 18 |
+| Paesi Bassi | Eredivisie | 18 |
+| Belgio | Pro League | 18 |
+| Portogallo | Primeira Liga | 18 |
+| Austria | Bundesliga | 12 |
+
+- Vengono dopo Italia e Svizzera. Un solo livello per paese, senza gironi né zone.
+- Il Monaco gioca in Ligue 1 ma ha sede nel Principato di Monaco, che come il Liechtenstein non compare tra i selettori.
+- Nell'import la colonna Competizione accetta «Bundesliga (Germania)» e «Bundesliga (Austria)», come il menu dei modelli.
+- **Squadra giovanile principale: U19 per tutti (IPOTESI)**. Squadre seguite ordinate da U23 a U13 (**IPOTESI**).
+
 ## Organigramma
 Uguale per tutti i club; a schermo compaiono solo i ruoli con un nome o «Vacante» (F3e).
 
@@ -52,7 +71,7 @@ Uguale per tutti i club; a schermo compaiono solo i ruoli con un nome o «Vacant
 | Scouting (0…N) | Allenatore {squadra giovanile principale} |
 | Allenatore prima squadra | |
 
-- **Squadra giovanile principale**: *Primavera* (Serie A, B), *Juniores Nazionale U19* (Serie D), *U21* (Svizzera); Serie C *IPOTESI* (D5 aperta, non serve in V1).
+- **Squadra giovanile principale**: *Primavera* (Serie A, B), *Juniores Nazionale U19* (Serie D), *U21* (Svizzera), *U19* (altri campionati esteri, *IPOTESI*); Serie C *IPOTESI* (D5 aperta, non serve in V1).
 - **Ruoli in più** (D1 decisa in parte, deciso dal committente l'11/12/2026; sostituisce la regola F0b del «quasi tutti i club»): si mostrano **solo quando la fonte li riporta**, nelle sezioni indicate sotto (fase F3c). Prima squadra: **Direttore generale**, **Amministratore delegato** (se distinto dal presidente), **Direttore operativo**; **Co-presidente** e **Patron**, ruoli propri nella riga del Presidente (F3e). Settore giovanile: **Coordinatore** e **Capo scouting**. L'elenco si è allargato in v0.3b (punto seguente).
 - **Ruoli per Italia ed estero** (v0.3b, richiesta del procuratore del 29/12/2026): 31 ruoli in tutto, 16 in più dei precedenti. Fuori dalle quattro righe qui sopra e dalle altre già standard, compaiono **solo se c'è una persona**. In ordine:
   - **Prima squadra:** Presidente, Co-presidente, Patron, Direttore generale, Amministratore delegato, Direttore operativo, Direttore area tecnica, Direttore tecnico, Direttore sportivo, Vice direttore sportivo, Responsabile scouting prima squadra, Capo scouting internazionale, Responsabile scouting area Italia, Scout area Italia, Scout internazionale, Scouting, Responsabile sviluppo calciatori, Allenatore prima squadra, Collaboratore tecnico, Club Manager.
@@ -69,9 +88,9 @@ Uguale per tutti i club; a schermo compaiono solo i ruoli con un nome o «Vacant
 - L'app si apre su **Esplora**. In V1 **non c'è la barra in basso** (avrebbe una sola voce): arriva con la V2, quando le sezioni sono due (Esplora e Novità).
 
 ### Esplora
-- Selettori fissi in alto: **Paese ▸ Competizione ▸ Girone** (il girone solo dove esiste). Ricordano l'ultima scelta.
+- Selettori fissi in alto: **Paese ▸ Competizione ▸ Girone** (il girone solo dove esiste). Ricordano l'ultima scelta. Con dieci paesi la riga **scorre di lato** e all'apertura il paese scelto è in vista (v0.3b).
 - Club come card compatte **in ordine di classifica**: posizione, stemma, nome, città (**solo in Serie D e fuori dall'Italia**, v0.3b), punti, striscia colorata della **zona**: **solo i 4 tipi** promozione, playoff, salvezza, retrocessione (posizioni per competizione in `docs/F0-RISULTATI.md`, salvate nei dati). Niente zone europee, niente divisione in gruppi, niente regola del distacco.
-- Girone incluso ma **senza classifica**: al posto della data la riga «Classifica non disponibile», e i club della stagione in **ordine alfabetico**, senza posizione, punti né zona. Il girone non incluso resta com'è.
+- Girone incluso, o campionato a girone unico, ma **senza classifica**: al posto della data la riga «Classifica non disponibile», e i club della stagione in **ordine alfabetico**, senza posizione, punti né zona. Il girone non incluso resta com'è.
 - Sotto i selettori, la data della classifica ("Classifica al 07/12"). Sotto la classifica, l'**attribuzione**: "Classifica da Wikipedia, voce … (versione del …), licenza CC BY-SA 4.0. Dati rielaborati.", con link apribile alla versione della voce e alla licenza.
 - Un tocco su una card apre la scheda club.
 

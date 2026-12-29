@@ -73,7 +73,7 @@ describe('servizio dati su Supabase', () => {
     const s = new SupabaseDataService(() => client);
     await expect(s.paesi()).rejects.toThrow('Lettura fallita (periodi_calciatore)');
     guasto = false;
-    expect((await s.paesi()).map((p) => p.id)).toEqual(['it', 'ch']);
+    expect((await s.paesi()).map((p) => p.id)).toEqual(['it', 'ch', 'de', 'en', 'es', 'fr', 'nl', 'be', 'pt', 'at']);
   });
 
   /** Il database finto con un incarico che si può aggiungere dopo, come fa un'approvazione. */

@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  generaAggiunta, generaSeme, IMPRONTE, improntaSemina, leggiAggiunta, leggiIngresso, letterale, MAX_BYTE, RADICE, testoConteggi, testoConteggiAggiunta, testoControllo, testoControlloAggiunta, V03B, CODA_RUOLI, generaRuoli,
+  generaAggiunta, generaSeme, IMPRONTE, improntaSemina, leggiAggiunta, leggiIngresso, letterale, MAX_BYTE, RADICE, testoConteggi, testoConteggiAggiunta, testoControllo, testoControlloAggiunta, V03B, CODA_RUOLI, generaRuoli, ESTERO, generaEstero, leggiEstero, testoConteggiEstero,
 } from './genera-seed-sql.ts';
 
 const ingresso = leggiIngresso();
@@ -188,5 +188,53 @@ describe('semina SQL: ruoli per Italia ed estero', () => {
   it('non cambia la semina di v0.3a: i soli 15 ruoli di allora', () => {
     expect(ingresso.struttura.ruoli).toHaveLength(15);
     expect(improntaSemina(seme)).toBe(IMPRONTE.semina);
+  });
+});
+
+describe('semina SQL: club dei campionati esteri', () => {
+  const ingressoEstero = leggiEstero();
+  const estero = generaEstero(ingressoEstero);
+  const aggiunta = generaAggiunta(leggiAggiunta());
+  const istruzioni = estero.file.flatMap((f) =>
+    f.sql.split('\n').filter((r) => !r.startsWith('--')).join('\n').split(';\n').map((i) => i.trim()).filter(Boolean));
+
+  it('inserisce 9 paesi, 8 competizioni, 142 club e le loro partecipazioni', () => {
+    expect(Object.fromEntries(estero.conteggi)).toEqual({ paesi: 9, competizioni: 8, club: 142, partecipazioni: 142 });
+  });
+
+  it('paesi e competizioni sono proprio quelli dei club del file', () => {
+    const { struttura, club } = ingressoEstero;
+    const competizioni = new Set(club.partecipazioni.map((p) => p.competizioneId));
+    expect([...competizioni].sort()).toEqual([...ESTERO.competizioni].sort());
+    const paesi = new Set(struttura.competizioni.filter((c) => competizioni.has(c.id)).map((c) => c.paeseId));
+    for (const c of club.club) paesi.add(c.paeseId);
+    expect([...paesi].sort()).toEqual([...ESTERO.paesi].sort());
+  });
+
+  it('è solo additiva e si può rilanciare, senza persone, gironi né classifiche', () => {
+    for (const i of istruzioni) {
+      expect(i).toMatch(/^insert into public\.(paesi|competizioni|club|partecipazioni) /);
+      expect(i.endsWith('on conflict do nothing')).toBe(true);
+    }
+  });
+
+  it('non ripete club già seminati', () => {
+    const gia = new Set([...ingresso.club.club, ...leggiAggiunta().club.club].map((c) => c.id));
+    for (const c of ingressoEstero.club.club) expect(gia.has(c.id), c.id).toBe(false);
+  });
+
+  it('i file salvati sono quelli attuali, di al massimo 40 KB', () => {
+    const cartella = join(RADICE, 'supabase/seed/v03b/estero');
+    expect(readdirSync(cartella).sort()).toEqual([...estero.file.map((f) => f.nome), 'CONTEGGI.md'].sort());
+    for (const f of estero.file) {
+      expect(readFileSync(join(cartella, f.nome), 'utf8')).toBe(f.sql);
+      expect(new TextEncoder().encode(f.sql).length).toBeLessThanOrEqual(MAX_BYTE);
+    }
+    expect(readFileSync(join(cartella, 'CONTEGGI.md'), 'utf8')).toBe(testoConteggiEstero(seme, aggiunta, estero));
+  });
+
+  it('lascia la semina di v0.3a com’era: i soli paesi e competizioni di allora', () => {
+    expect(ingresso.struttura.paesi.map((p) => p.id)).toEqual(['it', 'ch', 'li']);
+    expect(ingresso.struttura.competizioni.map((c) => c.id)).toEqual(['serie-a', 'serie-d', 'super-league']);
   });
 });

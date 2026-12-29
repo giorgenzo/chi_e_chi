@@ -22,7 +22,7 @@ describe('scelta del servizio all’avvio', () => {
     const servizio = scegliServizio({ url, chiave }, apri);
     expect(servizio).toBeInstanceOf(SupabaseDataService);
     expect(apri).not.toHaveBeenCalled();
-    expect((await servizio.paesi()).map((p) => p.id)).toEqual(['it', 'ch']);
+    expect((await servizio.paesi()).map((p) => p.id)).toEqual(['it', 'ch', 'de', 'en', 'es', 'fr', 'nl', 'be', 'pt', 'at']);
     expect(apri).toHaveBeenCalledExactlyOnceWith(url, chiave);
   });
 });

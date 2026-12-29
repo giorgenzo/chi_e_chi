@@ -72,10 +72,13 @@ const senzaSigle = (k: string) => k.split(' ').filter((p) => !SIGLE_CLUB.has(p))
 export function riconoscitoreClub(t: Tabelle, stagione: string) {
   const perNome = new Map<string, RigheTabelle['club'][]>();
   for (const c of t.club) perNome.set(chiave(c.nome), [...(perNome.get(chiave(c.nome)) ?? []), c]);
-  const competizioni = new Map(t.competizioni.map((c) => [c.id, chiave(c.nome)]));
+  // Una competizione si scrive col suo nome, o con il paese dove il nome si ripete («Bundesliga (Austria)»).
+  const paesi = new Map(t.paesi.map((p) => [p.id, p.nome]));
+  const competizioni = new Map(t.competizioni.map((c) =>
+    [c.id, [chiave(c.nome), chiave(`${c.nome} (${paesi.get(c.paese_id)})`)]]));
 
   const inCompetizione = (clubId: string, competizione: string, girone: string) => t.partecipazioni.some((p) =>
-    p.club_id === clubId && p.stagione === stagione && competizioni.get(p.competizione_id) === chiave(competizione) &&
+    p.club_id === clubId && p.stagione === stagione && competizioni.get(p.competizione_id)?.includes(chiave(competizione)) &&
     (girone === '' || chiave(p.girone_id ?? '') === chiave(girone).replace(/^girone /, '')));
 
   function piuSimile(k: string, competizione: string, girone: string) {

@@ -168,6 +168,9 @@ Costruita sui rami, **non ancora approvata dal committente** (`docs/adr/0004`). 
 
 La data di riferimento di Novità è quella fissata sull'organizzazione, se c'è, altrimenti il giorno corrente in Italia (`docs/adr/0004`).
 
+### v0.3b — estero anticipato (29/12/2026)
+Su richiesta del procuratore l'**estero con dati reali**, previsto in v2, è **anticipato** e passa davanti alla v0.3c (decisione n. 90). Primo passo: i club di otto campionati esteri, senza persone né classifica (elenco in `DEMO-SPEC.md`, «Campionati esteri»). Vengono poi l'approvazione di più proposte insieme, l'import estero e il filtro «Mercato Italia».
+
 ## 10. Dati della Demo 2
 - **Club veri** della stagione 2026-27, stemmi segnaposto, competizioni e gironi **completi** (servono per la classifica). V1: Serie A, un girone di Serie D, Super League. Altre competizioni dopo il riscontro del procuratore.
 - **Classifica reale**: uno script salva un'**istantanea** nei dati dell'app, con data e fonte; si rilancia prima di ogni versione. Il telefono non chiama mai la fonte. Fonte e condizioni d'uso si verificano e si approvano prima (F0 del piano).

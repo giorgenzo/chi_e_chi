@@ -13,6 +13,7 @@
  * La semina di v0.3a (questa cartella) è già applicata e non cambia: si genera dai soli dati di allora.
  * I club reali di v0.3b vanno in `seed/v03b/`, con soli inserimenti che non toccano righe esistenti, più
  * un file a parte, e dichiarato, che attiva i gironi già presenti come non inclusi.
+ * I club dei campionati esteri vanno in `seed/v03b/estero/`, con soli inserimenti.
  *
  * Gli md5 non si calcolano qui: si misurano su un Postgres 17 vero con la semina
  * applicata e si copiano in IMPRONTE. Se i dati cambiano vanno rimisurati, e il test lo segnala.
@@ -52,6 +53,15 @@ export const V03B = {
   gironiAttivati: { 'serie-d': ['B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'] } as Record<string, string[]>,
   /** Classifiche della semina di v0.3a: ogni altro file di `classifiche/` è un'aggiunta. */
   classificheBase: ['serie-a.json', 'serie-d-a.json', 'super-league.json'],
+};
+
+/** I paesi e le competizioni dei campionati esteri: nel database entrano con `seed/v03b/estero/`. */
+export const ESTERO = {
+  paesi: ['de', 'en', 'es', 'fr', 'nl', 'be', 'pt', 'at', 'mc'],
+  competizioni: [
+    'bundesliga-germania', 'premier-league', 'laliga', 'ligue-1', 'eredivisie', 'pro-league', 'primeira-liga',
+    'bundesliga-austria',
+  ],
 };
 
 export interface FileSeme {
@@ -156,7 +166,13 @@ function aPezzi(intestazione: string, tabelle: Tabella[], coda = ''): string[] {
   return pezzi;
 }
 
-/** Come si scrive in SQL ogni tabella che la semina di v0.3a e l'aggiunta di v0.3b hanno in comune. */
+/** Come si scrive in SQL ogni tabella che la semina di v0.3a e le aggiunte di v0.3b hanno in comune. */
+const tabellaPaesi = (paesi: FileStruttura['paesi']) => tabella('paesi', paesi, {
+  id: (p) => letterale(p.id),
+  nome: (p) => letterale(p.nome),
+  ordine: (p) => letterale(p.ordine),
+});
+
 const tabellaCompetizioni = (competizioni: FileStruttura['competizioni']) => tabella('competizioni', competizioni, {
   id: (c) => letterale(c.id),
   paese_id: (c) => letterale(c.paeseId),
@@ -279,11 +295,7 @@ export function generaSeme({ struttura, club, classifiche, generati }: IngressoS
       nome: 'configurazione',
       intestazione: '-- Tabelle comuni a tutte le organizzazioni.\n',
       tabelle: [
-        tabella('paesi', struttura.paesi, {
-          id: (p) => letterale(p.id),
-          nome: (p) => letterale(p.nome),
-          ordine: (p) => letterale(p.ordine),
-        }),
+        tabellaPaesi(struttura.paesi),
         tabellaCompetizioni(struttura.competizioni),
         tabellaGironi(struttura.competizioni),
         tabella('ruoli', struttura.ruoli, COLONNE_RUOLI),
@@ -521,6 +533,61 @@ export function testoControlloAggiunta({ conteggi }: Aggiunta): string {
   ].join('\nunion all\n') + ';\n';
 }
 
+// ---------------------------------------------------------------------------
+// v0.3b: club dei campionati esteri
+// ---------------------------------------------------------------------------
+
+export interface IngressoEstero {
+  struttura: FileStruttura;
+  club: FileClub;
+}
+
+/** Soli inserimenti, senza persone, classifiche né gironi: si può rilanciare. */
+export function generaEstero({ struttura, club }: IngressoEstero): Omit<Aggiunta, 'aggiornamento'> {
+  const paesi = struttura.paesi.filter((p) => ESTERO.paesi.includes(p.id));
+  const competizioni = struttura.competizioni.filter((c) => ESTERO.competizioni.includes(c.id));
+  const gruppi: { nome: string; intestazione: string; tabelle: Tabella[] }[] = [
+    {
+      nome: 'configurazione',
+      intestazione: '-- Tabelle comuni a tutte le organizzazioni.\n',
+      tabelle: [tabellaPaesi(paesi), tabellaCompetizioni(competizioni)],
+    },
+    { nome: 'club', intestazione: '-- Club veri, stemmi segnaposto, senza persone.\n', tabelle: tabelleClub(club) },
+  ];
+  const file = gruppi
+    .flatMap((g) => aPezzi(GENERATO + g.intestazione, g.tabelle, NON_TOCCARE).map((sql) => ({ nome: g.nome, sql })))
+    .map((f, i) => ({ nome: `${String(i + 1).padStart(2, '0')}-${f.nome}.sql`, sql: f.sql }));
+  const conteggi = gruppi.flatMap((g) => g.tabelle.map((t): [string, number] => [t.nome, t.righe.length]));
+  return { file, conteggi };
+}
+
+/** CONTEGGI.md dell'estero: righe inserite e totali, partendo dalla semina di v0.3a più l'aggiunta di v0.3b. */
+export function testoConteggiEstero(base: Seme, aggiunta: Aggiunta, estero: Pick<Aggiunta, 'file' | 'conteggi'>): string {
+  const prima = Object.fromEntries(base.conteggi);
+  const poi = Object.fromEntries(aggiunta.conteggi);
+  return [
+    '# Conteggi attesi dopo i club esteri',
+    '',
+    'Generato da `npm run genera-seed`: non modificare a mano.',
+    '',
+    `Dopo le migrazioni 0001-0005, la semina di v0.3a e l’aggiunta di v0.3b, si applicano in ordine i ${estero.file.length} file`,
+    '`NN-nome.sql`. Inseriscono soltanto (`on conflict do nothing`): si possono rilanciare.',
+    '',
+    '| Tabella | Righe inserite | Totale dopo |',
+    '|---|---:|---:|',
+    ...estero.conteggi.map(([t, n]) => `| \`${t}\` | ${n} | ${prima[t] + (poi[t] ?? 0) + n} |`),
+    '',
+    'I totali valgono per un database che ha solo quelle semine. Su uno già in uso si controlla che ogni',
+    'tabella cresca delle righe inserite. Per contare:',
+    '',
+    '```sql',
+    estero.conteggi.map(([t]) => `select '${t}' as tabella, count(*) from public.${t}` +
+      (COMUNI.has(t) ? '' : ` where organizzazione_id = '${ORGANIZZAZIONE.id}'`)).join('\nunion all\n') + ';',
+    '```',
+    '',
+  ].join('\n');
+}
+
 export const RADICE = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 function leggiDemo(radice: string) {
@@ -538,12 +605,13 @@ export function leggiIngresso(radice = RADICE): IngressoSeme {
   return {
     struttura: {
       ...struttura,
+      paesi: struttura.paesi.filter((p) => !ESTERO.paesi.includes(p.id)),
       // I soli ruoli di allora, con l'ordine di allora.
       ruoli: struttura.ruoli
         .filter((r) => r.id in V03B.ordineRuoliDiPrima)
         .map((r) => ({ ...r, ordine: V03B.ordineRuoliDiPrima[r.id] })),
       competizioni: struttura.competizioni
-        .filter((c) => !V03B.competizioni.includes(c.id))
+        .filter((c) => !V03B.competizioni.includes(c.id) && !ESTERO.competizioni.includes(c.id))
         .map((c) => ({
           ...c,
           gironi: c.gironi.map((g) =>
@@ -559,6 +627,11 @@ export function leggiIngresso(radice = RADICE): IngressoSeme {
 export function leggiAggiunta(radice = RADICE): IngressoAggiunta {
   const { leggi, classifiche, struttura } = leggiDemo(radice);
   return { struttura, club: leggi('club-reali.json'), classifiche: classifiche((n) => !V03B.classificheBase.includes(n)) };
+}
+
+export function leggiEstero(radice = RADICE): IngressoEstero {
+  const { leggi, struttura } = leggiDemo(radice);
+  return { struttura, club: leggi('club-esteri.json') };
 }
 
 function principale(): void {
@@ -582,6 +655,15 @@ function principale(): void {
   writeFileSync(join(v03b, 'CONTEGGI.md'), testoConteggiAggiunta(seme, aggiunta));
   console.log(`${aggiunta.file.length} file additivi, 1 di aggiornamento e ${ruoli.nome} in supabase/seed/v03b/`);
   for (const [t, n] of aggiunta.conteggi) console.log(`  ${t}: +${n}`);
+
+  // Dentro v03b/, svuotata qui sopra.
+  const cartellaEstero = join(v03b, 'estero');
+  const estero = generaEstero(leggiEstero());
+  mkdirSync(cartellaEstero);
+  for (const f of estero.file) writeFileSync(join(cartellaEstero, f.nome), f.sql);
+  writeFileSync(join(cartellaEstero, 'CONTEGGI.md'), testoConteggiEstero(seme, aggiunta, estero));
+  console.log(`${estero.file.length} file additivi in supabase/seed/v03b/estero/`);
+  for (const [t, n] of estero.conteggi) console.log(`  ${t}: +${n}`);
 }
 
 // Solo se lanciato come comando: i test importano le funzioni senza scrivere niente.

@@ -10,6 +10,8 @@ interface Semina {
   leggiAggiunta(): unknown;
   generaAggiunta(ingresso: unknown): { file: { sql: string }[]; aggiornamento: { sql: string } };
   generaRuoli(struttura: unknown): { sql: string };
+  leggiEstero(): unknown;
+  generaEstero(ingresso: unknown): { file: { sql: string }[] };
   CODA_RUOLI: string;
 }
 
@@ -66,13 +68,15 @@ function righeDa(ingresso: unknown, tabelle: Record<string, Record<string, unkno
 
 /**
  * Le righe del database caricato con le semine di oggi (dai JSON della demo): quella di v0.3a,
- * poi i file di `seed/v03b/`, inserimenti, attivazione dei gironi e ruoli per Italia ed estero.
+ * poi i file di `seed/v03b/`, inserimenti, attivazione dei gironi, ruoli per Italia ed estero e club esteri.
  */
 export function righeDaiJson(): Tabelle {
   const tabelle = righeDa(semina.leggiIngresso());
   const ingressoNuovo = semina.leggiAggiunta() as { struttura: unknown };
   const { file, aggiornamento } = semina.generaAggiunta(ingressoNuovo);
-  for (const f of file) leggiSql(f.sql.replaceAll('\non conflict do nothing', ''), tabelle as never);
+  for (const f of [...file, ...semina.generaEstero(semina.leggiEstero()).file]) {
+    leggiSql(f.sql.replaceAll('\non conflict do nothing', ''), tabelle as never);
+  }
   for (const [, zone, competizione, id] of aggiornamento.sql.matchAll(ATTIVA_GIRONE)) {
     Object.assign(tabelle.gironi.find((g) => g.competizione_id === competizione && g.id === id)!, {
       incluso: true, zone: JSON.parse(zone),
